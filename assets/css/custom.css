@@ -3375,6 +3375,39 @@ body:not(.dark-theme) .sidebar-search-box .search-shortcut {
     border-color: var(--surface-border);
 }
 
+/* 侧边栏导航项：白模式下做成清晰的可点击卡片项 */
+body:not(.dark-theme) .sidebar nav > a {
+    display: block;
+    margin-bottom: 0.4rem;
+    padding: 0.6rem 0.9rem;
+
+    background: var(--surface-bg);
+    border: 1px solid var(--surface-border);
+    border-radius: 8px;
+    box-shadow: var(--surface-shadow);
+
+    color: var(--text-color);
+    font-size: 0.92em;
+    line-height: 1.45;
+}
+
+body:not(.dark-theme) .sidebar nav > a:hover,
+body:not(.dark-theme) .sidebar nav > a.active {
+    padding: 0.6rem 0.9rem;
+    background: var(--surface-bg-solid);
+    border-color: var(--tint-border);
+    color: var(--link-color);
+    box-shadow: var(--surface-shadow-hover);
+}
+
+/* Recent 分组标题 */
+body:not(.dark-theme) .sidebar nav > p {
+    margin: 1.5rem 0 0.7rem;
+    color: var(--text-color);
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
 /* 标签云 */
 body:not(.dark-theme) .tag-cloud-item {
     background: var(--surface-bg);
@@ -3474,5 +3507,382 @@ body:not(.dark-theme) .search-result-item:hover {
 .article-toc .toc-wrapper {
     position: fixed;
     width: 16em;
+}
+
+
+/* ==========================================================================
+   文章正文间距优化
+   - 代码块的外边距曾同时存在于 .highlight 与 pre 上，导致单行命令也占用很高
+   - 统一正文垂直节奏：标题 / 段落 / 分隔线 / 引用 / 表格使用同一套紧凑间距
+   ========================================================================== */
+
+.post p,
+.post ul,
+.post ol {
+    margin-bottom: 0.8rem;
+}
+
+.post h1,
+.post h2,
+.post h3,
+.post h4,
+.post h5,
+.post h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.35rem;
+}
+
+.post h4,
+.post h5,
+.post h6 {
+    margin-top: 1.1rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+}
+
+.post hr {
+    margin: 1.25rem 0;
+}
+
+/* 代码块：外层负责留白，内层不再叠加外边距 */
+.post .highlight {
+    margin: 0.9rem 0 1rem;
+}
+
+.post .highlight pre,
+.post pre {
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 150, 150, 0.6) transparent;
+}
+
+.post .highlight pre::-webkit-scrollbar {
+    height: 6px;
+}
+
+.post .highlight pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.post .highlight pre::-webkit-scrollbar-thumb {
+    background: rgba(150, 150, 150, 0.6);
+    border-radius: 3px;
+}
+
+.post blockquote {
+    margin: 1rem 0;
+    padding: 0.75rem 1.1rem;
+}
+
+.post table {
+    margin: 1rem 0;
+}
+
+@media (max-width: 48em) {
+    .post .highlight pre,
+    .post pre {
+        padding: 0.8rem 0.9rem;
+    }
+
+    .post h1,
+    .post h2,
+    .post h3 {
+        margin-top: 1.25rem;
+        margin-bottom: 0.6rem;
+        padding-bottom: 0.3rem;
+    }
+}
+
+
+/* ==========================================================================
+   表格优化
+   - 正文根字号为 20px，表格沿用后行高过大；这里独立缩小表格字号与内边距
+   - 去掉斑马纹，改用细分隔线；分组首列加宽避免文字换行
+   ========================================================================== */
+
+.post table {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    border-radius: 10px;
+    box-shadow: var(--surface-shadow, none);
+}
+
+.post table thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.65rem 0.9rem;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.post table tbody td,
+.post table tbody th {
+    padding: 0.55rem 0.9rem;
+    vertical-align: top;
+    border: 0;
+    border-bottom: 1px solid var(--table-border-color);
+    line-height: 1.55;
+}
+
+.post table tbody tr:last-child td,
+.post table tbody tr:last-child th {
+    border-bottom: 0;
+}
+
+.post table tbody tr:nth-child(odd) td,
+.post table tbody tr:nth-child(odd) th {
+    background: transparent;
+}
+
+.post table tbody tr:hover td,
+.post table tbody tr:hover th {
+    background: rgba(38, 139, 210, 0.07) !important;
+    opacity: 1;
+}
+
+.post table th:first-child,
+.post table td:first-child {
+    min-width: 6rem;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.post table code {
+    font-size: 0.92em;
+    white-space: normal;
+    word-break: break-word;
+}
+
+@media (max-width: 48em) {
+    .post table {
+        font-size: 0.8rem;
+    }
+
+    .post table thead th,
+    .post table tbody td,
+    .post table tbody th {
+        padding: 0.5rem 0.65rem;
+    }
+
+    .post table th:first-child,
+    .post table td:first-child {
+        min-width: 5rem;
+    }
+}
+
+
+/* ==========================================================================
+   翻页卡片与深色侧边栏优化
+   - 翻页卡片原有上下分布加绝对定位大箭头，留白过多；改为紧凑的标签+标题
+   - 深色侧边栏补齐与浅色模式一致的卡片式导航项
+   ========================================================================== */
+
+.post .footer {
+    margin: 2rem 0;
+    padding-top: 1.25rem;
+    gap: 1rem;
+}
+
+.previous-post a,
+.next-post a {
+    justify-content: flex-start;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.previous-post a br,
+.next-post a br {
+    display: none;
+}
+
+.previous-post a span,
+.next-post a span {
+    margin-bottom: 0;
+    font-size: 0.72rem;
+}
+
+.previous-post a::before,
+.next-post a::after {
+    display: none;
+}
+
+body.dark-theme .sidebar nav > a {
+    display: block;
+    margin-bottom: 0.4rem;
+    padding: 0.6rem 0.9rem;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+
+    color: var(--text-color);
+    font-size: 0.92em;
+    line-height: 1.45;
+}
+
+body.dark-theme .sidebar nav > a:hover,
+body.dark-theme .sidebar nav > a.active {
+    padding: 0.6rem 0.9rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(38, 139, 210, 0.35);
+    color: var(--link-color);
+}
+
+body.dark-theme .sidebar nav > p {
+    margin: 1.5rem 0 0.7rem;
+    color: var(--text-color);
+    font-size: 0.95em;
+    font-weight: 600;
+}
+
+/* 翻页区模板自带的 <hr> 与 .footer 的 border-top 重复，保留靠近卡片的边框 */
+.post > hr:has(+ .footer) {
+    display: none;
+}
+
+
+/* ==========================================================================
+   文章列表悬停效果优化
+   - 原来用 border-left + padding/margin 位移，悬停时整行会横向跳动
+   - 改用 inset box-shadow 画左侧指示条，位置不变，过渡更顺滑
+   ========================================================================== */
+
+.posts-timeline .post-item {
+    box-shadow: inset 3px 0 0 transparent;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.posts-timeline .post-item:hover {
+    background: var(--tint-bg, rgba(38, 139, 210, 0.08));
+    box-shadow: inset 3px 0 0 var(--link-color);
+    padding-left: 0;
+    margin-left: 0;
+    border-left: 0;
+}
+
+.posts-timeline .post-item:hover .post-date,
+.posts-timeline .post-item:hover .post-tag {
+    background: var(--tint-bg, rgba(38, 139, 210, 0.08));
+    border-color: var(--tint-border, rgba(38, 139, 210, 0.28));
+    color: var(--link-color);
+}
+
+@media (max-width: 48em) {
+    .posts-timeline .post-item:hover {
+        padding-left: 0;
+        margin-left: 0;
+    }
+}
+
+
+/* ==========================================================================
+   标签地球（标签聚合页）
+   - 标签以斐波那契球面分布，3D 透视下缓慢自转，可拖拽旋转
+   - 文章数越多：字号越大、颜色越亮、越靠前，并额外显示数量徽章
+   - 无 JS 时保持原来的平面标签云
+   ========================================================================== */
+
+.tag-cloud-container.is-globe {
+    display: block;
+    position: relative;
+    height: clamp(480px, 70vh, 720px);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+
+    perspective: 1100px;
+    perspective-origin: 50% 45%;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.tag-cloud-container.is-globe.is-dragging {
+    cursor: grabbing;
+}
+
+.tag-globe {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+}
+
+.tag-globe .tag-cloud-item,
+.tag-globe .tag-cloud-item:nth-child(n) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 0.12em 0.4em;
+    margin: 0;
+
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    animation: none;
+    white-space: nowrap;
+    line-height: 1.35;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.tag-globe .tag-cloud-item .tag-count {
+    display: none;
+}
+
+.tag-globe .tag-cloud-item:not(.tag-globe-item--minor) .tag-count {
+    display: inline-flex;
+    min-width: 1.5em;
+    height: 1.5em;
+    font-size: 0.7em;
+    box-shadow: none;
+}
+
+.tag-globe .tag-cloud-item--major {
+    font-weight: 600;
+    text-shadow: 0 0 14px rgba(38, 139, 210, 0.45);
+}
+
+.tag-globe .tag-cloud-item:hover,
+.tag-globe .tag-cloud-item:focus-visible {
+    background: var(--surface-bg-solid, #fff);
+    border-color: var(--link-color);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    color: var(--link-color);
+}
+
+.tag-globe-hint {
+    text-align: center;
+    font-size: 0.85em;
+    color: var(--list-color);
+    margin: 0 0 2rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 48em) {
+    .tag-cloud-container.is-globe {
+        height: 440px;
+        perspective: 800px;
+    }
+
+    .tag-globe .tag-cloud-item,
+    .tag-globe .tag-cloud-item:nth-child(n) {
+        padding: 0.1em 0.28em;
+    }
+
+    .tag-globe-hint {
+        font-size: 0.8em;
+    }
 }
 

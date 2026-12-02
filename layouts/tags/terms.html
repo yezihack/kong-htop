@@ -51,5 +51,8 @@
         {{ end }}
     </div>
 </div>
+
+{{ $globeJS := resources.Get "js/tag-globe.js" | minify | fingerprint }}
+<script src="{{ $globeJS.RelPermalink }}"></script>
 {{- end }}
 
