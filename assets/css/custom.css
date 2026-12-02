@@ -429,6 +429,43 @@ body.dark-theme .content img {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
+/* 视频嵌入：正文任意位置的 16:9 响应式播放器 */
+.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1.5rem 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.video-embed iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-embed--error {
+    aspect-ratio: auto;
+    padding: 1rem 1.25rem;
+    background-color: var(--table-stripe-color);
+    border-left: 4px solid #d9534f;
+    border-radius: 0 4px 4px 0;
+    box-shadow: none;
+}
+
+.video-embed--error p {
+    margin: 0.25rem 0;
+}
+
+body.dark-theme .video-embed {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
 /* 引用块样式优化 */
 blockquote {
     border-left: 4px solid var(--link-color);
@@ -1224,6 +1261,8 @@ body.dark-theme .tag-cloud-item:hover {
     flex-shrink: 0;
     min-width: 56px;
     padding: 0.4em 0.8em;
+    margin: 0;
+    box-shadow: none;
 
     background: rgba(255, 255, 255, 0.06);
     color: var(--link-color);
@@ -2639,6 +2678,22 @@ body.dark-theme .sidebar .socials a {
     border-color: rgba(255, 255, 255, 0.1);
 }
 
+/* 浅色模式：侧边栏文字适配浅色背景
+   sidebar-* 变量原本为深色侧边栏设计（白/浅灰），浅色模式下需改用正文色 */
+body:not(.dark-theme) .sidebar-about h1,
+body:not(.dark-theme) .sidebar a {
+    color: var(--text-color);
+}
+
+body:not(.dark-theme) .sidebar .lead,
+body:not(.dark-theme) .sidebar .footnote {
+    color: var(--list-color);
+}
+
+body:not(.dark-theme) .sidebar .social {
+    color: var(--list-color) !important;
+}
+
 /* 响应式 - 移动端 */
 @media (max-width: 48em) {
     .sidebar {
@@ -3092,6 +3147,27 @@ body.dark-theme .sidebar-random-box:hover {
     background: rgba(38, 139, 210, 0.12);
 }
 
+/* 浅色模式：操作项需要明确的按钮外观
+   原半透明白背景/边框在浅色侧边栏上几乎不可见，看起来像裸文字 */
+body:not(.dark-theme) .sidebar-search-box,
+body:not(.dark-theme) .sidebar-random-box {
+    background: #fff;
+    border: 1px solid var(--table-border-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+body:not(.dark-theme) .sidebar-search-box:hover,
+body:not(.dark-theme) .sidebar-random-box:hover {
+    background: #fff;
+    border-color: var(--link-color);
+    box-shadow: 0 4px 12px rgba(38, 139, 210, 0.15);
+}
+
+body:not(.dark-theme) .sidebar-search-box .search-shortcut {
+    background: var(--table-stripe-color);
+    border-color: var(--table-border-color);
+}
+
 /* Mobile responsive */
 @media (max-width: 48em) {
     .sidebar-random-container {
@@ -3113,5 +3189,290 @@ body.dark-theme .sidebar-random-box:hover {
     .sidebar-random-box .random-text {
         font-size: 0.9em;
     }
+}
+
+/* ==========================================================================
+   明暗主题切换：45° 对角扫描动画
+   - 新主题快照以 45° 斜边从左上角扫向右下角覆盖旧主题
+   - 依赖 View Transitions API，不支持时自动降级为直接切换
+   ========================================================================== */
+::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    animation: theme-diagonal-sweep 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    z-index: 2;
+}
+
+@keyframes theme-diagonal-sweep {
+    from {
+        clip-path: polygon(0 0, 0 0, 0 0);
+    }
+    to {
+        clip-path: polygon(0 0, calc(100vw + 100vh) 0, 0 calc(100vw + 100vh));
+    }
+}
+
+
+/* ==========================================================================
+   浅色模式（白模式）全面适配
+   - 原玻璃层使用 rgba(255,255,255,...) 为深色背景设计，浅色背景下几乎不可见
+   - 这里为浅色模式提供对应的实色表面、边框与阴影，保持层级与可读性
+   ========================================================================== */
+
+body:not(.dark-theme) {
+    --surface-bg: rgba(255, 255, 255, 0.92);
+    --surface-bg-solid: #ffffff;
+    --surface-border: rgba(15, 23, 42, 0.09);
+    --surface-border-strong: rgba(15, 23, 42, 0.14);
+    --surface-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    --surface-shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.1);
+    --tint-bg: rgba(38, 139, 210, 0.07);
+    --tint-border: rgba(38, 139, 210, 0.28);
+}
+
+/* 文章信息卡片与统计信息 */
+body:not(.dark-theme) .info {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .info:hover {
+    background: var(--surface-bg-solid);
+    border-color: var(--surface-border-strong);
+    box-shadow: var(--surface-shadow-hover);
+}
+
+body:not(.dark-theme) .post-stats {
+    background: var(--tint-bg);
+    border-color: var(--surface-border-strong);
+}
+
+body:not(.dark-theme) .post-stats .stat-label,
+body:not(.dark-theme) .post-stats .stat-separator {
+    color: var(--list-color);
+    opacity: 1;
+}
+
+body:not(.dark-theme) .post-stats .stat-value {
+    color: var(--text-color);
+}
+
+/* 文章标签：浅色模式下显示清晰胶囊样式 */
+body:not(.dark-theme) .info .tags a {
+    background: var(--surface-bg-solid);
+    color: var(--link-color);
+    border-color: var(--surface-border-strong);
+}
+
+body:not(.dark-theme) .info .tags a:hover {
+    background: var(--link-color);
+    color: #ffffff;
+    border-color: var(--link-color);
+    box-shadow: 0 4px 10px rgba(38, 139, 210, 0.25);
+}
+
+/* 代码块、引用、表格 */
+body:not(.dark-theme) .post pre,
+body:not(.dark-theme) .toc-wrapper {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .post blockquote {
+    background: var(--tint-bg);
+    border-left-color: var(--link-color);
+}
+
+body:not(.dark-theme) .post table {
+    background: var(--surface-bg);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .post table thead,
+body:not(.dark-theme) .post table tr:hover {
+    background: var(--tint-bg);
+}
+
+body:not(.dark-theme) .post table th {
+    border-bottom-color: var(--surface-border-strong);
+}
+
+body:not(.dark-theme) .post table td {
+    border-bottom-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .toc-wrapper nav a:hover {
+    background: var(--tint-bg);
+}
+
+/* 上一篇 / 下一篇 */
+body:not(.dark-theme) .previous-post a,
+body:not(.dark-theme) .next-post a {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .previous-post a:hover,
+body:not(.dark-theme) .next-post a:hover {
+    background: var(--surface-bg-solid);
+    border-color: var(--link-color);
+    box-shadow: var(--surface-shadow-hover);
+}
+
+body:not(.dark-theme) .post .footer {
+    border-top-color: var(--surface-border-strong);
+}
+
+body:not(.dark-theme) .post .footer .series li {
+    border-bottom-color: var(--surface-border);
+}
+
+/* 侧边栏与快捷入口 */
+body:not(.dark-theme) .sidebar {
+    background: rgba(255, 255, 255, 0.72);
+    border-right-color: var(--surface-border);
+    border-bottom-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .sidebar nav a:hover,
+body:not(.dark-theme) .sidebar nav a.active,
+body:not(.dark-theme) .sidebar-search-box:hover,
+body:not(.dark-theme) .sidebar-random-box:hover {
+    background: var(--tint-bg);
+}
+
+body:not(.dark-theme) .sidebar .socials a {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .sidebar-search-box,
+body:not(.dark-theme) .sidebar-random-box,
+body:not(.dark-theme) .site-stats,
+body:not(.dark-theme) .light_dark button {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .sidebar-search-box:hover,
+body:not(.dark-theme) .sidebar-random-box:hover,
+body:not(.dark-theme) .site-stats:hover,
+body:not(.dark-theme) .light_dark button:hover {
+    background: var(--surface-bg-solid);
+    border-color: var(--tint-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .sidebar-search-box .search-shortcut {
+    background: var(--tint-bg);
+    border-color: var(--surface-border);
+}
+
+/* 标签云 */
+body:not(.dark-theme) .tag-cloud-item {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .tag-cloud-item:hover {
+    background: var(--tint-bg);
+    border-color: var(--link-color);
+    box-shadow: var(--surface-shadow-hover);
+}
+
+body:not(.dark-theme) .tag-cloud-item .tag-count {
+    box-shadow: none;
+}
+
+/* 文章列表时间轴 */
+body:not(.dark-theme) .posts-timeline .year-header {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .posts-timeline .year-header:hover {
+    background: var(--surface-bg-solid);
+}
+
+body:not(.dark-theme) .posts-timeline .post-item {
+    border-bottom-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .posts-timeline .post-item:hover {
+    background: var(--tint-bg);
+}
+
+body:not(.dark-theme) .posts-timeline .post-tag,
+body:not(.dark-theme) .posts-timeline .post-date {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .posts-timeline .post-item:hover .post-tag,
+body:not(.dark-theme) .posts-timeline .post-item:hover .post-date {
+    background: var(--tint-bg);
+    border-color: var(--tint-border);
+}
+
+/* 搜索页 */
+body:not(.dark-theme) .search-input {
+    background: var(--surface-bg);
+    border-color: var(--surface-border-strong);
+}
+
+body:not(.dark-theme) .search-input:focus {
+    background: var(--surface-bg-solid);
+    box-shadow: 0 0 0 4px rgba(38, 139, 210, 0.12);
+}
+
+body:not(.dark-theme) .clear-search,
+body:not(.dark-theme) .search-result-date,
+body:not(.dark-theme) .search-result-tag {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+}
+
+body:not(.dark-theme) .search-stats,
+body:not(.dark-theme) .search-result-tag:hover,
+body:not(.dark-theme) .search-result-item:hover .search-result-tag {
+    background: var(--tint-bg);
+    border-color: var(--tint-border);
+}
+
+body:not(.dark-theme) .search-result-item {
+    background: var(--surface-bg);
+    border-color: var(--surface-border);
+    box-shadow: var(--surface-shadow);
+}
+
+body:not(.dark-theme) .search-result-item:hover {
+    background: var(--surface-bg-solid);
+    border-color: var(--link-color);
+    box-shadow: var(--surface-shadow-hover);
+}
+
+
+/* ==========================================================================
+   目录宽度修复
+   - toc-wrapper 为 fixed 定位，父级被 flex 压缩后宽度收缩到只剩一列
+   - 固定父级不收缩并给目录显式宽度，保证目录文字正常换行
+   ========================================================================== */
+
+.article-toc {
+    flex-shrink: 0;
+}
+
+.article-toc .toc-wrapper {
+    position: fixed;
+    width: 16em;
 }
 
