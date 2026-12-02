@@ -38,8 +38,8 @@
       x: Math.cos(theta) * ring,
       y: y,
       z: Math.sin(theta) * ring,
-      pull: weight * 26,
-      fade: minor ? 0.58 : 1
+      forwardOffset: weight * 26,
+      opacityFactor: minor ? 0.58 : 1
     };
   });
 
@@ -68,17 +68,17 @@
     var sinX = Math.sin(rotX);
 
     nodes.forEach(function (node) {
-      var x1 = node.x * cosY - node.z * sinY;
-      var z1 = node.x * sinY + node.z * cosY;
-      var y2 = node.y * cosX - z1 * sinX;
-      var z2 = node.y * sinX + z1 * cosX;
-      var depth = (z2 + 1) / 2;
+      var yawX = node.x * cosY - node.z * sinY;
+      var yawZ = node.x * sinY + node.z * cosY;
+      var tiltedY = node.y * cosX - yawZ * sinX;
+      var depthZ = node.y * sinX + yawZ * cosX;
+      var depth = (depthZ + 1) / 2;
 
       node.el.style.transform =
-        'translate3d(' + (x1 * radius).toFixed(1) + 'px,' +
-        (y2 * radius).toFixed(1) + 'px,' +
-        (z2 * radius + node.pull).toFixed(1) + 'px) translate(-50%, -50%)';
-      node.el.style.opacity = ((0.3 + depth * 0.7) * node.fade).toFixed(2);
+        'translate3d(' + (yawX * radius).toFixed(1) + 'px,' +
+        (tiltedY * radius).toFixed(1) + 'px,' +
+        (depthZ * radius + node.forwardOffset).toFixed(1) + 'px) translate(-50%, -50%)';
+      node.el.style.opacity = ((0.3 + depth * 0.7) * node.opacityFactor).toFixed(2);
       node.el.style.zIndex = String(Math.round(depth * 100));
     });
   }
