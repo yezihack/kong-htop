@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>极简教程 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/</link>
+    <description>Recent content in 极简教程 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Apr 2024 19:43:28 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 操作手册</title>
+      <link>https://example.com/posts/mysql-operation/</link>
+      <pubDate>Mon, 22 Apr 2024 19:43:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-operation/</guid>
+      <description>1. 查看系统信息 # 查看 MySQL 版本信息 SELECT VERSION(); # 查看 MySQL 服务器启动时间 SHOW GLOBAL STATUS LIKE &amp;#39;Uptime&amp;#39;; # 查看当前连接的用户和主机信息 SELECT USER(), CURRENT_USER(), @@hostname; # 查看帐号列表 SELECT User, Host FROM mysql.user; # 查看 MySQL 数据库中当前可用的存储引擎 SHOW ENGINES; # 检查 MySQL 服务器允许的最大连接数 SHOW VARIABLES LIKE &amp;#39;max_connections&amp;#39;; # 查看 MySQL 服务器当前运行的线程数 SHOW GLOBAL STATUS LIKE &amp;#39;Threads_running&amp;#39;; # 查看 MySQL 当前的连接数 SHOW STATUS WHERE `variable_name` = &amp;#39;Threads_connected&amp;#39;; ## 或 SELECT COUNT(*) FROM information_schema.processlist; # 查看 MySQL 数据库中当前正在运行的进程 SHOW PROCESSLIST; # MySQL 服务器监听的网络地址 SHOW GLOBAL VARIABLES LIKE &amp;#39;bind_address&amp;#39;; # MySQL服务器监听的TCP/IP端口号 SHOW GLOBAL VARIABLES LIKE &amp;#39;port&amp;#39;; # 查看 show global variables like &amp;#39;%messages%&amp;#39;; # 查看模式 SELECT @@sql_mode; -- 设置全局sql_mode SET GLOBAL sql_mode = &amp;#39;modes&amp;#39;; -- 设置当前连接的sql_mode SET SESSION sql_mode = &amp;#39;modes&amp;#39;; -- 或者 SET sql_mode = &amp;#39;modes&amp;#39;; 动态设置变量 SET GLOBAL sql_mode = &amp;#39;ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION&amp;#39;; 2.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 主从极简教程</title>
+      <link>https://example.com/posts/mysql-master-slave/</link>
+      <pubDate>Mon, 22 Apr 2024 19:17:40 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-master-slave/</guid>
+      <description>1. 什么是 MySQL 主从同步 2. 主从原理 3. 主从配置参数 3.1. server_id 3.2. log_bin 3.3. sync_binlog 3.4. relay_log 3.5. log_slave_updates 3.6. read_only 3.7. sync_master_info 3.8. sync_relay_log 3.9. sync_relay_log_info 3.10. expire_logs_days 3.11. max_binlog_size 3.12. binlog_format 3.13. 实例配置 4. 主从常用命令 5. 测试数据 6. 主从同步(docker) 6.1. 准备 6.2. 主库 6.3. 从库 6.4. 停止主从同步 6.5. 删除 mysql 7. 一主多从同步(docker) 7.1. 准备 7.2. 主库 7.3. 从库01 7.4. 从库02 7.5. 停止主从同步 7.6. 删除 mysql 8. 主从(主)从部署(docker) 8.1. 准备 8.</description>
+    </item>
+    
+    <item>
+      <title>Mysql Xtrabackup 极简教程</title>
+      <link>https://example.com/posts/mysql-xtrabackup/</link>
+      <pubDate>Thu, 18 Apr 2024 16:25:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-xtrabackup/</guid>
+      <description>什么是 Xtrabackup 官网: https://docs.percona.com/ Xtrabackup 是 Percona 开发的一个开源工具，用于 MySQL 数据库的物理热备份。它可以在不锁表的情况下备份 InnoDB 和 XtraDB 存储引擎。
+安装 CentOS/RHEL # 安装 Percona 仓库 yum install https://repo.percona.com/yum/percona-release-latest.noarch.rpm # 安装 xtrabackup yum install percona-xtrabackup-80 Ubuntu/Debian # 添加仓库 wget https://repo.percona.com/apt/percona-release_latest.generic_all.deb dpkg -i percona-release_latest.generic_all.deb apt update # 安装 xtrabackup apt install percona-xtrabackup-80 基本使用 1. 完整备份 # 创建备份目录 mkdir -p /backup/mysql # 执行完整备份(备份所有数据库，包括 mysql, sys 等系统库) xtrabackup --backup \ --user=root \ --password=your_password \ --target-dir=/backup/mysql/full_backup_$(date +%Y%m%d_%H%M%S) # 指定数据库 xtrabackup --backup \ --user=root \ --password=your_password \ --databases=&amp;#34;db1 db2&amp;#34; \ --target-dir=/backup/mysql/full_backup_$(date +%Y%m%d_%H%M%S) 2.</description>
+    </item>
+    
+    <item>
+      <title>Linux ssh-agent 极简教程</title>
+      <link>https://example.com/posts/linux-ssh-agent/</link>
+      <pubDate>Tue, 30 Jan 2024 18:52:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ssh-agent/</guid>
+      <description>1. .1. ssh-agent 简介 2. .2. 原理图 3. .3. 生成密钥对 4. .4. 开启 ssh-agent 5. .5. ssh-add 管理密钥 5.1. .5.1. 添加 5.2. .5.2. 查看 5.3. .5.3. 删除 6. .6. 复制公钥 7. .7. ssh 免密连接 8. .8. 终结 ssh-agent 9. 自动化 10. DEBUG 1. .1. ssh-agent 简介 ssh-agent 是一个用于管理 SSH 密钥的认证代理，它可以在一段时间内缓存您的私钥，使得在此期间内无需重复输入密码即可进行 SSH 连接。下面是关于 ssh-agent 的优缺点：
+优点：
+方便性：ssh-agent 可以让用户在一定时间内轻松地管理和使用他们的 SSH 密钥，而无需反复输入密码。 安全性：通过 ssh-agent，用户可以将私钥保存在内存中而不是硬盘上，从而减少私钥被恶意获取的风险。 自动化：对于脚本或其他自动化操作，ssh-agent 可以让您无需人工干预即可进行安全的 SSH 连接。 缺点：
+安全性考量：尽管 ssh-agent 提高了私钥的安全性，但一旦攻击者获得了对系统的完全控制权限，仍然可能访问到内存中的私钥。 生命周期管理：ssh-agent 中缓存的密钥在一定时间内保持有效，这可能会导致一些安全隐患，特别是在共享计算机上使用时。</description>
+    </item>
+    
+    <item>
+      <title>Linux Firewalld 极简教程</title>
+      <link>https://example.com/posts/firewalld/</link>
+      <pubDate>Fri, 29 Dec 2023 15:44:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/firewalld/</guid>
+      <description>.1. 什么是 Firewalld Firewalld 是一个在 Linux 系统上提供动态防火墙管理的工具。它是一个用户和管理员友好的前端，用于配置和管理 iptables 规则，并提供了一种简化的方式来管理网络连接和保护系统免受未经授权的访问。
+Firewalld 的主要特点包括：
+基于区域的防火墙：Firewalld 将网络接口划分为不同的区域，例如公共区域、内部区域和信任区域。每个区域都有其自己的安全策略和规则集。 动态更新规则：Firewalld 允许实时添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。 服务和应用程序级别的访问控制：Firewalld 允许根据服务或应用程序的名称来控制网络访问权限，而不仅仅是基于端口号。 高级网络管理功能：Firewalld 支持网络地址转换（NAT）、端口转发、IPSec 和 IPv6 等高级网络功能。 兼容性和扩展性：Firewalld 可以与其他网络管理工具和服务集成，如 NetworkManager 和 SELinux。 使用 Firewalld，管理员可以轻松地配置和管理系统的防火墙设置，保护系统免受恶意网络活动和未经授权的访问。它提供了一种灵活且强大的方式来管理网络连接，并根据实际需求进行定制配置。
+需要注意的是，Firewalld 本身并不是防火墙，而是一个防火墙管理工具。
+.2. 工作原理 Firewalld 的工作原理可以简要概括如下：
+区域和服务定义：Firewalld 使用预定义的区域和服务来管理网络连接和访问控制。区域定义了特定接口的安全策略，而服务定义了允许的网络服务和端口。
+运行时状态：Firewalld 在运行时维护一个状态，以跟踪网络连接和防火墙规则的变化。它监视网络接口上的数据包流量，并根据规则进行决策。
+防火墙规则集：Firewalld 根据配置文件中定义的防火墙规则集来处理传入和传出的数据包。规则可以基于源 IP、目标 IP、源端口、目标端口等条件进行匹配，并决定是允许还是拒绝数据包。
+动态更新：Firewalld 允许在运行时动态地添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。这使得管理员可以实时地对网络连接进行调整和控制。
+网络地址转换（NAT）和端口转发：Firewalld 支持配置网络地址转换（NAT）和端口转发规则，以便将数据包从一个网络接口转发到另一个接口或端口。
+D-Bus 接口：Firewalld 提供了一个 D-Bus 接口，使其他应用程序和工具可以与其交互并管理防火墙设置。
+Firewalld 是通过定义防火墙规则最终交由内核的 netfilter 进行包过滤实现防火墙功能。
+.3. 架构图 以下是官方给出的架构图，https://firewalld.org/documentation/architecture.html
+Firewalld 是一个复杂的系统，包含了多个组件和模块来实现其功能。以下是关于每个组件的简要介绍：
+前端组件：
+firewall-cmd：firewall-cmd 是 Firewalld 的命令行前端工具，用于管理和配置防火墙规则、区域、服务等。 firewall-config：firewall-config 是一个图形化的前端工具，提供了一个易于使用的界面来配置和管理防火墙设置。 firewall-applet：firewall-applet 是 Firewalld 的系统托盘应用程序，可以在系统托盘中显示防火墙状态，并提供快速访问配置选项的功能。 firewall-offline-cmd：firewall-offline-cmd 是一个离线命令行工具，用于在没有网络连接的情况下配置和管理防火墙规则。 核心组件：</description>
+    </item>
+    
+    <item>
+      <title>Linux Chronyd 极简教程</title>
+      <link>https://example.com/posts/chronyd/</link>
+      <pubDate>Thu, 28 Dec 2023 23:28:45 +0800</pubDate>
+      
+      <guid>https://example.com/posts/chronyd/</guid>
+      <description>1. 什么是 Chrony 2. 安装 3. chrony.conf 配置 3.1. 服务端配置 3.2. 客户端配置 4. 常用命令 5. 实战分析 5.1. 服务器时钟跟踪状态信息 5.2. 查看时钟层级 5.3. 时间源的统计信息 5.4. chronyc tracking 6. 防火墙设置 7. 离线环境时钟同步设置 7.1. 主服务器配置 7.2. 客户端配置 7.3. 如果仍然有问题，查看日志 1. 什么是 Chrony Chrony 是一款用于时钟同步的程序，它可以通过网络协议（如 NTP、UDP）与外部时间源进行通信，从而使本地系统的时钟与参考时钟保持同步。相比其他时钟同步程序，Chrony 具有更高的精度和更好的稳定性，特别适用于在网络不稳定或移动设备上使用。
+以下是 Chrony 的一些主要特点：
+渐进式时钟调整：Chrony 通过缓慢地调整时钟频率和偏移量来避免大幅度调整引起的系统不稳定性。 时钟纠正算法：Chrony 使用一种称为 MLE（Maximum Likelihood Estimation）的算法来计算时钟偏移量和频率误差，从而提高时钟同步的准确性和稳定性。 无需 root 权限：Chrony 可以在普通用户下运行，并且不需要 root 权限。 安全性：Chrony 支持加密和身份验证，以防止恶意攻击和数据篡改。 网络适应性：Chrony 可以根据网络延迟和时钟偏移量自适应地选择最佳的时间源。 相比 NTP 更加精准好用。推荐使用 Chrony。
+总的来说，Chrony 是一款功能强大、精度高、稳定性好、安全性高的时钟同步程序，广泛用于各种 Linux 和 Unix 系统中。</description>
+    </item>
+    
+  </channel>
+</rss>

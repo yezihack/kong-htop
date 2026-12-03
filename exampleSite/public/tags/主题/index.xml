@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>主题 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E4%B8%BB%E9%A2%98/</link>
+    <description>Recent content in 主题 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/%E4%B8%BB%E9%A2%98/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>欢迎使用 Kong-Htop 主题</title>
+      <link>https://example.com/posts/welcome-zh/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-zh/</guid>
+      <description>👋 欢迎 欢迎使用 Kong-Htop 主题！这是一个现代优雅的 Hugo 主题，采用毛玻璃设计风格。
+✨ 主题特性 本主题提供了许多强大的功能：
+🎨 现代毛玻璃设计 - 玻璃态拟物化 UI 设计风格 🌓 完整的暗色模式支持 - 自动检测系统主题偏好 📱 响应式设计 - 完美支持桌面、平板和移动设备 🏷️ 现代标签云 - 动态字体大小和悬停动画 📝 文章时间线 - 按年份分组的紧凑列表视图 🔍 本地搜索功能 - 基于 JSON 的全文本地搜索 📚 文章目录 - 自动生成的侧边栏导航 ⚡ 高性能 - GPU 加速动画和优化的 CSS 🚀 快速开始 1. 安装主题 git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop 2. 配置站点 复制示例配置：
+cp themes/kong-htop/exampleSite/hugo.toml ./ 3. 创建文章 hugo new posts/my-post.md 4. 本地预览 hugo server 访问 http://localhost:1313 查看结果。</description>
+    </item>
+    
+  </channel>
+</rss>

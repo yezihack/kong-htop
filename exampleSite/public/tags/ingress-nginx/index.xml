@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ingress-nginx on Kong-Htop Example</title>
+    <link>https://example.com/tags/ingress-nginx/</link>
+    <description>Recent content in ingress-nginx on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 09 Dec 2025 19:02:19 +0800</lastBuildDate><atom:link href="https://example.com/tags/ingress-nginx/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Prometheus ServiceMonitor 无法发现指标问题排查与解决方案</title>
+      <link>https://example.com/posts/k8s-servicemonitor-fix/</link>
+      <pubDate>Tue, 09 Dec 2025 19:02:19 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-servicemonitor-fix/</guid>
+      <description>问题现象 在 Kubernetes 集群中部署了 kube-prometheus-stack 和 ingress-nginx 后，发现 Prometheus 无法抓取 ingress-nginx 的 metrics 指标：
+✅ 在容器内可以直接访问 metrics 端点 ✅ ServiceMonitor 配置正确 ✅ Service 端口配置正确 ❌ Prometheus UI 的 Targets 页面找不到 ingress-nginx 相关目标 # 在 busybox 容器中测试 metrics 端点正常 kubectl run busybox --rm -it --image=busybox -- sh curl -sS ingress-nginx-controller-metrics.ingress-nginx:10254/metrics | grep nginx_ingress_controller # 输出正常，说明 metrics 端点工作正常 问题原因 Prometheus Operator 使用标签选择器（Label Selector）来决定监控哪些 ServiceMonitor。默认情况下，kube-prometheus-stack 要求 ServiceMonitor 必须包含 release: kube-prometheus-stack 标签。
+查看 Prometheus 配置：</description>
+    </item>
+    
+  </channel>
+</rss>

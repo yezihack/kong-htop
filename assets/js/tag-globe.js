@@ -18,7 +18,7 @@
 
   var hint = document.createElement('p');
   hint.className = 'tag-globe-hint';
-  hint.textContent = '拖动旋转 · 悬停暂停 · 数字越大越突出';
+  hint.textContent = '拖动旋转 · 滚轮翻滚 · 悬停暂停 · 数字越大越突出';
   container.parentNode.appendChild(hint);
 
   var nodes = items.map(function (el, i) {
@@ -119,13 +119,10 @@
     lastX = event.clientX;
     lastY = event.clientY;
     container.classList.add('is-dragging');
-    if (container.setPointerCapture) {
-      try { container.setPointerCapture(event.pointerId); } catch (e) { /* ignore */ }
-    }
     pause();
   });
 
-  container.addEventListener('pointermove', function (event) {
+  window.addEventListener('pointermove', function (event) {
     if (!dragging) return;
     var dx = event.clientX - lastX;
     var dy = event.clientY - lastY;
@@ -137,11 +134,22 @@
     render();
   });
 
-  container.addEventListener('pointerup', endDrag);
-  container.addEventListener('pointercancel', endDrag);
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
   container.addEventListener('click', function (event) {
     if (moved) event.preventDefault();
   });
+
+  container.addEventListener('wheel', function (event) {
+    if (reduceMotion) return;
+    event.preventDefault();
+    pause();
+    var delta = event.deltaY;
+    if (event.deltaMode === 1) delta *= 16;
+    else if (event.deltaMode === 2) delta *= container.clientHeight;
+    rotX = Math.max(-1.2, Math.min(1.2, rotX + delta * 0.0015));
+    render();
+  }, { passive: false });
 
   container.addEventListener('pointerenter', pause);
   container.addEventListener('pointerleave', resume);

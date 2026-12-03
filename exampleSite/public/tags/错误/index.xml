@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>错误 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E9%94%99%E8%AF%AF/</link>
+    <description>Recent content in 错误 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Dec 2025 17:41:06 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E9%94%99%E8%AF%AF/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL InnoDB 紧急修复指南</title>
+      <link>https://example.com/posts/mysql-recovery/</link>
+      <pubDate>Thu, 04 Dec 2025 17:41:06 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-recovery/</guid>
+      <description>一、什么是 innodb_force_recovery？ 当 InnoDB 引擎因为损坏、undo/redo 异常、元数据不一致而无法启动时，你可以使用：
+innodb_force_recovery = &amp;lt;0~6&amp;gt; 让 MySQL “带病启动”，然后尽快把数据导出来。
+它不是修复器，它是：
+给你一次只启动、不执行危险操作的机会，让你把数据抢救出来。
+二、六个等级：从温柔到残酷 innodb_force_recovery 有 0–6 共七个值（0 为正常模式）， 越高越危险，越可能导致数据丢失。
+下面我做一份你可以直接贴到办公桌前的表：
+等级 含义 风险 常见场景 0 正常 无风险 MySQL 正常恢复或不需要强制 1 跳过后台清理（最安全） 极低 崩溃恢复失败、InnoDB 卡住 2 禁止主线程运行，跳过一些后台任务 低 undo 回滚卡死 3 关闭 redo 日志应用（危险） 中高 redo 损坏，无法启动 4 忽略 undo 日志（很危险） 高 undo 损坏、无法回滚事务 5 禁止检查线程、跳过大部分恢复 很高 数据字典存在问题 6 跳过绝大多数 InnoDB 处理（灾难级） 极高 最后孤注一掷的方式 请记住：3 以上就是“带血的刀”，必须谨慎。 6 是“最后的绝唱”。启动起来但不要对其做任何写入。
+三、什么时候该用？判断标准很简单 如果你看到：</description>
+    </item>
+    
+    <item>
+      <title>K8s 跨 Node 机器 Pod 网络异常</title>
+      <link>https://example.com/posts/k8s-bug-pod-network/</link>
+      <pubDate>Tue, 07 Feb 2023 18:07:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-bug-pod-network/</guid>
+      <description>背景 在 k8s 里部署了应用需要通过 ingress 提供外部调用. ingressController Pod 应用部署在 A 机器上, 应用部署在 B 机器上.
+通过自定义域名调用应用,则需要经过自定义域名配置的 host 的 kube-proxy 到 IngressController Pod 机器,再由 Ingress 负载找到应用的 Service 负载的 endpoint.
+最终请求到应用的 Pod.
+环境 k8s: 1.19 docker: 19.10 linux: CentOS7.6 分析思路 先确定 host:port 端口是否通达？ 再确认 ingress 是否可以访问到 service IP ingress 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(7) kubernetes 错误收集</title>
+      <link>https://example.com/posts/k8s-error/</link>
+      <pubDate>Wed, 07 Dec 2022 11:31:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-error/</guid>
+      <description>.1. 为什么 Kubernetes 众多组件汇集于一身，插件也是多如牛毛，在运维中或日常安装中难免会遇到各种各样的错误，有些错误并不好排查，让人火急火燎搜索一翻，半天已经过去。在此收集日常使用 kubernetes 遇到的问题。
+.2. Ingress-nginx .2.1. Internal error occurred: failed calling webhook &amp;ldquo;validate.nginx.ingress.kubernetes.io&amp;rdquo; .2.1.1. 详细错误信息 Error from server (InternalError): error when creating &amp;#34;ingress.yaml&amp;#34;: Internal error occurred: failed calling webhook &amp;#34;validate.nginx.ingress.kubernetes.io&amp;#34;: Post &amp;#34;https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1beta1/ingresses?timeout=10s&amp;#34;: context deadline exceeded .2.1.2. 解决方法 删除验证
+# 查看 kubectl get validatingwebhookconfigurations # 删除 kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission .3. 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+  </channel>
+</rss>

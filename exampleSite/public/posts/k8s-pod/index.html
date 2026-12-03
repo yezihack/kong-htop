@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - 第五章 Kubernetes Pod 介绍</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;第五章&#32;Kubernetes&#32;Pod&#32;介绍 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;第五章&#32;Kubernetes&#32;Pod&#32;介绍 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;第五章&#32;Kubernetes&#32;Pod&#32;介绍 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;第五章&#32;Kubernetes&#32;Pod&#32;介绍 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/k8s-pod/" />
+<link rel="canonical" href="https://example.com/posts/k8s-pod/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/k8s-pod/" />
+<meta name="twitter:url" content="https://example.com/posts/k8s-pod/" />
+<meta property="og:url" content="https://example.com/posts/k8s-pod/" />
+
+
+
+
+
+<meta property="og:updated_time" content=28010-28-04T1037:55:21&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=28010-28-04T1037:55:21&#43;0800 />
+<meta property="article:published_time" content=28010-28-04T1037:55:21&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "第五章 Kubernetes Pod 介绍",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2021-10-28",
+    "description": "",
+    "wordCount": "3500",
+    "mainEntityOfPage": "True",
+    "dateModified": "2021-10-28",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-pod/">第五章 Kubernetes Pod 介绍</a>
+    </h1>
+    
+        <time datetime="2021-10-28T16:37:55&#43;0800" class="post-date">
+            October 28, 2021
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">3500</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">17 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <blockquote>
+<p>本章节将详细介绍Pod资源的各种配置（yaml）和原理。</p>
+</blockquote>
+<h2 id="pod结构">Pod结构</h2>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200407121501907.png?imageslim" alt=""></p>
+<p>每个Pod中都可以包含一个或者多个容器，这些容器可以分为两类：</p>
+<ul>
+<li>
+<p>用户程序所在的容器，数量可多可少</p>
+</li>
+<li>
+<p>Pause容器，这是每个Pod都会有的一个<strong>根容器</strong>，它的作用有两个：</p>
+<ul>
+<li>
+<p>可以以它为依据，评估整个Pod的健康状态</p>
+</li>
+<li>
+<p>可以在根容器上设置Ip地址，其它容器都此Ip（Pod IP），以实现Pod内部的网路通信</p>
+</li>
+</ul>
+</li>
+</ul>
+<p>这里是Pod内部的通讯，Pod的之间的通讯采用虚拟二层网络技术来实现，我们当前环境用的是Flannel</p>
+<h3 id="pod定义">Pod定义</h3>
+<p>下面是Pod的资源清单：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1    </span> <span style="color:#75715e">#必选，版本号，例如v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod       　</span> <span style="color:#75715e">#必选，资源类型，例如 Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:       <span style="color:#ae81ff">　</span> <span style="color:#75715e">#必选，元数据</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string    </span> <span style="color:#75715e">#必选，Pod名称</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">string </span> <span style="color:#75715e">#Pod所属的命名空间,默认为&#34;default&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:       <span style="color:#ae81ff">　　 </span> <span style="color:#75715e">#自定义标签列表</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string      　          </span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:  <span style="color:#75715e">#必选，Pod中容器的详细定义</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:  <span style="color:#75715e">#必选，Pod中容器列表</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string  </span> <span style="color:#75715e">#必选，容器名称</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">string </span> <span style="color:#75715e">#必选，容器的镜像名称</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">imagePullPolicy</span>: [ <span style="color:#ae81ff">Always|Never|IfNotPresent ] </span> <span style="color:#75715e">#获取镜像的策略 </span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">string]  </span> <span style="color:#75715e">#容器的启动命令列表，如不指定，使用打包时使用的启动命令</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">args</span>: [<span style="color:#ae81ff">string]     </span> <span style="color:#75715e">#容器的启动命令参数列表</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">workingDir</span>: <span style="color:#ae81ff">string </span> <span style="color:#75715e">#容器的工作目录</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">volumeMounts</span>:       <span style="color:#75715e">#挂载到容器内部的存储卷配置</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string     </span> <span style="color:#75715e">#引用pod定义的共享存储卷的名称，需用volumes[]部分定义的的卷名</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">mountPath</span>: <span style="color:#ae81ff">string</span> <span style="color:#75715e">#存储卷在容器内mount的绝对路径，应少于512字符</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">readOnly</span>: <span style="color:#ae81ff">boolean</span> <span style="color:#75715e">#是否为只读模式</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: <span style="color:#75715e">#需要暴露的端口库号列表</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string       </span> <span style="color:#75715e">#端口的名称</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">int </span> <span style="color:#75715e">#容器需要监听的端口号</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">hostPort</span>: <span style="color:#ae81ff">int      </span> <span style="color:#75715e">#容器所在主机需要监听的端口号，默认与Container相同</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">protocol</span>: <span style="color:#ae81ff">string   </span> <span style="color:#75715e">#端口协议，支持TCP和UDP，默认TCP</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">env</span>:   <span style="color:#75715e">#容器运行前需设置的环境变量列表</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string </span> <span style="color:#75715e">#环境变量名称</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#ae81ff">string</span> <span style="color:#75715e">#环境变量的值</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">resources</span>: <span style="color:#75715e">#资源限制和请求的设置</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">limits</span>:  <span style="color:#75715e">#资源限制的设置</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">cpu</span>: <span style="color:#ae81ff">string    </span> <span style="color:#75715e">#Cpu的限制，单位为core数，将用于docker run --cpu-shares参数</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">memory</span>: <span style="color:#ae81ff">string </span> <span style="color:#75715e">#内存限制，单位可以为Mib/Gib，将用于docker run --memory参数</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">requests</span>: <span style="color:#75715e">#资源请求的设置</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">cpu</span>: <span style="color:#ae81ff">string   </span> <span style="color:#75715e">#Cpu请求，容器启动的初始可用数量</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">memory</span>: <span style="color:#ae81ff">string</span> <span style="color:#75715e">#内存请求,容器启动的初始可用数量</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">lifecycle</span>: <span style="color:#75715e">#生命周期钩子</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#f92672">postStart</span>: <span style="color:#75715e">#容器启动后立即执行此钩子,如果执行失败,会根据重启策略进行重启</span>
+</span></span><span style="display:flex;"><span>		<span style="color:#f92672">preStop</span>: <span style="color:#75715e">#容器终止前执行此钩子,无论结果如何,容器都会终止</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:  <span style="color:#75715e">#对Pod内各容器健康检查的设置，当探测无响应几次后将自动重启该容器</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">exec</span>:       <span style="color:#ae81ff">　</span> <span style="color:#75715e">#对Pod容器内检查方式设置为exec方式</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">string] </span> <span style="color:#75715e">#exec方式需要制定的命令或脚本</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">httpGet</span>:       <span style="color:#75715e">#对Pod内个容器健康检查方法设置为HttpGet，需要制定Path、port</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">number</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">host</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">HttpHeaders</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">value</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">tcpSocket</span>:     <span style="color:#75715e">#对Pod内个容器健康检查方式设置为tcpSocket方式</span>
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">port</span>: <span style="color:#ae81ff">number</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">initialDelaySeconds</span>: <span style="color:#ae81ff">0</span>       <span style="color:#75715e">#容器启动完成后首次探测的时间，单位为秒</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">timeoutSeconds</span>: <span style="color:#ae81ff">0</span>    <span style="color:#ae81ff">　　   </span> <span style="color:#75715e">#对容器健康检查探测等待响应的超时时间，单位秒，默认1秒</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">periodSeconds</span>: <span style="color:#ae81ff">0</span>     <span style="color:#ae81ff">　　   </span> <span style="color:#75715e">#对容器监控检查的定期探测时间设置，单位秒，默认10秒一次</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">successThreshold</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">failureThreshold</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>       <span style="color:#f92672">securityContext</span>:
+</span></span><span style="display:flex;"><span>         <span style="color:#f92672">privileged</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">restartPolicy</span>: [<span style="color:#ae81ff">Always | Never | OnFailure] </span> <span style="color:#75715e">#Pod的重启策略</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">nodeName</span>: <span style="color:#ae81ff">&lt;string&gt;</span> <span style="color:#75715e">#设置NodeName表示将该Pod调度到指定到名称的node节点上</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">nodeSelector</span>: <span style="color:#ae81ff">obeject</span> <span style="color:#75715e">#设置NodeSelector表示将该Pod调度到包含这个label的node上</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">imagePullSecrets</span>: <span style="color:#75715e">#Pull镜像时使用的secret名称，以key：secretkey格式指定</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">hostNetwork</span>: <span style="color:#66d9ef">false</span>   <span style="color:#75715e">#是否使用主机网络模式，默认为false，如果设置为true，表示使用宿主机网络</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">volumes</span>:   <span style="color:#75715e">#在该pod上定义共享存储卷列表</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string   </span> <span style="color:#75715e">#共享存储卷名称 （volumes类型有很多种）</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">emptyDir</span>: {}       <span style="color:#75715e">#类型为emtyDir的存储卷，与Pod同生命周期的一个临时目录。为空值</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">hostPath</span>: <span style="color:#ae81ff">string  </span> <span style="color:#75715e">#类型为hostPath的存储卷，表示挂载Pod所在宿主机的目录</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">path</span>: <span style="color:#ae81ff">string      　　       </span> <span style="color:#75715e">#Pod所在宿主机的目录，将被用于同期中mount的目录</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">secret</span>:       <span style="color:#ae81ff">　　　#类型为secret的存储卷，挂载集群与定义的secret对象到容器内部</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">scretname</span>: <span style="color:#ae81ff">string  </span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">items</span>:     
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">configMap</span>:         <span style="color:#75715e">#类型为configMap的存储卷，挂载预定义的configMap对象到容器内部</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">name</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">items</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">string</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e">#小提示：</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#	在这里，可通过一个命令来查看每种资源的可配置项</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#   kubectl explain 资源类型         查看某种资源可以配置的一级属性</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#	kubectl explain 资源类型.属性     查看属性的子属性</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl explain pod</span>
+</span></span><span style="display:flex;"><span>KIND<span style="color:#960050;background-color:#1e0010">:</span>     Pod
+</span></span><span style="display:flex;"><span>VERSION<span style="color:#960050;background-color:#1e0010">:</span>  v1
+</span></span><span style="display:flex;"><span>FIELDS<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>   apiVersion   &lt;string&gt;
+</span></span><span style="display:flex;"><span>   kind &lt;string&gt;
+</span></span><span style="display:flex;"><span>   metadata     &lt;Object&gt;
+</span></span><span style="display:flex;"><span>   spec &lt;Object&gt;
+</span></span><span style="display:flex;"><span>   status       &lt;Object&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl explain pod.metadata</span>
+</span></span><span style="display:flex;"><span>KIND<span style="color:#960050;background-color:#1e0010">:</span>     Pod
+</span></span><span style="display:flex;"><span>VERSION<span style="color:#960050;background-color:#1e0010">:</span>  v1
+</span></span><span style="display:flex;"><span>RESOURCE<span style="color:#960050;background-color:#1e0010">:</span> metadata &lt;Object&gt;
+</span></span><span style="display:flex;"><span>FIELDS<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>   annotations  &lt;map[<span style="color:#66d9ef">string</span>]string&gt;
+</span></span><span style="display:flex;"><span>   clusterName  &lt;string&gt;
+</span></span><span style="display:flex;"><span>   creationTimestamp    &lt;string&gt;
+</span></span><span style="display:flex;"><span>   deletionGracePeriodSeconds   &lt;integer&gt;
+</span></span><span style="display:flex;"><span>   deletionTimestamp    &lt;string&gt;
+</span></span><span style="display:flex;"><span>   finalizers   &lt;[]string&gt;
+</span></span><span style="display:flex;"><span>   generateName &lt;string&gt;
+</span></span><span style="display:flex;"><span>   generation   &lt;integer&gt;
+</span></span><span style="display:flex;"><span>   labels       &lt;map[<span style="color:#66d9ef">string</span>]string&gt;
+</span></span><span style="display:flex;"><span>   managedFields        &lt;[]Object&gt;
+</span></span><span style="display:flex;"><span>   name &lt;string&gt;
+</span></span><span style="display:flex;"><span>   namespace    &lt;string&gt;
+</span></span><span style="display:flex;"><span>   ownerReferences      &lt;[]Object&gt;
+</span></span><span style="display:flex;"><span>   resourceVersion      &lt;string&gt;
+</span></span><span style="display:flex;"><span>   selfLink     &lt;string&gt;
+</span></span><span style="display:flex;"><span>   uid  &lt;string&gt;
+</span></span></code></pre></div><p>在kubernetes中基本所有资源的一级属性都是一样的，主要包含5部分：</p>
+<ul>
+<li>
+<p>apiVersion   &lt;string&gt;     版本，由kubernetes内部定义，版本号必须可以用 kubectl api-versions 查询到</p>
+</li>
+<li>
+<p>kind &lt;string&gt;                类型，由kubernetes内部定义，版本号必须可以用 kubectl api-resources 查询到</p>
+</li>
+<li>
+<p>metadata   &lt;Object&gt;     元数据，主要是资源标识和说明，常用的有name、namespace、labels等</p>
+</li>
+<li>
+<p>spec &lt;Object&gt;               描述，这是配置中最重要的一部分，里面是对各种资源配置的详细描述</p>
+</li>
+<li>
+<p>status  &lt;Object&gt;            状态信息，里面的内容不需要定义，由kubernetes自动生成</p>
+</li>
+</ul>
+<p>在上面的属性中，spec是接下来研究的重点，继续看下它的常见子属性:</p>
+<ul>
+<li>containers   &lt;[]Object&gt;       容器列表，用于定义容器的详细信息</li>
+<li>nodeName &lt;String&gt;           根据nodeName的值将pod调度到指定的Node节点上</li>
+<li>nodeSelector   &lt;map[]&gt;      根据NodeSelector中定义的信息选择将该Pod调度到包含这些label的Node 上</li>
+<li>hostNetwork  &lt;boolean&gt;    是否使用主机网络模式，默认为false，如果设置为true，表示使用宿主机网络</li>
+<li>volumes      &lt;[]Object&gt;       存储卷，用于定义Pod上面挂在的存储信息</li>
+<li>restartPolicy	&lt;string&gt;       重启策略，表示Pod在遇到故障的时候的处理策略</li>
+</ul>
+<h2 id="pod配置">Pod配置</h2>
+<p>本小节主要来研究<code>pod.spec.containers</code>属性，这也是pod配置中最为关键的一项配置。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl explain pod.spec.containers</span>
+</span></span><span style="display:flex;"><span>KIND<span style="color:#960050;background-color:#1e0010">:</span>     Pod
+</span></span><span style="display:flex;"><span>VERSION<span style="color:#960050;background-color:#1e0010">:</span>  v1
+</span></span><span style="display:flex;"><span>RESOURCE<span style="color:#960050;background-color:#1e0010">:</span> containers &lt;[]Object&gt;   <span style="color:#75715e"># 数组，代表可以有多个容器</span>
+</span></span><span style="display:flex;"><span>FIELDS<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>   name  &lt;string&gt;     <span style="color:#75715e"># 容器名称</span>
+</span></span><span style="display:flex;"><span>   image &lt;string&gt;     <span style="color:#75715e"># 容器需要的镜像地址</span>
+</span></span><span style="display:flex;"><span>   imagePullPolicy  &lt;string&gt; <span style="color:#75715e"># 镜像拉取策略 </span>
+</span></span><span style="display:flex;"><span>   command  &lt;[]string&gt; <span style="color:#75715e"># 容器的启动命令列表，如不指定，使用打包时使用的启动命令</span>
+</span></span><span style="display:flex;"><span>   args     &lt;[]string&gt; <span style="color:#75715e"># 容器的启动命令需要的参数列表</span>
+</span></span><span style="display:flex;"><span>   env      &lt;[]Object&gt; <span style="color:#75715e"># 容器环境变量的配置</span>
+</span></span><span style="display:flex;"><span>   ports    &lt;[]Object&gt;     <span style="color:#75715e"># 容器需要暴露的端口号列表</span>
+</span></span><span style="display:flex;"><span>   resources &lt;Object&gt;      <span style="color:#75715e"># 资源限制和资源请求的设置</span>
+</span></span></code></pre></div><h3 id="基本配置">基本配置</h3>
+<p>创建pod-base.yaml文件，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-base</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">user</span>: <span style="color:#ae81ff">heima</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">busybox</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span></code></pre></div><p>上面定义了一个比较简单Pod的配置，里面有两个容器：</p>
+<ul>
+<li>nginx：用1.17.1版本的nginx镜像创建，（nginx是一个轻量级web容器）</li>
+<li>busybox：用1.30版本的busybox镜像创建，（busybox是一个小巧的linux命令集合）</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl apply -f pod-base.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-base created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod状况</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># READY 1/2 : 表示当前Pod中有2个容器，其中1个准备就绪，1个未就绪</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># RESTARTS  : 重启次数，因为有1个容器故障了，Pod一直在重启试图恢复它</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl get pod -n dev</span>
+</span></span><span style="display:flex;"><span>NAME       READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-base   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">2</span>     Running   <span style="color:#ae81ff">4</span>          95s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 可以通过describe查看内部的详情</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此时已经运行起来了一个基本的Pod，虽然它暂时有问题</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl describe pod pod-base -n dev</span>
+</span></span></code></pre></div><h3 id="镜像拉取">镜像拉取</h3>
+<p>创建pod-imagepullpolicy.yaml文件，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-imagepullpolicy</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">imagePullPolicy</span>: <span style="color:#ae81ff">Always</span> <span style="color:#75715e"># 用于设置镜像拉取策略</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">busybox</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span></code></pre></div><p>imagePullPolicy，用于设置镜像拉取策略，kubernetes支持配置三种拉取策略：</p>
+<ul>
+<li>Always：总是从远程仓库拉取镜像（一直远程下载）</li>
+<li>IfNotPresent：本地有则使用本地镜像，本地没有则从远程仓库拉取镜像（本地有就本地  本地没远程下载）</li>
+<li>Never：只使用本地镜像，从不去远程仓库拉取，本地没有就报错 （一直使用本地）</li>
+</ul>
+<blockquote>
+<p>默认值说明：</p>
+<p>如果镜像tag为具体版本号， 默认策略是：IfNotPresent</p>
+<p>如果镜像tag为：latest（最终版本） ，默认策略是always</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl create -f pod-imagepullpolicy.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-imagepullpolicy created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod详情</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此时明显可以看到nginx镜像有一步Pulling image &#34;nginx:1.17.1&#34;的过程</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl describe pod pod-imagepullpolicy -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>Events<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  Type     Reason     Age               From               Message
+</span></span><span style="display:flex;"><span>  ----     ------     ----              ----               -------
+</span></span><span style="display:flex;"><span>  Normal   Scheduled  &lt;unknown&gt;         default-scheduler  Successfully assigned dev/pod-imagePullPolicy to node1
+</span></span><span style="display:flex;"><span>  Normal   Pulling    32s               kubelet, node1     Pulling image <span style="color:#e6db74">&#34;nginx:1.17.1&#34;</span>
+</span></span><span style="display:flex;"><span>  Normal   Pulled     26s               kubelet, node1     Successfully pulled image <span style="color:#e6db74">&#34;nginx:1.17.1&#34;</span>
+</span></span><span style="display:flex;"><span>  Normal   Created    26s               kubelet, node1     Created container nginx
+</span></span><span style="display:flex;"><span>  Normal   Started    25s               kubelet, node1     Started container nginx
+</span></span><span style="display:flex;"><span>  Normal   Pulled     7s (x3 over 25s)  kubelet, node1     Container image <span style="color:#e6db74">&#34;busybox:1.30&#34;</span> already present on machine
+</span></span><span style="display:flex;"><span>  Normal   Created    7s (x3 over 25s)  kubelet, node1     Created container busybox
+</span></span><span style="display:flex;"><span>  Normal   Started    7s (x3 over 25s)  kubelet, node1     Started container busybox
+</span></span></code></pre></div><h3 id="启动命令">启动命令</h3>
+<p>在前面的案例中，一直有一个问题没有解决，就是的busybox容器一直没有成功运行，那么到底是什么原因导致这个容器的故障呢？</p>
+<p>原来busybox并不是一个程序，而是类似于一个工具类的集合，kubernetes集群启动管理后，它会自动关闭。解决方法就是让其一直在运行，这就用到了command配置。</p>
+<p>创建pod-command.yaml文件，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-command</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">busybox</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;/bin/sh&#34;</span>,<span style="color:#e6db74">&#34;-c&#34;</span>,<span style="color:#e6db74">&#34;touch /tmp/hello.txt;while true;do /bin/echo $(date +%T) &gt;&gt; /tmp/hello.txt; sleep 3; done;&#34;</span>]
+</span></span></code></pre></div><p>command，用于在pod中的容器初始化完毕之后运行一个命令。</p>
+<blockquote>
+<p>稍微解释下上面命令的意思：</p>
+<p>&ldquo;/bin/sh&rdquo;,&quot;-c&quot;,  使用sh执行命令</p>
+<p>touch /tmp/hello.txt;   创建一个/tmp/hello.txt 文件</p>
+<p>while true;do /bin/echo $(date +%T) &raquo; /tmp/hello.txt; sleep 3; done;  每隔3秒向文件中写入当前时间</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl create  -f pod-command.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-command created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod状态</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此时发现两个pod都正常运行了</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl get pods pod-command -n dev</span>
+</span></span><span style="display:flex;"><span>NAME          READY   STATUS   RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-command   <span style="color:#ae81ff">2</span>/<span style="color:#ae81ff">2</span>     Runing   <span style="color:#ae81ff">0</span>          2s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 进入pod中的busybox容器，查看文件内容</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 补充一个命令: kubectl exec  pod名称 -n 命名空间 -it -c 容器名称 /bin/sh  在容器内部执行命令</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 使用这个命令就可以进入某个容器的内部，然后进行相关操作了</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 比如，可以查看txt文件的内容</span>
+</span></span><span style="display:flex;"><span>[root@master pod]<span style="color:#75715e"># kubectl exec pod-command -n dev -it -c busybox /bin/sh</span>
+</span></span><span style="display:flex;"><span>/ <span style="color:#75715e"># tail -f /tmp/hello.txt</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">13</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">35</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">35</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">13</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">35</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">38</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">13</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">35</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">41</span>
+</span></span></code></pre></div><p>特别说明：
+通过上面发现command已经可以完成启动命令和传递参数的功能，为什么这里还要提供一个args选项，用于传递参数呢?这其实跟docker有点关系，kubernetes中的command、args两项其实是实现覆盖Dockerfile中ENTRYPOINT的功能。
+1 如果command和args均没有写，那么用Dockerfile的配置。
+2 如果command写了，但args没有写，那么Dockerfile默认的配置会被忽略，执行输入的command
+3 如果command没写，但args写了，那么Dockerfile中配置的ENTRYPOINT的命令会被执行，使用当前args的参数
+4 如果command和args都写了，那么Dockerfile的配置被忽略，执行command并追加上args参数</p>
+<h3 id="环境变量">环境变量</h3>
+<p>创建pod-env.yaml文件，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-env</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">busybox</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;/bin/sh&#34;</span>,<span style="color:#e6db74">&#34;-c&#34;</span>,<span style="color:#e6db74">&#34;while true;do /bin/echo $(date +%T);sleep 60; done;&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">env</span>: <span style="color:#75715e"># 设置环境变量列表</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#e6db74">&#34;username&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;admin&#34;</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#e6db74">&#34;password&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;123456&#34;</span>
+</span></span></code></pre></div><p>env，环境变量，用于在pod中的容器设置环境变量。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-env.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-env created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 进入容器，输出环境变量</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl exec pod-env -n dev -c busybox -it /bin/sh</span>
+</span></span><span style="display:flex;"><span>/ <span style="color:#75715e"># echo $username</span>
+</span></span><span style="display:flex;"><span>admin
+</span></span><span style="display:flex;"><span>/ <span style="color:#75715e"># echo $password</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">123456</span>
+</span></span></code></pre></div><p>这种方式不是很推荐，推荐将这些配置单独存储在配置文件中，这种方式将在后面介绍。</p>
+<h3 id="端口设置">端口设置</h3>
+<p>本小节来介绍容器的端口设置，也就是containers的ports选项。</p>
+<p>首先看下ports支持的子选项：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl explain pod.spec.containers.ports</span>
+</span></span><span style="display:flex;"><span>KIND<span style="color:#960050;background-color:#1e0010">:</span>     Pod
+</span></span><span style="display:flex;"><span>VERSION<span style="color:#960050;background-color:#1e0010">:</span>  v1
+</span></span><span style="display:flex;"><span>RESOURCE<span style="color:#960050;background-color:#1e0010">:</span> ports &lt;[]Object&gt;
+</span></span><span style="display:flex;"><span>FIELDS<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>   name         &lt;string&gt;  <span style="color:#75715e"># 端口名称，如果指定，必须保证name在pod中是唯一的		</span>
+</span></span><span style="display:flex;"><span>   containerPort&lt;integer&gt; <span style="color:#75715e"># 容器要监听的端口(0&lt;x&lt;65536)</span>
+</span></span><span style="display:flex;"><span>   hostPort     &lt;integer&gt; <span style="color:#75715e"># 容器要在主机上公开的端口，如果设置，主机上只能运行容器的一个副本(一般省略) </span>
+</span></span><span style="display:flex;"><span>   hostIP       &lt;string&gt;  <span style="color:#75715e"># 要将外部端口绑定到的主机IP(一般省略)</span>
+</span></span><span style="display:flex;"><span>   protocol     &lt;string&gt;  <span style="color:#75715e"># 端口协议。必须是UDP、TCP或SCTP。默认为“TCP”。</span>
+</span></span></code></pre></div><p>接下来，编写一个测试案例，创建pod-ports.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-ports</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: <span style="color:#75715e"># 设置容器暴露的端口列表</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">protocol</span>: <span style="color:#ae81ff">TCP</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-ports.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-ports created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在下面可以明显看到配置信息</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pod pod-ports -n dev -o yaml</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>spec<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  containers<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  - image<span style="color:#960050;background-color:#1e0010">:</span> nginx<span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">1.17</span>.1
+</span></span><span style="display:flex;"><span>    imagePullPolicy<span style="color:#960050;background-color:#1e0010">:</span> IfNotPresent
+</span></span><span style="display:flex;"><span>    name<span style="color:#960050;background-color:#1e0010">:</span> nginx
+</span></span><span style="display:flex;"><span>    ports<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>    - containerPort<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>      name<span style="color:#960050;background-color:#1e0010">:</span> nginx-port
+</span></span><span style="display:flex;"><span>      protocol<span style="color:#960050;background-color:#1e0010">:</span> TCP
+</span></span><span style="display:flex;"><span>......
+</span></span></code></pre></div><p>访问容器中的程序需要使用的是<code>podIp:containerPort</code></p>
+<h3 id="资源配额">资源配额</h3>
+<p>容器中的程序要运行，肯定是要占用一定资源的，比如cpu和内存等，如果不对某个容器的资源做限制，那么它就可能吃掉大量资源，导致其它容器无法运行。针对这种情况，kubernetes提供了对内存和cpu的资源进行配额的机制，这种机制主要通过resources选项实现，他有两个子选项：</p>
+<ul>
+<li>
+<p>limits：用于限制运行时容器的最大占用资源，当容器占用资源超过limits时会被终止，并进行重启</p>
+</li>
+<li>
+<p>requests ：用于设置容器需要的最小资源，如果环境资源不够，容器将无法启动</p>
+</li>
+</ul>
+<p>可以通过上面两个选项设置资源的上下限。</p>
+<p>接下来，编写一个测试案例，创建pod-resources.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-resources</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">resources</span>: <span style="color:#75715e"># 资源配额</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">limits</span>:  <span style="color:#75715e"># 限制资源（上限）</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;2&#34;</span> <span style="color:#75715e"># CPU限制，单位是core数</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;10Gi&#34;</span> <span style="color:#75715e"># 内存限制</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">requests</span>: <span style="color:#75715e"># 请求资源（下限）</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;1&#34;</span>  <span style="color:#75715e"># CPU限制，单位是core数，或 100m</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;10Mi&#34;</span>  <span style="color:#75715e"># 内存限制</span>
+</span></span></code></pre></div><p>在这对cpu和memory的单位做一个说明：</p>
+<ul>
+<li>cpu：core数，可以为整数或小数
+<ul>
+<li>如0.1核表示：100m</li>
+<li>1000m = 1核</li>
+</ul>
+</li>
+<li>memory： 内存大小，可以使用Gi、Mi、G、M等形式</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 运行Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create  -f pod-resources.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-resources created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看发现pod运行正常</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pod pod-resources -n dev</span>
+</span></span><span style="display:flex;"><span>NAME            READY   STATUS    RESTARTS   AGE  
+</span></span><span style="display:flex;"><span>pod-resources   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          39s   
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接下来，停止Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete  -f pod-resources.yaml</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-resources&#34;</span> deleted
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 编辑pod，修改resources.requests.memory的值为10Gi</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># vim pod-resources.yaml</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 再次启动pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create  -f pod-resources.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-resources created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod状态，发现Pod启动失败</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pod pod-resources -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME            READY   STATUS    RESTARTS   AGE          
+</span></span><span style="display:flex;"><span>pod-resources   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">2</span>     Pending   <span style="color:#ae81ff">0</span>          20s    
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod详情会发现，如下提示</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pod pod-resources -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">2</span> nodes are available<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">2</span> Insufficient memory.(<span style="color:#960050;background-color:#1e0010">内存不足</span>)
+</span></span></code></pre></div><h2 id="pod生命周期">Pod生命周期</h2>
+<p>我们一般将pod对象从创建至终的这段时间范围称为pod的生命周期，它主要包含下面的过程：</p>
+<ul>
+<li>
+<p>pod创建过程</p>
+</li>
+<li>
+<p>运行初始化容器（init container）过程</p>
+</li>
+<li>
+<p>运行主容器（main container）</p>
+<ul>
+<li>
+<p>容器启动后钩子（post start）、容器终止前钩子（pre stop）</p>
+</li>
+<li>
+<p>容器的存活性探测（liveness probe）、就绪性探测（readiness probe）</p>
+</li>
+</ul>
+</li>
+<li>
+<p>pod终止过程</p>
+</li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200412111402706.png?imageslim" alt=""></p>
+<p>在整个生命周期中，Pod会出现5种<strong>状态</strong>（<strong>相位</strong>），分别如下：</p>
+<ul>
+<li>挂起（Pending）：apiserver已经创建了pod资源对象，但它尚未被调度完成或者仍处于下载镜像的过程中</li>
+<li>运行中（Running）：pod已经被调度至某节点，并且所有容器都已经被kubelet创建完成</li>
+<li>成功（Succeeded）：pod中的所有容器都已经成功终止并且不会被重启</li>
+<li>失败（Failed）：所有容器都已经终止，但至少有一个容器终止失败，即容器返回了非0值的退出状态</li>
+<li>未知（Unknown）：apiserver无法正常获取到pod对象的状态信息，通常由网络通信失败所导致</li>
+</ul>
+<h3 id="创建和终止">创建和终止</h3>
+<p><strong>pod的创建过程</strong></p>
+<ol>
+<li>
+<p>用户通过kubectl或其他api客户端提交需要创建的pod信息给apiServer</p>
+</li>
+<li>
+<p>apiServer开始生成pod对象的信息，并将信息存入etcd，然后返回确认信息至客户端</p>
+</li>
+<li>
+<p>apiServer开始反映etcd中的pod对象的变化，其它组件使用watch机制来跟踪检查apiServer上的变动</p>
+</li>
+<li>
+<p>scheduler发现有新的pod对象要创建，开始为Pod分配主机并将结果信息更新至apiServer</p>
+</li>
+<li>
+<p>node节点上的kubelet发现有pod调度过来，尝试调用docker启动容器，并将结果回送至apiServer</p>
+</li>
+<li>
+<p>apiServer将接收到的pod状态信息存入etcd中</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200406184656917.png?imageslim" alt=""></p>
+</li>
+</ol>
+<p><strong>pod的终止过程</strong></p>
+<ol>
+<li>用户向apiServer发送删除pod对象的命令</li>
+<li>apiServcer中的pod对象信息会随着时间的推移而更新，在宽限期内（默认30s），pod被视为dead</li>
+<li>将pod标记为terminating状态</li>
+<li>kubelet在监控到pod对象转为terminating状态的同时启动pod关闭过程</li>
+<li>端点控制器监控到pod对象的关闭行为时将其从所有匹配到此端点的service资源的端点列表中移除</li>
+<li>如果当前pod对象定义了preStop钩子处理器，则在其标记为terminating后即会以同步的方式启动执行</li>
+<li>pod对象中的容器进程收到停止信号</li>
+<li>宽限期结束后，若pod中还存在仍在运行的进程，那么pod对象会收到立即终止的信号</li>
+<li>kubelet请求apiServer将此pod资源的宽限期设置为0从而完成删除操作，此时pod对于用户已不可见</li>
+</ol>
+<h3 id="初始化容器">初始化容器</h3>
+<p>初始化容器是在pod的主容器启动之前要运行的容器，主要是做一些主容器的前置工作，它具有两大特征：</p>
+<ol>
+<li>初始化容器必须运行完成直至结束，若某初始化容器运行失败，那么kubernetes需要重启它直到成功完成</li>
+<li>初始化容器必须按照定义的顺序执行，当且仅当前一个成功之后，后面的一个才能运行</li>
+</ol>
+<p>初始化容器有很多的应用场景，下面列出的是最常见的几个：</p>
+<ul>
+<li>提供主容器镜像中不具备的工具程序或自定义代码</li>
+<li>初始化容器要先于应用容器串行启动并运行完成，因此可用于延后应用容器的启动直至其依赖的条件得到满足</li>
+</ul>
+<p>接下来做一个案例，模拟下面这个需求：</p>
+<p>假设要以主容器来运行nginx，但是要求在运行nginx之前先要能够连接上mysql和redis所在服务器</p>
+<p>为了简化测试，事先规定好mysql<code>(192.168.109.201)</code>和redis<code>(192.168.109.202)</code>服务器的地址</p>
+<p>创建pod-initcontainer.yaml，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-initcontainer</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">main-container</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: 
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">initContainers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">test-mysql</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#39;sh&#39;</span>, <span style="color:#e6db74">&#39;-c&#39;</span>, <span style="color:#e6db74">&#39;until ping 192.168.109.201 -c 1 ; do echo waiting for mysql...; sleep 2; done;&#39;</span>]
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">test-redis</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">busybox:1.30</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#39;sh&#39;</span>, <span style="color:#e6db74">&#39;-c&#39;</span>, <span style="color:#e6db74">&#39;until ping 192.168.109.202 -c 1 ; do echo waiting for reids...; sleep 2; done;&#39;</span>]
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-initcontainer.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-initcontainer created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod状态</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 发现pod卡在启动第一个初始化容器过程中，后面的容器不会运行</span>
+</span></span><span style="display:flex;"><span>root@master ~]<span style="color:#75715e"># kubectl describe pod  pod-initcontainer -n dev</span>
+</span></span><span style="display:flex;"><span>........
+</span></span><span style="display:flex;"><span>Events<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  Type    Reason     Age   From               Message
+</span></span><span style="display:flex;"><span>  ----    ------     ----  ----               -------
+</span></span><span style="display:flex;"><span>  Normal  Scheduled  49s   default-scheduler  Successfully assigned dev/pod-initcontainer to node1
+</span></span><span style="display:flex;"><span>  Normal  Pulled     48s   kubelet, node1     Container image <span style="color:#e6db74">&#34;busybox:1.30&#34;</span> already present on machine
+</span></span><span style="display:flex;"><span>  Normal  Created    48s   kubelet, node1     Created container test-mysql
+</span></span><span style="display:flex;"><span>  Normal  Started    48s   kubelet, node1     Started container test-mysql
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 动态查看pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-initcontainer -n dev -w</span>
+</span></span><span style="display:flex;"><span>NAME                             READY   STATUS     RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-initcontainer                <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Init<span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">2</span>   <span style="color:#ae81ff">0</span>          15s
+</span></span><span style="display:flex;"><span>pod-initcontainer                <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Init<span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">2</span>   <span style="color:#ae81ff">0</span>          52s
+</span></span><span style="display:flex;"><span>pod-initcontainer                <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Init<span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">2</span>   <span style="color:#ae81ff">0</span>          53s
+</span></span><span style="display:flex;"><span>pod-initcontainer                <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     PodInitializing   <span style="color:#ae81ff">0</span>          89s
+</span></span><span style="display:flex;"><span>pod-initcontainer                <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running           <span style="color:#ae81ff">0</span>          90s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接下来新开一个shell，为当前服务器新增两个ip，观察pod的变化</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># ifconfig ens33:1 192.168.109.201 netmask 255.255.255.0 up</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># ifconfig ens33:2 192.168.109.202 netmask 255.255.255.0 up</span>
+</span></span></code></pre></div><h3 id="钩子函数">钩子函数</h3>
+<p>钩子函数能够感知自身生命周期中的事件，并在相应的时刻到来时运行用户指定的程序代码。</p>
+<p>kubernetes在主容器的启动之后和停止之前提供了两个钩子函数：</p>
+<ul>
+<li>post start：容器创建之后执行，如果失败了会重启容器</li>
+<li>pre stop  ：容器终止之前执行，执行完成之后容器将成功终止，在其完成之前会阻塞删除容器的操作</li>
+</ul>
+<p>钩子处理器支持使用下面三种方式定义动作：</p>
+<ul>
+<li>
+<p>Exec命令：在容器内执行一次命令</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">lifecycle</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">postStart</span>: 
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">exec</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">command</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#ae81ff">cat</span>
+</span></span><span style="display:flex;"><span>        - <span style="color:#ae81ff">/tmp/healthy</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+<li>
+<p>TCPSocket：在当前容器尝试访问指定的socket</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……      </span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">lifecycle</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">postStart</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">tcpSocket</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">8080</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+<li>
+<p>HTTPGet：在当前容器中向某url发起http请求</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">lifecycle</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">postStart</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">httpGet</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/</span> <span style="color:#75715e">#URI地址</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">80</span> <span style="color:#75715e">#端口号</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">host</span>: <span style="color:#ae81ff">192.168.109.100</span> <span style="color:#75715e">#主机地址</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">HTTP</span> <span style="color:#75715e">#支持的协议，http或者https</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+</ul>
+<p>接下来，以exec方式为例，演示下钩子函数的使用，创建pod-hook-exec.yaml文件，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-hook-exec</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">main-container</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">lifecycle</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">postStart</span>: 
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">exec</span>: <span style="color:#75715e"># 在容器启动的时候执行一个命令，修改掉nginx的默认首页内容</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;/bin/sh&#34;</span>, <span style="color:#e6db74">&#34;-c&#34;</span>, <span style="color:#e6db74">&#34;echo postStart... &gt; /usr/share/nginx/html/index.html&#34;</span>]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">preStop</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">exec</span>: <span style="color:#75715e"># 在容器停止之前停止nginx服务</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;/usr/sbin/nginx&#34;</span>,<span style="color:#e6db74">&#34;-s&#34;</span>,<span style="color:#e6db74">&#34;quit&#34;</span>]
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-hook-exec.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-hook-exec created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods  pod-hook-exec -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME           READY   STATUS     RESTARTS   AGE    IP            NODE    
+</span></span><span style="display:flex;"><span>pod-hook-exec  <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running    <span style="color:#ae81ff">0</span>          29s    <span style="color:#ae81ff">10.244</span>.2.48   node2   
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 访问pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># curl 10.244.2.48</span>
+</span></span><span style="display:flex;"><span>postStart...
+</span></span></code></pre></div><h3 id="容器探测">容器探测</h3>
+<p>容器探测用于检测容器中的应用实例是否正常工作，是保障业务可用性的一种传统机制。如果经过探测，实例的状态不符合预期，那么kubernetes就会把该问题实例&quot; 摘除 &ldquo;，不承担业务流量。kubernetes提供了两种探针来实现容器探测，分别是：</p>
+<ul>
+<li>
+<p>liveness probes：存活性探针，用于检测应用实例当前是否处于正常运行状态，如果不是，k8s会重启容器</p>
+</li>
+<li>
+<p>readiness probes：就绪性探针，用于检测应用实例当前是否可以接收请求，如果不能，k8s不会转发流量</p>
+</li>
+</ul>
+<blockquote>
+<p>livenessProbe 决定是否重启容器，readinessProbe 决定是否将请求转发给容器。</p>
+</blockquote>
+<p>上面两种探针目前均支持三种探测方式：</p>
+<ul>
+<li>
+<p>Exec命令：在容器内执行一次命令，如果命令执行的退出码为0，则认为程序正常，否则不正常</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">exec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">command</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">cat</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">/tmp/healthy</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+<li>
+<p>TCPSocket：将会尝试访问一个用户容器的端口，如果能够建立这条连接，则认为程序正常，否则不正常</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……      </span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">tcpSocket</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#ae81ff">8080</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+<li>
+<p>HTTPGet：调用容器内Web应用的URL，如果返回的状态码在200和399之间，则认为程序正常，否则不正常</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">httpGet</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/</span> <span style="color:#75715e">#URI地址</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#ae81ff">80</span> <span style="color:#75715e">#端口号</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">host</span>: <span style="color:#ae81ff">127.0.0.1</span> <span style="color:#75715e">#主机地址</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">HTTP</span> <span style="color:#75715e">#支持的协议，http或者https</span>
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">……</span>
+</span></span></code></pre></div></li>
+</ul>
+<p>下面以liveness probes为例，做几个演示：</p>
+<p><strong>方式一：Exec</strong></p>
+<p>创建pod-liveness-exec.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-liveness-exec</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: 
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">exec</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">command</span>: [<span style="color:#e6db74">&#34;/bin/cat&#34;</span>,<span style="color:#e6db74">&#34;/tmp/hello.txt&#34;</span>] <span style="color:#75715e"># 执行一个查看文件的命令</span>
+</span></span></code></pre></div><p>创建pod，观察效果</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-liveness-exec.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-liveness-exec created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod详情</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pods pod-liveness-exec -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>  Normal   Created    20s (x2 over 50s)  kubelet, node1     Created container nginx
+</span></span><span style="display:flex;"><span>  Normal   Started    20s (x2 over 50s)  kubelet, node1     Started container nginx
+</span></span><span style="display:flex;"><span>  Normal   Killing    20s                kubelet, node1     Container nginx failed liveness probe, will be restarted
+</span></span><span style="display:flex;"><span>  Warning  Unhealthy  0s (x5 over 40s)   kubelet, node1     Liveness probe failed<span style="color:#960050;background-color:#1e0010">:</span> cat<span style="color:#960050;background-color:#1e0010">:</span> can<span style="color:#e6db74">&#39;t open &#39;</span>/tmp/hello11.txt<span style="color:#960050;background-color:#1e0010">&#39;:</span> No such file or directory
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 观察上面的信息就会发现nginx容器启动之后就进行了健康检查</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 检查失败之后，容器被kill掉，然后尝试进行重启（这是重启策略的作用，后面讲解）</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 稍等一会之后，再观察pod信息，就可以看到RESTARTS不再是0，而是一直增长</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-liveness-exec -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                READY   STATUS             RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-liveness-exec   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     CrashLoopBackOff   <span style="color:#ae81ff">2</span>          3m19s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 当然接下来，可以修改成一个存在的文件，比如/tmp/hello.txt，再试，结果就正常了......</span>
+</span></span></code></pre></div><p><strong>方式二：TCPSocket</strong></p>
+<p>创建pod-liveness-tcpsocket.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-liveness-tcpsocket</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: 
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">tcpSocket</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">8080</span> <span style="color:#75715e"># 尝试访问8080端口</span>
+</span></span></code></pre></div><p>创建pod，观察效果</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-liveness-tcpsocket.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-liveness-tcpsocket created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod详情</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pods pod-liveness-tcpsocket -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>  Normal   Scheduled  31s                            default-scheduler  Successfully assigned dev/pod-liveness-tcpsocket to node2
+</span></span><span style="display:flex;"><span>  Normal   Pulled     &lt;invalid&gt;                      kubelet, node2     Container image <span style="color:#e6db74">&#34;nginx:1.17.1&#34;</span> already present on machine
+</span></span><span style="display:flex;"><span>  Normal   Created    &lt;invalid&gt;                      kubelet, node2     Created container nginx
+</span></span><span style="display:flex;"><span>  Normal   Started    &lt;invalid&gt;                      kubelet, node2     Started container nginx
+</span></span><span style="display:flex;"><span>  Warning  Unhealthy  &lt;invalid&gt; (x2 over &lt;invalid&gt;)  kubelet, node2     Liveness probe failed<span style="color:#960050;background-color:#1e0010">:</span> dial tcp <span style="color:#ae81ff">10.244</span>.2.<span style="color:#ae81ff">44</span><span style="color:#960050;background-color:#1e0010">:</span><span style="color:#ae81ff">8080</span><span style="color:#960050;background-color:#1e0010">:</span> connect<span style="color:#960050;background-color:#1e0010">:</span> connection refused
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 观察上面的信息，发现尝试访问8080端口,但是失败了</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 稍等一会之后，再观察pod信息，就可以看到RESTARTS不再是0，而是一直增长</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-liveness-tcpsocket  -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                     READY   STATUS             RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-liveness-tcpsocket   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     CrashLoopBackOff   <span style="color:#ae81ff">2</span>          3m19s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 当然接下来，可以修改成一个可以访问的端口，比如80，再试，结果就正常了......</span>
+</span></span></code></pre></div><p><strong>方式三：HTTPGet</strong></p>
+<p>创建pod-liveness-httpget.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-liveness-httpget</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">httpGet</span>:  <span style="color:#75715e"># 其实就是访问http://127.0.0.1:80/hello  </span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">HTTP</span> <span style="color:#75715e">#支持的协议，http或者https</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">80</span> <span style="color:#75715e">#端口号</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/hello</span> <span style="color:#75715e">#URI地址</span>
+</span></span></code></pre></div><p>创建pod，观察效果</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-liveness-httpget.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-liveness-httpget created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod详情</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pod pod-liveness-httpget -n dev</span>
+</span></span><span style="display:flex;"><span>.......
+</span></span><span style="display:flex;"><span>  Normal   Pulled     6s (x3 over 64s)  kubelet, node1     Container image <span style="color:#e6db74">&#34;nginx:1.17.1&#34;</span> already present on machine
+</span></span><span style="display:flex;"><span>  Normal   Created    6s (x3 over 64s)  kubelet, node1     Created container nginx
+</span></span><span style="display:flex;"><span>  Normal   Started    6s (x3 over 63s)  kubelet, node1     Started container nginx
+</span></span><span style="display:flex;"><span>  Warning  Unhealthy  6s (x6 over 56s)  kubelet, node1     Liveness probe failed<span style="color:#960050;background-color:#1e0010">:</span> HTTP probe failed with statuscode<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">404</span>
+</span></span><span style="display:flex;"><span>  Normal   Killing    6s (x2 over 36s)  kubelet, node1     Container nginx failed liveness probe, will be restarted
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 观察上面信息，尝试访问路径，但是未找到,出现404错误</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 稍等一会之后，再观察pod信息，就可以看到RESTARTS不再是0，而是一直增长</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pod pod-liveness-httpget -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                   READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-liveness-httpget   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">5</span>          3m17s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 当然接下来，可以修改成一个可以访问的路径path，比如/，再试，结果就正常了......</span>
+</span></span></code></pre></div><p>至此，已经使用liveness Probe演示了三种探测方式，但是查看livenessProbe的子属性，会发现除了这三种方式，还有一些其他的配置，在这里一并解释下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#f92672">[</span>root@master ~<span style="color:#f92672">]</span><span style="color:#75715e"># kubectl explain pod.spec.containers.livenessProbe</span>
+</span></span><span style="display:flex;"><span>FIELDS:
+</span></span><span style="display:flex;"><span>   exec &lt;Object&gt;  
+</span></span><span style="display:flex;"><span>   tcpSocket    &lt;Object&gt;
+</span></span><span style="display:flex;"><span>   httpGet      &lt;Object&gt;
+</span></span><span style="display:flex;"><span>   initialDelaySeconds  &lt;integer&gt;  <span style="color:#75715e"># 容器启动后等待多少秒执行第一次探测</span>
+</span></span><span style="display:flex;"><span>   timeoutSeconds       &lt;integer&gt;  <span style="color:#75715e"># 探测超时时间。默认1秒，最小1秒</span>
+</span></span><span style="display:flex;"><span>   periodSeconds        &lt;integer&gt;  <span style="color:#75715e"># 执行探测的频率。默认是10秒，最小1秒</span>
+</span></span><span style="display:flex;"><span>   failureThreshold     &lt;integer&gt;  <span style="color:#75715e"># 连续探测失败多少次才被认定为失败。默认是3。最小值是1</span>
+</span></span><span style="display:flex;"><span>   successThreshold     &lt;integer&gt;  <span style="color:#75715e"># 连续探测成功多少次才被认定为成功。默认是1</span>
+</span></span></code></pre></div><p>下面稍微配置两个，演示下效果即可：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>[<span style="color:#ae81ff">root@master ~]# more pod-liveness-httpget.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-liveness-httpget</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">httpGet</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">HTTP</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">80</span> 
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">initialDelaySeconds</span>: <span style="color:#ae81ff">30</span> <span style="color:#75715e"># 容器启动后30s开始探测</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">timeoutSeconds</span>: <span style="color:#ae81ff">5</span> <span style="color:#75715e"># 探测超时时间为5s</span>
+</span></span></code></pre></div><h3 id="重启策略">重启策略</h3>
+<p>在上一节中，一旦容器探测出现了问题，kubernetes就会对容器所在的Pod进行重启，其实这是由pod的重启策略决定的，pod的重启策略有 3 种，分别如下：</p>
+<ul>
+<li>
+<p>Always ：容器失效时，自动重启该容器，这也是默认值。</p>
+</li>
+<li>
+<p>OnFailure ： 容器终止运行且退出码不为0时重启</p>
+</li>
+<li>
+<p>Never ： 不论状态为何，都不重启该容器</p>
+<p>重启策略适用于pod对象中的所有容器，首次需要重启的容器，将在其需要时立即进行重启，随后再次需要重启的操作将由kubelet延迟一段时间后进行，且反复的重启操作的延迟时长以此为10s、20s、40s、80s、160s和300s，300s是最大延迟时长。</p>
+</li>
+</ul>
+<p>创建pod-restartpolicy.yaml：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-restartpolicy</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-port</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containerPort</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">livenessProbe</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">httpGet</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">scheme</span>: <span style="color:#ae81ff">HTTP</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">port</span>: <span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">path</span>: <span style="color:#ae81ff">/hello</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">restartPolicy</span>: <span style="color:#ae81ff">Never</span> <span style="color:#75715e"># 设置重启策略为Never</span>
+</span></span></code></pre></div><p>运行Pod测试</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-restartpolicy.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-restartpolicy created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod详情，发现nginx容器失败</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl  describe pods pod-restartpolicy  -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>  Warning  Unhealthy  15s (x3 over 35s)  kubelet, node1     Liveness probe failed<span style="color:#960050;background-color:#1e0010">:</span> HTTP probe failed with statuscode<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">404</span>
+</span></span><span style="display:flex;"><span>  Normal   Killing    15s                kubelet, node1     Container nginx failed liveness probe
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 多等一会，再观察pod的重启次数，发现一直是0，并未重启   </span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl  get pods pod-restartpolicy -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                   READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-restartpolicy      <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          5min42s
+</span></span></code></pre></div><h2 id="pod调度">Pod调度</h2>
+<p>在默认情况下，一个Pod在哪个Node节点上运行，是由Scheduler组件采用相应的算法计算出来的，这个过程是不受人工控制的。但是在实际使用中，这并不满足的需求，因为很多情况下，我们想控制某些Pod到达某些节点上，那么应该怎么做呢？这就要求了解kubernetes对Pod的调度规则，kubernetes提供了四大类调度方式：</p>
+<ul>
+<li>自动调度：运行在哪个节点上完全由Scheduler经过一系列的算法计算得出</li>
+<li>定向调度：NodeName、NodeSelector</li>
+<li>亲和性调度：NodeAffinity、PodAffinity、PodAntiAffinity</li>
+<li>污点（容忍）调度：Taints、Toleration</li>
+</ul>
+<h3 id="定向调度">定向调度</h3>
+<p>定向调度，指的是利用在pod上声明nodeName或者nodeSelector，以此将Pod调度到期望的node节点上。注意，这里的调度是强制的，这就意味着即使要调度的目标Node不存在，也会向上面进行调度，只不过pod运行失败而已。</p>
+<p><strong>NodeName</strong></p>
+<p>NodeName用于强制约束将Pod调度到指定的Name的Node节点上。这种方式，其实是直接跳过Scheduler的调度逻辑，直接将Pod调度到指定名称的节点。</p>
+<p>接下来，实验一下：创建一个pod-nodename.yaml文件</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-nodename</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">nodeName</span>: <span style="color:#ae81ff">node1</span> <span style="color:#75715e"># 指定调度到node1节点上</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e">#创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodename.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodename created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#查看Pod调度到NODE属性，确实是调度到了node1节点上</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-nodename -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME           READY   STATUS    RESTARTS   AGE   IP            NODE      ......
+</span></span><span style="display:flex;"><span>pod-nodename   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          56s   <span style="color:#ae81ff">10.244</span>.1.87   node1     ......   
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接下来，删除pod，修改nodeName的值为node3（并没有node3节点）</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete -f pod-nodename.yaml</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-nodename&#34;</span> deleted
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># vim pod-nodename.yaml</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodename.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodename created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#再次查看，发现已经向Node3节点调度，但是由于不存在node3节点，所以pod无法正常运行</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-nodename -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME           READY   STATUS    RESTARTS   AGE   IP       NODE    ......
+</span></span><span style="display:flex;"><span>pod-nodename   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          6s    &lt;none&gt;   node3   ......           
+</span></span></code></pre></div><p><strong>NodeSelector</strong></p>
+<p>NodeSelector用于将pod调度到添加了指定标签的node节点上。它是通过kubernetes的label-selector机制实现的，也就是说，在pod创建之前，会由scheduler使用MatchNodeSelector调度策略进行label匹配，找出目标node，然后将pod调度到目标节点，该匹配规则是强制约束。</p>
+<p>接下来，实验一下：</p>
+<p>1 首先分别为node节点添加标签</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl label nodes node1 nodeenv=pro</span>
+</span></span><span style="display:flex;"><span>node/node2 labeled
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl label nodes node2 nodeenv=test</span>
+</span></span><span style="display:flex;"><span>node/node2 labeled
+</span></span></code></pre></div><p>2 创建一个pod-nodeselector.yaml文件，并使用它创建Pod</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-nodeselector</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">nodeSelector</span>: 
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">nodeenv</span>: <span style="color:#ae81ff">pro</span> <span style="color:#75715e"># 指定调度到具有nodeenv=pro标签的节点上</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e">#创建Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodeselector.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodeselector created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#查看Pod调度到NODE属性，确实是调度到了node1节点上</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-nodeselector -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME               READY   STATUS    RESTARTS   AGE     IP          NODE    ......
+</span></span><span style="display:flex;"><span>pod-nodeselector   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          47s   <span style="color:#ae81ff">10.244</span>.1.87   node1   ......
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接下来，删除pod，修改nodeSelector的值为nodeenv: xxxx（不存在打有此标签的节点）</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete -f pod-nodeselector.yaml</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-nodeselector&#34;</span> deleted
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># vim pod-nodeselector.yaml</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodeselector.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodeselector created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#再次查看，发现pod无法正常运行,Node的值为none</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME               READY   STATUS    RESTARTS   AGE     IP       NODE    
+</span></span><span style="display:flex;"><span>pod-nodeselector   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          2m20s   &lt;none&gt;   &lt;none&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看详情,发现node selector匹配失败的提示</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pods pod-nodeselector -n dev</span>
+</span></span><span style="display:flex;"><span>.......
+</span></span><span style="display:flex;"><span>Events<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  Type     Reason            Age        From               Message
+</span></span><span style="display:flex;"><span>  ----     ------            ----       ----               -------
+</span></span><span style="display:flex;"><span>  Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">3</span> nodes are available<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">3</span> node(s) didn<span style="color:#e6db74">&#39;t match node selector.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  0/3 nodes are available: 3 node(s) didn&#39;</span>t match node selector.
+</span></span></code></pre></div><h3 id="亲和性调度">亲和性调度</h3>
+<p>上一节，介绍了两种定向调度的方式，使用起来非常方便，但是也有一定的问题，那就是如果没有满足条件的Node，那么Pod将不会被运行，即使在集群中还有可用Node列表也不行，这就限制了它的使用场景。</p>
+<p>基于上面的问题，kubernetes还提供了一种亲和性调度（Affinity）。它在NodeSelector的基础之上的进行了扩展，可以通过配置的形式，实现优先选择满足条件的Node进行调度，如果没有，也可以调度到不满足条件的节点上，使调度更加灵活。</p>
+<p>Affinity主要分为三类：</p>
+<ul>
+<li>
+<p>nodeAffinity(node亲和性）: 以node为目标，解决pod可以调度到哪些node的问题</p>
+</li>
+<li>
+<p>podAffinity(pod亲和性) :  以pod为目标，解决pod可以和哪些已存在的pod部署在同一个拓扑域中的问题</p>
+</li>
+<li>
+<p>podAntiAffinity(pod反亲和性) :  以pod为目标，解决pod不能和哪些已存在pod部署在同一个拓扑域中的问题</p>
+</li>
+</ul>
+<blockquote>
+<p>关于亲和性(反亲和性)使用场景的说明：</p>
+<p><strong>亲和性</strong>：如果两个应用频繁交互，那就有必要利用亲和性让两个应用的尽可能的靠近，这样可以减少因网络通信而带来的性能损耗。</p>
+<p><strong>反亲和性</strong>：当应用的采用多副本部署时，有必要采用反亲和性让各个应用实例打散分布在各个node上，这样可以提高服务的高可用性。</p>
+</blockquote>
+<p><strong>NodeAffinity</strong></p>
+<p>首先来看一下<code>NodeAffinity</code>的可配置项：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>pod.spec.affinity.nodeAffinity
+</span></span><span style="display:flex;"><span>  requiredDuringSchedulingIgnoredDuringExecution  Node节点必须满足指定的所有规则才可以，相当于硬限制
+</span></span><span style="display:flex;"><span>    nodeSelectorTerms  节点选择列表
+</span></span><span style="display:flex;"><span>      matchFields   按节点字段列出的节点选择器要求列表
+</span></span><span style="display:flex;"><span>      matchExpressions   按节点标签列出的节点选择器要求列表(推荐)
+</span></span><span style="display:flex;"><span>        key    键
+</span></span><span style="display:flex;"><span>        values 值
+</span></span><span style="display:flex;"><span>        operator 关系符 支持Exists, DoesNotExist, In, NotIn, Gt, Lt
+</span></span><span style="display:flex;"><span>  preferredDuringSchedulingIgnoredDuringExecution 优先调度到满足指定的规则的Node，相当于软限制 (倾向)
+</span></span><span style="display:flex;"><span>    preference   一个节点选择器项，与相应的权重相关联
+</span></span><span style="display:flex;"><span>      matchFields   按节点字段列出的节点选择器要求列表
+</span></span><span style="display:flex;"><span>      matchExpressions   按节点标签列出的节点选择器要求列表(推荐)
+</span></span><span style="display:flex;"><span>        key    键
+</span></span><span style="display:flex;"><span>        values 值
+</span></span><span style="display:flex;"><span>        operator 关系符 支持In, NotIn, Exists, DoesNotExist, Gt, Lt
+</span></span><span style="display:flex;"><span>	weight 倾向权重，在范围1-100。
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>关系符的使用说明:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">-</span> matchExpressions:
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">-</span> key: nodeenv              # 匹配存在标签的key为nodeenv的节点
+</span></span><span style="display:flex;"><span>    operator: Exists
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">-</span> key: nodeenv              # 匹配标签的key为nodeenv,且value是&#34;xxx&#34;或&#34;yyy&#34;的节点
+</span></span><span style="display:flex;"><span>    operator: In
+</span></span><span style="display:flex;"><span>    values: [&#34;xxx&#34;,&#34;yyy&#34;]
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">-</span> key: nodeenv              # 匹配标签的key为nodeenv,且value大于&#34;xxx&#34;的节点
+</span></span><span style="display:flex;"><span>    operator: Gt
+</span></span><span style="display:flex;"><span>    values: &#34;xxx&#34;
+</span></span></code></pre></div><p>接下来首先演示一下<code>requiredDuringSchedulingIgnoredDuringExecution</code> ,</p>
+<p>创建pod-nodeaffinity-required.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-nodeaffinity-required</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">affinity</span>:  <span style="color:#75715e">#亲和性设置</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">nodeAffinity</span>: <span style="color:#75715e">#设置node亲和性</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">requiredDuringSchedulingIgnoredDuringExecution</span>: <span style="color:#75715e"># 硬限制</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">nodeSelectorTerms</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#f92672">matchExpressions</span>: <span style="color:#75715e"># 匹配env的值在[&#34;xxx&#34;,&#34;yyy&#34;]中的标签</span>
+</span></span><span style="display:flex;"><span>          - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">nodeenv</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">operator</span>: <span style="color:#ae81ff">In</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">values</span>: [<span style="color:#e6db74">&#34;xxx&#34;</span>,<span style="color:#e6db74">&#34;yyy&#34;</span>]
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodeaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodeaffinity-required created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod状态 （运行失败）</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-nodeaffinity-required -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                        READY   STATUS    RESTARTS   AGE   IP       NODE    ...... 
+</span></span><span style="display:flex;"><span>pod-nodeaffinity-required   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          16s   &lt;none&gt;   &lt;none&gt;  ......
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看Pod的详情</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 发现调度失败，提示node选择失败</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pod pod-nodeaffinity-required -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>  Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">3</span> nodes are available<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">3</span> node(s) didn<span style="color:#e6db74">&#39;t match node selector.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  0/3 nodes are available: 3 node(s) didn&#39;</span>t match node selector.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#接下来，停止pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete -f pod-nodeaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-nodeaffinity-required&#34;</span> deleted
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 修改文件，将values: [&#34;xxx&#34;,&#34;yyy&#34;]------&gt; [&#34;pro&#34;,&#34;yyy&#34;]</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># vim pod-nodeaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 再次启动</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-nodeaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodeaffinity-required created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此时查看，发现调度成功，已经将pod调度到了node1上</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-nodeaffinity-required -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE  ...... 
+</span></span><span style="display:flex;"><span>pod-nodeaffinity-required   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          11s   <span style="color:#ae81ff">10.244</span>.1.89   node1 ......
+</span></span></code></pre></div><p>接下来再演示一下<code>preferredDuringSchedulingIgnoredDuringExecution</code>：</p>
+<p>创建pod-nodeaffinity-preferred.yaml</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-nodeaffinity-preferred</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">affinity</span>:  <span style="color:#75715e">#亲和性设置</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">nodeAffinity</span>: <span style="color:#75715e">#设置node亲和性</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">preferredDuringSchedulingIgnoredDuringExecution</span>: <span style="color:#75715e"># 软限制</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">weight</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">preference</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">matchExpressions</span>: <span style="color:#75715e"># 匹配env的值在[&#34;xxx&#34;,&#34;yyy&#34;]中的标签(当前环境没有)</span>
+</span></span><span style="display:flex;"><span>          - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">nodeenv</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">operator</span>: <span style="color:#ae81ff">In</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">values</span>: [<span style="color:#e6db74">&#34;xxx&#34;</span>,<span style="color:#e6db74">&#34;yyy&#34;</span>]
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 创建pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>root@master ~<span style="color:#f92672">]</span><span style="color:#75715e"># kubectl create -f pod-nodeaffinity-preferred.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-nodeaffinity-preferred created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod状态 （运行成功）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>root@master ~<span style="color:#f92672">]</span><span style="color:#75715e"># kubectl get pod pod-nodeaffinity-preferred -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                         READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-nodeaffinity-preferred   1/1     Running   <span style="color:#ae81ff">0</span>          40s
+</span></span></code></pre></div><p>NodeAffinity规则设置的注意事项：
+1 如果同时定义了nodeSelector和nodeAffinity，那么必须两个条件都得到满足，Pod才能运行在指定的Node上
+2 如果nodeAffinity指定了多个nodeSelectorTerms，那么只需要其中一个能够匹配成功即可
+3 如果一个nodeSelectorTerms中有多个matchExpressions ，则一个节点必须满足所有的才能匹配成功
+4 如果一个pod所在的Node在Pod运行期间其标签发生了改变，不再符合该Pod的节点亲和性需求，则系统将忽略此变化</p>
+<p><strong>PodAffinity</strong></p>
+<p>PodAffinity主要实现以运行的Pod为参照，实现让新创建的Pod跟参照pod在一个区域的功能。</p>
+<p>首先来看一下<code>PodAffinity</code>的可配置项：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#ae81ff">pod.spec.affinity.podAffinity</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">requiredDuringSchedulingIgnoredDuringExecution  硬限制</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">namespaces       指定参照pod的namespace</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">topologyKey      指定调度作用域</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">labelSelector    标签选择器</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">matchExpressions  按节点标签列出的节点选择器要求列表(推荐)</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">key    键</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">values 值</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">operator 关系符 支持In, NotIn, Exists, DoesNotExist.</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">matchLabels    指多个matchExpressions映射的内容</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">preferredDuringSchedulingIgnoredDuringExecution 软限制</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">podAffinityTerm  选项</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">namespaces      </span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">topologyKey</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#ae81ff">labelSelector</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">matchExpressions  </span>
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">key    键</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">values 值</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#ae81ff">operator</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#ae81ff">matchLabels </span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">weight 倾向权重，在范围1-100</span>
+</span></span></code></pre></div><p>topologyKey用于指定调度时作用域,例如:</p>
+<ul>
+<li>如果指定为kubernetes.io/hostname，那就是以Node节点为区分范围</li>
+<li>如果指定为beta.kubernetes.io/os,则以Node节点的操作系统类型来区分</li>
+</ul>
+<p>接下来，演示下<code>requiredDuringSchedulingIgnoredDuringExecution</code>,</p>
+<p>1）首先创建一个参照Pod，pod-podaffinity-target.yaml：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-podaffinity-target</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">podenv</span>: <span style="color:#ae81ff">pro</span> <span style="color:#75715e">#设置标签</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">nodeName</span>: <span style="color:#ae81ff">node1</span> <span style="color:#75715e"># 将目标pod名确指定到node1上</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 启动目标pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-podaffinity-target.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-podaffinity-target created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod状况</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods  pod-podaffinity-target -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                     READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-podaffinity-target   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          4s
+</span></span></code></pre></div><p>2）创建pod-podaffinity-required.yaml，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-podaffinity-required</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">affinity</span>:  <span style="color:#75715e">#亲和性设置</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">podAffinity</span>: <span style="color:#75715e">#设置pod亲和性</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">requiredDuringSchedulingIgnoredDuringExecution</span>: <span style="color:#75715e"># 硬限制</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">labelSelector</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">matchExpressions</span>: <span style="color:#75715e"># 匹配env的值在[&#34;xxx&#34;,&#34;yyy&#34;]中的标签</span>
+</span></span><span style="display:flex;"><span>          - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">podenv</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">operator</span>: <span style="color:#ae81ff">In</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">values</span>: [<span style="color:#e6db74">&#34;xxx&#34;</span>,<span style="color:#e6db74">&#34;yyy&#34;</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">topologyKey</span>: <span style="color:#ae81ff">kubernetes.io/hostname</span>
+</span></span></code></pre></div><p>上面配置表达的意思是：新Pod必须要与拥有标签nodeenv=xxx或者nodeenv=yyy的pod在同一Node上，显然现在没有这样pod，接下来，运行测试一下。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 启动pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-podaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-podaffinity-required created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod状态，发现未运行</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-podaffinity-required -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                       READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-podaffinity-required   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          9s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看详细信息</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl describe pods pod-podaffinity-required  -n dev</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>Events<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>  Type     Reason            Age        From               Message
+</span></span><span style="display:flex;"><span>  ----     ------            ----       ----               -------
+</span></span><span style="display:flex;"><span>  Warning  FailedScheduling  &lt;unknown&gt;  default-scheduler  <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">3</span> nodes are available<span style="color:#960050;background-color:#1e0010">:</span> <span style="color:#ae81ff">2</span> node(s) didn<span style="color:#e6db74">&#39;t match pod affinity rules, 1 node(s) had taints that the pod didn&#39;</span>t tolerate.
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接下来修改  values: [&#34;xxx&#34;,&#34;yyy&#34;]-----&gt;values:[&#34;pro&#34;,&#34;yyy&#34;]</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 意思是：新Pod必须要与拥有标签nodeenv=xxx或者nodeenv=yyy的pod在同一Node上</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># vim pod-podaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 然后重新创建pod，查看效果</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete -f  pod-podaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-podaffinity-required&#34;</span> deleted
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-podaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-podaffinity-required created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 发现此时Pod运行正常</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-podaffinity-required -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                       READY   STATUS    RESTARTS   AGE   LABELS
+</span></span><span style="display:flex;"><span>pod-podaffinity-required   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          6s    &lt;none&gt;
+</span></span></code></pre></div><p>关于<code>PodAffinity</code>的 <code>preferredDuringSchedulingIgnoredDuringExecution</code>，这里不再演示。</p>
+<p><strong>PodAntiAffinity</strong></p>
+<p>PodAntiAffinity主要实现以运行的Pod为参照，让新创建的Pod跟参照pod不在一个区域中的功能。</p>
+<p>它的配置方式和选项跟PodAffinty是一样的，这里不再做详细解释，直接做一个测试案例。</p>
+<p>1）继续使用上个案例中目标pod</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide --show-labels</span>
+</span></span><span style="display:flex;"><span>NAME                     READY   STATUS    RESTARTS   AGE     IP            NODE    LABELS
+</span></span><span style="display:flex;"><span>pod-podaffinity-required <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          3m29s   <span style="color:#ae81ff">10.244</span>.1.38   node1   &lt;none&gt;     
+</span></span><span style="display:flex;"><span>pod-podaffinity-target   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          9m25s   <span style="color:#ae81ff">10.244</span>.1.37   node1   podenv=pro
+</span></span></code></pre></div><p>2）创建pod-podantiaffinity-required.yaml，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-podantiaffinity-required</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">affinity</span>:  <span style="color:#75715e">#亲和性设置</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">podAntiAffinity</span>: <span style="color:#75715e">#设置pod亲和性</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">requiredDuringSchedulingIgnoredDuringExecution</span>: <span style="color:#75715e"># 硬限制</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">labelSelector</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">matchExpressions</span>: <span style="color:#75715e"># 匹配podenv的值在[&#34;pro&#34;]中的标签</span>
+</span></span><span style="display:flex;"><span>          - <span style="color:#f92672">key</span>: <span style="color:#ae81ff">podenv</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">operator</span>: <span style="color:#ae81ff">In</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">values</span>: [<span style="color:#e6db74">&#34;pro&#34;</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">topologyKey</span>: <span style="color:#ae81ff">kubernetes.io/hostname</span>
+</span></span></code></pre></div><p>上面配置表达的意思是：新Pod必须要与拥有标签nodeenv=pro的pod不在同一Node上，运行测试一下。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f pod-podantiaffinity-required.yaml</span>
+</span></span><span style="display:flex;"><span>pod/pod-podantiaffinity-required created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 发现调度到了node2上</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods pod-podantiaffinity-required -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE   .. 
+</span></span><span style="display:flex;"><span>pod-podantiaffinity-required   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          30s   <span style="color:#ae81ff">10.244</span>.1.96   node2  ..
+</span></span></code></pre></div><h3 id="污点和容忍">污点和容忍</h3>
+<p><strong>污点（Taints）</strong></p>
+<p>前面的调度方式都是站在Pod的角度上，通过在Pod上添加属性，来确定Pod是否要调度到指定的Node上，其实我们也可以站在Node的角度上，通过在Node上添加<strong>污点</strong>属性，来决定是否允许Pod调度过来。</p>
+<p>Node被设置上污点之后就和Pod之间存在了一种相斥的关系，进而拒绝Pod调度进来，甚至可以将已经存在的Pod驱逐出去。</p>
+<p>污点的格式为：<code>key=value:effect</code>, key和value是污点的标签，effect描述污点的作用，支持如下三个选项：</p>
+<ul>
+<li>PreferNoSchedule：kubernetes将尽量避免把Pod调度到具有该污点的Node上，除非没有其他节点可调度</li>
+<li>NoSchedule：kubernetes将不会把Pod调度到具有该污点的Node上，但不会影响当前Node上已存在的Pod</li>
+<li>NoExecute：kubernetes将不会把Pod调度到具有该污点的Node上，同时也会将Node上已存在的Pod驱离</li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200605021831545.png?imageslim" alt=""></p>
+<p>使用kubectl设置和去除污点的命令示例如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 设置污点</span>
+</span></span><span style="display:flex;"><span>kubectl taint nodes node1 key=value<span style="color:#960050;background-color:#1e0010">:</span>effect
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 去除污点</span>
+</span></span><span style="display:flex;"><span>kubectl taint nodes node1 key<span style="color:#960050;background-color:#1e0010">:</span>effect-
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 去除所有污点</span>
+</span></span><span style="display:flex;"><span>kubectl taint nodes node1 key-
+</span></span></code></pre></div><p>接下来，演示下污点的效果：</p>
+<ol>
+<li>准备节点node1（为了演示效果更加明显，暂时停止node2节点）</li>
+<li>为node1节点设置一个污点: <code>tag=heima:PreferNoSchedule</code>；然后创建pod1( pod1 可以 )</li>
+<li>修改为node1节点设置一个污点: <code>tag=heima:NoSchedule</code>；然后创建pod2( pod1 正常  pod2 失败 )</li>
+<li>修改为node1节点设置一个污点: <code>tag=heima:NoExecute</code>；然后创建pod3 ( 3个pod都失败 )</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 为node1设置污点(PreferNoSchedule)</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl taint nodes node1 tag=heima:PreferNoSchedule</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建pod1</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl run taint1 --image=nginx:1.17.1 -n dev</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                      READY   STATUS    RESTARTS   AGE     IP           NODE   
+</span></span><span style="display:flex;"><span>taint1-7665f7fd85-574h4   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          2m24s   <span style="color:#ae81ff">10.244</span>.1.59   node1    
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 为node1设置污点(取消PreferNoSchedule，设置NoSchedule)</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl taint nodes node1 tag:PreferNoSchedule-</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl taint nodes node1 tag=heima:NoSchedule</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建pod2</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl run taint2 --image=nginx:1.17.1 -n dev</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods taint2 -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                      READY   STATUS    RESTARTS   AGE     IP            NODE
+</span></span><span style="display:flex;"><span>taint1-7665f7fd85-574h4   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          2m24s   <span style="color:#ae81ff">10.244</span>.1.59   node1 
+</span></span><span style="display:flex;"><span>taint2-<span style="color:#ae81ff">544694789</span>-6zmlf    <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          21s     &lt;none&gt;        &lt;none&gt;   
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 为node1设置污点(取消NoSchedule，设置NoExecute)</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl taint nodes node1 tag:NoSchedule-</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl taint nodes node1 tag=heima:NoExecute</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建pod3</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl run taint3 --image=nginx:1.17.1 -n dev</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME                      READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED 
+</span></span><span style="display:flex;"><span>taint1-7665f7fd85-htkmp   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          35s   &lt;none&gt;   &lt;none&gt;   &lt;none&gt;    
+</span></span><span style="display:flex;"><span>taint2-<span style="color:#ae81ff">544694789</span>-bn7wb    <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          35s   &lt;none&gt;   &lt;none&gt;   &lt;none&gt;     
+</span></span><span style="display:flex;"><span>taint3-6d78dbd749-tktkq   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          6s    &lt;none&gt;   &lt;none&gt;   &lt;none&gt;     
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>小提示：
+</span></span><span style="display:flex;"><span>    使用kubeadm搭建的集群，默认就会给master节点添加一个污点标记,所以pod就不会调度到master节点上.
+</span></span></code></pre></div><p><strong>容忍（Toleration）</strong></p>
+<p>上面介绍了污点的作用，我们可以在node上添加污点用于拒绝pod调度上来，但是如果就是想将一个pod调度到一个有污点的node上去，这时候应该怎么做呢？这就要使用到<strong>容忍</strong>。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200514095913741.png?imageslim" alt="image-20200514095913741"></p>
+<blockquote>
+<p>污点就是拒绝，容忍就是忽略，Node通过污点拒绝pod调度上去，Pod通过容忍忽略拒绝</p>
+</blockquote>
+<p>下面先通过一个案例看下效果：</p>
+<ol>
+<li>上一小节，已经在node1节点上打上了<code>NoExecute</code>的污点，此时pod是调度不上去的</li>
+<li>本小节，可以通过给pod添加容忍，然后将其调度上去</li>
+</ol>
+<p>创建pod-toleration.yaml,内容如下</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">pod-toleration</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">tolerations</span>:      <span style="color:#75715e"># 添加容忍</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">key</span>: <span style="color:#e6db74">&#34;tag&#34;</span>        <span style="color:#75715e"># 要容忍的污点的key</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">operator</span>: <span style="color:#e6db74">&#34;Equal&#34;</span> <span style="color:#75715e"># 操作符</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;heima&#34;</span>    <span style="color:#75715e"># 容忍的污点的value</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">effect</span>: <span style="color:#e6db74">&#34;NoExecute&#34;</span>   <span style="color:#75715e"># 添加容忍的规则，这里必须和标记的污点规则相同</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 添加容忍之前的pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME             READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED 
+</span></span><span style="display:flex;"><span>pod-toleration   <span style="color:#ae81ff">0</span>/<span style="color:#ae81ff">1</span>     Pending   <span style="color:#ae81ff">0</span>          3s    &lt;none&gt;   &lt;none&gt;   &lt;none&gt;           
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加容忍之后的pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pods -n dev -o wide</span>
+</span></span><span style="display:flex;"><span>NAME             READY   STATUS    RESTARTS   AGE   IP            NODE    NOMINATED
+</span></span><span style="display:flex;"><span>pod-toleration   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          3s    <span style="color:#ae81ff">10.244</span>.1.62   node1   &lt;none&gt;        
+</span></span></code></pre></div><p>下面看一下容忍的详细配置:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl explain pod.spec.tolerations</span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>FIELDS<span style="color:#960050;background-color:#1e0010">:</span>
+</span></span><span style="display:flex;"><span>   key       <span style="color:#75715e"># 对应着要容忍的污点的键，空意味着匹配所有的键</span>
+</span></span><span style="display:flex;"><span>   value     <span style="color:#75715e"># 对应着要容忍的污点的值</span>
+</span></span><span style="display:flex;"><span>   operator  <span style="color:#75715e"># key-value的运算符，支持Equal和Exists（默认）</span>
+</span></span><span style="display:flex;"><span>   effect    <span style="color:#75715e"># 对应污点的effect，空意味着匹配所有影响</span>
+</span></span><span style="display:flex;"><span>   tolerationSeconds   <span style="color:#75715e"># 容忍时间, 当effect为NoExecute时生效，表示pod在Node上的停留时间</span>
+</span></span></code></pre></div><h2 id="参考">参考</h2>
+<ol>
+<li>以上笔记来自于黑马视频课程整理.</li>
+<li>视频入口：<a href="https://www.bilibili.com/video/BV1cK4y1L7Am" target="_blank">https://www.bilibili.com/video/BV1cK4y1L7Am</a></li>
+</ol>
+<h2 id="关于作者">关于作者</h2>
+<p>我的博客：https://yezihack.github.io</p>
+<p>欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~
+<img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20210122112114.png?imageslim" alt="空树之空"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-operation/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    第四章 Kubernetes 实战操作
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/k8s-pod-controller/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    第六章 Kubernetes Pod 控制器
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#pod结构">Pod结构</a>
+      <ul>
+        <li><a href="#pod定义">Pod定义</a></li>
+      </ul>
+    </li>
+    <li><a href="#pod配置">Pod配置</a>
+      <ul>
+        <li><a href="#基本配置">基本配置</a></li>
+        <li><a href="#镜像拉取">镜像拉取</a></li>
+        <li><a href="#启动命令">启动命令</a></li>
+        <li><a href="#环境变量">环境变量</a></li>
+        <li><a href="#端口设置">端口设置</a></li>
+        <li><a href="#资源配额">资源配额</a></li>
+      </ul>
+    </li>
+    <li><a href="#pod生命周期">Pod生命周期</a>
+      <ul>
+        <li><a href="#创建和终止">创建和终止</a></li>
+        <li><a href="#初始化容器">初始化容器</a></li>
+        <li><a href="#钩子函数">钩子函数</a></li>
+        <li><a href="#容器探测">容器探测</a></li>
+        <li><a href="#重启策略">重启策略</a></li>
+      </ul>
+    </li>
+    <li><a href="#pod调度">Pod调度</a>
+      <ul>
+        <li><a href="#定向调度">定向调度</a></li>
+        <li><a href="#亲和性调度">亲和性调度</a></li>
+        <li><a href="#污点和容忍">污点和容忍</a></li>
+      </ul>
+    </li>
+    <li><a href="#参考">参考</a></li>
+    <li><a href="#关于作者">关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>k8s on Kong-Htop Example</title>
+    <link>https://example.com/categories/k8s/</link>
+    <description>Recent content in k8s on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 14 Oct 2026 17:51:52 +0800</lastBuildDate><atom:link href="https://example.com/categories/k8s/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</title>
+      <link>https://example.com/posts/grafana-loki-complete-guide/</link>
+      <pubDate>Wed, 14 Oct 2026 17:51:52 +0800</pubDate>
+      
+      <guid>https://example.com/posts/grafana-loki-complete-guide/</guid>
+      <description>版本说明：Loki 3.x 迭代较快，尤其是 Helm Chart 的部署模式和实验性组件（如 Bloom）。本文以 3.x 为准，落地前请对照官方文档核对 values 字段。
+采集器说明：Promtail 已进入 EOL，官方推荐迁移到 Grafana Alloy，本文采集端统一使用 Alloy。
+一、Loki 是什么 Loki 是 Grafana Labs 开源的水平可扩展、多租户的日志聚合系统，口号是 &amp;ldquo;Like Prometheus, but for logs&amp;rdquo;。
+和 Elasticsearch 的核心区别：
+Loki Elasticsearch 索引内容 只索引标签（元数据） 对日志全文建倒排索引 存储成本 低（压缩块存对象存储） 高（索引体积常与原文相当） 查询方式 标签筛选 + 分布式 grep（LogQL） 全文检索 DSL 运维复杂度 较低 较高 适合场景 运维排障、应用日志、与 Metrics/Trace 联动 复杂全文检索、日志分析 因此 Loki 的使用关键在于：标签设计要克制，正文靠 LogQL 过滤。
+二、整体架构与数据流 应用日志 → 采集器（Alloy / Promtail / Fluent Bit …）│ HTTP push▼┌─ Distributor ─┐ 写路径│ （校验/分片） │└──────┬────────┘▼ 一致性哈希环 + 副本Ingester ×N （内存 + WAL → 压缩成 chunk）│ flush▼对象存储（chunks） + TSDB 索引Grafana ──► Query Frontend ──► Query Scheduler ──► Querier ×N 读路径（拆分/缓存） （队列） ├─ 查 Ingester（近期数据）└─ 查对象存储（历史数据，经 Index Gateway） 写路径：采集器推送 → Distributor 校验并按 stream 哈希 → 写入多个 Ingester（默认 3 副本）→ Ingester 在内存中攒 chunk 并写 WAL → 满足大小/时间条件后刷到对象存储。</description>
+    </item>
+    
+    <item>
+      <title>深入理解 Kubernetes Operator Pattern</title>
+      <link>https://example.com/posts/kubebuilder-pattern/</link>
+      <pubDate>Tue, 30 Dec 2025 10:15:29 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubebuilder-pattern/</guid>
+      <description>目录 什么是 Operator Pattern 为什么需要 Operator 核心原理 实战案例 企业级应用 最佳实践 什么是 Operator Pattern Operator Pattern 是 Kubernetes 的一种扩展模式,它将人类运维经验编码成软件,让应用能够自我管理。
+形象比喻 想象你雇了一个专业的数据库管理员(DBA):
+传统方式 (人工运维):
+你: &amp;#34;帮我部署一个 MySQL 主从集群&amp;#34;DBA: 手动创建 3 个虚拟机DBA: 手动安装 MySQLDBA: 手动配置主从复制DBA: 手动设置监控和备份你: &amp;#34;主库挂了!&amp;#34;DBA: 凌晨 3 点爬起来手动切换 Operator 方式 (自动化运维):
+apiVersion: mysql.example.com/v1 kind: MySQLCluster metadata: name: my-database spec: replicas: 3 version: &amp;#34;8.0&amp;#34; backup: schedule: &amp;#34;0 2 * * *&amp;#34; Operator 自动完成:
+✅ 部署 MySQL 集群 ✅ 配置主从复制 ✅ 监控健康状态 ✅ 自动故障转移 ✅ 定时备份 ✅ 版本升级 官方定义 Operator 是打包、部署和管理 Kubernetes 应用的一种方法,它利用自定义资源(CRD)来管理应用及其组件。</description>
+    </item>
+    
+    <item>
+      <title>Kubebuilder 入门教程:从零构建 Kubernetes Operator</title>
+      <link>https://example.com/posts/kubebuilder-start/</link>
+      <pubDate>Tue, 30 Dec 2025 10:05:42 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubebuilder-start/</guid>
+      <description>什么是 Kubebuilder? Kubebuilder 是一个用于构建 Kubernetes API 和 Operator 的框架,由 Kubernetes 官方维护。它能帮助你快速开发自定义资源(CRD)和控制器,让你像管理 Pod、Service 一样管理自己的业务资源。
+为什么需要 Operator? 假设你要在 Kubernetes 上部署一个 Redis 集群:
+传统方式:手动创建多个 Pod、Service、ConfigMap,手动处理主从切换 Operator 方式:定义一个 RedisCluster 资源,Operator 自动完成一切 环境准备 前置条件 # 1. 安装 Go (1.20+) go version # 2. 安装 Docker docker version # 3. 安装 kubectl kubectl version --client # 4. 安装 kind (本地 k8s 集群) go install sigs.k8s.io/kind@latest # 5. 安装 Kubebuilder curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH) chmod +x kubebuilder &amp;amp;&amp;amp; mv kubebuilder /usr/local/bin/ 创建本地 K8s 集群 # 创建 kind 集群 kind create cluster --name kubebuilder-demo # 验证 kubectl cluster-info 实战项目:构建一个博客应用 Operator 我们将创建一个 Blog Operator,用户只需定义博客的配置,Operator 自动创建 Deployment、Service 和 Ingress。</description>
+    </item>
+    
+    <item>
+      <title>Kaniko 完全指南：在 Kubernetes 中构建容器镜像</title>
+      <link>https://example.com/posts/lkaniko/</link>
+      <pubDate>Thu, 25 Dec 2025 15:30:38 +0800</pubDate>
+      
+      <guid>https://example.com/posts/lkaniko/</guid>
+      <description>引言 在容器化时代，构建 Docker 镜像是开发流程中不可或缺的一环。传统上，我们依赖 Docker daemon 来构建镜像，但在 Kubernetes 集群或容器环境中，运行 Docker daemon 会带来安全隐患和权限问题。这就是 Kaniko 诞生的背景——一个无需 Docker daemon 就能在容器内构建镜像的革命性工具。
+什么是 Kaniko？ Kaniko 是 Google 开发的开源工具，它能够在容器或 Kubernetes Pod 中从 Dockerfile 构建容器镜像，而无需依赖 Docker daemon。Kaniko 以普通用户权限运行，不需要特权访问，这使它成为 CI/CD 流水线中构建镜像的理想选择。
+核心特性 无需 Docker daemon：完全在用户空间执行，避免了 Docker-in-Docker 的复杂性 安全性：不需要特权容器，降低安全风险 Kubernetes 原生：专为 Kubernetes 环境设计 多种缓存策略：支持层缓存以加速构建 多镜像仓库支持：可推送到 Docker Hub、GCR、ECR、Harbor 等 Kaniko vs Docker 特性 Docker Kaniko 需要 daemon 是 否 特权模式 通常需要 不需要 运行环境 主机或特权容器 普通容器 Kubernetes 集成 需要额外配置 原生支持 安全性 中等 高 快速入门 工作原理 Kaniko 的工作流程可以分为以下步骤：</description>
+    </item>
+    
+    <item>
+      <title>Jenkins Pipeline 完全入门指南：从零到精通</title>
+      <link>https://example.com/posts/jenkins-pipeline/</link>
+      <pubDate>Wed, 24 Dec 2025 19:29:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/jenkins-pipeline/</guid>
+      <description>用声明式和脚本式 Pipeline 打造强大的 CI/CD 流水线
+目录 Pipeline 基础概念 两种语法对比 声明式 Pipeline 详解 脚本式 Pipeline 详解 实战案例集合 常用语法速查 最佳实践 Pipeline 基础概念 什么是 Jenkins Pipeline？ Pipeline 是 Jenkins 2.0 引入的一套插件，将 CI/CD 流程定义为代码（Pipeline as Code），存储在 Jenkinsfile 中。
+核心优势:
+✅ 版本控制: Jenkinsfile 随代码一起管理 ✅ 可复用: 共享库机制 ✅ 可视化: Blue Ocean 界面 ✅ 容错性: 自动重试和错误处理 ✅ 并行执行: 加速构建过程 Pipeline 的核心组件 Pipeline (流水线)│├── Stage (阶段): 逻辑分组，如 &amp;#34;构建&amp;#34;、&amp;#34;测试&amp;#34;、&amp;#34;部署&amp;#34;│ ││ └── Step (步骤): 具体的执行命令│├── Agent (执行器): 定义在哪里运行│└── Post (后置操作): 构建后的清理、通知等 两种语法对比 1.</description>
+    </item>
+    
+    <item>
+      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
+      <link>https://example.com/posts/argo-start/</link>
+      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
+      
+      <guid>https://example.com/posts/argo-start/</guid>
+      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
+目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
+家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
+    </item>
+    
+    <item>
+      <title>Prometheus ServiceMonitor 无法发现指标问题排查与解决方案</title>
+      <link>https://example.com/posts/k8s-servicemonitor-fix/</link>
+      <pubDate>Tue, 09 Dec 2025 19:02:19 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-servicemonitor-fix/</guid>
+      <description>问题现象 在 Kubernetes 集群中部署了 kube-prometheus-stack 和 ingress-nginx 后，发现 Prometheus 无法抓取 ingress-nginx 的 metrics 指标：
+✅ 在容器内可以直接访问 metrics 端点 ✅ ServiceMonitor 配置正确 ✅ Service 端口配置正确 ❌ Prometheus UI 的 Targets 页面找不到 ingress-nginx 相关目标 # 在 busybox 容器中测试 metrics 端点正常 kubectl run busybox --rm -it --image=busybox -- sh curl -sS ingress-nginx-controller-metrics.ingress-nginx:10254/metrics | grep nginx_ingress_controller # 输出正常，说明 metrics 端点工作正常 问题原因 Prometheus Operator 使用标签选择器（Label Selector）来决定监控哪些 ServiceMonitor。默认情况下，kube-prometheus-stack 要求 ServiceMonitor 必须包含 release: kube-prometheus-stack 标签。
+查看 Prometheus 配置：</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes 网络排障手册：从容器网络到服务发现的完整解决方案</title>
+      <link>https://example.com/posts/k8s-troubleshooting-network/</link>
+      <pubDate>Fri, 05 Sep 2025 16:03:59 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-troubleshooting-network/</guid>
+      <description>在 Kubernetes 集群的运维过程中，网络问题是最常见也是最复杂的故障类型之一。本文将基于一个真实的生产环境案例，详细介绍如何系统性地排查和解决 K8s 网络问题，涵盖从基础网络连通性到 DNS 解析的完整故障链条。
+案例背景 在一个运行 Kubernetes 1.29 的生产集群中，我们遇到了以下问题：
+宿主机网络正常，可以访问外网 容器内无法访问外网 使用 Flannel 作为 CNI 网络插件 后续发现容器无法 ping 通 CoreDNS Service IP 通过深入排查，我们发现了一个有趣的现象：DNS 配置错误不仅影响域名解析，还会导致整个 Service 网络不可达。
+第一部分：容器外网访问故障排查 1.1 基础网络连通性检查 当容器无法访问外网时，首先需要验证网络的分层连通性：
+# 进入问题 Pod 测试网络 kubectl exec -it &amp;lt;pod-name&amp;gt; -- /bin/sh # 测试容器到节点网络 ping 10.244.0.1 # Pod 网关，通常是节点IP # 测试集群内部网络 nslookup kubernetes.default.svc.cluster.local # 测试外网IP连通性 ping 8.8.8.8 # 测试外网DNS解析 nslookup google.com 诊断要点：
+如果 ping 节点 IP 不通：CNI 网络问题 如果 ping 外网 IP 不通：NAT/路由问题 如果 IP 通但 DNS 不通：DNS 配置问题 1.</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes NetworkPolicy 完全指南：从入门到实战</title>
+      <link>https://example.com/posts/networkpolicy/</link>
+      <pubDate>Mon, 04 Aug 2025 17:53:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/networkpolicy/</guid>
+      <description>前言 在 Kubernetes 集群中，默认情况下所有 Pod 之间都可以自由通信。但在生产环境中，我们往往需要对网络流量进行精细化控制，这时就需要用到 NetworkPolicy。本文将从基础概念到实际应用，全面介绍 NetworkPolicy 的使用方法。
+什么是 NetworkPolicy？ NetworkPolicy 是 Kubernetes 的一种资源对象，用于定义 Pod 之间的网络访问规则。它类似于传统网络中的防火墙规则，可以控制：
+入站流量（Ingress）：哪些来源可以访问目标 Pod 出站流量（Egress）：目标 Pod 可以访问哪些目的地 前置条件 在开始之前，确保您的集群满足以下条件：
+1. CNI 插件支持 NetworkPolicy 需要 CNI 插件的支持，常见支持的插件包括：
+Calico（推荐） Cilium Weave Net Antrea ⚠️ 注意：Flannel 默认不支持 NetworkPolicy
+2. 验证支持情况 # 检查当前 CNI 插件 kubectl get pods -n kube-system | grep -E &amp;#34;(calico|cilium|weave|antrea)&amp;#34; # 创建测试策略验证支持 kubectl apply -f - &amp;lt;&amp;lt;EOF apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: test-policy namespace: default spec: podSelector: {} policyTypes: [] EOF # 如果支持，会输出 &amp;#34;networkpolicy/test-policy created&amp;#34; kubectl get networkpolicies -n default NetworkPolicy 基础语法 完整结构示例 apiVersion: networking.</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes v1.22 升级至 v1.23</title>
+      <link>https://example.com/posts/k8s-upgrade-1.23/</link>
+      <pubDate>Mon, 12 Aug 2024 16:40:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-upgrade-1.23/</guid>
+      <description>Kubernetes 升级操作 1. 目录 Kubernetes 升级操作 1. 目录 2. 升级需知 3. 升级流程 4. 检查集群 5. 备份操作 5.1. 备份 etcd 数据 5.2. 备份 flannel 二进制文件 5.3. 备份 kubernetes 文件 6. 升级主master 6.1. 查看当前版本 6.2. 设置版本号 7. 规划升级版本 8. 查询 9. 升级主master 9.1. 设置版本号 9.2. 获取当前集群配置 9.3. kubeadm 升级 9.4. 查看计划&amp;amp;差异 9.5. 升级主master 9.6. 升级组件 9.7. 验证升级 10. 升级其它 master 11. 升级 worker 节点 11.1. 排空节点 11.2. 升级节点 11.3. 验证 12. 回滚 13.</description>
+    </item>
+    
+    <item>
+      <title>K8S 版本</title>
+      <link>https://example.com/posts/k8s-version/</link>
+      <pubDate>Thu, 01 Aug 2024 15:31:43 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-version/</guid>
+      <description>Docker 版本 https://github.com/kubernetes/kubernetes/blob/release-1.20/build/dependencies.yaml k8s 不同版本，支持的 docker 版本不同，导致安装和升级，版本冲突，需要提前了解。
+版本对应关系 Kubernetes 版本 支持的 Docker 版本 1.20.x 18.09, 19.03, 20.10 1.19.x 18.09, 19.03, 20.10 1.18.x 18.09, 19.03, 19.03 flanned 选择版本：https://github.com/flannel-io/flannel/blob/v0.24.4/Documentation/kube-flannel.yml
+ingress-nginx 选择版本：https://github.com/kubernetes/ingress-nginx?tab=readme-ov-file#changelog</description>
+    </item>
+    
+    <item>
+      <title>Kubeadm 重新编译之修改证书过期时间</title>
+      <link>https://example.com/posts/kubeadm-recompile/</link>
+      <pubDate>Thu, 04 Apr 2024 17:22:48 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-recompile/</guid>
+      <description>1. 环境信息 CentOS7 x86_64 kubeadm-v1.20.15 golang-v1.15.15 2. Golang 环境安装 国内推荐使用下载网：https://studygolang.com/dl
+# 创建目录 mkdir -p /opt/src # 下载 golang wget https://studygolang.com/dl/golang/go1.15.15.linux-amd64.tar.gz # 解压到 /usr/local 目录 tar -zxvf go1.15.15.linux-amd64.tar.gz -C /usr/local/ # 查看 go 目录 ls -l /usr/local/go 设置 GOPATH、GOROOT、GOBIN 目录
+# vim ~/.bashrc # 设置 GO 安装目录 export GOROOT=/usr/local/go # 设置 gopath export GOPATH=/opt/gopath # 设置 gobin export GOBIN=$GOPATH/bin # 设置代理 export GO111MODULE=on export GOPROXY=https://goproxy.cn # # 加入PATH export PATH=$PATH:$GOROOT/bin:$GOBIN # 使其生效 source ~/.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>jenkins on Kong-Htop Example</title>
+    <link>https://example.com/tags/jenkins/</link>
+    <description>Recent content in jenkins on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 24 Dec 2025 19:29:35 +0800</lastBuildDate><atom:link href="https://example.com/tags/jenkins/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Jenkins Pipeline 完全入门指南：从零到精通</title>
+      <link>https://example.com/posts/jenkins-pipeline/</link>
+      <pubDate>Wed, 24 Dec 2025 19:29:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/jenkins-pipeline/</guid>
+      <description>用声明式和脚本式 Pipeline 打造强大的 CI/CD 流水线
+目录 Pipeline 基础概念 两种语法对比 声明式 Pipeline 详解 脚本式 Pipeline 详解 实战案例集合 常用语法速查 最佳实践 Pipeline 基础概念 什么是 Jenkins Pipeline？ Pipeline 是 Jenkins 2.0 引入的一套插件，将 CI/CD 流程定义为代码（Pipeline as Code），存储在 Jenkinsfile 中。
+核心优势:
+✅ 版本控制: Jenkinsfile 随代码一起管理 ✅ 可复用: 共享库机制 ✅ 可视化: Blue Ocean 界面 ✅ 容错性: 自动重试和错误处理 ✅ 并行执行: 加速构建过程 Pipeline 的核心组件 Pipeline (流水线)│├── Stage (阶段): 逻辑分组，如 &amp;#34;构建&amp;#34;、&amp;#34;测试&amp;#34;、&amp;#34;部署&amp;#34;│ ││ └── Step (步骤): 具体的执行命令│├── Agent (执行器): 定义在哪里运行│└── Post (后置操作): 构建后的清理、通知等 两种语法对比 1.</description>
+    </item>
+    
+    <item>
+      <title>Jenkins 构建及回滚任务</title>
+      <link>https://example.com/posts/jenkins-build-rollback/</link>
+      <pubDate>Wed, 03 Feb 2021 14:47:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/jenkins-build-rollback/</guid>
+      <description>以 golang 构建项目为例。
+新建任务 输入一个任务名称 选择：构建一个自由风格的软件项目 可选：也可以复制已创建的任务 确定提交 配置 再次编辑刚创建的任务
+描述 对你的项目进行描述，可以写如下信息。
+项目名称 部署的IP地址 部署远程的目录 日志路径 配置目录及文件名称 启动服务 停止服务 重启服务 等等 Job Notifications 参数化构建过程
+构选： 参数化构建过程
+GIT参数 选项参数 配置“构建” 和 “回滚” 参数。供构建时选择 字符参数 设置填写构建ID号。 源码管理 一般使用GIT，在 branches to build 指定分支使用变量 ${GIT_COMMIT},即参数化构建过程那一步使用的GIT参数名称
+填写有效的 GIT 地址。并使用授权的用户帐号，保证可以访问仓库代码。
+构建 会用到以下二个选项：
+执行Shell Send files or execute commands over SSH 构建项目的SHELL 定义变量 删除或创建目录 判断用户是“构建”还是“回滚”进行区别操作 源码：
+set -x # 定义名称 program_name=go_test # 项目压缩名称 program_filename=${program_name}.tar.gz # 项目路径 target_path=&amp;#34;${WORKSPACE}/target/&amp;#34; # 备份路径 back_path=&amp;#34;${WORKSPACE}/bak/&amp;#34; if [ -f &amp;#34;${back_path}${program_filename}&amp;#34; ];then rm -f ${back_path}${program_filename} fi ls -l $back_path # 当前构建ID的路径 back_path_num=&amp;#34;${back_path}${BUILD_NUMBER}&amp;#34; # 删除前必须判断是否存在 if [ -f &amp;#34;${target_path}${program_filename}&amp;#34; ]; then rm -rf &amp;#34;${target_path}${program_filename}&amp;#34; echo &amp;#34;${target_path}${program_filename} 删除成功&amp;#34; fi # 备份路径不存在则创建 if [ !</description>
+    </item>
+    
+  </channel>
+</rss>

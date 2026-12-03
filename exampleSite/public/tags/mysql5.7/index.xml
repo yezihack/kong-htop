@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>mysql5.7 on Kong-Htop Example</title>
+    <link>https://example.com/tags/mysql5.7/</link>
+    <description>Recent content in mysql5.7 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Sep 2025 18:59:05 +0800</lastBuildDate><atom:link href="https://example.com/tags/mysql5.7/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>深入理解 MySQL 主从复制：从5.7到8.0的演进与实战优化</title>
+      <link>https://example.com/posts/mysql-replica/</link>
+      <pubDate>Thu, 04 Sep 2025 18:59:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-replica/</guid>
+      <description>一、MySQL 主从复制概述 MySQL 主从复制（Replication）是保障数据库 高可用、读写分离、数据冗余与灾备 的核心机制。 它的本质是：主库记录日志 → 从库拉取日志 → 从库重放日志，最终实现数据同步。
+1.1 应用场景 读写分离：主库写、从库读，缓解单点压力 异地容灾：主库崩溃时，从库快速接管 数据备份：从库承担备份任务，减轻主库负担 数据分析：从库专门用于报表和数据分析 版本升级：通过主从复制实现平滑升级 1.2 MySQL 版本演进对比 特性 MySQL 5.6 MySQL 5.7 MySQL 8.0 GTID 基础支持 完善稳定 增强功能 多线程复制 基于库 基于事务组 基于写集合 Crash Safe 部分支持 完全支持 增强稳定性 在线DDL 有限支持 大幅改进 Instant DDL Clone插件 ❌ ❌ ✅ Redo Log 传统架构 优化改进 重新设计 复制过滤 基础功能 增强功能 更灵活 二、MySQL 5.7 主从复制核心特性 2.1 GTID（全局事务标识符） MySQL 5.7 中 GTID 已经非常成熟稳定，是生产环境的首选：
+GTID 优势：</description>
+    </item>
+    
+    <item>
+      <title>MySQL v5.7.44 单机部署</title>
+      <link>https://example.com/posts/mysql-standalone/</link>
+      <pubDate>Fri, 30 Aug 2024 11:33:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-standalone/</guid>
+      <description>1. 目录 1. 目录 2. 介绍 3. Docker 4. Docker-Compose 5. 二进制包 5.1. 下载及创建目录 5.2. 配置环境变量 5.3. 配置my.cnf 5.4. 初使化并启动mysql 6. k8s Deployment 7. 参考链接 2. 介绍 MySQL 是一个开源的关系型数据库管理系统，广泛用于各种应用程序中。它支持多种存储引擎，包括 InnoDB、MyISAM 等，并且具有高性能、可靠性和易用性等特点。MySQL 可以在多种操作系统上运行，包括 Windows、Linux 和 macOS 等。
+本次采用多种方式部署 MySQL，包括 Docker、Docker-Compose、二进制包、k8s-Deployment。
+3. Docker docker run -d --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=your_power_password -v /data/mysql:/var/lib/mysql mysql:5.7.44 4. Docker-Compose cat &amp;gt; docker-compose.yml &amp;lt;&amp;lt;EOF version: &amp;#39;3&amp;#39; services: mysql: image: mysql:5.7.44 container_name: mysql ports: - 3306:3306 environment: - MYSQL_ROOT_PASSWORD=your_power_password volumes: - /data/mysql:/var/lib/mysql EOF # 创建其它帐号 cat &amp;gt; docker-compose.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>告警 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E5%91%8A%E8%AD%A6/</link>
+    <description>Recent content in 告警 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Sep 2025 15:22:04 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E5%91%8A%E8%AD%A6/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 监控与告警</title>
+      <link>https://example.com/posts/mysql-exporter/</link>
+      <pubDate>Mon, 22 Sep 2025 15:22:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-exporter/</guid>
+      <description>1. 开启性能模式 2. 部署 mysqld-exporter 2.1. collectors 解读 2.2. 单实例 2.3. 主从实例 3. 告警规则 3.1. MySQL 服务可用性告警 3.2. 主从复制状态告警 3.3. 连接数告警 3.4. InnoDB 缓冲池告警 3.5. 查询性能告警 3.6. 锁等待告警 3.7. 二进制日志告警 3.8. 复制错误告警 4. 部署建议 5. 注意事项 1. 开启性能模式 [mysqld] performance_schema=1 optimizer_search_depth = 0 optimizer_switch = index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on performance_schema 解释：
+1 或 ON：启用（推荐） 0 或 OFF：禁用 optimizer_search_depth 解释：
+控制 MySQL 查询优化器在探索执行计划时的搜索深度 默认值：62（表示“自动”） 设置为 0：表示“自动深度” 设置为 1-62：限制搜索范围 optimizer_switch 解释：
+index_merge=on 启用索引合并优化（总开关） &amp;lsquo;index_merge_union=on&amp;rsquo; 启用 OR 条件下的索引联合（如 WHERE a=1 OR b=2） &amp;lsquo;index_merge_sort_union=on&amp;rsquo; 启用排序后的索引联合（适用于无索引排序的 OR） &amp;lsquo;index_merge_intersection=on&amp;rsquo; 启用 AND 条件下的索引交集（如 WHERE a=1 AND b=2，但 a、b 分属不同索引） 2.</description>
+    </item>
+    
+  </channel>
+</rss>

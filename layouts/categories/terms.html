@@ -1,55 +1,62 @@
 {{ define "main" -}}
-<div class="taxonomy-cloud">
-    <h1 class="taxonomy-title">{{ .Title }}</h1>
+{{/* 按文章数降序排列分类 */}}
+{{- $terms := slice -}}
+{{- range .Data.Terms -}}
+    {{- $terms = $terms | append (dict "name" .Page.Title "count" .Count "permalink" .Page.RelPermalink "pages" .Pages) -}}
+{{- end -}}
+{{- $terms = sort $terms "count" "desc" -}}
+{{- $maxCount := 0 -}}
+{{- range $terms -}}
+    {{- if gt .count $maxCount }}{{ $maxCount = .count }}{{ end -}}
+{{- end -}}
 
-    <p class="taxonomy-description">
-        <span class="taxonomy-count">{{ len .Data.Terms }}</span> categories,
-        <span class="taxonomy-count">{{ len .Site.RegularPages }}</span> articles
+<div class="cat-index">
+    <p class="cat-eyebrow">Archive / Index</p>
+    <h1 class="cat-title">{{ .Title }}</h1>
+    <p class="cat-meta">
+        <span class="cat-stat">{{ len .Site.RegularPages }}</span> articles ·
+        <span class="cat-stat">{{ len $terms }}</span> categories · 按文章数排序
     </p>
+    <div class="cat-rule"></div>
+    <div class="cat-colhead">
+        <span>№</span><span>分类</span><span>密度</span><span class="cat-num-align">篇数</span>
+    </div>
 
-    <div class="tag-cloud-container">
-        {{ $maxCount := 0 }}
-        {{ $minCount := 999999 }}
+    <div class="cat-list">
+        {{- range $i, $term := $terms -}}
+        <div class="cat-row" data-index="{{ $i }}" data-name="{{ $term.name }}" data-count="{{ $term.count }}" data-permalink="{{ $term.permalink }}" data-width="{{ div (mul $term.count 100.0) $maxCount }}">
+            <div class="cat-row-head">
+                <span class="cat-num">{{ printf "%02d" (add $i 1) }}</span>
+                <span class="cat-name">{{ $term.name }}</span>
+                <span class="cat-bar-track"><span class="cat-bar" style="width: {{ div (mul $term.count 100.0) $maxCount }}%"></span></span>
+                <span class="cat-count">{{ $term.count }}</span>
+            </div>
+            <div class="cat-recent" hidden>
+                {{- range first 3 $term.pages -}}
+                <div class="cat-recent-item">
+                    <span class="cat-recent-date">{{ .Date.Format "2006-01-02" }}</span>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </div>
+                {{- end -}}
+            </div>
+        </div>
+        {{- end -}}
+    </div>
+    <p class="cat-hint">点击任意行进入该分类的特写 →</p>
+</div>
 
-        <!-- Calculate max and min article counts -->
-        {{ range $name, $taxonomy := .Data.Terms }}
-            {{ $count := len $taxonomy.Pages }}
-            {{ if gt $count $maxCount }}
-                {{ $maxCount = $count }}
-            {{ end }}
-            {{ if lt $count $minCount }}
-                {{ $minCount = $count }}
-            {{ end }}
-        {{ end }}
-
-        <!-- Show all category tags -->
-        {{ range .Data.Terms.Alphabetical }}
-            {{ $count := .Count }}
-            {{ $name := .Page.Title }}
-
-            <!-- Calculate weight: font size based on article count -->
-            {{ $weight := 1.0 }}
-            {{ if gt $maxCount $minCount }}
-                {{ $weight = div (sub $count $minCount | float) (sub $maxCount $minCount | float) }}
-            {{ end }}
-
-            <!-- Font size range: 0.85em - 2em -->
-            {{ $fontSize := add 0.85 (mul $weight 1.15) }}
-
-            <!-- Calculate color depth -->
-            {{ $colorWeight := mul $weight 100 | int }}
-
-            <a href="{{ .Page.Permalink }}"
-               class="tag-cloud-item"
-               style="font-size: {{ $fontSize }}em"
-               data-count="{{ $count }}"
-               data-weight="{{ $colorWeight }}"
-               title="{{ $name }} ({{ $count }} articles)">
-                <span class="tag-name">{{ $name }}</span>
-                <span class="tag-count">{{ $count }}</span>
-            </a>
-        {{ end }}
+<div class="cat-focus" id="cat-focus" aria-hidden="true">
+    <div class="cat-focus-card">
+        <div class="cat-focus-top">
+            <span class="cat-focus-num" id="cat-focus-num"></span>
+            <h2 class="cat-focus-name" id="cat-focus-name"></h2>
+            <span class="cat-focus-count" id="cat-focus-count"></span>
+        </div>
+        <div class="cat-focus-bar"><i id="cat-focus-bar-i"></i></div>
+        <p class="cat-focus-label">最近 3 篇</p>
+        <ul class="cat-focus-list" id="cat-focus-list"></ul>
+        <a class="cat-focus-more" id="cat-focus-more" href="#">查看该分类全部文章 →</a>
     </div>
 </div>
+<button type="button" class="cat-close" id="cat-close" aria-label="关闭">ESC · 收起</button>
 {{- end }}
-

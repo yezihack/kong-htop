@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;FSRS&#32;算法深入解析：比&#32;SM-2&#32;更智能的间隔重复调度 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;FSRS&#32;算法深入解析：比&#32;SM-2&#32;更智能的间隔重复调度 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;FSRS&#32;算法深入解析：比&#32;SM-2&#32;更智能的间隔重复调度 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;FSRS&#32;算法深入解析：比&#32;SM-2&#32;更智能的间隔重复调度 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/fsrs-algorithm/" />
+<link rel="canonical" href="https://example.com/posts/fsrs-algorithm/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/fsrs-algorithm/" />
+<meta name="twitter:url" content="https://example.com/posts/fsrs-algorithm/" />
+<meta property="og:url" content="https://example.com/posts/fsrs-algorithm/" />
+
+
+
+
+
+<meta property="og:updated_time" content=27004-27-08T40:00:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=27004-27-08T40:00:26&#43;0800 />
+<meta property="article:published_time" content=27004-27-08T40:00:26&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-04-27",
+    "description": "",
+    "wordCount": "319",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-04-27",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/fsrs-algorithm/">FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度</a>
+    </h1>
+    
+        <time datetime="2026-04-27T20:00:00&#43;0800" class="post-date">
+            April 27, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">319</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-FSRS">
+            <a href="https://example.com/tags/fsrs">FSRS</a>
+        </li>
+        
+        <li class="tag-间隔重复">
+            <a href="https://example.com/tags/%E9%97%B4%E9%9A%94%E9%87%8D%E5%A4%8D">间隔重复</a>
+        </li>
+        
+        <li class="tag-记忆算法">
+            <a href="https://example.com/tags/%E8%AE%B0%E5%BF%86%E7%AE%97%E6%B3%95">记忆算法</a>
+        </li>
+        
+        <li class="tag-机器学习">
+            <a href="https://example.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="前言">前言</h2>
+<p>SM-2 算法自 1987 年由 Piotr Wozniak 设计以来，一直是间隔重复（Spaced Repetition）领域的核心算法。它简单有效，但有一个致命缺陷：<strong>所有用户共用同一套固定参数</strong>。</p>
+<p>FSRS（Free Spaced Repetition Scheduler）由 Jarrett Ye 于 2022 年开发，旨在用机器学习取代手工调参，让算法真正适应每个用户的记忆特性。</p>
+<h2 id="一sm-2-的局限性">一、SM-2 的局限性</h2>
+<p>SM-2 的核心问题在于它的参数是<strong>固定的</strong>：</p>
+<ul>
+<li>所有新用户使用相同的初始 easiness factor（2.5）</li>
+<li>所有用户使用相同的间隔乘数</li>
+<li>失败时所有卡片一律重置</li>
+</ul>
+<p>这意味着一个记忆力超强的人和一个普通人，背同样的单词，系统给他们的复习节奏完全一样——只是因为算法无法感知他们的差异。</p>
+<h2 id="二fsrs-的核心思想dsr-模型">二、FSRS 的核心思想：DSR 模型</h2>
+<p>FSRS 基于 <strong>Difficulty-Stability-Retrievability（难度-稳定性-可检索性）</strong> 三元素模型：</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>含义</th>
+<th>范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D</strong> (Difficulty)</td>
+<td>记忆的难度</td>
+<td>[1, 10]，值越大越难记住</td>
+</tr>
+<tr>
+<td><strong>S</strong> (Stability)</td>
+<td>记忆稳定度</td>
+<td>天数，R 从 100% 衰减到 90% 所需时间</td>
+</tr>
+<tr>
+<td><strong>R</strong> (Retrievability)</td>
+<td>当前可检索概率</td>
+<td>[0, 1]，即「我现在能回忆起来的概率」</td>
+</tr>
+</tbody>
+</table>
+<h3 id="遗忘曲线">遗忘曲线</h3>
+<p>FSRS 使用以下公式计算可检索性随时间衰减：</p>
+<p>$$R(t, S) = \left(1 + factor \cdot \frac{t}{S}\right)^{-decay}$$</p>
+<p>其中 <code>factor</code> 和 <code>decay</code> 是可训练的参数。当你设置<strong>目标保留率</strong>（默认 90%）时，系统会计算下次复习的时间点，使得 R 恰好衰减到目标值。</p>
+<h3 id="稳定性更新">稳定性更新</h3>
+<p>每次复习后，系统根据评分更新 S：</p>
+<p><strong>成功评分（Hard/Good/Easy）：</strong>
+$$S&rsquo; = S \cdot e^{w \cdot (G - 3)} \cdot S^{-w_{19}}$$</p>
+<p><strong>失败评分（Again）：</strong>
+$$S&rsquo;<em>f = w</em>{11} \cdot D^{-w_{12}} \cdot ((S+1)^{w_{13}} - 1) \cdot e^{w_{14} \cdot (1-R)}$$</p>
+<p>注意失败时 S <strong>不是归零</strong>，而是适度降低——这反映了残余记忆的存在。</p>
+<h2 id="三fsrs-的参数体系">三、FSRS 的参数体系</h2>
+<p>FSRS v6 使用 <strong>21 个可训练参数</strong>（w0 到 w20）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># FSRS 默认参数</span>
+</span></span><span style="display:flex;"><span>default_params <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.0042</span>,  <span style="color:#75715e"># w0: 初始难度基准</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.424</span>,   <span style="color:#75715e"># w1: 难度调节因子</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.00796</span>, <span style="color:#75715e"># w2: 稳定性初始值（Easy）</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.286</span>,   <span style="color:#75715e"># w3: 稳定性初始值（Good）</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">3.082</span>,   <span style="color:#75715e"># w4: 稳定性初始值（Hard）</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">9.32</span>,    <span style="color:#75715e"># w5: 难度初始值</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.0361</span>,  <span style="color:#75715e"># w6: 稳定性衰减率</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.117</span>,   <span style="color:#75715e"># w7: 难度影响因子</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.00306</span>, <span style="color:#75715e"># w8: retrievability 影响因子</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">0.833</span>,   <span style="color:#75715e"># w9: 失败后稳定性保留因子</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># ... 更多参数</span>
+</span></span><span style="display:flex;"><span>]
+</span></span></code></pre></div><p>这些参数不是手工设定的，而是通过<strong>梯度下降</strong>在真实用户数据上优化得到的。</p>
+<h2 id="四参数优化机制">四、参数优化机制</h2>
+<p>新用户使用<strong>群体平均参数</strong>；随着review数据积累（约 400+ 条），系统会使用优化算法调整参数：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">optimize_parameters</span>(review_logs):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    review_logs: 包含每次复习的时间、评分、间隔等信息的日志
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    目标: 最小化对数损失，使模型预测的回忆概率与实际吻合
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 使用梯度下降优化 21 个参数 w0~w20</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 损失函数: log-loss between predicted R and actual recall</span>
+</span></span></code></pre></div><p>这意味着：</p>
+<ul>
+<li>使用越久，算法越懂你</li>
+<li>算法会持续改进（参数定期重优化）</li>
+</ul>
+<h2 id="五与-sm-2-的关键差异">五、与 SM-2 的关键差异</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>SM-2</th>
+<th>FSRS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数来源</td>
+<td>手工设定（1987）</td>
+<td>机器学习优化</td>
+</tr>
+<tr>
+<td>失败行为</td>
+<td>重置卡片（interval=1）</td>
+<td>适度降低稳定性</td>
+</tr>
+<tr>
+<td>适应能力</td>
+<td>固定参数，所有人相同</td>
+<td>个性化，累积数据后优化</td>
+</tr>
+<tr>
+<td>目标控制</td>
+<td>通过 easiness factor（间接）</td>
+<td>直接设定目标保留率</td>
+</tr>
+<tr>
+<td>参数数量</td>
+<td>~5</td>
+<td>21（可训练）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="六实际使用示例">六、实际使用示例</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">fsrs</span>, <span style="color:#a6e22e">Rating</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;ts-fsrs&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">scheduler</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">fsrs</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">desired_retention</span>: <span style="color:#66d9ef">0.9</span>,  <span style="color:#75715e">// 目标保留率 90%
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#a6e22e">maximum_interval</span>: <span style="color:#66d9ef">36500</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">enable_fuzz</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 复习一张新单词卡
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">card</span> <span style="color:#f92672">=</span> { <span style="color:#75715e">/* 卡片当前状态 */</span> };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 用户选择 &#34;Good&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">result</span> <span style="color:#f92672">=</span> <span style="color:#a6e22e">scheduler</span>.<span style="color:#a6e22e">next</span>(<span style="color:#a6e22e">card</span>, {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">rating</span>: <span style="color:#66d9ef">Rating.Good</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">elapsed_days</span>: <span style="color:#66d9ef">1</span>,
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// result.next_interval: 下次复习的间隔（天数）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// result.stability: 更新后的稳定度
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// result.difficulty: 更新后的难度
+</span></span></span></code></pre></div><h2 id="七为什么-fsrs-更好">七、为什么 FSRS 更好</h2>
+<p>基于真实 Anki 用户数据的基准测试结果：</p>
+<ul>
+<li><strong>相同保留率下</strong>：FSRS 比 SM-2 减少约 15% 总复习量</li>
+<li><strong>相同复习量下</strong>：FSRS 达到更高的保留率（约 95% vs 90%）</li>
+<li><strong>长期用户</strong>：使用 6 个月后，FSRS 的预测误差比 SM-2 低 40%</li>
+</ul>
+<h2 id="八局限性与注意事项">八、局限性与注意事项</h2>
+<ol>
+<li><strong>冷启动问题</strong>：前 400 条记录前，参数是群体均值，个性化程度有限</li>
+<li><strong>参数不收敛风险</strong>：如果用户行为不稳定（如大量漏刷），优化可能不收敛</li>
+<li><strong>数据依赖</strong>：优化效果取决于用户是否诚实记录评分</li>
+</ol>
+<h2 id="参考文献">参考文献</h2>
+<ul>
+<li><a href="https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm" target="_blank">FSRS 官方 Wiki - The Algorithm</a></li>
+<li><a href="https://open-spaced-repetition.github.io/ts-fsrs/" target="_blank">TS-FSRS 文档</a></li>
+<li><a href="https://www.truerecall.app/features/fsrs-algorithm/" target="_blank">True Recall - FSRS 算法介绍</a></li>
+</ul>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/life50/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Life50 - 50个更好生活的建议
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/certbot/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Certbot 入门使用
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#前言">前言</a></li>
+    <li><a href="#一sm-2-的局限性">一、SM-2 的局限性</a></li>
+    <li><a href="#二fsrs-的核心思想dsr-模型">二、FSRS 的核心思想：DSR 模型</a>
+      <ul>
+        <li><a href="#遗忘曲线">遗忘曲线</a></li>
+        <li><a href="#稳定性更新">稳定性更新</a></li>
+      </ul>
+    </li>
+    <li><a href="#三fsrs-的参数体系">三、FSRS 的参数体系</a></li>
+    <li><a href="#四参数优化机制">四、参数优化机制</a></li>
+    <li><a href="#五与-sm-2-的关键差异">五、与 SM-2 的关键差异</a></li>
+    <li><a href="#六实际使用示例">六、实际使用示例</a></li>
+    <li><a href="#七为什么-fsrs-更好">七、为什么 FSRS 更好</a></li>
+    <li><a href="#八局限性与注意事项">八、局限性与注意事项</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

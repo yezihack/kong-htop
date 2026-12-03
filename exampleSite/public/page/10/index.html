@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong-Htop这个</title>
+<meta property="og:title" content=Kong-Htop这个 />
+<meta name="twitter:title" content=Kong-Htop这个 />
+<meta itemprop="name" content=Kong-Htop这个 />
+<meta name="application-name" content=Kong-Htop这个 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta itemprop="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta property="og:description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta name="twitter:description" content="A beautiful blog powered by Kong-Htop theme" />
+
+
+<base href="https://example.com/" />
+<link rel="canonical" href="https://example.com/" itemprop="url" />
+<meta name="url" content="https://example.com/" />
+<meta name="twitter:url" content="https://example.com/" />
+<meta property="og:url" content="https://example.com/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+<link href="https://example.com/index.xml" rel="alternate" type="application/rss+xml" title="Kong-Htop Example" />
+<link href="https://example.com/index.json" rel="alternate" type="application/json" title="Kong-Htop Example" />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta property="og:type" content="website" />
+<meta name="author" content="" />
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Kong-Htop Example",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "0",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="posts">
+    
+    
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-gpu/">云运维笔记(5) Kubernetes GPU 支持与驱动安装</a>
+    </h1>
+    
+        <time datetime="2022-11-23T08:42:25&#43;0800" class="post-date">
+            November 23, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1374</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+        <li class="tag-gpu">
+            <a href="https://example.com/tags/gpu">gpu</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 安装 GPU 驱动 1.1. 查看 GPU 硬件 1.2. 检查自带 GPU 驱动 1.3. .1.3. 官方下载 GPU 驱动 1.4. 卸载驱动 1.5. 安装 GPU 驱动 1.6. 安装失败 1.6.1. ERROR: An NVIDIA kernel module &rsquo;nvidia-uvm&rsquo; appears to already be loaded in your kernel 1.6.2. ERROR: Unable to find the kernel source tree for the currently running kernel 1.7. 重装内核：方法一 1.8. 重装内核：方法二 1.9. 设置默认内核 1.10. 再次安装 GPU 驱动包 1.10.1. 先卸载之前的驱动 1.10.2. 安装 .run 文件 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/k8s-gpu/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/kubeadm-install-v1.20/">云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</a>
+    </h1>
+    
+        <time datetime="2022-11-14T18:27:51&#43;0800" class="post-date">
+            November 14, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1642</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">8 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+        <li class="tag-kubeadm">
+            <a href="https://example.com/tags/kubeadm">kubeadm</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        .1. 回顾 .2. 安装前的准备 .2.1. 安装要求 .2.2. 集群规划 .2.3. 版本选择 .2.4. 基本设置 .3. Kubernetes 设置的参数 .3.1. br_netfilter 模块 .3.2. 桥接的IPv4流量传递到iptables的链 .3.3. 加载 IPVS .4. Docker 部署 .4.1. 设置 Docker 镜像源 .4.2. 列出 Docker 所有的版本 .4.3. 安装 docker .4.4. 设置 daemon.json .4.4.1. 设置CPU .4.4.2. 支持GPU .4.5. 启动 docker .5. 设置 firewall 防火墙规则 .5.1. k8s master需要开启以下端口 .5.2. k8s node需要开启以下端口 .5.3. 打开 NAT 转发功能 .5.4. calico 需要开启以下端口 .5.5. NFS 防火墙规则设置 .5.6. 其它端口 .
+        
+        <div class="read-more-link">
+            <a href="/posts/kubeadm-install-v1.20/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-dashboard-ingress/">云运维笔记(3) k8s 安装 dashboard 配置 ingress</a>
+    </h1>
+    
+        <time datetime="2022-11-08T16:47:30&#43;0800" class="post-date">
+            November 8, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">923</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-dashboard">
+            <a href="https://example.com/tags/dashboard">dashboard</a>
+        </li>
+        
+        <li class="tag-ingress">
+            <a href="https://example.com/tags/ingress">ingress</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 回顾 之前写过一篇 kuberntes-dashboard 的文章，介绍如何使用 nodeport 方式部署与访问。
+参考：第十一章 Kubernetes Dashboard
+本次介绍使用 ingress 域名方式访问 dashboard。
+采用 tls 方式配置 ingress-nginx 访问 dashboard。 2. 下载对应的版本 访问 github 仓库：https://github.com/kubernetes/dashboard/
+如何安装合适自己 kuberntes 版本的 Dashboard 的呢？官方发布 release 时，每个版本都有测试，当前版本支持哪些范围的 kubernetes 版本。还特意列出不完全兼容的版本信息。
+在 https://github.com/kubernetes/dashboard/releases 找到&quot;Compatibility&quot;能找到完合兼容的版本信息，如图：
+本次安装使用的 kubernetes 版本为：1.20
+找到适合的 dashboard 版本：https://github.com/kubernetes/dashboard/releases/tag/v20
+# 下载 YAML wget -O dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v20/aio/deploy/recommended.yaml # YAML 里含有的镜像： kubernetesui/dashboard:v20 kubernetesui/metrics-scraper:v17 3. 生成自签名的证书 如果是公网证书则跳过
+使用自签名证书，去掉 dashboard.yaml 生成证书。 # 创建目录 mkdir certs # 进入目录，准备生成证书 cd certs # req 生成证书签名请求 # -newkey 生成新的私钥文件 # -keyout 生成新的私钥文件 # -out 生成的CS文件 # -days 证书有效期，3650天，即10年 # -subj 生成CSR证书的参数 openssl req -newkey rsa:2048 -nodes -keyout dash.
+        
+        <div class="read-more-link">
+            <a href="/posts/k8s-dashboard-ingress/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/docker-daemon/">Docker笔记(七) Docker Daemon 配置</a>
+    </h1>
+    
+        <time datetime="2022-10-15T13:37:47&#43;0800" class="post-date">
+            October 15, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">238</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-docker">
+            <a href="https://example.com/tags/docker">docker</a>
+        </li>
+        
+        <li class="tag-docker教程">
+            <a href="https://example.com/tags/docker%E6%95%99%E7%A8%8B">docker教程</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        .1. 参数说明 .1.1. daemon.json 文件位置 .1.2. graph 数据存储 .1.3. storage-driver 存储驱动 .1.4. registry-mirrors 镜像注册 .1.5. insecure-registries 无权限注册 .1.6. exec-opts .1.7. live-restore 实时还原 .1.8. log-driver 日志驱动 .1.9. log-opts 日志参数 .1.10. default-runtime 运行时 .1.11. runtimes 运行时参数设置 .2. daemon.json 配置参考 .2.1. CPU 机器使用 daemon.json .2.2. GPU 机器使用 daemon.json .3. 关于作者 云原生中 docker 有着重要的地位，我们有必要学习下 Docker 几个重要的启动参数，也适合生产。
+.1. 参数说明 .1.1. daemon.json 文件位置 JSON 文件形式默认存储位置: /etc/docker/daemon.json。 dockerd 通过 --config-file 参数指定配置文件位置。 .1.2. graph 数据存储 19.x 版本后官方建议使用：data-root 替代
+        
+        <div class="read-more-link">
+            <a href="/posts/docker-daemon/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/kubeadm-install-v1.16/">云运维笔记(2) Kubeadm etcd 堆叠式安装 k8s 1.16</a>
+    </h1>
+    
+        <time datetime="2022-08-04T10:40:28&#43;0800" class="post-date">
+            August 4, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">2192</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">11 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+        <li class="tag-kubeadm">
+            <a href="https://example.com/tags/kubeadm">kubeadm</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. .1. Kubeadm 高可用集群 2. .2. 安装前的准备 2.1. .2.1. 安装要求 2.2. .2.2. 集群规划 2.3. .2.3. 版本选择 2.4. .2.4. 设置IP 2.5. .2.5. 设置 HOSTNAME 2.6. .2.6. 添加阿里源 2.7. .2.7. 安装基础软件 2.8. .2.8. 关闭防火墙 2.9. .2.9. 关闭 selinux 2.10. .2.10. 关闭 swap 2.11. .2.11. 添加 HOST 2.12. .2.12. 时间同步 2.12.1. .2.12.1. chrony 安装 2.12.2. .2.12.2. 修改为中国时区 2.12.3. .2.12.3. 修改配置 2.12.4. .2.12.4. 同步时间 2.12.5. .2.12.5. 加入防火墙 3. .3. Kubernetes 设置的参数 3.1. .3.1. br_netfilter 模块 3.
+        
+        <div class="read-more-link">
+            <a href="/posts/kubeadm-install-v1.16/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/centos-install/">云运维笔记(1) CentOS7 安装</a>
+    </h1>
+    
+        <time datetime="2022-08-03T16:54:31&#43;0800" class="post-date">
+            August 3, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">295</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
+CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
+2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
+新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&gt; 编辑 -&gt; 虚拟网络编辑器：
+        
+        <div class="read-more-link">
+            <a href="/posts/centos-install/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/dns/">Linux DNS 略解</a>
+    </h1>
+    
+        <time datetime="2022-04-25T09:58:14&#43;0800" class="post-date">
+            April 25, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">62</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">1 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-网络">
+            <a href="https://example.com/tags/%E7%BD%91%E7%BB%9C">网络</a>
+        </li>
+        
+        <li class="tag-dns">
+            <a href="https://example.com/tags/dns">dns</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        DNS 域名系统
+DNS 全称：Domain Name System
+域名系统相当于一个“翻译官”，将域名翻译成对应的IP地址，然后再请求目标IP。
+Linux 设置 DNS /etc/resolv 设置DNS无须重新网络，立即生效。
+cat /etc/resolv.conf search github.com options timeout:1 attempts:1 rotate nameserver 192.168.1.1 nameserver 192.168.1.2 nameserver 192.168.1.3 解释 nameserver:dns服务器的ip地址。最多能设三个。
+timeout:查询一个nameserver的超时时间，单位是秒。系统缺省是5，最大可以设为30。 attempts:这个是查询的整个都尝试一遍的次数。缺省是2。 rotate:这个参数的含义是随机选取一个作为首选查询的dns server。系统缺省是从上到下的。 DNS 排障方法 经常会出现某域名不通，需要使用 nslookup 工具诊断
+# 安装 yum -y install nslookup -&gt; % nslookup www.github.com Server:	114.114.114.114 Address:	114.114.114.114#53 Non-authoritative answer: www.github.com	canonical name = github.com. Name:	github.com Address: 20.205.243.166 
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/docker-tools/">Docker busybox 镜像工具</a>
+    </h1>
+    
+        <time datetime="2022-03-31T14:20:11&#43;0800" class="post-date">
+            March 31, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">456</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-docker">
+            <a href="https://example.com/tags/docker">docker</a>
+        </li>
+        
+        <li class="tag-busybox">
+            <a href="https://example.com/tags/busybox">busybox</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        .1. busybox .2. progrium/busybox .3. Alpine .3.1. Alpine 替换国内源 .3.2. Dockerfile .3.3. 升级&amp;安装软件 .4. sgfoot/busybox .4.1. 支持常用命令 .4.2. 更加详情的命令列表 busybox 本身集成了300多个常用工具命令. 用于日常开发,维护.也是体积比较小. 但是 busybox 本身不支持 curl,很遗憾,所以有了衍生品.
+.1. busybox 原生的 busybox, 大小718K左右,不及1M大小.
+本身采用 apt-get install 安装工具
+.2. progrium/busybox 官方地址: https://hub.docker.com/r/progrium/busybox
+支持创建自己的镜像,安装,采用 opkg-install 安装软件.
+FROM progrium/busybox RUN opkg-install curl bash git CMD [&#34;/bin/bash&#34;] .3. Alpine .3.1. Alpine 替换国内源 # 查看镜像源 cat /etc/apk/repositories http://dl-cdn.alpinelinux.org/alpine/v3.11/main http://dl-cdn.alpinelinux.org/alpine/v3.11/community # 替换阿里云 sed -i &#39;s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g&#39; /etc/apk/repositories # 替换科技大学 sed -i &#39;s/dl-cdn.
+        
+        <div class="read-more-link">
+            <a href="/posts/docker-tools/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/linux-system-info/">查看 Linux 系统资源</a>
+    </h1>
+    
+        <time datetime="2022-02-17T15:36:03&#43;0800" class="post-date">
+            February 17, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">218</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-命令">
+            <a href="https://example.com/tags/%E5%91%BD%E4%BB%A4">命令</a>
+        </li>
+        
+        <li class="tag-工具">
+            <a href="https://example.com/tags/%E5%B7%A5%E5%85%B7">工具</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 系统 uname -a # 查看系统版本全部信息 uname -r # 查看内核版本 hostname # 查看主机名称 cat /etc/redhat-release # 打印系统类型，只对红帽系统有用, 如 CentOS env # 显示环境变量 lspci # 主板信息 2. 资源 free -mh # 查看内存使用量和交换区使用量 df -h # 查看各分区使用情况 du -sh &lt;目录名&gt; # 查看指定目录的大小 uptime # 查看系统运行时间、用户数、负载 cat /proc/loadavg # 查看系统负载 lsblk # 树形显示硬盘结构 nvidia-smi # 显卡信息 cat /proc/cpuinfo | grep &#39;model name&#39; | sort | uniq # 查看CPU型号 cat /proc/cpuinfo | grep &#39;physical id&#39; | sort | uniq | wc -l # 查看 CPU 颗数, 实际Server中插槽上的CPU个数, 物理cpu数量 cat /proc/cpuinfo |grep &#34;cores&#34;|uniq|awk &#39;{print $4}&#39; # 查看 CPU 核数, 一颗CPU上面能处理数据的芯片组的数量。 cat /proc/cpuinfo |grep &#34;processor&#34;|wc -l # 逻辑CPU核数，逻辑CPU数量=物理cpu数量 x cpu cores 这个规格值 x 2(如果支持并开启超线程)。 lspci | grep -i nvidia # 查看nvidia显卡，如果没有lspci, yum -y install pciutils lspci | grep -i vga # 查看内置GPU nvidia-smi # 查看GPU watch -n 10 nvidia-smi # 动态查看GPU 3.
+        
+        <div class="read-more-link">
+            <a href="/posts/linux-system-info/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/soft-awesome/">优质软件 SOFT</a>
+    </h1>
+    
+        <time datetime="2022-01-14T13:40:23&#43;0800" class="post-date">
+            January 14, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">32</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">1 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-macOS">
+            <a href="https://example.com/tags/macos">macOS</a>
+        </li>
+        
+        <li class="tag-分享">
+            <a href="https://example.com/tags/%E5%88%86%E4%BA%AB">分享</a>
+        </li>
+        
+        <li class="tag-SOFT">
+            <a href="https://example.com/tags/soft">SOFT</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+         优质软件，一枝独秀，供提参考。
+开发软件 官网 使用参考 平台 描述 Tabby 介绍 macOS(M1),Linux,Windows SSH客户端 PicGo 文档 macOS(M1),Linux,Windows 图床工具 日常软件 官网 使用参考 平台 描述 Free Download Manager 特色 MacOS(M1),Linux,Windows,Android 下载工具 LANDrop 介绍 IOS,MacOS,Windows,Linux,Android 局域网传输工具 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ 
+        
+    </article>
+</div>
+
+
+<hr>
+<div class="footer">
+<nav id="page-nav">
+
+    
+    <a href="/page/9/" rel="prev" class="extend prev">&laquo; Previous</a>
+    
+    
+    
+    <a href="/">1</a>
+    
+    
+    
+    <a href="/page/2/">2</a>
+    
+    
+    
+    <a href="/page/3/">3</a>
+    
+    
+    
+    <a href="/page/4/">4</a>
+    
+    
+    
+    <a href="/page/5/">5</a>
+    
+    
+    
+    <a href="/page/6/">6</a>
+    
+    
+    
+    <a href="/page/7/">7</a>
+    
+    
+    
+    <a href="/page/8/">8</a>
+    
+    
+    
+    <a href="/page/9/">9</a>
+    
+    
+    
+    <span class="page-number current">10</span>
+    
+    
+    
+    <a href="/page/11/">11</a>
+    
+    
+    
+    <a href="/page/12/">12</a>
+    
+    
+    
+    <a href="/page/13/">13</a>
+    
+    
+    
+    <a href="/page/14/">14</a>
+    
+    
+    
+    <a href="/page/15/">15</a>
+    
+    
+    
+    <a href="/page/16/">16</a>
+    
+    
+    
+    <a href="/page/17/">17</a>
+    
+    
+    
+    <a href="/page/18/">18</a>
+    
+    
+    
+    <a href="/page/19/">19</a>
+    
+    
+    
+    <a href="/page/20/">20</a>
+    
+    
+    
+    <a href="/page/21/">21</a>
+    
+    
+    
+    <a href="/page/22/">22</a>
+    
+    
+    
+    <a href="/page/23/">23</a>
+    
+    
+    
+    <a href="/page/24/">24</a>
+    
+    
+
+    
+    <a href="/page/11/" rel="next" class="extend next"> Next &raquo;</a>
+    
+</div>
+
+
+            </main>
+            
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

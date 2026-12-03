@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong-Htop这个</title>
+<meta property="og:title" content=Kong-Htop这个 />
+<meta name="twitter:title" content=Kong-Htop这个 />
+<meta itemprop="name" content=Kong-Htop这个 />
+<meta name="application-name" content=Kong-Htop这个 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta itemprop="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta property="og:description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta name="twitter:description" content="A beautiful blog powered by Kong-Htop theme" />
+
+
+<base href="https://example.com/" />
+<link rel="canonical" href="https://example.com/" itemprop="url" />
+<meta name="url" content="https://example.com/" />
+<meta name="twitter:url" content="https://example.com/" />
+<meta property="og:url" content="https://example.com/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+<link href="https://example.com/index.xml" rel="alternate" type="application/rss+xml" title="Kong-Htop Example" />
+<link href="https://example.com/index.json" rel="alternate" type="application/json" title="Kong-Htop Example" />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta property="og:type" content="website" />
+<meta name="author" content="" />
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Kong-Htop Example",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "0",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="posts">
+    
+    
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+    </h1>
+    
+        <time datetime="2026-11-20T15:24:01&#43;0800" class="post-date">
+            November 20, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">678</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-DLNA">
+            <a href="https://example.com/tags/dlna">DLNA</a>
+        </li>
+        
+        <li class="tag-小米音响">
+            <a href="https://example.com/tags/%E5%B0%8F%E7%B1%B3%E9%9F%B3%E5%93%8D">小米音响</a>
+        </li>
+        
+        <li class="tag-音乐">
+            <a href="https://example.com/tags/%E9%9F%B3%E4%B9%90">音乐</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        本文记录一个桌面应用音乐模块接入 DLNA 的完整过程：从协议认知、架构设计，到 Go 侧 SSDP / SOAP 实现、局域网音频转发改造、Wails 绑定与 Vue 前端接入，以及一路踩过的坑。
+最终效果：在播放器条点一下投屏按钮，自动发现家里的小爱音箱，一键推送当前曲目；播放、暂停、音量、进度都从桌面遥控；切歌自动跟过去，本地音频自动暂停，不会两边同时出声。
+一、先搞清楚：DLNA 到底是怎么&quot;投&quot;的 很多人第一次做投屏会直觉地以为&quot;我的程序把音频流推给音箱&quot;。DLNA 里恰好相反：
+音箱主动来拉一个 URL，你的程序只负责发控制指令。
+这一条认知是整个实现的分水岭。它决定了两件事：
+你必须给音箱一个它能访问到的网络地址，而不是程序自己能访问的 127.0.0.1； 你不需要实现推流和转码，只需要一个能返回音频字节的 HTTP 端点。 涉及的三个角色：
+角色 协议中的名字 本文中的对应 控制点 Control Point 桌面客户端（Vue 前端 + Go 后端） 渲染设备 MediaRenderer 小爱音箱 待播放内容 Media URL 本机音频转发端点 /stream/{trackID} 两个关键服务：
+AVTransport：负责&quot;播什么&quot;和播放状态——推送地址、播放/暂停/停止、跳转进度、读状态； RenderingControl：负责渲染参数——主要是音量。 动手前要确认的前提 小爱音箱 App 中打开「DLNA 音乐播放」开关（小米 AI 音箱、小爱音箱、Pro、Art、HD 等型号支持）； 音箱和电脑在同一局域网，路由器没开 AP 隔离； Windows 防火墙允许该应用通过（SSDP 响应的 UDP 入站 + 音频端点的 TCP 入站），首次运行会弹窗，别手滑点&quot;取消&quot;。 二、整体架构：控制链路与音频链路分离 flowchart LR subgraph 桌面客户端 UI[&#34;Vue 播放器条 / Pinia store&#34;] GW[&#34;Wails 绑定层&#34;] DLNA[&#34;DLNA 控制器&lt;br/&gt;SSDP 发现 + SOAP 遥控&#34;] PROXY[&#34;本地音频转发服务 :随机端口&lt;br/&gt;监听所有网卡&#34;] end SPEAKER[&#34;小爱音箱&lt;br/&gt;MediaRenderer&#34;] UI --&gt;|&#34;Wails binding&#34;| GW GW --&gt; DLNA DLNA --&gt;|&#34;SOAP / HTTP&lt;br/&gt;SetAVTransportURI, Play.
+        
+        <div class="read-more-link">
+            <a href="/posts/dlna-casting-to-xiaomi-speaker/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+    </h1>
+    
+        <time datetime="2026-10-14T19:36:16&#43;0800" class="post-date">
+            October 14, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1795</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">9 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-skill">
+            <a href="https://example.com/tags/skill">skill</a>
+        </li>
+        
+        <li class="tag-ai">
+            <a href="https://example.com/tags/ai">ai</a>
+        </li>
+        
+        <li class="tag-前端">
+            <a href="https://example.com/tags/%E5%89%8D%E7%AB%AF">前端</a>
+        </li>
+        
+        <li class="tag-指南">
+            <a href="https://example.com/tags/%E6%8C%87%E5%8D%97">指南</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        官网：https://www.tasteskill.dev/　GitHub：https://github.com/Leonxlnx/taste-skill　协议：MIT 开源
+用 Cursor、Claude Code、Codex 写前端，你一定见过这些&quot;AI 味&quot;：紫色渐变背景、三张一模一样的居中功能卡片、满屏的&quot;Scroll to explore&quot;、假装高级的 v1.4.2 · Build 0048 页脚……每个 AI 生成的页面看起来都像同一个模板的变体。
+Taste Skill 就是专门治这个病的：一套开源的 SKILL.md 规则文件，让你的 AI 编码代理在动手写 UI 之前，先读一遍&quot;设计品味&quot;的规则。官网的口号是 Less slop, designs pop（少一点糊弄，多一点惊艳）。
+本文分三部分：
+Taste Skill 是什么、有哪些技能 怎么安装、怎么用（含两个官方提示词模板） 12 个场景示例：官网、技术产品、商业、电商、管理后台、作品集、App、品牌、改版等 一、Taste Skill 是什么 1.1 一句话介绍 Taste Skill 是一组 SKILL.md 文件。你把它装进项目，AI 代理在生成界面前会自动读取它，里面写着关于字体、间距、色彩、布局、动效的硬性规则，以及一长串&quot;禁止这样做&quot;的清单。
+它不是组件库，也不是 CSS 框架，而是给 AI 的设计规范。
+1.2 支持哪些工具 只要工具能读 SKILL.md，就能用。官网列出的有：
+Cursor、Claude Code、Codex、Antigravity、Gemini CLI、AI Studio、v0、Lovable、OpenCode、OpenClaw、Windsurf、Copilot。
+1.3 13 个技能一览 官网把它们分成四类，一次安装全部拿到，按需启用：
+类别 技能 作用 核心 taste-skill（安装名 design-taste-frontend，v2 默认） 读需求、推断设计方向、避免模板化，带严格的&quot;发布前检查&quot; taste-skill-v1 旧版，只在 v2 搞坏了你的流程时用 gpt-tasteskill 针对 GPT / Codex 的更严格版本，布局变化和动效更强 工作流 redesign-skill 给已有项目做视觉审计和改版 image-to-code-skill 先生成设计参考图，研究后再按图实现 output-skill 反偷懒：禁止占位符、跳过章节、半成品输出 stitch-skill 兼容 Google Stitch，可导出 DESIGN.
+        
+        <div class="read-more-link">
+            <a href="/posts/taste-skill/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+    </h1>
+    
+        <time datetime="2026-10-14T17:51:52&#43;0800" class="post-date">
+            October 14, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1095</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">6 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-grafana">
+            <a href="https://example.com/tags/grafana">grafana</a>
+        </li>
+        
+        <li class="tag-loki">
+            <a href="https://example.com/tags/loki">loki</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        版本说明：Loki 3.x 迭代较快，尤其是 Helm Chart 的部署模式和实验性组件（如 Bloom）。本文以 3.x 为准，落地前请对照官方文档核对 values 字段。
+采集器说明：Promtail 已进入 EOL，官方推荐迁移到 Grafana Alloy，本文采集端统一使用 Alloy。
+一、Loki 是什么 Loki 是 Grafana Labs 开源的水平可扩展、多租户的日志聚合系统，口号是 &ldquo;Like Prometheus, but for logs&rdquo;。
+和 Elasticsearch 的核心区别：
+Loki Elasticsearch 索引内容 只索引标签（元数据） 对日志全文建倒排索引 存储成本 低（压缩块存对象存储） 高（索引体积常与原文相当） 查询方式 标签筛选 + 分布式 grep（LogQL） 全文检索 DSL 运维复杂度 较低 较高 适合场景 运维排障、应用日志、与 Metrics/Trace 联动 复杂全文检索、日志分析 因此 Loki 的使用关键在于：标签设计要克制，正文靠 LogQL 过滤。
+二、整体架构与数据流 应用日志 → 采集器（Alloy / Promtail / Fluent Bit …）│ HTTP push▼┌─ Distributor ─┐ 写路径│ （校验/分片） │└──────┬────────┘▼ 一致性哈希环 + 副本Ingester ×N （内存 + WAL → 压缩成 chunk）│ flush▼对象存储（chunks） + TSDB 索引Grafana ──► Query Frontend ──► Query Scheduler ──► Querier ×N 读路径（拆分/缓存） （队列） ├─ 查 Ingester（近期数据）└─ 查对象存储（历史数据，经 Index Gateway） 写路径：采集器推送 → Distributor 校验并按 stream 哈希 → 写入多个 Ingester（默认 3 副本）→ Ingester 在内存中攒 chunk 并写 WAL → 满足大小/时间条件后刷到对象存储。
+        
+        <div class="read-more-link">
+            <a href="/posts/grafana-loki-complete-guide/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+    </h1>
+    
+        <time datetime="2026-10-13T17:28:39&#43;0800" class="post-date">
+            October 13, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">931</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-golang">
+            <a href="https://example.com/tags/golang">golang</a>
+        </li>
+        
+        <li class="tag-lru">
+            <a href="https://example.com/tags/lru">lru</a>
+        </li>
+        
+        <li class="tag-go">
+            <a href="https://example.com/tags/go">go</a>
+        </li>
+        
+        <li class="tag-缓存">
+            <a href="https://example.com/tags/%E7%BC%93%E5%AD%98">缓存</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        基于仓库 hashicorp/golang-lru（v2 主分支，commit 235099c）源码分析。 数据截至 2026-10：5.1k+ Stars / 540+ Forks / 被 93,000+ 仓库依赖，MPL-2.0 许可证。
+一、它是什么 golang-lru 是 HashiCorp 开源的 Go 语言 LRU 缓存库，源自 Brad Fitzpatrick 的 groupcache 中的 LRU 实现。它表面上看只是&quot;一个哈希表加一个双向链表&quot;，但被 Consul、Nomad、Vault 以及 GitHub 上九万多个仓库依赖，成为 Go 生态事实意义上的标准 LRU 实现。
+它提供了四种缓存：
+缓存 包 算法 特点 lru.Cache 主模块 标准 LRU 简单、够用、开销最低 lru.TwoQueueCache 主模块 2Q 抗突发扫描，约 2x 开销 arc.ARCCache 独立模块 arc/v2 ARC 自适应免调参，IBM 专利 expirable.LRU 主模块 LRU + TTL 支持过期时间 一个看似简单的库，把这四种变体都实现了，而且代码总量不过三千行——这本身就值得拆开看看。
+二、仓库结构：三层加一个例外 golang-lru/├── lru.
+        
+        <div class="read-more-link">
+            <a href="/posts/golang-lru/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+    </h1>
+    
+        <time datetime="2026-10-13T15:14:54&#43;0800" class="post-date">
+            October 13, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">252</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-skills">
+            <a href="https://example.com/tags/skills">skills</a>
+        </li>
+        
+        <li class="tag-workbuddy">
+            <a href="https://example.com/tags/workbuddy">workbuddy</a>
+        </li>
+        
+        <li class="tag-codex">
+            <a href="https://example.com/tags/codex">codex</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        一套面向 AI Agent 的营销技能集 marketingskills，覆盖 CRO、文案、SEO、投放、邮件、定价……我把它部署进了 WorkBuddy，从此让 AI 帮我做增长。
+这是什么？ 最近在 GitHub 上刷到一个很有意思的项目：coreyhaines31/marketingskills（当前版本 v2.11.26）。
+它本质上是一套 Skills（技能）——也就是给 AI Agent 看的「专项工作手册」。每个技能都是一个 SKILL.md 文件，里面写好了某一个营销场景的方法论、检查清单和工作流。当你在对话里提到相关任务，Agent 就能自动识别并加载对应的技能，按专业框架来干活。
+换句话说：它不是某个具体的 App，而是一摞「营销专家的操作手册」。装上之后，你的 AI 助手就相当于同时雇了 50 个营销领域的顾问。
+都有哪 50 个技能？ 我把它们按用途分了个类，方便检索：
+🎯 转化与增长 cro（转化率优化）、signup（注册流程）、onboarding（新用户激活）、popups（弹窗）、paywalls（付费墙）、churn-prevention（流失预警）、ab-testing（A/B 测试）
+✍️ 内容与文案 copywriting（文案）、copy-editing（文案润色）、content-strategy（内容策略）、emails（邮件序列）、sms（短信）、social（社媒）
+📣 投放与获客 ads（广告投放）、ad-creative（广告创意）、cold-email（冷邮件）、directory-submissions（目录提交）、programmatic-seo（程序化 SEO）、launch（发布策划）
+📊 分析与调研 analytics（数据分析）、attribution（归因）、customer-research（用户调研）、competitor-profiling（竞品画像）、marketing-plan（营销计划）
+🔧 其他细分 pricing（定价）、seo-audit（SEO 审计）、schema（结构化数据）、ai-seo（AI 搜索优化）、lead-magnets（诱饵内容）、influencer-marketing、community-marketing、referrals（推荐计划）、revops、sales-enablement…… 等等。
+完整 50 个，这里就不一一展开了。
+怎么部署到 WorkBuddy？ 官方推荐用 npx skills add，但在 WorkBuddy 里，我们走的是用户级技能目录这条路——一次安装，所有项目对话都能用。
+# 1. 克隆仓库到临时目录 git clone --depth 1 https://github.
+        
+        <div class="read-more-link">
+            <a href="/posts/skill-marketingskills/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/optimizing-c-drive-guide/">优化 C 盘：从爆红警告到绿色健康</a>
+    </h1>
+    
+        <time datetime="2026-09-05T20:13:46&#43;0800" class="post-date">
+            September 5, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">491</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-Windows">
+            <a href="https://example.com/tags/windows">Windows</a>
+        </li>
+        
+        <li class="tag-C盘清理">
+            <a href="https://example.com/tags/c%E7%9B%98%E6%B8%85%E7%90%86">C盘清理</a>
+        </li>
+        
+        <li class="tag-系统优化">
+            <a href="https://example.com/tags/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96">系统优化</a>
+        </li>
+        
+        <li class="tag-AppData">
+            <a href="https://example.com/tags/appdata">AppData</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 优化 C 盘：从&quot;爆红警告&quot;到&quot;绿色健康&quot; 把 C 盘从红色警告清到绿色健康，思路其实很简单：先诊断空间去哪了，把常用文件夹搬出去、精简 AppData、处理系统级大文件，再重点清理缓存和临时文件，最后开启存储感知让系统以后自动清理。
+用到的软件：
+SpaceSniffer：磁盘空间可视化分析 — https://github.com/redtrillix/SpaceSniffer WindowsClear：AppData 清理工具 — https://github.com/tanaer/WindowsClear WindowsCleaner：系统缓存 / 临时文件清理工具 — https://github.com/darkmatter2048/WindowsCleaner 2. 诊断：先看清空间去哪了 优化的第一步不是上手就删，而是先搞清楚 C 盘的空间到底被什么占用了。
+用 SpaceSniffer（https://github.com/redtrillix/SpaceSniffer）扫描 C 盘，一张可视化的图就能直观看到哪些文件夹、哪些文件占用最大，后面所有的清理动作都基于这张图来做，避免盲删。
+3. 转移常用文件夹（新手友好，见效最快） 把系统自带的用户文件夹搬出 C 盘，操作简单、风险低，是最适合新手的一步：
+桌面 文档 下载 图片 / 视频 / 音乐 做法：在 D 盘（或其他非系统盘）新建一个文件夹（例如 D:\windata），把上述文件夹逐一迁移过去。
+注意：浏览器的下载路径需要单独在浏览器设置里改一下，系统文件夹迁移并不会自动同步浏览器的默认下载位置。
+4. 优化 AppData 目录（头号空间杀手） AppData 位于 C:/Users/用户名/AppData，是吃光 C 盘空间的头号元凶。它其实分成三个子目录，各自角色不同，清理前最好先分清楚。
+推荐工具：WindowsClear（https://github.com/tanaer/WindowsClear），可以辅助分析和清理 AppData 目录。
+4.1. AppData 三兄弟 文件夹 是否漫游 体积 重要性 建议 Roaming 随账户漫游 ★☆☆ 通常较小 ★★★ 高 不轻易删 Local 仅留本机 ★★★ 最大 ★★☆ 中 分类清理 LocalLow 仅留本机，低权限沙盒 ★☆☆ 一般最小 ★★☆ 中 忽略 Roaming：设计初衷是&quot;人到哪，配置到哪&quot;，在域环境或多设备漫游账户下会跟着账户同步。存的是设置类、轻量类数据：浏览器书签/扩展配置、微信·QQ 部分数据、Office 自定义模板、各类程序的 ini/json 配置。体积不大，但删除容易丢设置，要谨慎。 Local：不参与漫游，只留在当前电脑，是空间占用的重灾区——浏览器缓存、IDE 索引缓存（VSCode/JetBrains）、Windows/Office 更新缓存、云盘客户端缓存、游戏资源包全堆在这。问题在于它混杂了&quot;能删的缓存&quot;和&quot;不能删的数据&quot;（有些程序把数据库、存档也放在这里），不能一刀切清空。 LocalLow：专供&quot;低完整性级别&quot;的沙盒进程使用。最典型的是 Unity 引擎游戏，默认存档路径几乎都在这里；此外还有浏览器受保护模式数据。体积一般不大，但可能藏着重要的游戏存档，删除前务必确认。 4.
+        
+        <div class="read-more-link">
+            <a href="/posts/optimizing-c-drive-guide/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/llama-cpp/">Llama.cpp 本地部署与工具接入指南</a>
+    </h1>
+    
+        <time datetime="2026-07-23T10:53:07&#43;0800" class="post-date">
+            July 23, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">586</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-ai">
+            <a href="https://example.com/tags/ai">ai</a>
+        </li>
+        
+        <li class="tag-llama.cpp">
+            <a href="https://example.com/tags/llama.cpp">llama.cpp</a>
+        </li>
+        
+        <li class="tag-agent">
+            <a href="https://example.com/tags/agent">agent</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 什么是 llama.cpp https://github.com/ggml-org/llama.cpp 始于2023年的llama.cpp 是一个用 C/C++ 从零实现的 LLM 推理引擎，最初由 Georgi Gerganov 为了在 MacBook 上跑 LLaMA 而写，现在已经发展成支持几乎所有主流开源模型架构的通用推理框架。核心特点是零依赖、极致优化、跨平台——CPU、CUDA、Metal、Vulkan、ROCm 都能跑，甚至能在树莓派上跑。
+核心组件:
+llama.cpp 本体:推理引擎和 C API llama-server:内置的 HTTP server,提供 OpenAI 兼容和原生 API 量化格式 GGUF:自家的模型格式,支持 Q4_K_M、IQ2_M、IQ3_XXS 这些你已经在用的量化方案 提供丰富的工具：llama / llama-serve / llama-cli / llama-bench 命令行推理和性能测试工具 2. 安装 llama.cpp 2.1. 一键安装 https://llama.app/ 打开命令行，输入：irm https://llama.app/install.ps1 | iex
+打开命令行方式：Win+ R，输入：powershell 或 wt
+2.2. 手动安装 打开：https://github.com/ggml-org/llama.cpp/releases 下载最新的推理工具
+我的显卡是：NVIDIA 4060Ti 16GB
+首先查看显卡的CUDA版本，我的显卡是CUDA 12.2 使用命令：nvidia-smi 查看显卡信息
+我的操作系统是：Windows 64位 下载：https://github.com/ggml-org/llama.cpp/releases/download/b10082/llama-b10082-bin-win-cuda-12.4-x64.zip 加速库：https://github.com/ggml-org/llama.cpp/releases/download/b10082/cudart-llama-bin-win-cuda-12.4-x64.zip llama-b10082-bin-win-cuda-12.
+        
+        <div class="read-more-link">
+            <a href="/posts/llama-cpp/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/claude-mem-guide/">Claude-Mem：AI代理的持久化内存系统</a>
+    </h1>
+    
+        <time datetime="2026-05-19T00:00:00&#43;0800" class="post-date">
+            May 19, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1393</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-Claude-Code">
+            <a href="https://example.com/tags/claude-code">Claude-Code</a>
+        </li>
+        
+        <li class="tag-内存系统">
+            <a href="https://example.com/tags/%E5%86%85%E5%AD%98%E7%B3%BB%E7%BB%9F">内存系统</a>
+        </li>
+        
+        <li class="tag-AI代理">
+            <a href="https://example.com/tags/ai%E4%BB%A3%E7%90%86">AI代理</a>
+        </li>
+        
+        <li class="tag-RAG">
+            <a href="https://example.com/tags/rag">RAG</a>
+        </li>
+        
+        <li class="tag-持久化">
+            <a href="https://example.com/tags/%E6%8C%81%E4%B9%85%E5%8C%96">持久化</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        什么是Claude-Mem？ Claude-Mem 是一个为 Claude Code 构建的持久化内存压缩系统，它能够在 AI 代理的多个会话之间无缝地保持和延续上下文。通过自动捕获工具使用观察、生成语义总结，使得 Claude 能够在会话结束后仍然保持对项目的连续性认识。
+核心理念很简单但强大：让你的 AI 代理记住它所做的一切。
+项目特性 🧠 核心功能 跨会话持久化内存 - 即使会话中断或重新连接，上下文也能保持 智能上下文压缩 - 使用 AI 生成语义总结，优化 token 使用 渐进式信息披露 - 分层显示内存内容，控制 token 成本 技能化搜索 - 通过 mem-search 技能使用自然语言查询项目历史 Web 查看器 UI - 在 http://localhost:37777 实时查看内存流 隐私控制 - 使用 &lt;private&gt; 标签排除敏感内容 自动运行 - 无需手动干预，自动捕获和管理上下文 引用链接 - 通过 ID 引用过去的观察 📊 核心特点 77.7k+ Stars - 在 GitHub 上备受瞩目 109+ 贡献者 - 活跃的开源社区 多 IDE 支持 - Claude Code、Gemini CLI、OpenCode 多语言支持 - 简体中文、繁体中文、日语等 Apache 2.
+        
+        <div class="read-more-link">
+            <a href="/posts/claude-mem-guide/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/certbot/">Certbot 入门使用</a>
+    </h1>
+    
+        <time datetime="2026-05-12T19:00:46&#43;0800" class="post-date">
+            May 12, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">444</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-nginx">
+            <a href="https://example.com/tags/nginx">nginx</a>
+        </li>
+        
+        <li class="tag-certbot">
+            <a href="https://example.com/tags/certbot">certbot</a>
+        </li>
+        
+        <li class="tag-ssl">
+            <a href="https://example.com/tags/ssl">ssl</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        介绍 Certbot 是一个免费、开源的自动化工具，用于获取和管理 SSL/TLS 证书。它可以帮助你轻松地获取 Let&rsquo;s Encrypt 证书，并将其配置到你的 Web 服务器上，如 Nginx、Apache 等。
+安装 在 Ubuntu 上，你可以使用以下命令安装 Certbot：
+sudo apt-get update sudo apt-get install certbot python3-certbot-nginx 使用 获取证书 使用以下命令获取证书（以7778880.xyz 域名为例）：
+# 同时加 7778880.xyz 是因为泛域名不覆盖根域名。 &gt; # certbot certonly \ --manual \ --preferred-challenges dns \ -d &#34;*.7778880.xyz&#34; \ -d &#34;7778880.xyz&#34; Saving debug log to /var/log/letsencrypt/letsencrypt.log Requesting a certificate for *.7778880.xyz and 7778880.xyz - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Please deploy a DNS TXT record under the name: # 提示添加域名 txt 的解析记录 _acme-challenge.
+        
+        <div class="read-more-link">
+            <a href="/posts/certbot/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/fsrs-algorithm/">FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度</a>
+    </h1>
+    
+        <time datetime="2026-04-27T20:00:00&#43;0800" class="post-date">
+            April 27, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">319</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-FSRS">
+            <a href="https://example.com/tags/fsrs">FSRS</a>
+        </li>
+        
+        <li class="tag-间隔重复">
+            <a href="https://example.com/tags/%E9%97%B4%E9%9A%94%E9%87%8D%E5%A4%8D">间隔重复</a>
+        </li>
+        
+        <li class="tag-记忆算法">
+            <a href="https://example.com/tags/%E8%AE%B0%E5%BF%86%E7%AE%97%E6%B3%95">记忆算法</a>
+        </li>
+        
+        <li class="tag-机器学习">
+            <a href="https://example.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        前言 SM-2 算法自 1987 年由 Piotr Wozniak 设计以来，一直是间隔重复（Spaced Repetition）领域的核心算法。它简单有效，但有一个致命缺陷：所有用户共用同一套固定参数。
+FSRS（Free Spaced Repetition Scheduler）由 Jarrett Ye 于 2022 年开发，旨在用机器学习取代手工调参，让算法真正适应每个用户的记忆特性。
+一、SM-2 的局限性 SM-2 的核心问题在于它的参数是固定的：
+所有新用户使用相同的初始 easiness factor（2.5） 所有用户使用相同的间隔乘数 失败时所有卡片一律重置 这意味着一个记忆力超强的人和一个普通人，背同样的单词，系统给他们的复习节奏完全一样——只是因为算法无法感知他们的差异。
+二、FSRS 的核心思想：DSR 模型 FSRS 基于 Difficulty-Stability-Retrievability（难度-稳定性-可检索性） 三元素模型：
+变量 含义 范围 D (Difficulty) 记忆的难度 [1, 10]，值越大越难记住 S (Stability) 记忆稳定度 天数，R 从 100% 衰减到 90% 所需时间 R (Retrievability) 当前可检索概率 [0, 1]，即「我现在能回忆起来的概率」 遗忘曲线 FSRS 使用以下公式计算可检索性随时间衰减：
+$$R(t, S) = \left(1 + factor \cdot \frac{t}{S}\right)^{-decay}$$
+其中 factor 和 decay 是可训练的参数。当你设置目标保留率（默认 90%）时，系统会计算下次复习的时间点，使得 R 恰好衰减到目标值。
+        
+        <div class="read-more-link">
+            <a href="/posts/fsrs-algorithm/">Read More…</a>
+        </div>
+        
+    </article>
+</div>
+
+
+<hr>
+<div class="footer">
+<nav id="page-nav">
+
+    
+    
+    
+    <span class="page-number current">1</span>
+    
+    
+    
+    <a href="/page/2/">2</a>
+    
+    
+    
+    <a href="/page/3/">3</a>
+    
+    
+    
+    <a href="/page/4/">4</a>
+    
+    
+    
+    <a href="/page/5/">5</a>
+    
+    
+    
+    <a href="/page/6/">6</a>
+    
+    
+    
+    <a href="/page/7/">7</a>
+    
+    
+    
+    <a href="/page/8/">8</a>
+    
+    
+    
+    <a href="/page/9/">9</a>
+    
+    
+    
+    <a href="/page/10/">10</a>
+    
+    
+    
+    <a href="/page/11/">11</a>
+    
+    
+    
+    <a href="/page/12/">12</a>
+    
+    
+    
+    <a href="/page/13/">13</a>
+    
+    
+    
+    <a href="/page/14/">14</a>
+    
+    
+    
+    <a href="/page/15/">15</a>
+    
+    
+    
+    <a href="/page/16/">16</a>
+    
+    
+    
+    <a href="/page/17/">17</a>
+    
+    
+    
+    <a href="/page/18/">18</a>
+    
+    
+    
+    <a href="/page/19/">19</a>
+    
+    
+    
+    <a href="/page/20/">20</a>
+    
+    
+    
+    <a href="/page/21/">21</a>
+    
+    
+    
+    <a href="/page/22/">22</a>
+    
+    
+    
+    <a href="/page/23/">23</a>
+    
+    
+    
+    <a href="/page/24/">24</a>
+    
+    
+
+    
+    <a href="/page/2/" rel="next" class="extend next"> Next &raquo;</a>
+    
+</div>
+
+
+            </main>
+            
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

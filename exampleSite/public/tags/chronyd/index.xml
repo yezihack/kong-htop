@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>chronyd on Kong-Htop Example</title>
+    <link>https://example.com/tags/chronyd/</link>
+    <description>Recent content in chronyd on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 28 Dec 2023 23:28:45 +0800</lastBuildDate><atom:link href="https://example.com/tags/chronyd/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux Chronyd 极简教程</title>
+      <link>https://example.com/posts/chronyd/</link>
+      <pubDate>Thu, 28 Dec 2023 23:28:45 +0800</pubDate>
+      
+      <guid>https://example.com/posts/chronyd/</guid>
+      <description>1. 什么是 Chrony 2. 安装 3. chrony.conf 配置 3.1. 服务端配置 3.2. 客户端配置 4. 常用命令 5. 实战分析 5.1. 服务器时钟跟踪状态信息 5.2. 查看时钟层级 5.3. 时间源的统计信息 5.4. chronyc tracking 6. 防火墙设置 7. 离线环境时钟同步设置 7.1. 主服务器配置 7.2. 客户端配置 7.3. 如果仍然有问题，查看日志 1. 什么是 Chrony Chrony 是一款用于时钟同步的程序，它可以通过网络协议（如 NTP、UDP）与外部时间源进行通信，从而使本地系统的时钟与参考时钟保持同步。相比其他时钟同步程序，Chrony 具有更高的精度和更好的稳定性，特别适用于在网络不稳定或移动设备上使用。
+以下是 Chrony 的一些主要特点：
+渐进式时钟调整：Chrony 通过缓慢地调整时钟频率和偏移量来避免大幅度调整引起的系统不稳定性。 时钟纠正算法：Chrony 使用一种称为 MLE（Maximum Likelihood Estimation）的算法来计算时钟偏移量和频率误差，从而提高时钟同步的准确性和稳定性。 无需 root 权限：Chrony 可以在普通用户下运行，并且不需要 root 权限。 安全性：Chrony 支持加密和身份验证，以防止恶意攻击和数据篡改。 网络适应性：Chrony 可以根据网络延迟和时钟偏移量自适应地选择最佳的时间源。 相比 NTP 更加精准好用。推荐使用 Chrony。
+总的来说，Chrony 是一款功能强大、精度高、稳定性好、安全性高的时钟同步程序，广泛用于各种 Linux 和 Unix 系统中。</description>
+    </item>
+    
+  </channel>
+</rss>

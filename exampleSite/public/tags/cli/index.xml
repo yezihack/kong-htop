@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>cli on Kong-Htop Example</title>
+    <link>https://example.com/tags/cli/</link>
+    <description>Recent content in cli on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 01 Jul 2025 17:54:40 +0800</lastBuildDate><atom:link href="https://example.com/tags/cli/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Cobra 使用说明</title>
+      <link>https://example.com/posts/cobra/</link>
+      <pubDate>Tue, 01 Jul 2025 17:54:40 +0800</pubDate>
+      
+      <guid>https://example.com/posts/cobra/</guid>
+      <description>1. 介绍 2. 安装 3. 初始化项目 4. 基础用法示例 5. 添加子命令 6. 使用Flags 7. 参数验证 8. 完整示例 9. 使用示例 10. 总结 1. 介绍 Cobra 是一个用于创建强大的现代 CLI 应用程序的库。如果你使用 Go，并且正在寻找一个简单而强大的库来创建 CLI 应用程序，那么你可能会对 Cobra 感兴趣。
+2. 安装 go mod init your-project-name go get -u github.com/spf13/cobra@latest 3. 初始化项目 使用 Cobra CLI 工具快速创建项目结构
+# 安装 cobra-cli go install github.com/spf13/cobra-cli@latest # 初始化项目 cobra-cli init 4. 基础用法示例 创建一个简单的CLI应用：
+package main import ( &amp;#34;fmt&amp;#34; &amp;#34;github.com/spf13/cobra&amp;#34; &amp;#34;os&amp;#34; ) var rootCmd = &amp;amp;cobra.</description>
+    </item>
+    
+  </channel>
+</rss>

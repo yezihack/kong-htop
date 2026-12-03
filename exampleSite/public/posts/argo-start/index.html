@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Argo&#32;家族完全入门指南：Kubernetes&#32;的&#32;GitOps&#32;利器 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Argo&#32;家族完全入门指南：Kubernetes&#32;的&#32;GitOps&#32;利器 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Argo&#32;家族完全入门指南：Kubernetes&#32;的&#32;GitOps&#32;利器 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Argo&#32;家族完全入门指南：Kubernetes&#32;的&#32;GitOps&#32;利器 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/argo-start/" />
+<link rel="canonical" href="https://example.com/posts/argo-start/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/argo-start/" />
+<meta name="twitter:url" content="https://example.com/posts/argo-start/" />
+<meta property="og:url" content="https://example.com/posts/argo-start/" />
+
+
+
+
+
+<meta property="og:updated_time" content=24012-24-02T1247:58:25&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=24012-24-02T1247:58:25&#43;0800 />
+<meta property="article:published_time" content=24012-24-02T1247:58:25&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Argo 家族完全入门指南：Kubernetes 的 GitOps 利器",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2025-12-24",
+    "description": "",
+    "wordCount": "3187",
+    "mainEntityOfPage": "True",
+    "dateModified": "2025-12-24",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/argo-start/">Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</a>
+    </h1>
+    
+        <time datetime="2025-12-24T14:47:58&#43;0800" class="post-date">
+            December 24, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">3187</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">15 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-argo">
+            <a href="https://example.com/tags/argo">argo</a>
+        </li>
+        
+        <li class="tag-argocd">
+            <a href="https://example.com/tags/argocd">argocd</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-cicd">
+            <a href="https://example.com/tags/cicd">cicd</a>
+        </li>
+        
+        <li class="tag-devops">
+            <a href="https://example.com/tags/devops">devops</a>
+        </li>
+        
+        <li class="tag-gitops">
+            <a href="https://example.com/tags/gitops">gitops</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h1 id="argo-家族完全入门指南kubernetes-的-gitops-利器">Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</h1>
+<blockquote>
+<p>从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台</p>
+</blockquote>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#argo-%e5%ae%b6%e6%97%8f%e6%a6%82%e8%a7%88">Argo 家族概览</a></li>
+<li><a href="#%e6%a0%b8%e5%bf%83%e7%bb%84%e4%bb%b6%e8%af%a6%e8%a7%a3">核心组件详解</a></li>
+<li><a href="#%e5%bf%ab%e9%80%9f%e4%b8%8a%e6%89%8b%e5%ae%9e%e6%88%98">快速上手实战</a></li>
+<li><a href="#%e5%85%b8%e5%9e%8b%e5%9c%ba%e6%99%af%e6%96%b9%e6%a1%88">典型场景方案</a></li>
+<li><a href="#%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5%e5%bb%ba%e8%ae%ae">最佳实践建议</a></li>
+</ul>
+<hr>
+<h2 id="argo-家族概览">Argo 家族概览</h2>
+<p>Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。</p>
+<h3 id="家族成员一览">家族成员一览</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>核心功能</th>
+<th>适用场景</th>
+<th>成熟度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Argo CD</strong></td>
+<td>GitOps 持续部署</td>
+<td>应用发布、配置管理</td>
+<td>⭐⭐⭐⭐⭐ 生产就绪</td>
+</tr>
+<tr>
+<td><strong>Argo Workflows</strong></td>
+<td>工作流编排引擎</td>
+<td>CI/CD、数据处理</td>
+<td>⭐⭐⭐⭐⭐ 生产就绪</td>
+</tr>
+<tr>
+<td><strong>Argo Rollouts</strong></td>
+<td>渐进式交付</td>
+<td>金丝雀、蓝绿部署</td>
+<td>⭐⭐⭐⭐ 稳定</td>
+</tr>
+<tr>
+<td><strong>Argo Events</strong></td>
+<td>事件驱动自动化</td>
+<td>Webhook、消息队列</td>
+<td>⭐⭐⭐⭐ 稳定</td>
+</tr>
+<tr>
+<td><strong>Argo Image Updater</strong></td>
+<td>镜像版本自动更新</td>
+<td>自动化部署</td>
+<td>⭐⭐⭐ 可用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="架构关系图">架构关系图</h3>
+<pre tabindex="0"><code>┌─────────────────────────────────────────────────────┐
+│              Git Repository (Single Source of Truth) │
+└─────────────────┬───────────────────────────────────┘
+                  │
+                  ▼
+         ┌────────────────┐
+         │   Argo CD      │ ◄─── 监控 Git 变化
+         │  (GitOps 核心)  │       自动同步到 K8s
+         └────────┬───────┘
+                  │
+      ┌───────────┼───────────┐
+      ▼           ▼           ▼
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│ Rollouts │ │ Workflows│ │  Events  │
+│(部署策略) │ │(任务编排) │ │(事件触发) │
+└──────────┘ └──────────┘ └──────────┘
+      │           │           │
+      └───────────┴───────────┘
+                  │
+                  ▼
+         ┌────────────────┐
+         │   Kubernetes   │
+         │     Cluster    │
+         └────────────────┘
+</code></pre><hr>
+<h2 id="核心组件详解">核心组件详解</h2>
+<h3 id="1-argo-cd---gitops-持续部署的基石">1️⃣ Argo CD - GitOps 持续部署的基石</h3>
+<h4 id="什么是-gitops">什么是 GitOps？</h4>
+<p><strong>传统部署</strong>: 手动执行 <code>kubectl apply</code> → 配置不一致 → 难以追踪变更<br>
+<strong>GitOps 部署</strong>: Git 作为唯一真实源 → 自动同步 → 声明式管理</p>
+<h4 id="核心概念">核心概念</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Application 定义示例</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Application</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">project</span>: <span style="color:#ae81ff">default</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">source</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">repoURL</span>: <span style="color:#ae81ff">https://github.com/yourorg/configs.git</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">targetRevision</span>: <span style="color:#ae81ff">main</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">path</span>: <span style="color:#ae81ff">apps/production</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">destination</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">server</span>: <span style="color:#ae81ff">https://kubernetes.default.svc</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">production</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">syncPolicy</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">automated</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">prune</span>: <span style="color:#66d9ef">true</span>      <span style="color:#75715e"># 自动删除不再存在的资源</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">selfHeal</span>: <span style="color:#66d9ef">true</span>   <span style="color:#75715e"># 自动修复漂移</span>
+</span></span></code></pre></div><h4 id="安装步骤">安装步骤</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 添加 Helm 仓库</span>
+</span></span><span style="display:flex;"><span>helm repo add argo https://argoproj.github.io/argo-helm
+</span></span><span style="display:flex;"><span>helm repo update
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 安装 Argo CD</span>
+</span></span><span style="display:flex;"><span>helm install argocd argo/argo-cd <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace argocd <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --create-namespace <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set server.service.type<span style="color:#f92672">=</span>LoadBalancer
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 等待 Pod 就绪</span>
+</span></span><span style="display:flex;"><span>kubectl wait --for<span style="color:#f92672">=</span>condition<span style="color:#f92672">=</span>ready pod -l app.kubernetes.io/name<span style="color:#f92672">=</span>argocd-server -n argocd --timeout<span style="color:#f92672">=</span>300s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 获取初始管理员密码</span>
+</span></span><span style="display:flex;"><span>kubectl -n argocd get secret argocd-initial-admin-secret <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -o jsonpath<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;{.data.password}&#34;</span> | base64 -d <span style="color:#f92672">&amp;&amp;</span> echo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 访问 UI（任选一种方式）</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方式 1: 端口转发</span>
+</span></span><span style="display:flex;"><span>kubectl port-forward svc/argocd-server -n argocd 8080:443
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方式 2: 如果使用 LoadBalancer</span>
+</span></span><span style="display:flex;"><span>kubectl get svc argocd-server -n argocd
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 访问: https://&lt;EXTERNAL-IP&gt;</span>
+</span></span></code></pre></div><h4 id="首次使用流程">首次使用流程</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 ArgoCD CLI（可选但推荐）</span>
+</span></span><span style="display:flex;"><span>curl -sSL -o argocd-linux-amd64 https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
+</span></span><span style="display:flex;"><span>sudo install -m <span style="color:#ae81ff">555</span> argocd-linux-amd64 /usr/local/bin/argocd
+</span></span><span style="display:flex;"><span>rm argocd-linux-amd64
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. CLI 登录</span>
+</span></span><span style="display:flex;"><span>argocd login localhost:8080 --username admin --password &lt;初始密码&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 修改密码</span>
+</span></span><span style="display:flex;"><span>argocd account update-password
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 创建第一个应用</span>
+</span></span><span style="display:flex;"><span>argocd app create guestbook <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --repo https://github.com/argoproj/argocd-example-apps.git <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --path guestbook <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-server https://kubernetes.default.svc <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-namespace default
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 同步应用</span>
+</span></span><span style="display:flex;"><span>argocd app sync guestbook
+</span></span></code></pre></div><hr>
+<h3 id="2-argo-workflows---kubernetes-原生的工作流引擎">2️⃣ Argo Workflows - Kubernetes 原生的工作流引擎</h3>
+<h4 id="核心优势">核心优势</h4>
+<ul>
+<li><strong>容器原生</strong>: 每个步骤都是一个容器</li>
+<li><strong>DAG 支持</strong>: 复杂依赖关系编排</li>
+<li><strong>并行执行</strong>: 自动并行无依赖任务</li>
+<li><strong>资源高效</strong>: 比 Jenkins 节省 60% 资源</li>
+</ul>
+<h4 id="工作流示例">工作流示例</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 简单的 CI 流水线</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Workflow</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">generateName</span>: <span style="color:#ae81ff">ci-pipeline-</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">entrypoint</span>: <span style="color:#ae81ff">ci-pipeline</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">templates</span>:
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 主流程定义</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">ci-pipeline</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">dag</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">tasks</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">clone</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">template</span>: <span style="color:#ae81ff">git-clone</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">test</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">dependencies</span>: [<span style="color:#ae81ff">clone]</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">template</span>: <span style="color:#ae81ff">run-tests</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">build</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">dependencies</span>: [<span style="color:#ae81ff">test]</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">template</span>: <span style="color:#ae81ff">docker-build</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">push</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">dependencies</span>: [<span style="color:#ae81ff">build]</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">template</span>: <span style="color:#ae81ff">docker-push</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 子任务模板</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">git-clone</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">image</span>: <span style="color:#ae81ff">alpine/git</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">sh, -c]</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">args</span>: [<span style="color:#e6db74">&#34;git clone https://github.com/yourorg/app.git /work&#34;</span>]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">volumeMounts</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workdir</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">mountPath</span>: <span style="color:#ae81ff">/work</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">run-tests</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">image</span>: <span style="color:#ae81ff">node:18</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">sh, -c]</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">args</span>: [<span style="color:#e6db74">&#34;cd /work &amp;&amp; npm install &amp;&amp; npm test&#34;</span>]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">volumeMounts</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workdir</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">mountPath</span>: <span style="color:#ae81ff">/work</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">docker-build</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">image</span>: <span style="color:#ae81ff">gcr.io/kaniko-project/executor:latest</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">args</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#e6db74">&#34;--context=/work&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#e6db74">&#34;--dockerfile=/work/Dockerfile&#34;</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#e6db74">&#34;--destination=myregistry.com/app:{{workflow.uid}}&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">volumeMounts</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workdir</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">mountPath</span>: <span style="color:#ae81ff">/work</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">docker-push</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">image</span>: <span style="color:#ae81ff">curlimages/curl</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">sh, -c]</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">args</span>: [<span style="color:#e6db74">&#34;echo &#39;Image pushed successfully&#39;&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 共享存储卷</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">volumeClaimTemplates</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workdir</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">accessModes</span>: [ <span style="color:#e6db74">&#34;ReadWriteOnce&#34;</span> ]
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">requests</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">storage</span>: <span style="color:#ae81ff">1Gi</span>
+</span></span></code></pre></div><h4 id="安装与使用">安装与使用</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 Argo Workflows</span>
+</span></span><span style="display:flex;"><span>helm install argo-workflows argo/argo-workflows <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace argo <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --create-namespace <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set server.serviceType<span style="color:#f92672">=</span>LoadBalancer
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 访问 UI</span>
+</span></span><span style="display:flex;"><span>kubectl -n argo port-forward svc/argo-workflows-server 2746:2746
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 提交工作流</span>
+</span></span><span style="display:flex;"><span>kubectl apply -f my-workflow.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 查看工作流状态</span>
+</span></span><span style="display:flex;"><span>kubectl get workflows -n argo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 查看日志</span>
+</span></span><span style="display:flex;"><span>kubectl logs -n argo &lt;workflow-pod-name&gt;
+</span></span></code></pre></div><hr>
+<h3 id="3-argo-rollouts---渐进式交付的利器">3️⃣ Argo Rollouts - 渐进式交付的利器</h3>
+<h4 id="支持的部署策略">支持的部署策略</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 金丝雀发布（Canary）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Rollout</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app-canary</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">strategy</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">canary</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">steps</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">setWeight</span>: <span style="color:#ae81ff">10</span>    <span style="color:#75715e"># 10% 流量到新版本</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">pause</span>: {<span style="color:#f92672">duration</span>: <span style="color:#ae81ff">2m}</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">setWeight</span>: <span style="color:#ae81ff">25</span>    <span style="color:#75715e"># 增加到 25%</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">pause</span>: {<span style="color:#f92672">duration</span>: <span style="color:#ae81ff">2m}</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">setWeight</span>: <span style="color:#ae81ff">50</span>    <span style="color:#75715e"># 增加到 50%</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">pause</span>: {<span style="color:#f92672">duration</span>: <span style="color:#ae81ff">5m}</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">setWeight</span>: <span style="color:#ae81ff">75</span>    <span style="color:#75715e"># 增加到 75%</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">pause</span>: {}        <span style="color:#75715e"># 手动审批</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">setWeight</span>: <span style="color:#ae81ff">100</span>   <span style="color:#75715e"># 全量发布</span>
+</span></span><span style="display:flex;"><span>      
+</span></span><span style="display:flex;"><span>      <span style="color:#75715e"># 分析配置（自动回滚）</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">analysis</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">templates</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#f92672">templateName</span>: <span style="color:#ae81ff">success-rate</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">startingStep</span>: <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">args</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">service-name</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">value</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">template</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">app</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">app</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">image</span>: <span style="color:#ae81ff">myregistry.com/app:v2.0.0</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 蓝绿部署（Blue-Green）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Rollout</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app-bluegreen</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">5</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">strategy</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">blueGreen</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">activeService</span>: <span style="color:#ae81ff">my-app-active    </span> <span style="color:#75715e"># 生产流量</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">previewService</span>: <span style="color:#ae81ff">my-app-preview  </span> <span style="color:#75715e"># 预览流量</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">autoPromotionEnabled</span>: <span style="color:#66d9ef">false</span>      <span style="color:#75715e"># 手动切换</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">scaleDownDelaySeconds</span>: <span style="color:#ae81ff">300</span>       <span style="color:#75715e"># 保留旧版本 5 分钟</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">template</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">app</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">image</span>: <span style="color:#ae81ff">myregistry.com/app:v2.0.0</span>
+</span></span></code></pre></div><h4 id="安装与集成">安装与集成</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 Rollouts Controller</span>
+</span></span><span style="display:flex;"><span>helm install argo-rollouts argo/argo-rollouts <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace argo-rollouts <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --create-namespace
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 安装 kubectl 插件</span>
+</span></span><span style="display:flex;"><span>curl -LO https://github.com/argoproj/argo-rollouts/releases/latest/download/kubectl-argo-rollouts-linux-amd64
+</span></span><span style="display:flex;"><span>sudo install -m <span style="color:#ae81ff">555</span> kubectl-argo-rollouts-linux-amd64 /usr/local/bin/kubectl-argo-rollouts
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 查看 Rollout 状态</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts get rollout my-app -n production --watch
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 手动推进金丝雀发布</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts promote my-app -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 紧急回滚</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts abort my-app -n production
+</span></span><span style="display:flex;"><span>kubectl argo rollouts undo my-app -n production
+</span></span></code></pre></div><hr>
+<h3 id="4-argo-events---事件驱动的自动化枢纽">4️⃣ Argo Events - 事件驱动的自动化枢纽</h3>
+<h4 id="核心概念-1">核心概念</h4>
+<pre tabindex="0"><code>事件源 (Event Source) → 传感器 (Sensor) → 触发器 (Trigger)
+    │                       │                    │
+  Webhook               条件判断              创建 Workflow
+  Git Push              事件过滤              发送通知
+  消息队列              数据转换              更新 Rollout
+</code></pre><h4 id="实战示例webhook-触发部署">实战示例：Webhook 触发部署</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 1. 定义事件源（接收 GitHub Webhook）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">EventSource</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">github-webhook</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo-events</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">service</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">port</span>: <span style="color:#ae81ff">12000</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">targetPort</span>: <span style="color:#ae81ff">12000</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">webhook</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">github-push</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#e6db74">&#34;12000&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">endpoint</span>: <span style="color:#ae81ff">/push</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">method</span>: <span style="color:#ae81ff">POST</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 2. 定义传感器（触发工作流）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Sensor</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">github-sensor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo-events</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">dependencies</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">github-dep</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">eventSourceName</span>: <span style="color:#ae81ff">github-webhook</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">eventName</span>: <span style="color:#ae81ff">github-push</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">filters</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">path</span>: <span style="color:#ae81ff">body.ref</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">type</span>: <span style="color:#ae81ff">string</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">value</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#e6db74">&#34;refs/heads/main&#34;</span>  <span style="color:#75715e"># 只监听 main 分支</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">triggers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">template</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">name</span>: <span style="color:#ae81ff">trigger-workflow</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">k8s</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">operation</span>: <span style="color:#ae81ff">create</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">source</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">resource</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Workflow</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">generateName</span>: <span style="color:#ae81ff">ci-pipeline-</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">entrypoint</span>: <span style="color:#ae81ff">build-and-deploy</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">templates</span>:
+</span></span><span style="display:flex;"><span>              - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">build-and-deploy</span>
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">image</span>: <span style="color:#ae81ff">alpine</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">command</span>: [<span style="color:#ae81ff">sh, -c]</span>
+</span></span><span style="display:flex;"><span>                  <span style="color:#f92672">args</span>: [<span style="color:#e6db74">&#34;echo &#39;Building from commit {{inputs.parameters.commit}}&#39;&#34;</span>]
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">parameters</span>:
+</span></span><span style="display:flex;"><span>        - <span style="color:#f92672">src</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">dependencyName</span>: <span style="color:#ae81ff">github-dep</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">dataKey</span>: <span style="color:#ae81ff">body.head_commit.id</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">dest</span>: <span style="color:#ae81ff">spec.arguments.parameters.0.value</span>
+</span></span></code></pre></div><h4 id="安装与配置">安装与配置</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 Argo Events</span>
+</span></span><span style="display:flex;"><span>helm install argo-events argo/argo-events <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace argo-events <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --create-namespace
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 创建 EventBus（消息总线）</span>
+</span></span><span style="display:flex;"><span>kubectl apply -n argo-events -f - <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">apiVersion: argoproj.io/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">kind: EventBus
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  name: default
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  nats:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    native:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      replicas: 3
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 部署事件源和传感器</span>
+</span></span><span style="display:flex;"><span>kubectl apply -f event-source.yaml
+</span></span><span style="display:flex;"><span>kubectl apply -f sensor.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 暴露 Webhook 端点</span>
+</span></span><span style="display:flex;"><span>kubectl -n argo-events port-forward svc/github-webhook-eventsource-svc 12000:12000
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 在 GitHub 配置 Webhook</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># URL: http://your-domain:12000/push</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Content type: application/json</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Events: Push events</span>
+</span></span></code></pre></div><hr>
+<h3 id="5-argo-image-updater---自动化镜像更新">5️⃣ Argo Image Updater - 自动化镜像更新</h3>
+<h4 id="工作原理">工作原理</h4>
+<pre tabindex="0"><code>容器镜像仓库 → Image Updater 检测新版本 → 更新 Git 配置 → ArgoCD 自动部署
+</code></pre><h4 id="配置示例">配置示例</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 在 ArgoCD Application 添加注解</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">argoproj.io/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Application</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 启用自动更新</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">argocd-image-updater.argoproj.io/image-list</span>: <span style="color:#ae81ff">myapp=myregistry.com/app</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 更新策略：latest 标签</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">argocd-image-updater.argoproj.io/myapp.update-strategy</span>: <span style="color:#ae81ff">latest</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 或者使用语义化版本</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># argocd-image-updater.argoproj.io/myapp.update-strategy: semver</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># argocd-image-updater.argoproj.io/myapp.allow-tags: regexp:^v[0-9]+\.[0-9]+\.[0-9]+$</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Git 写回配置</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">argocd-image-updater.argoproj.io/write-back-method</span>: <span style="color:#ae81ff">git</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">argocd-image-updater.argoproj.io/git-branch</span>: <span style="color:#ae81ff">main</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">source</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">repoURL</span>: <span style="color:#ae81ff">https://github.com/yourorg/app-configs.git</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">path</span>: <span style="color:#ae81ff">overlays/production</span>
+</span></span></code></pre></div><h4 id="安装步骤-1">安装步骤</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 Image Updater</span>
+</span></span><span style="display:flex;"><span>helm install argocd-image-updater argo/argocd-image-updater <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace argocd <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set config.argocd.token<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>kubectl get secret -n argocd argocd-secret -o jsonpath<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;{.data.admin\.password}&#39;</span> | base64 -d<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 配置镜像仓库认证（如果需要）</span>
+</span></span><span style="display:flex;"><span>kubectl create secret generic regcred <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --from-file<span style="color:#f92672">=</span>.dockerconfigjson<span style="color:#f92672">=</span>$HOME/.docker/config.json <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --type<span style="color:#f92672">=</span>kubernetes.io/dockerconfigjson <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -n argocd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 查看更新日志</span>
+</span></span><span style="display:flex;"><span>kubectl logs -n argocd -l app.kubernetes.io/name<span style="color:#f92672">=</span>argocd-image-updater -f
+</span></span></code></pre></div><hr>
+<h2 id="快速上手实战">快速上手实战</h2>
+<h3 id="场景-1零基础部署第一个-gitops-应用">场景 1：零基础部署第一个 GitOps 应用</h3>
+<p><strong>目标</strong>: 10 分钟内完成 Git → Kubernetes 的自动部署</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># Step 1: 安装 Argo CD</span>
+</span></span><span style="display:flex;"><span>kubectl create namespace argocd
+</span></span><span style="display:flex;"><span>kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Step 2: 访问 UI</span>
+</span></span><span style="display:flex;"><span>kubectl port-forward svc/argocd-server -n argocd 8080:443 &amp;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Step 3: 获取密码并登录</span>
+</span></span><span style="display:flex;"><span>ARGOCD_PASSWORD<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;{.data.password}&#34;</span> | base64 -d<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;ArgoCD Password: </span>$ARGOCD_PASSWORD<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 浏览器访问 https://localhost:8080</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 用户名: admin</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 密码: 上面输出的密码</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Step 4: 通过 UI 创建应用</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># - Repository URL: https://github.com/argoproj/argocd-example-apps.git</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># - Path: guestbook</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># - Cluster: in-cluster</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># - Namespace: default</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Step 5: 点击 &#34;Sync&#34; 按钮，几秒后应用就部署完成！</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 验证</span>
+</span></span><span style="display:flex;"><span>kubectl get all -n default | grep guestbook
+</span></span></code></pre></div><hr>
+<h3 id="场景-2构建完整的-cicd-流水线">场景 2：构建完整的 CI/CD 流水线</h3>
+<p><strong>目标</strong>: 代码推送 → 自动构建 → 自动测试 → 自动部署</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 架构：GitHub Webhook → Argo Events → Argo Workflows → Argo CD</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. 准备 Git 仓库结构</span>
+</span></span><span style="display:flex;"><span>your-app-repo/
+</span></span><span style="display:flex;"><span>├── src/                 <span style="color:#75715e"># 应用代码</span>
+</span></span><span style="display:flex;"><span>├── Dockerfile
+</span></span><span style="display:flex;"><span>├── k8s/
+</span></span><span style="display:flex;"><span>│   ├── base/
+</span></span><span style="display:flex;"><span>│   │   ├── deployment.yaml
+</span></span><span style="display:flex;"><span>│   │   └── kustomization.yaml
+</span></span><span style="display:flex;"><span>│   └── overlays/
+</span></span><span style="display:flex;"><span>│       └── production/
+</span></span><span style="display:flex;"><span>│           └── kustomization.yaml
+</span></span><span style="display:flex;"><span>└── .github/
+</span></span><span style="display:flex;"><span>    └── workflows/       <span style="color:#75715e"># （可选）保留用于其他 CI 任务</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 创建 Workflow 模板</span>
+</span></span><span style="display:flex;"><span>kubectl apply -f - <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">apiVersion: argoproj.io/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">kind: WorkflowTemplate
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  name: ci-template
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  namespace: argo
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  entrypoint: ci-pipeline
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  arguments:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    parameters:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    - name: repo-url
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    - name: revision
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  templates:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: ci-pipeline
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    dag:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      tasks:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - name: checkout
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        template: git-clone
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - name: unit-test
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        dependencies: [checkout]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        template: run-tests
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - name: build-image
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        dependencies: [unit-test]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        template: kaniko-build
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - name: update-manifest
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        dependencies: [build-image]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        template: update-k8s
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: git-clone
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    script:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      image: alpine/git
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      command: [sh]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      source: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        git clone {{workflow.parameters.repo-url}} /work
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        cd /work &amp;&amp; git checkout {{workflow.parameters.revision}}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: run-tests
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    container:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      image: node:18
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      command: [sh, -c]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      args: [&#34;cd /work &amp;&amp; npm ci &amp;&amp; npm test&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: kaniko-build
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    container:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      image: gcr.io/kaniko-project/executor:latest
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      args:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - &#34;--context=/work&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - &#34;--destination=myregistry.com/app:{{workflow.parameters.revision}}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: update-k8s
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    script:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      image: alpine/git
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      command: [sh]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      source: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        apk add yq
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        cd /work/k8s/overlays/production
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        yq e &#34;.images[0].newTag = \&#34;{{workflow.parameters.revision}}\&#34;&#34; -i kustomization.yaml
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        git add .
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        git commit -m &#34;Update image to {{workflow.parameters.revision}}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        git push
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 配置 GitHub Webhook（Events 部分见上文）</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 创建 ArgoCD Application 监听 k8s 目录</span>
+</span></span><span style="display:flex;"><span>argocd app create my-app <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --repo https://github.com/yourorg/your-app.git <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --path k8s/overlays/production <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-server https://kubernetes.default.svc <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-namespace production <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --sync-policy automated
+</span></span></code></pre></div><p><strong>工作流程</strong>:</p>
+<ol>
+<li>开发者推送代码到 <code>main</code> 分支</li>
+<li>GitHub Webhook 触发 Argo Events</li>
+<li>Argo Events 创建 Workflow 实例</li>
+<li>Workflow 执行：克隆 → 测试 → 构建 → 更新 manifest</li>
+<li>ArgoCD 检测到 Git 变化，自动同步到集群</li>
+<li>5 分钟内完成从代码到生产的全流程</li>
+</ol>
+<hr>
+<h3 id="场景-3实现金丝雀发布">场景 3：实现金丝雀发布</h3>
+<p><strong>目标</strong>: 新版本灰度发布，自动监控，异常自动回滚</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 安装 Prometheus（用于指标监控）</span>
+</span></span><span style="display:flex;"><span>helm install prometheus prometheus-community/kube-prometheus-stack <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --namespace monitoring <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --create-namespace
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 创建 AnalysisTemplate（定义成功标准）</span>
+</span></span><span style="display:flex;"><span>kubectl apply -f - <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">apiVersion: argoproj.io/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">kind: AnalysisTemplate
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  name: success-rate
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  namespace: production
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  args:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: service-name
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  metrics:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  - name: success-rate
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    interval: 1m
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    count: 5
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    successCondition: result[0] &gt;= 0.95
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    failureLimit: 2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    provider:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      prometheus:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        address: http://prometheus-server.monitoring.svc
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        query: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          sum(rate(http_requests_total{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">            service=&#34;{{args.service-name}}&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">            status!~&#34;5..&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          }[1m])) 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          / 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          sum(rate(http_requests_total{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">            service=&#34;{{args.service-name}}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          }[1m]))
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 创建 Rollout 资源</span>
+</span></span><span style="display:flex;"><span>kubectl apply -f - <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">apiVersion: argoproj.io/v1alpha1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">kind: Rollout
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  name: my-app
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  namespace: production
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  replicas: 10
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  strategy:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    canary:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      canaryService: my-app-canary
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      stableService: my-app-stable
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      trafficRouting:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        nginx:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          stableIngress: my-app-ingress
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      steps:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - setWeight: 10
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - pause: {duration: 2m}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - setWeight: 30
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - pause: {duration: 2m}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      # 自动分析
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - setWeight: 50
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - analysis:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          templates:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          - templateName: success-rate
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          args:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          - name: service-name
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">            value: my-app
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - setWeight: 100
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  revisionHistoryLimit: 3
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  selector:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    matchLabels:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      app: my-app
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  template:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    metadata:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      labels:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        app: my-app
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    spec:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      containers:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      - name: app
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        image: myregistry.com/app:v1.0.0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        ports:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        - containerPort: 8080
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 更新镜像触发金丝雀发布</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts set image my-app app<span style="color:#f92672">=</span>myregistry.com/app:v2.0.0 -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 实时监控发布过程</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts get rollout my-app -n production --watch
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 6. 如果需要手动干预</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts promote my-app -n production  <span style="color:#75715e"># 推进到下一步</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts abort my-app -n production    <span style="color:#75715e"># 中止并回滚</span>
+</span></span></code></pre></div><hr>
+<h2 id="典型场景方案">典型场景方案</h2>
+<h3 id="方案-a小团队快速起步最小化">方案 A：小团队快速起步（最小化）</h3>
+<p><strong>适用</strong>: 5-20 人团队，简单微服务架构</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 只需 Argo CD</span>
+</span></span><span style="display:flex;"><span>helm install argocd argo/argo-cd -n argocd --create-namespace
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Git 仓库组织</span>
+</span></span><span style="display:flex;"><span>app-configs/
+</span></span><span style="display:flex;"><span>├── apps/
+</span></span><span style="display:flex;"><span>│   ├── service-a/
+</span></span><span style="display:flex;"><span>│   ├── service-b/
+</span></span><span style="display:flex;"><span>│   └── service-c/
+</span></span><span style="display:flex;"><span>└── argocd/
+</span></span><span style="display:flex;"><span>    └── applications.yaml  <span style="color:#75715e"># 定义所有 Application</span>
+</span></span></code></pre></div><p><strong>优势</strong>: 部署简单，5 分钟上手，适合快速验证 GitOps</p>
+<hr>
+<h3 id="方案-b中型团队标准配置推荐">方案 B：中型团队标准配置（推荐）</h3>
+<p><strong>适用</strong>: 20-100 人团队，多环境管理</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 核心三件套</span>
+</span></span><span style="display:flex;"><span>helm install argocd argo/argo-cd -n argocd --create-namespace
+</span></span><span style="display:flex;"><span>helm install argo-rollouts argo/argo-rollouts -n argo-rollouts --create-namespace
+</span></span><span style="display:flex;"><span>helm install argocd-image-updater argo/argocd-image-updater -n argocd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. Git 仓库结构（推荐 Monorepo）</span>
+</span></span><span style="display:flex;"><span>infrastructure/
+</span></span><span style="display:flex;"><span>├── clusters/
+</span></span><span style="display:flex;"><span>│   ├── dev/
+</span></span><span style="display:flex;"><span>│   ├── staging/
+</span></span><span style="display:flex;"><span>│   └── production/
+</span></span><span style="display:flex;"><span>├── base/              <span style="color:#75715e"># 公共配置</span>
+</span></span><span style="display:flex;"><span>└── monitoring/        <span style="color:#75715e"># 监控配置</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>app-manifests/
+</span></span><span style="display:flex;"><span>├── app-a/
+</span></span><span style="display:flex;"><span>│   ├── base/
+</span></span><span style="display:flex;"><span>│   └── overlays/
+</span></span><span style="display:flex;"><span>│       ├── dev/
+</span></span><span style="display:flex;"><span>│       ├── staging/
+</span></span><span style="display:flex;"><span>│       └── production/
+</span></span></code></pre></div><p><strong>优势</strong>: 覆盖 90% 场景，支持多环境，易维护</p>
+<hr>
+<h3 id="方案-c大型企业完整方案">方案 C：大型企业完整方案</h3>
+<p><strong>适用</strong>: 100+ 人团队，复杂 CI/CD 需求</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 全家桶部署</span>
+</span></span><span style="display:flex;"><span>helm install argocd argo/argo-cd -n argocd --create-namespace
+</span></span><span style="display:flex;"><span>helm install argo-workflows argo/argo-workflows -n argo --create-namespace
+</span></span><span style="display:flex;"><span>helm install argo-rollouts argo/argo-rollouts -n argo-rollouts --create-namespace
+</span></span><span style="display:flex;"><span>helm install argo-events argo/argo-events -n argo-events --create-namespace
+</span></span><span style="display:flex;"><span>helm install argocd-image-updater argo/argocd-image-updater -n argocd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 集成外部工具</span>
+</span></span><span style="display:flex;"><span>- Vault <span style="color:#f92672">(</span>密钥管理<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>- Harbor <span style="color:#f92672">(</span>镜像仓库<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>- Prometheus + Grafana <span style="color:#f92672">(</span>监控<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>- ELK <span style="color:#f92672">(</span>日志<span style="color:#f92672">)</span>
+</span></span></code></pre></div><p><strong>架构图</strong>:</p>
+<pre tabindex="0"><code>开发者提交代码
+    ↓
+GitHub Webhook → Argo Events
+    ↓
+触发 Argo Workflows (CI)
+    ├── 代码检查
+    ├── 单元测试
+    ├── 镜像构建
+    └── 安全扫描
+    ↓
+Image Updater 检测新镜像
+    ↓
+更新 Git 配置仓库
+    ↓
+Argo CD 检测变化
+    ↓
+Argo Rollouts 执行金丝雀发布
+    ├── 10% 流量
+    ├── 自动分析（Prometheus）
+    ├── 50% 流量
+    └── 100% 流量
+    ↓
+生产环境运行
+</code></pre><hr>
+<h2 id="最佳实践建议">最佳实践建议</h2>
+<h3 id="1-git-仓库组织策略">1. Git 仓库组织策略</h3>
+<p><strong>❌ 反模式：应用代码和配置混在一起</strong></p>
+<pre tabindex="0"><code>my-app/
+├── src/           # 应用代码
+├── Dockerfile
+└── k8s/           # 配置文件
+    └── deployment.yaml
+</code></pre><p>问题：代码变更触发不必要的部署</p>
+<p><strong>✅ 推荐：配置仓库分离</strong></p>
+<pre tabindex="0"><code># 仓库 1: 应用代码
+app-source/
+├── src/
+├── Dockerfile
+└── .github/workflows/
+
+# 仓库 2: 配置管理
+app-configs/
+├── base/
+│   ├── deployment.yaml
+│   ├── service.yaml
+│   └── kustomization.yaml
+└── overlays/
+    ├── dev/
+    ├── staging/
+    └── production/
+</code></pre><p>优势：代码发布和配置变更解耦，审计清晰</p>
+<hr>
+<h3 id="2-多环境管理策略">2. 多环境管理策略</h3>
+<p><strong>方式 1: Kustomize Overlays（推荐）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># base/deployment.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">apps/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Deployment</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">1</span>  <span style="color:#75715e"># 基础配置</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">template</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">app</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">image</span>: <span style="color:#ae81ff">myregistry.com/app:latest</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">requests</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;128Mi&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;100m&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># overlays/production/kustomization.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">kustomize.config.k8s.io/v1beta1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Kustomization</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">bases</span>:
+</span></span><span style="display:flex;"><span>- <span style="color:#ae81ff">../../base</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">patchesStrategicMerge</span>:
+</span></span><span style="display:flex;"><span>- <span style="color:#ae81ff">deployment-patch.yaml</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># overlays/production/deployment-patch.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">apps/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Deployment</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">my-app</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">10</span>  <span style="color:#75715e"># 生产环境副本数</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">template</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">app</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">requests</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;512Mi&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;500m&#34;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">limits</span>:
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;1Gi&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;1000m&#34;</span>
+</span></span></code></pre></div><p><strong>方式 2: Helm Values（适合复杂应用）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># values-dev.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">replicaCount</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">limits</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">memory</span>: <span style="color:#ae81ff">256Mi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># values-production.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">replicaCount</span>: <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">limits</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">memory</span>: <span style="color:#ae81ff">2Gi</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">ingress</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">enabled</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">hosts</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">app.example.com</span>
+</span></span></code></pre></div><hr>
+<h3 id="3-密钥管理最佳实践">3. 密钥管理最佳实践</h3>
+<p><strong>❌ 错误做法：明文存储密码</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Secret</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">db-password</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">stringData</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">password</span>: <span style="color:#e6db74">&#34;MyP@ssw0rd123&#34;</span>  <span style="color:#75715e"># 千万别这样！</span>
+</span></span></code></pre></div><p><strong>✅ 推荐方案：外部密钥管理</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 方式 1: 使用 Sealed Secrets</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">bitnami.com/v1alpha1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">SealedSecret</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">db-password</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">encryptedData</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">password</span>: <span style="color:#ae81ff">AgBxG7...</span> <span style="color:#75715e"># 加密后的密文，可以安全提交到 Git</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 方式 2: 使用 External Secrets Operator (推荐)</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">external-secrets.io/v1beta1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ExternalSecret</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">db-password</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">refreshInterval</span>: <span style="color:#ae81ff">1h</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">secretStoreRef</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">name</span>: <span style="color:#ae81ff">vault-backend</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">kind</span>: <span style="color:#ae81ff">SecretStore</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">target</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">name</span>: <span style="color:#ae81ff">db-password</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">secretKey</span>: <span style="color:#ae81ff">password</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">remoteRef</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">key</span>: <span style="color:#ae81ff">database/production</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">property</span>: <span style="color:#ae81ff">password</span>
+</span></span></code></pre></div><p><strong>配置 ArgoCD 忽略敏感字段</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ConfigMap</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-cm</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">resource.customizations</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Secret:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      ignoreDifferences: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        jsonPointers:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        - /data</span>    
+</span></span></code></pre></div><hr>
+<h3 id="4-性能优化技巧">4. 性能优化技巧</h3>
+<h4 id="argocd-优化">ArgoCD 优化</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 大规模集群配置（管理 100+ 应用）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ConfigMap</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-cm</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 并发同步数量</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">application.sync.max-concurrent</span>: <span style="color:#e6db74">&#34;20&#34;</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 资源缓存时间</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">timeout.reconciliation</span>: <span style="color:#e6db74">&#34;180s&#34;</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 使用 Server-side apply (提升性能)</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">application.resourceTrackingMethod</span>: <span style="color:#e6db74">&#34;annotation+label&#34;</span>
+</span></span></code></pre></div><h4 id="workflows-优化">Workflows 优化</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 资源限制模板</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">templates</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cpu-intensive-task</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">container</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">image</span>: <span style="color:#ae81ff">myapp</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">resources</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">requests</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;2Gi&#34;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;2000m&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">limits</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">memory</span>: <span style="color:#e6db74">&#34;4Gi&#34;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">cpu</span>: <span style="color:#e6db74">&#34;4000m&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 节点选择</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">nodeSelector</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">workload</span>: <span style="color:#ae81ff">compute-intensive</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 容忍度</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">tolerations</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">key</span>: <span style="color:#e6db74">&#34;dedicated&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">operator</span>: <span style="color:#e6db74">&#34;Equal&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;workflows&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">effect</span>: <span style="color:#e6db74">&#34;NoSchedule&#34;</span>
+</span></span></code></pre></div><hr>
+<h3 id="5-监控与告警配置">5. 监控与告警配置</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Prometheus ServiceMonitor for Argo CD</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">monitoring.coreos.com/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ServiceMonitor</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-metrics</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">selector</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">matchLabels</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">app.kubernetes.io/name</span>: <span style="color:#ae81ff">argocd-server</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">endpoints</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">port</span>: <span style="color:#ae81ff">metrics</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 告警规则示例</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">monitoring.coreos.com/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">PrometheusRule</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-alerts</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">groups</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">interval</span>: <span style="color:#ae81ff">30s</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">rules</span>:
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 应用同步失败告警</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">ArgoAppSyncFailed</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">expr</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        argocd_app_info{sync_status=&#34;OutOfSync&#34;} == 1</span>        
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">for</span>: <span style="color:#ae81ff">10m</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;ArgoCD app {{ $labels.name }} sync failed&#34;</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 应用健康状态异常</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">ArgoAppUnhealthy</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">expr</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        argocd_app_info{health_status!=&#34;Healthy&#34;} == 1</span>        
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;ArgoCD app {{ $labels.name }} is unhealthy&#34;</span>
+</span></span></code></pre></div><p><strong>Grafana Dashboard 推荐</strong>:</p>
+<ul>
+<li>ArgoCD 官方 Dashboard: ID <code>14584</code></li>
+<li>Argo Workflows Dashboard: ID <code>13927</code></li>
+<li>Argo Rollouts Dashboard: ID <code>15386</code></li>
+</ul>
+<hr>
+<h3 id="6-灾难恢复与备份">6. 灾难恢复与备份</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 备份 ArgoCD 配置</span>
+</span></span><span style="display:flex;"><span>kubectl get applications -n argocd -o yaml &gt; argocd-apps-backup.yaml
+</span></span><span style="display:flex;"><span>kubectl get appprojects -n argocd -o yaml &gt; argocd-projects-backup.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 备份 Workflows</span>
+</span></span><span style="display:flex;"><span>kubectl get workflows -n argo -o yaml &gt; workflows-backup.yaml
+</span></span><span style="display:flex;"><span>kubectl get workflowtemplates -n argo -o yaml &gt; workflow-templates-backup.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 定期备份脚本</span>
+</span></span><span style="display:flex;"><span>cat &gt; backup-argo.sh <span style="color:#e6db74">&lt;&lt;&#39;EOF&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">BACKUP_DIR=&#34;/backup/argo/$(date +%Y%m%d)&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">mkdir -p $BACKUP_DIR
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 备份所有 Argo 资源
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">for ns in argocd argo argo-rollouts argo-events; do
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  kubectl get all -n $ns -o yaml &gt; $BACKUP_DIR/$ns-all.yaml
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">done
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 压缩并上传到 S3
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">tar -czf $BACKUP_DIR.tar.gz $BACKUP_DIR
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">aws s3 cp $BACKUP_DIR.tar.gz s3://my-backups/argo/
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>chmod +x backup-argo.sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加到 crontab（每天凌晨 2 点备份）</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;0 2 * * * /path/to/backup-argo.sh&#34;</span> | crontab -
+</span></span></code></pre></div><hr>
+<h3 id="7-安全加固清单">7. 安全加固清单</h3>
+<h4 id="argocd-安全配置">ArgoCD 安全配置</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 1. 启用 RBAC</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ConfigMap</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-rbac-cm</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">policy.default</span>: <span style="color:#ae81ff">role:readonly</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">policy.csv</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    # 开发者只能查看和同步
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    p, role:developer, applications, get, */*, allow
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    p, role:developer, applications, sync, */*, allow
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    g, dev-team, role:developer
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    # 管理员完全权限
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    p, role:admin, *, *, *, allow
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    g, admin-team, role:admin</span>    
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 启用 SSO（以 GitHub 为例）</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ConfigMap</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-cm</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">url</span>: <span style="color:#ae81ff">https://argocd.example.com</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">dex.config</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    connectors:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    - type: github
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      id: github
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      name: GitHub
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      config:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        clientID: $GITHUB_CLIENT_ID
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        clientSecret: $GITHUB_CLIENT_SECRET
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        orgs:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        - name: your-org</span>    
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 限制可部署的镜像仓库</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">resource.customizations</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    argoproj.io/Application:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      health.lua: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        -- 只允许来自信任仓库的镜像
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        local allowed_registries = {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          &#34;myregistry.com&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          &#34;gcr.io/myproject&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }</span>    
+</span></span></code></pre></div><h4 id="网络策略">网络策略</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 限制 ArgoCD 出站流量</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">networking.k8s.io/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">NetworkPolicy</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-egress</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">podSelector</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">matchLabels</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">app.kubernetes.io/part-of</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">policyTypes</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">Egress</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">egress</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 允许访问 Kubernetes API</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">to</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">namespaceSelector</span>: {}
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">protocol</span>: <span style="color:#ae81ff">TCP</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#ae81ff">443</span>
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 允许访问 Git 仓库</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">to</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">podSelector</span>: {}
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">protocol</span>: <span style="color:#ae81ff">TCP</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#ae81ff">22</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">protocol</span>: <span style="color:#ae81ff">TCP</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">port</span>: <span style="color:#ae81ff">443</span>
+</span></span></code></pre></div><hr>
+<h2 id="常见问题与解决方案">常见问题与解决方案</h2>
+<h3 id="q1-argocd-同步卡在-progressing-状态">Q1: ArgoCD 同步卡在 &ldquo;Progressing&rdquo; 状态</h3>
+<p><strong>原因</strong>: Pod 启动失败或健康检查失败</p>
+<p><strong>排查步骤</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 查看应用详情</span>
+</span></span><span style="display:flex;"><span>argocd app get my-app
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 查看具体资源状态</span>
+</span></span><span style="display:flex;"><span>kubectl get pods -n production
+</span></span><span style="display:flex;"><span>kubectl describe pod &lt;pod-name&gt; -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 查看日志</span>
+</span></span><span style="display:flex;"><span>kubectl logs &lt;pod-name&gt; -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 强制刷新</span>
+</span></span><span style="display:flex;"><span>argocd app sync my-app --force
+</span></span></code></pre></div><hr>
+<h3 id="q2-workflow-执行失败提示权限不足">Q2: Workflow 执行失败，提示权限不足</h3>
+<p><strong>解决方案</strong>: 配置 ServiceAccount 和 RBAC</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 创建 ServiceAccount</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ServiceAccount</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 授予权限</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">rbac.authorization.k8s.io/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Role</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">rules</span>:
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">apiGroups</span>: [<span style="color:#e6db74">&#34;&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">resources</span>: [<span style="color:#e6db74">&#34;pods&#34;</span>, <span style="color:#e6db74">&#34;pods/log&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">verbs</span>: [<span style="color:#e6db74">&#34;get&#34;</span>, <span style="color:#e6db74">&#34;watch&#34;</span>, <span style="color:#e6db74">&#34;list&#34;</span>]
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">apiGroups</span>: [<span style="color:#e6db74">&#34;&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">resources</span>: [<span style="color:#e6db74">&#34;secrets&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">verbs</span>: [<span style="color:#e6db74">&#34;get&#34;</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">rbac.authorization.k8s.io/v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">RoleBinding</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">roleRef</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">apiGroup</span>: <span style="color:#ae81ff">rbac.authorization.k8s.io</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Role</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">subjects</span>:
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ServiceAccount</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argo</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在 Workflow 中使用</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">serviceAccountName</span>: <span style="color:#ae81ff">workflow-executor</span>
+</span></span></code></pre></div><hr>
+<h3 id="q3-rollout-一直处于-degraded-状态">Q3: Rollout 一直处于 &ldquo;Degraded&rdquo; 状态</h3>
+<p><strong>常见原因与解决</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 查看 Rollout 状态</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts status my-app -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 查看分析结果</span>
+</span></span><span style="display:flex;"><span>kubectl get analysisrun -n production
+</span></span><span style="display:flex;"><span>kubectl describe analysisrun &lt;analysis-name&gt; -n production
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 如果是指标查询问题，检查 Prometheus</span>
+</span></span><span style="display:flex;"><span>kubectl logs -n monitoring prometheus-server-xxx
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 跳过当前分析（紧急情况）</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts promote my-app -n production --skip-current-step
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5. 完全回滚</span>
+</span></span><span style="display:flex;"><span>kubectl argo rollouts undo my-app -n production
+</span></span></code></pre></div><hr>
+<h3 id="q4-多集群管理最佳实践">Q4: 多集群管理最佳实践</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. 在 ArgoCD 中注册多个集群</span>
+</span></span><span style="display:flex;"><span>argocd cluster add dev-cluster --name dev
+</span></span><span style="display:flex;"><span>argocd cluster add staging-cluster --name staging
+</span></span><span style="display:flex;"><span>argocd cluster add prod-cluster --name prod
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 使用 ApplicationSet 管理多集群应用</span>
+</span></span><span style="display:flex;"><span>apiVersion: argoproj.io/v1alpha1
+</span></span><span style="display:flex;"><span>kind: ApplicationSet
+</span></span><span style="display:flex;"><span>metadata:
+</span></span><span style="display:flex;"><span>  name: my-app-multi-cluster
+</span></span><span style="display:flex;"><span>  namespace: argocd
+</span></span><span style="display:flex;"><span>spec:
+</span></span><span style="display:flex;"><span>  generators:
+</span></span><span style="display:flex;"><span>  - list:
+</span></span><span style="display:flex;"><span>      elements:
+</span></span><span style="display:flex;"><span>      - cluster: dev
+</span></span><span style="display:flex;"><span>        url: https://dev-cluster
+</span></span><span style="display:flex;"><span>        namespace: default
+</span></span><span style="display:flex;"><span>      - cluster: staging
+</span></span><span style="display:flex;"><span>        url: https://staging-cluster
+</span></span><span style="display:flex;"><span>        namespace: default
+</span></span><span style="display:flex;"><span>      - cluster: prod
+</span></span><span style="display:flex;"><span>        url: https://prod-cluster
+</span></span><span style="display:flex;"><span>        namespace: production
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  template:
+</span></span><span style="display:flex;"><span>    metadata:
+</span></span><span style="display:flex;"><span>      name: <span style="color:#e6db74">&#39;my-app-{{cluster}}&#39;</span>
+</span></span><span style="display:flex;"><span>    spec:
+</span></span><span style="display:flex;"><span>      project: default
+</span></span><span style="display:flex;"><span>      source:
+</span></span><span style="display:flex;"><span>        repoURL: https://github.com/yourorg/configs.git
+</span></span><span style="display:flex;"><span>        targetRevision: main
+</span></span><span style="display:flex;"><span>        path: <span style="color:#e6db74">&#39;apps/my-app/overlays/{{cluster}}&#39;</span>
+</span></span><span style="display:flex;"><span>      destination:
+</span></span><span style="display:flex;"><span>        server: <span style="color:#e6db74">&#39;{{url}}&#39;</span>
+</span></span><span style="display:flex;"><span>        namespace: <span style="color:#e6db74">&#39;{{namespace}}&#39;</span>
+</span></span><span style="display:flex;"><span>      syncPolicy:
+</span></span><span style="display:flex;"><span>        automated:
+</span></span><span style="display:flex;"><span>          prune: true
+</span></span><span style="display:flex;"><span>          selfHeal: true
+</span></span></code></pre></div><hr>
+<h2 id="进阶主题">进阶主题</h2>
+<h3 id="自定义健康检查">自定义健康检查</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-lua" data-lang="lua"><span style="display:flex;"><span><span style="color:#75715e">-- ConfigMap: argocd-cm</span>
+</span></span><span style="display:flex;"><span>resource.customizations: <span style="color:#f92672">|</span>
+</span></span><span style="display:flex;"><span>  argoproj.io<span style="color:#f92672">/</span>Rollout:
+</span></span><span style="display:flex;"><span>    health.lua: <span style="color:#f92672">|</span>
+</span></span><span style="display:flex;"><span>      hs <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">if</span> obj.status <span style="color:#f92672">~=</span> <span style="color:#66d9ef">nil</span> <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> obj.status.phase <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;Healthy&#34;</span> <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>          hs.status <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Healthy&#34;</span>
+</span></span><span style="display:flex;"><span>          hs.message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Rollout is healthy&#34;</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">return</span> hs
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> obj.status.phase <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;Degraded&#34;</span> <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>          hs.status <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Degraded&#34;</span>
+</span></span><span style="display:flex;"><span>          hs.message <span style="color:#f92672">=</span> obj.status.message
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">return</span> hs
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">end</span>
+</span></span><span style="display:flex;"><span>      hs.status <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Progressing&#34;</span>
+</span></span><span style="display:flex;"><span>      hs.message <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;Waiting for rollout&#34;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">return</span> hs
+</span></span></code></pre></div><hr>
+<h3 id="webhook-通知集成">Webhook 通知集成</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># ArgoCD 通知配置</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ConfigMap</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">argocd-notifications-cm</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">argocd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">data</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Slack 通知</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">service.slack</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    token: $slack-token</span>    
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 定义触发器</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">trigger.on-sync-succeeded</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    - when: app.status.operationState.phase in [&#39;Succeeded&#39;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      send: [app-sync-succeeded]</span>    
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">trigger.on-sync-failed</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    - when: app.status.operationState.phase in [&#39;Error&#39;, &#39;Failed&#39;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      send: [app-sync-failed]</span>    
+</span></span><span style="display:flex;"><span>  
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 定义模板</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">template.app-sync-succeeded</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    message: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      Application {{.app.metadata.name}} has been successfully synced.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      Sync Status: {{.app.status.sync.status}}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    slack:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      attachments: |
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        [{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          &#34;title&#34;: &#34;{{.app.metadata.name}}&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          &#34;title_link&#34;: &#34;{{.context.argocdUrl}}/applications/{{.app.metadata.name}}&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          &#34;color&#34;: &#34;good&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }]</span>    
+</span></span></code></pre></div><hr>
+<h2 id="学习资源与社区">学习资源与社区</h2>
+<h3 id="官方文档">官方文档</h3>
+<ul>
+<li><strong>Argo CD</strong>: <a href="https://argo-cd.readthedocs.io" target="_blank">https://argo-cd.readthedocs.io</a></li>
+<li><strong>Argo Workflows</strong>: <a href="https://argoproj.github.io/workflows" target="_blank">https://argoproj.github.io/workflows</a></li>
+<li><strong>Argo Rollouts</strong>: <a href="https://argoproj.github.io/rollouts" target="_blank">https://argoproj.github.io/rollouts</a></li>
+<li><strong>Argo Events</strong>: <a href="https://argoproj.github.io/events" target="_blank">https://argoproj.github.io/events</a></li>
+</ul>
+<h3 id="实战教程">实战教程</h3>
+<ul>
+<li><a href="https://github.com/argoproj/argo-cd/tree/master/docs/operator-manual" target="_blank">Argo CD Best Practices</a></li>
+<li><a href="https://codefresh.io/learn/argo-cd/" target="_blank">GitOps with Argo CD</a></li>
+<li><a href="https://github.com/argoproj/argo-workflows/tree/master/examples" target="_blank">Argo Workflows Examples</a></li>
+</ul>
+<h3 id="社区资源">社区资源</h3>
+<ul>
+<li><strong>GitHub</strong>: <a href="https://github.com/argoproj" target="_blank">https://github.com/argoproj</a></li>
+<li><strong>Slack</strong>: <a href="https://argoproj.github.io/community/join-slack" target="_blank">https://argoproj.github.io/community/join-slack</a></li>
+<li><strong>Twitter</strong>: @argoproj</li>
+</ul>
+<h3 id="认证培训">认证培训</h3>
+<ul>
+<li>CNCF 提供的 GitOps 认证课程</li>
+<li>Codefresh GitOps Fundamentals</li>
+</ul>
+<hr>
+<h2 id="总结">总结</h2>
+<h3 id="快速决策树">快速决策树</h3>
+<pre tabindex="0"><code>需要部署应用到 K8s？
+    ├─ 是 → 使用 Argo CD（必选）
+    │
+    ├─ 需要复杂的构建流水线？
+    │   └─ 是 → 添加 Argo Workflows
+    │
+    ├─ 需要金丝雀/蓝绿部署？
+    │   └─ 是 → 添加 Argo Rollouts
+    │
+    ├─ 需要事件驱动的自动化？
+    │   └─ 是 → 添加 Argo Events
+    │
+    └─ 想要自动更新镜像版本？
+        └─ 是 → 添加 Image Updater
+</code></pre><h3 id="核心价值">核心价值</h3>
+<ol>
+<li><strong>GitOps 理念</strong>: 一切皆代码，Git 是唯一真实源</li>
+<li><strong>声明式管理</strong>: 描述期望状态，系统自动达成</li>
+<li><strong>自动化</strong>: 减少人工操作，提升效率和可靠性</li>
+<li><strong>可观测性</strong>: 完整的审计日志和变更历史</li>
+<li><strong>云原生</strong>: 专为 Kubernetes 设计，深度集成</li>
+</ol>
+<h3 id="开始你的-argo-之旅">开始你的 Argo 之旅</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 第一步：安装 Argo CD（5 分钟）</span>
+</span></span><span style="display:flex;"><span>kubectl create namespace argocd
+</span></span><span style="display:flex;"><span>kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 第二步：部署你的第一个应用（3 分钟）</span>
+</span></span><span style="display:flex;"><span>argocd app create my-first-app <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --repo https://github.com/argoproj/argocd-example-apps.git <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --path guestbook <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-server https://kubernetes.default.svc <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --dest-namespace default
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>argocd app sync my-first-app
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 第三步：享受 GitOps 的魅力 🎉</span>
+</span></span></code></pre></div><hr>
+<p><strong>祝你在云原生的道路上越走越远！如有问题，欢迎加入 Argo 社区交流。</strong></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/rocky-linux/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Rocky Linux 完全指南：从入门到实践
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/jenkins-pipeline/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Jenkins Pipeline 完全入门指南：从零到精通
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#argo-家族概览">Argo 家族概览</a>
+      <ul>
+        <li><a href="#家族成员一览">家族成员一览</a></li>
+        <li><a href="#架构关系图">架构关系图</a></li>
+      </ul>
+    </li>
+    <li><a href="#核心组件详解">核心组件详解</a>
+      <ul>
+        <li><a href="#1-argo-cd---gitops-持续部署的基石">1️⃣ Argo CD - GitOps 持续部署的基石</a></li>
+        <li><a href="#2-argo-workflows---kubernetes-原生的工作流引擎">2️⃣ Argo Workflows - Kubernetes 原生的工作流引擎</a></li>
+        <li><a href="#3-argo-rollouts---渐进式交付的利器">3️⃣ Argo Rollouts - 渐进式交付的利器</a></li>
+        <li><a href="#4-argo-events---事件驱动的自动化枢纽">4️⃣ Argo Events - 事件驱动的自动化枢纽</a></li>
+        <li><a href="#5-argo-image-updater---自动化镜像更新">5️⃣ Argo Image Updater - 自动化镜像更新</a></li>
+      </ul>
+    </li>
+    <li><a href="#快速上手实战">快速上手实战</a>
+      <ul>
+        <li><a href="#场景-1零基础部署第一个-gitops-应用">场景 1：零基础部署第一个 GitOps 应用</a></li>
+        <li><a href="#场景-2构建完整的-cicd-流水线">场景 2：构建完整的 CI/CD 流水线</a></li>
+        <li><a href="#场景-3实现金丝雀发布">场景 3：实现金丝雀发布</a></li>
+      </ul>
+    </li>
+    <li><a href="#典型场景方案">典型场景方案</a>
+      <ul>
+        <li><a href="#方案-a小团队快速起步最小化">方案 A：小团队快速起步（最小化）</a></li>
+        <li><a href="#方案-b中型团队标准配置推荐">方案 B：中型团队标准配置（推荐）</a></li>
+        <li><a href="#方案-c大型企业完整方案">方案 C：大型企业完整方案</a></li>
+      </ul>
+    </li>
+    <li><a href="#最佳实践建议">最佳实践建议</a>
+      <ul>
+        <li><a href="#1-git-仓库组织策略">1. Git 仓库组织策略</a></li>
+        <li><a href="#2-多环境管理策略">2. 多环境管理策略</a></li>
+        <li><a href="#3-密钥管理最佳实践">3. 密钥管理最佳实践</a></li>
+        <li><a href="#4-性能优化技巧">4. 性能优化技巧</a></li>
+        <li><a href="#5-监控与告警配置">5. 监控与告警配置</a></li>
+        <li><a href="#6-灾难恢复与备份">6. 灾难恢复与备份</a></li>
+        <li><a href="#7-安全加固清单">7. 安全加固清单</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见问题与解决方案">常见问题与解决方案</a>
+      <ul>
+        <li><a href="#q1-argocd-同步卡在-progressing-状态">Q1: ArgoCD 同步卡在 &ldquo;Progressing&rdquo; 状态</a></li>
+        <li><a href="#q2-workflow-执行失败提示权限不足">Q2: Workflow 执行失败，提示权限不足</a></li>
+        <li><a href="#q3-rollout-一直处于-degraded-状态">Q3: Rollout 一直处于 &ldquo;Degraded&rdquo; 状态</a></li>
+        <li><a href="#q4-多集群管理最佳实践">Q4: 多集群管理最佳实践</a></li>
+      </ul>
+    </li>
+    <li><a href="#进阶主题">进阶主题</a>
+      <ul>
+        <li><a href="#自定义健康检查">自定义健康检查</a></li>
+        <li><a href="#webhook-通知集成">Webhook 通知集成</a></li>
+      </ul>
+    </li>
+    <li><a href="#学习资源与社区">学习资源与社区</a>
+      <ul>
+        <li><a href="#官方文档">官方文档</a></li>
+        <li><a href="#实战教程">实战教程</a></li>
+        <li><a href="#社区资源">社区资源</a></li>
+        <li><a href="#认证培训">认证培训</a></li>
+      </ul>
+    </li>
+    <li><a href="#总结">总结</a>
+      <ul>
+        <li><a href="#快速决策树">快速决策树</a></li>
+        <li><a href="#核心价值">核心价值</a></li>
+        <li><a href="#开始你的-argo-之旅">开始你的 Argo 之旅</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

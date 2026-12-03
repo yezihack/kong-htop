@@ -39,7 +39,7 @@
             <!-- Calculate color depth -->
             {{ $colorWeight := mul $weight 100 | int }}
 
-            <a href="{{ .Page.Permalink }}"
+            <a href="{{ .Page.RelPermalink }}"
                class="tag-cloud-item"
                style="font-size: {{ $fontSize }}em"
                data-count="{{ $count }}"

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Docker&#32;Buildx&#32;v0.30.1&#32;安装与使用全指南（2025&#32;最新版） />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Docker&#32;Buildx&#32;v0.30.1&#32;安装与使用全指南（2025&#32;最新版） />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Docker&#32;Buildx&#32;v0.30.1&#32;安装与使用全指南（2025&#32;最新版） />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Docker&#32;Buildx&#32;v0.30.1&#32;安装与使用全指南（2025&#32;最新版） />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/docker-buildx/" />
+<link rel="canonical" href="https://example.com/posts/docker-buildx/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/docker-buildx/" />
+<meta name="twitter:url" content="https://example.com/posts/docker-buildx/" />
+<meta property="og:url" content="https://example.com/posts/docker-buildx/" />
+
+
+
+
+
+<meta property="og:updated_time" content=28011-28-07T1151:27:25&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=28011-28-07T1151:27:25&#43;0800 />
+<meta property="article:published_time" content=28011-28-07T1151:27:25&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2025-11-28",
+    "description": "",
+    "wordCount": "300",
+    "mainEntityOfPage": "True",
+    "dateModified": "2025-11-28",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/docker-buildx/">Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</a>
+    </h1>
+    
+        <time datetime="2025-11-28T19:51:27&#43;0800" class="post-date">
+            November 28, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">300</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-docker">
+            <a href="https://example.com/tags/docker">docker</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <p>容器世界日新月异，而镜像构建也在不断进化。从 Classic Builder 到 BuildKit，再到 Buildx，Docker 的构建体系已经彻底迈入现代时代。
+<strong>Buildx v0.30.1</strong> 是当前官方最新稳定版，它为镜像构建带来了跨平台、加速、缓存、并行等“现代构建能力”。</p>
+<p>本文将从 <strong>安装、启用、验证 到多平台构建</strong> 全面梳理 Buildx 的最佳实践。</p>
+<hr>
+<h1 id="-1-什么是-docker-buildx">🌟 1. 什么是 Docker Buildx？</h1>
+<p>Docker Buildx 是 Docker 官方基于 BuildKit 的新一代构建工具。相比传统 <code>docker build</code>，它拥有：</p>
+<ul>
+<li>✅ 多平台构建（AMD64 / ARM64 / ARMv7 / PPC64）</li>
+<li>✅ 完整的 BuildKit 支持</li>
+<li>✅ 构建缓存（local/registry/inline）</li>
+<li>✅ 分布式构建驱动（container / kubernetes）</li>
+<li>✅ 并行构建与更快速度</li>
+<li>✅ 导出 OCI 镜像格式</li>
+<li>✅ CI/CD 完整支持</li>
+</ul>
+<p>一句话：
+<strong>buildx 是以后构建 Docker 镜像的唯一正确方式。</strong></p>
+<p>目前最新版本为 <strong>v0.30.1（2025）</strong>。</p>
+<hr>
+<h1 id="-2-检查你的-docker-是否已内置-buildx">🌟 2. 检查你的 Docker 是否已内置 buildx</h1>
+<p>Docker Desktop（Windows/macOS）自带 Buildx，你可以先试：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx version
+</span></span></code></pre></div><p>如果你看到了类似输出：</p>
+<pre tabindex="0"><code>github.com/docker/buildx v0.30.1
+</code></pre><p>那你已经内置，无需额外安装。</p>
+<p>如果提示找不到，那你继续看下一节即可。</p>
+<hr>
+<h1 id="-3-如何安装-docker-buildx-v0301linuxwsl2">🌟 3. 如何安装 Docker Buildx v0.30.1（Linux/WSL2）</h1>
+<p>下面方法适用于：</p>
+<ul>
+<li>Linux（Ubuntu / Debian / CentOS / Arch）</li>
+<li>WSL2 Ubuntu / Debian</li>
+</ul>
+<hr>
+<h2 id="-31-创建-buildx-插件目录">📌 3.1 创建 Buildx 插件目录</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p ~/.docker/cli-plugins
+</span></span></code></pre></div><hr>
+<h2 id="-32-下载-buildx-v0301">📌 3.2 下载 Buildx v0.30.1</h2>
+<p>前往官方 Release（自动构建）：</p>
+<p>👉 <a href="https://github.com/docker/buildx/releases" target="_blank">https://github.com/docker/buildx/releases</a></p>
+<p>直接下载 Linux AMD64：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -LO https://github.com/docker/buildx/releases/download/v0.30.1/buildx-v0.30.1.linux-amd64
+</span></span></code></pre></div><p>ARM64 版本也可下载：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -LO https://github.com/docker/buildx/releases/download/v0.30.1/buildx-v0.30.1.linux-arm64
+</span></span></code></pre></div><hr>
+<h2 id="-33-放入-docker-cli-插件目录">📌 3.3 放入 Docker CLI 插件目录</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mv buildx-v0.30.1.linux-amd64 ~/.docker/cli-plugins/docker-buildx
+</span></span></code></pre></div><p>或 ARM64：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mv buildx-v0.30.1.linux-arm64 ~/.docker/cli-plugins/docker-buildx
+</span></span></code></pre></div><hr>
+<h2 id="-34-添加执行权限">📌 3.4 添加执行权限</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>chmod +x ~/.docker/cli-plugins/docker-buildx
+</span></span></code></pre></div><hr>
+<h2 id="-35-验证安装">📌 3.5 验证安装</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx version
+</span></span></code></pre></div><p>输出类似：</p>
+<pre tabindex="0"><code>github.com/docker/buildx v0.30.1  buildkit 0.16.0
+</code></pre><p>即表示安装成功！</p>
+<hr>
+<h2 id="-4-docker-desktopwindowsmacos无需安装">🌟 4. Docker Desktop（Windows/macOS）无需安装</h2>
+<p>Docker Desktop 默认集成 Buildx，并且版本一般比 Linux 最新。</p>
+<p>你只需要执行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx version
+</span></span></code></pre></div><p>即可验证。</p>
+<hr>
+<h2 id="-5-启用-buildx安装后必须执行">🌟 5. 启用 Buildx（安装后必须执行）</h2>
+<p>默认 Docker 不启用高级构建器，你需要创建一个 builder：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx create --name mybuilder --use
+</span></span></code></pre></div><p>初始化 BuildKit：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx inspect --bootstrap
+</span></span></code></pre></div><p>看到类似输出：</p>
+<pre tabindex="0"><code>Driver: docker-container
+Platforms: linux/amd64, linux/arm64, linux/arm/v7
+</code></pre><p>说明 Buildx 已经完全启用。</p>
+<hr>
+<h2 id="-6-多平台镜像构建示例最常用">🌟 6. 多平台镜像构建示例（最常用）</h2>
+<p>下面示例构建并推送 AMD64 + ARM64 镜像：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx build <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --platform linux/amd64,linux/arm64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -t registry.io/myapp:v1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --push .
+</span></span></code></pre></div><p>构建本地 Docker 可用镜像：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx build <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --platform linux/amd64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -t myapp:v1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --output<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>docker .
+</span></span></code></pre></div><p>构建 OCI 镜像文件：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx build <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --platform linux/amd64 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --output<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>oci,dest<span style="color:#f92672">=</span>myapp.oci .
+</span></span></code></pre></div><hr>
+<h2 id="-7-构建缓存cicd-必备">🌟 7. 构建缓存（CI/CD 必备）</h2>
+<p>推送缓存（Registry）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx build <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --cache-to<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>registry,ref<span style="color:#f92672">=</span>registry.io/cache:myapp,mode<span style="color:#f92672">=</span>max <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --cache-from<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>registry,ref<span style="color:#f92672">=</span>registry.io/cache:myapp <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -t registry.io/myapp:v1 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --push .
+</span></span></code></pre></div><p>本地缓存：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker buildx build <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --cache-to<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>local,dest<span style="color:#f92672">=</span>./build-cache <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --cache-from<span style="color:#f92672">=</span>type<span style="color:#f92672">=</span>local,src<span style="color:#f92672">=</span>./build-cache <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -t myapp:v1 .
+</span></span></code></pre></div><hr>
+<h2 id="-8-写在最后为什么必须使用-buildx">🌟 8. 写在最后：为什么必须使用 Buildx？</h2>
+<p>Buildx 已经是 Docker 官方的“唯一未来方向”。</p>
+<p>它的出现，是为了让 Docker 构建体系彻底现代化：</p>
+<ul>
+<li>更快</li>
+<li>更可扩展</li>
+<li>更专业</li>
+<li>更适合作为 CI/CD 标准</li>
+</ul>
+<p>构建不再是 blocking，而是成为一种高效的流水线能力。</p>
+<hr>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/docker-proxy/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Docker Daemon 配置代理完整指南
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/mysql-recovery/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    MySQL InnoDB 紧急修复指南
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#-31-创建-buildx-插件目录">📌 3.1 创建 Buildx 插件目录</a></li>
+    <li><a href="#-32-下载-buildx-v0301">📌 3.2 下载 Buildx v0.30.1</a></li>
+    <li><a href="#-33-放入-docker-cli-插件目录">📌 3.3 放入 Docker CLI 插件目录</a></li>
+    <li><a href="#-34-添加执行权限">📌 3.4 添加执行权限</a></li>
+    <li><a href="#-35-验证安装">📌 3.5 验证安装</a></li>
+    <li><a href="#-4-docker-desktopwindowsmacos无需安装">🌟 4. Docker Desktop（Windows/macOS）无需安装</a></li>
+    <li><a href="#-5-启用-buildx安装后必须执行">🌟 5. 启用 Buildx（安装后必须执行）</a></li>
+    <li><a href="#-6-多平台镜像构建示例最常用">🌟 6. 多平台镜像构建示例（最常用）</a></li>
+    <li><a href="#-7-构建缓存cicd-必备">🌟 7. 构建缓存（CI/CD 必备）</a></li>
+    <li><a href="#-8-写在最后为什么必须使用-buildx">🌟 8. 写在最后：为什么必须使用 Buildx？</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

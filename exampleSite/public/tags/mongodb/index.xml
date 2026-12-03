@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>MongoDB on Kong-Htop Example</title>
+    <link>https://example.com/tags/mongodb/</link>
+    <description>Recent content in MongoDB on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 07 Aug 2025 10:31:57 +0800</lastBuildDate><atom:link href="https://example.com/tags/mongodb/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MongoDB完整学习指南 - 从入门到精通</title>
+      <link>https://example.com/posts/mongodb-quick-start/</link>
+      <pubDate>Thu, 07 Aug 2025 10:31:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mongodb-quick-start/</guid>
+      <description>1. MongoDB简介 1.1. 什么是MongoDB？ MongoDB是一个基于分布式文件存储的NoSQL数据库，由C++编写，旨在为WEB应用提供可扩展的高性能数据存储解决方案。
+MongoDB的特点：
+面向文档存储（Document-Oriented） 模式自由（Schema-Free） 支持动态查询 支持完全索引 支持复制和故障恢复 使用高效的二进制数据存储，包括大型对象（如视频等） 自动处理负载均衡 支持Python、PHP、Ruby、Java、C、C#、Javascript、Perl及C++语言的驱动程序 1.2. MongoDB vs 关系型数据库 特性 MongoDB 关系型数据库 数据模型 文档模型 关系模型 表结构 灵活的Schema 固定的Schema 查询语言 MongoDB查询语法 SQL 事务支持 支持ACID事务 强ACID事务 扩展方式 水平扩展 主要垂直扩展 存储格式 BSON 行列存储 2. 核心概念 2.1. 基本术语对比 关系型数据库 MongoDB 数据库 数据库(Database) 表(Table) 集合(Collection) 行(Row) 文档(Document) 列(Column) 字段(Field) 索引 索引 表连接 嵌入文档或引用 主键 主键（MongoDB提供了默认的_id字段） 2.2. BSON数据类型 MongoDB使用BSON（Binary JSON）格式存储数据，支持以下数据类型：
+// 基本数据类型示例 { &amp;#34;name&amp;#34;: &amp;#34;张三&amp;#34;, // String &amp;#34;age&amp;#34;: 25, // Number (Int32) &amp;#34;salary&amp;#34;: 8500.</description>
+    </item>
+    
+  </channel>
+</rss>

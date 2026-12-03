@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong-Htop这个</title>
+<meta property="og:title" content=Kong-Htop这个 />
+<meta name="twitter:title" content=Kong-Htop这个 />
+<meta itemprop="name" content=Kong-Htop这个 />
+<meta name="application-name" content=Kong-Htop这个 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta itemprop="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta property="og:description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta name="twitter:description" content="A beautiful blog powered by Kong-Htop theme" />
+
+
+<base href="https://example.com/" />
+<link rel="canonical" href="https://example.com/" itemprop="url" />
+<meta name="url" content="https://example.com/" />
+<meta name="twitter:url" content="https://example.com/" />
+<meta property="og:url" content="https://example.com/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+<link href="https://example.com/index.xml" rel="alternate" type="application/rss+xml" title="Kong-Htop Example" />
+<link href="https://example.com/index.json" rel="alternate" type="application/json" title="Kong-Htop Example" />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta property="og:type" content="website" />
+<meta name="author" content="" />
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Kong-Htop Example",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "0",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="posts">
+    
+    
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/life50/">Life50 - 50个更好生活的建议</a>
+    </h1>
+    
+        <time datetime="2026-04-05T19:43:04&#43;0800" class="post-date">
+            April 5, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1362</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-life">
+            <a href="https://example.com/tags/life">life</a>
+        </li>
+        
+        <li class="tag-tips">
+            <a href="https://example.com/tags/tips">tips</a>
+        </li>
+        
+        <li class="tag-happiness">
+            <a href="https://example.com/tags/happiness">happiness</a>
+        </li>
+        
+        <li class="tag-success">
+            <a href="https://example.com/tags/success">success</a>
+        </li>
+        
+        <li class="tag-productivity">
+            <a href="https://example.com/tags/productivity">productivity</a>
+        </li>
+        
+        <li class="tag-relationships">
+            <a href="https://example.com/tags/relationships">relationships</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        50 Tips For A Better Life 50个更好生活的建议 | Ideopunk
+Happiness（幸福） You don’t have to love your job. Jobs are a way to make money. Many people live fine lives in okay jobs by using the money they make on things they care about.
+你不必热爱你的工作。工作是一种赚钱的方式。许多人通过用赚来的钱做自己关心的事情，在还算不错的工作中过得很好。
+Sturgeon’s law states that 90% of everything is crap. If you dislike poetry, or fine art, or anything, it’s possible you’ve only ever seen the crap. Go looking!
+        
+        <div class="read-more-link">
+            <a href="/posts/life50/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/claude-code-guide/">Claude Code 完整入门手册：安装、配置与实战指南</a>
+    </h1>
+    
+        <time datetime="2026-04-03T00:00:00Z" class="post-date">
+            April 3, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">2094</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">10 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-Claude Code">
+            <a href="https://example.com/tags/claude-code">Claude Code</a>
+        </li>
+        
+        <li class="tag-Anthropic">
+            <a href="https://example.com/tags/anthropic">Anthropic</a>
+        </li>
+        
+        <li class="tag-MCP">
+            <a href="https://example.com/tags/mcp">MCP</a>
+        </li>
+        
+        <li class="tag-智谱GLM">
+            <a href="https://example.com/tags/%E6%99%BA%E8%B0%B1glm">智谱GLM</a>
+        </li>
+        
+        <li class="tag-开发指南">
+            <a href="https://example.com/tags/%E5%BC%80%E5%8F%91%E6%8C%87%E5%8D%97">开发指南</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        简介 Claude Code 是 Anthropic 推出的代理编码工具，可在终端、VS Code、JetBrains IDE、桌面应用和浏览器中使用。它能够读取代码库、编辑文件、运行命令，并与开发工具集成，帮助你快速构建功能、修复bug和自动化开发任务。
+本手册将详细讲解如何在各操作系统上安装配置Claude Code，并深度集成国内大模型和各类开发工具。
+第一部分：环境准备与基础安装 1.1 前置环境要求 Windows Windows 10 或更高版本 Git for Windows （必需） PowerShell 或 CMD Node.js 14+ （可选，但推荐） macOS macOS 10.12 或更高版本 Xcode Command Line Tools Homebrew （推荐） Node.js 14+ （可选） Linux Ubuntu 18.04+ 或其他主流发行版 curl 或 wget Node.js 14+ （可选） 1.2 Node.js 安装与配置 在安装Claude Code之前，建议先安装Node.js的包管理工具，以便支持更多功能。
+Windows (msi/二进制):
+下载 Node.js 安装包
+运行安装程序，选择LTS版本（推荐）
+安装完成后，打开命令提示符或PowerShell，验证安装：!
+验证 node -v npm -v Windows (PowerShell):
+# 使用winget安装（推荐） winget install OpenJS.
+        
+        <div class="read-more-link">
+            <a href="/posts/claude-code-guide/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/vercel/">Vercel - 现代化的 AI 云部署平台完全指南</a>
+    </h1>
+    
+        <time datetime="2026-04-02T17:06:36&#43;0800" class="post-date">
+            April 2, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1332</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-deployment">
+            <a href="https://example.com/tags/deployment">deployment</a>
+        </li>
+        
+        <li class="tag-vercel">
+            <a href="https://example.com/tags/vercel">vercel</a>
+        </li>
+        
+        <li class="tag-nextjs">
+            <a href="https://example.com/tags/nextjs">nextjs</a>
+        </li>
+        
+        <li class="tag-cloud">
+            <a href="https://example.com/tags/cloud">cloud</a>
+        </li>
+        
+        <li class="tag-frontend">
+            <a href="https://example.com/tags/frontend">frontend</a>
+        </li>
+        
+        <li class="tag-ai">
+            <a href="https://example.com/tags/ai">ai</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        简介 Vercel 是一个现代化的云部署平台，致力于让开发者能够更快地构建、部署和扩展网络应用。从个人项目到企业级应用，Vercel 提供了完整的工具链和基础设施支持。
+官网地址：https://vercel.com/
+什么是 Vercel？ Vercel 是一个全栈云计算平台，为开发者提供：
+核心功能 一键部署：从 Git 直接部署到全球 CDN AI 云基础设施：支持 AI 应用和模型集成 无服务器函数：轻松创建和部署后端 API 全球边缘网络：自动在全球范围内分发内容 零配置：自动识别项目类型，智能配置 实时预览：每次 Git 推送都自动生成预览链接 自动 HTTPS：所有域名都支持 SSL/TLS Vercel 的核心特点 1. 框架支持 Vercel 支持多种现代前端框架：
+框架 支持状态 推荐指数 Next.js ✅ 官方支持 ⭐⭐⭐⭐⭐ React ✅ 完美支持 ⭐⭐⭐⭐⭐ Svelte ✅ 完整支持 ⭐⭐⭐⭐ Vue/Nuxt ✅ 完整支持 ⭐⭐⭐⭐ Astro ✅ 完整支持 ⭐⭐⭐⭐ Python ✅ 支持 ⭐⭐⭐ Static HTML ✅ 支持 ⭐⭐⭐⭐ 2. 全球基础设施 60+ 个全球节点：确保内容快速交付 自动地理优化：根据用户位置选择最近的服务器 智能缓存：边缘计算和智能缓存策略 高可用性：99.
+        
+        <div class="read-more-link">
+            <a href="/posts/vercel/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/freetube/">FreeTube - 私密安全的 YouTube 客户端完全指南</a>
+    </h1>
+    
+        <time datetime="2026-02-06T14:30:00&#43;0800" class="post-date">
+            February 6, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">647</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-youtube">
+            <a href="https://example.com/tags/youtube">youtube</a>
+        </li>
+        
+        <li class="tag-privacy">
+            <a href="https://example.com/tags/privacy">privacy</a>
+        </li>
+        
+        <li class="tag-open-source">
+            <a href="https://example.com/tags/open-source">open-source</a>
+        </li>
+        
+        <li class="tag-cross-platform">
+            <a href="https://example.com/tags/cross-platform">cross-platform</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        简介 在数字时代，隐私保护变得越来越重要。大多数人每天都在使用 YouTube，但很少有人意识到 YouTube 在跟踪我们的观看习惯。FreeTube 是一个开源的 YouTube 客户端，让你能够在桌面上私密地观看 YouTube，而不用担心被跟踪。
+官网地址：https://freetubeapp.io/
+B站视频介绍：https://www.bilibili.com/video/BV1m19WB7EVb/
+什么是 FreeTube？ FreeTube 是一款面向 Windows、macOS 和 Linux 的开源 YouTube 客户端，专注于隐私保护。它的核心理念是：用户可以享受自己喜欢的内容和创作者，但不会被追踪习惯。
+核心特点 完全私密：你的观看习惯不会被 YouTube 或 FreeTube 追踪 本地存储：所有数据（订阅、播放列表、历史记录）都存储在本地，不会上网 开源免费：遵循 AGPLv3 开源协议，代码完全透明 无广告体验：彻底告别视频广告 跨平台支持：Windows、macOS、Linux 全覆盖 易于迁移：支持从 YouTube 导入订阅，快速建立你的订阅列表 熟悉的界面：设计风格接近 YouTube，易于上手 FreeTube vs YouTube 的优势 特性 YouTube FreeTube 隐私保护 ❌ 追踪用户行为 ✅ 完全私密 广告 ❌ 需要看广告 ✅ 无广告 本地数据 ❌ 云端存储 ✅ 本地存储 开源 ❌ 闭源 ✅ 开源代码 成本 💰 需要付费会员 ✅ 完全免费 跨平台 ✅ 网页版 ✅ 桌面应用 系统要求 Windows Windows 10 及更高版本 支持 x64 和 ARM64 架构 macOS macOS 12 及更高版本 支持 Intel 和 Apple Silicon（ARM64） Linux Ubuntu / Debian Fedora / RedHat Arch Linux 其他 Linux 发行版（AppImage、Flatpak、Snap） 安装指南 Windows 安装 国内下载：https://freemt.
+        
+        <div class="read-more-link">
+            <a href="/posts/freetube/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/anythingllm/">从零打造私人AI知识库：Ollama &#43; AnythingLLM 完全指南</a>
+    </h1>
+    
+        <time datetime="2026-01-22T11:19:37&#43;0800" class="post-date">
+            January 22, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1005</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-ai">
+            <a href="https://example.com/tags/ai">ai</a>
+        </li>
+        
+        <li class="tag-anythingllm">
+            <a href="https://example.com/tags/anythingllm">anythingllm</a>
+        </li>
+        
+        <li class="tag-ollama">
+            <a href="https://example.com/tags/ollama">ollama</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        在这个信息爆炸的时代，如何高效管理和利用自己的知识资产？本文将手把手教你搭建一个完全本地化、保护隐私的AI知识库系统。
+🎯 为什么需要私人AI知识库？ 想象这样的场景：
+📚 你有大量的学习资料、工作文档，需要时却找不到 🔍 想快速了解一份长达100页的报告核心内容 💼 公司文档敏感，不能上传到ChatGPT等在线服务 🧠 希望AI成为你的&quot;第二大脑&quot;，随时调取知识 解决方案就是：Ollama + AnythingLLM
+核心优势 ✅ 完全本地化 - 数据不出本地，保护隐私
+✅ 免费开源 - 无需订阅费用，永久免费使用
+✅ 离线运行 - 不依赖网络，随时可用
+✅ 灵活定制 - 可选择不同模型，满足各种需求
+📋 准备工作 系统要求 最低配置：
+CPU: 4核心以上 内存: 8GB（推荐16GB） 硬盘: 20GB可用空间 操作系统: Windows 10/11、macOS、Linux 推荐配置：
+CPU: 8核心以上 内存: 16GB以上 显卡: 支持CUDA的NVIDIA显卡（可选，能大幅提升速度） 需要下载的软件 Ollama - 本地大语言模型运行环境 AnythingLLM - 知识库管理界面 🚀 第一步：安装 Ollama 1.1 下载安装 访问 Ollama 官网：https://ollama.ai
+根据你的操作系统选择对应版本：
+Windows 用户：
+        
+        <div class="read-more-link">
+            <a href="/posts/anythingllm/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/kubebuilder-pattern/">深入理解 Kubernetes Operator Pattern</a>
+    </h1>
+    
+        <time datetime="2025-12-30T10:15:29&#43;0800" class="post-date">
+            December 30, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">4940</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">24 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-k8s-operator">
+            <a href="https://example.com/tags/k8s-operator">k8s-operator</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        目录 什么是 Operator Pattern 为什么需要 Operator 核心原理 实战案例 企业级应用 最佳实践 什么是 Operator Pattern Operator Pattern 是 Kubernetes 的一种扩展模式,它将人类运维经验编码成软件,让应用能够自我管理。
+形象比喻 想象你雇了一个专业的数据库管理员(DBA):
+传统方式 (人工运维):
+你: &#34;帮我部署一个 MySQL 主从集群&#34;DBA: 手动创建 3 个虚拟机DBA: 手动安装 MySQLDBA: 手动配置主从复制DBA: 手动设置监控和备份你: &#34;主库挂了!&#34;DBA: 凌晨 3 点爬起来手动切换 Operator 方式 (自动化运维):
+apiVersion: mysql.example.com/v1 kind: MySQLCluster metadata: name: my-database spec: replicas: 3 version: &#34;8.0&#34; backup: schedule: &#34;0 2 * * *&#34; Operator 自动完成:
+✅ 部署 MySQL 集群 ✅ 配置主从复制 ✅ 监控健康状态 ✅ 自动故障转移 ✅ 定时备份 ✅ 版本升级 官方定义 Operator 是打包、部署和管理 Kubernetes 应用的一种方法,它利用自定义资源(CRD)来管理应用及其组件。
+        
+        <div class="read-more-link">
+            <a href="/posts/kubebuilder-pattern/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/kubebuilder-start/">Kubebuilder 入门教程:从零构建 Kubernetes Operator</a>
+    </h1>
+    
+        <time datetime="2025-12-30T10:05:42&#43;0800" class="post-date">
+            December 30, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1317</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-k8s-operator">
+            <a href="https://example.com/tags/k8s-operator">k8s-operator</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        什么是 Kubebuilder? Kubebuilder 是一个用于构建 Kubernetes API 和 Operator 的框架,由 Kubernetes 官方维护。它能帮助你快速开发自定义资源(CRD)和控制器,让你像管理 Pod、Service 一样管理自己的业务资源。
+为什么需要 Operator? 假设你要在 Kubernetes 上部署一个 Redis 集群:
+传统方式:手动创建多个 Pod、Service、ConfigMap,手动处理主从切换 Operator 方式:定义一个 RedisCluster 资源,Operator 自动完成一切 环境准备 前置条件 # 1. 安装 Go (1.20+) go version # 2. 安装 Docker docker version # 3. 安装 kubectl kubectl version --client # 4. 安装 kind (本地 k8s 集群) go install sigs.k8s.io/kind@latest # 5. 安装 Kubebuilder curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH) chmod +x kubebuilder &amp;&amp; mv kubebuilder /usr/local/bin/ 创建本地 K8s 集群 # 创建 kind 集群 kind create cluster --name kubebuilder-demo # 验证 kubectl cluster-info 实战项目:构建一个博客应用 Operator 我们将创建一个 Blog Operator,用户只需定义博客的配置,Operator 自动创建 Deployment、Service 和 Ingress。
+        
+        <div class="read-more-link">
+            <a href="/posts/kubebuilder-start/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/lkaniko/">Kaniko 完全指南：在 Kubernetes 中构建容器镜像</a>
+    </h1>
+    
+        <time datetime="2025-12-25T15:30:38&#43;0800" class="post-date">
+            December 25, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">951</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-kiniko">
+            <a href="https://example.com/tags/kiniko">kiniko</a>
+        </li>
+        
+        <li class="tag-cicd">
+            <a href="https://example.com/tags/cicd">cicd</a>
+        </li>
+        
+        <li class="tag-devops">
+            <a href="https://example.com/tags/devops">devops</a>
+        </li>
+        
+        <li class="tag-gitops">
+            <a href="https://example.com/tags/gitops">gitops</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        引言 在容器化时代，构建 Docker 镜像是开发流程中不可或缺的一环。传统上，我们依赖 Docker daemon 来构建镜像，但在 Kubernetes 集群或容器环境中，运行 Docker daemon 会带来安全隐患和权限问题。这就是 Kaniko 诞生的背景——一个无需 Docker daemon 就能在容器内构建镜像的革命性工具。
+什么是 Kaniko？ Kaniko 是 Google 开发的开源工具，它能够在容器或 Kubernetes Pod 中从 Dockerfile 构建容器镜像，而无需依赖 Docker daemon。Kaniko 以普通用户权限运行，不需要特权访问，这使它成为 CI/CD 流水线中构建镜像的理想选择。
+核心特性 无需 Docker daemon：完全在用户空间执行，避免了 Docker-in-Docker 的复杂性 安全性：不需要特权容器，降低安全风险 Kubernetes 原生：专为 Kubernetes 环境设计 多种缓存策略：支持层缓存以加速构建 多镜像仓库支持：可推送到 Docker Hub、GCR、ECR、Harbor 等 Kaniko vs Docker 特性 Docker Kaniko 需要 daemon 是 否 特权模式 通常需要 不需要 运行环境 主机或特权容器 普通容器 Kubernetes 集成 需要额外配置 原生支持 安全性 中等 高 快速入门 工作原理 Kaniko 的工作流程可以分为以下步骤：
+        
+        <div class="read-more-link">
+            <a href="/posts/lkaniko/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/jenkins-pipeline/">Jenkins Pipeline 完全入门指南：从零到精通</a>
+    </h1>
+    
+        <time datetime="2025-12-24T19:29:35&#43;0800" class="post-date">
+            December 24, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">4164</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">20 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-jenkins">
+            <a href="https://example.com/tags/jenkins">jenkins</a>
+        </li>
+        
+        <li class="tag-cicd">
+            <a href="https://example.com/tags/cicd">cicd</a>
+        </li>
+        
+        <li class="tag-devops">
+            <a href="https://example.com/tags/devops">devops</a>
+        </li>
+        
+        <li class="tag-gitops">
+            <a href="https://example.com/tags/gitops">gitops</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        用声明式和脚本式 Pipeline 打造强大的 CI/CD 流水线
+目录 Pipeline 基础概念 两种语法对比 声明式 Pipeline 详解 脚本式 Pipeline 详解 实战案例集合 常用语法速查 最佳实践 Pipeline 基础概念 什么是 Jenkins Pipeline？ Pipeline 是 Jenkins 2.0 引入的一套插件，将 CI/CD 流程定义为代码（Pipeline as Code），存储在 Jenkinsfile 中。
+核心优势:
+✅ 版本控制: Jenkinsfile 随代码一起管理 ✅ 可复用: 共享库机制 ✅ 可视化: Blue Ocean 界面 ✅ 容错性: 自动重试和错误处理 ✅ 并行执行: 加速构建过程 Pipeline 的核心组件 Pipeline (流水线)│├── Stage (阶段): 逻辑分组，如 &#34;构建&#34;、&#34;测试&#34;、&#34;部署&#34;│ ││ └── Step (步骤): 具体的执行命令│├── Agent (执行器): 定义在哪里运行│└── Post (后置操作): 构建后的清理、通知等 两种语法对比 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/jenkins-pipeline/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/argo-start/">Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</a>
+    </h1>
+    
+        <time datetime="2025-12-24T14:47:58&#43;0800" class="post-date">
+            December 24, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">3187</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">15 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-argo">
+            <a href="https://example.com/tags/argo">argo</a>
+        </li>
+        
+        <li class="tag-argocd">
+            <a href="https://example.com/tags/argocd">argocd</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-cicd">
+            <a href="https://example.com/tags/cicd">cicd</a>
+        </li>
+        
+        <li class="tag-devops">
+            <a href="https://example.com/tags/devops">devops</a>
+        </li>
+        
+        <li class="tag-gitops">
+            <a href="https://example.com/tags/gitops">gitops</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
+目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
+家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更
+        
+        <div class="read-more-link">
+            <a href="/posts/argo-start/">Read More…</a>
+        </div>
+        
+    </article>
+</div>
+
+
+<hr>
+<div class="footer">
+<nav id="page-nav">
+
+    
+    <a href="/" rel="prev" class="extend prev">&laquo; Previous</a>
+    
+    
+    
+    <a href="/">1</a>
+    
+    
+    
+    <span class="page-number current">2</span>
+    
+    
+    
+    <a href="/page/3/">3</a>
+    
+    
+    
+    <a href="/page/4/">4</a>
+    
+    
+    
+    <a href="/page/5/">5</a>
+    
+    
+    
+    <a href="/page/6/">6</a>
+    
+    
+    
+    <a href="/page/7/">7</a>
+    
+    
+    
+    <a href="/page/8/">8</a>
+    
+    
+    
+    <a href="/page/9/">9</a>
+    
+    
+    
+    <a href="/page/10/">10</a>
+    
+    
+    
+    <a href="/page/11/">11</a>
+    
+    
+    
+    <a href="/page/12/">12</a>
+    
+    
+    
+    <a href="/page/13/">13</a>
+    
+    
+    
+    <a href="/page/14/">14</a>
+    
+    
+    
+    <a href="/page/15/">15</a>
+    
+    
+    
+    <a href="/page/16/">16</a>
+    
+    
+    
+    <a href="/page/17/">17</a>
+    
+    
+    
+    <a href="/page/18/">18</a>
+    
+    
+    
+    <a href="/page/19/">19</a>
+    
+    
+    
+    <a href="/page/20/">20</a>
+    
+    
+    
+    <a href="/page/21/">21</a>
+    
+    
+    
+    <a href="/page/22/">22</a>
+    
+    
+    
+    <a href="/page/23/">23</a>
+    
+    
+    
+    <a href="/page/24/">24</a>
+    
+    
+
+    
+    <a href="/page/3/" rel="next" class="extend next"> Next &raquo;</a>
+    
+</div>
+
+
+            </main>
+            
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

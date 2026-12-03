@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>mysql on Kong-Htop Example</title>
+    <link>https://example.com/categories/mysql/</link>
+    <description>Recent content in mysql on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Dec 2025 17:41:06 +0800</lastBuildDate><atom:link href="https://example.com/categories/mysql/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL InnoDB 紧急修复指南</title>
+      <link>https://example.com/posts/mysql-recovery/</link>
+      <pubDate>Thu, 04 Dec 2025 17:41:06 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-recovery/</guid>
+      <description>一、什么是 innodb_force_recovery？ 当 InnoDB 引擎因为损坏、undo/redo 异常、元数据不一致而无法启动时，你可以使用：
+innodb_force_recovery = &amp;lt;0~6&amp;gt; 让 MySQL “带病启动”，然后尽快把数据导出来。
+它不是修复器，它是：
+给你一次只启动、不执行危险操作的机会，让你把数据抢救出来。
+二、六个等级：从温柔到残酷 innodb_force_recovery 有 0–6 共七个值（0 为正常模式）， 越高越危险，越可能导致数据丢失。
+下面我做一份你可以直接贴到办公桌前的表：
+等级 含义 风险 常见场景 0 正常 无风险 MySQL 正常恢复或不需要强制 1 跳过后台清理（最安全） 极低 崩溃恢复失败、InnoDB 卡住 2 禁止主线程运行，跳过一些后台任务 低 undo 回滚卡死 3 关闭 redo 日志应用（危险） 中高 redo 损坏，无法启动 4 忽略 undo 日志（很危险） 高 undo 损坏、无法回滚事务 5 禁止检查线程、跳过大部分恢复 很高 数据字典存在问题 6 跳过绝大多数 InnoDB 处理（灾难级） 极高 最后孤注一掷的方式 请记住：3 以上就是“带血的刀”，必须谨慎。 6 是“最后的绝唱”。启动起来但不要对其做任何写入。
+三、什么时候该用？判断标准很简单 如果你看到：</description>
+    </item>
+    
+    <item>
+      <title>MySQL 监控与告警</title>
+      <link>https://example.com/posts/mysql-exporter/</link>
+      <pubDate>Mon, 22 Sep 2025 15:22:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-exporter/</guid>
+      <description>1. 开启性能模式 2. 部署 mysqld-exporter 2.1. collectors 解读 2.2. 单实例 2.3. 主从实例 3. 告警规则 3.1. MySQL 服务可用性告警 3.2. 主从复制状态告警 3.3. 连接数告警 3.4. InnoDB 缓冲池告警 3.5. 查询性能告警 3.6. 锁等待告警 3.7. 二进制日志告警 3.8. 复制错误告警 4. 部署建议 5. 注意事项 1. 开启性能模式 [mysqld] performance_schema=1 optimizer_search_depth = 0 optimizer_switch = index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on performance_schema 解释：
+1 或 ON：启用（推荐） 0 或 OFF：禁用 optimizer_search_depth 解释：
+控制 MySQL 查询优化器在探索执行计划时的搜索深度 默认值：62（表示“自动”） 设置为 0：表示“自动深度” 设置为 1-62：限制搜索范围 optimizer_switch 解释：
+index_merge=on 启用索引合并优化（总开关） &amp;lsquo;index_merge_union=on&amp;rsquo; 启用 OR 条件下的索引联合（如 WHERE a=1 OR b=2） &amp;lsquo;index_merge_sort_union=on&amp;rsquo; 启用排序后的索引联合（适用于无索引排序的 OR） &amp;lsquo;index_merge_intersection=on&amp;rsquo; 启用 AND 条件下的索引交集（如 WHERE a=1 AND b=2，但 a、b 分属不同索引） 2.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 开启 Binlog 与误删除后的数据库恢复实战</title>
+      <link>https://example.com/posts/mysql-binlog-use/</link>
+      <pubDate>Mon, 22 Sep 2025 10:13:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog-use/</guid>
+      <description>在日常运维工作中，MySQL 的 binlog（二进制日志） 往往是最后一道“后悔药”。 很多新手 DBA 或开发者认为 单实例不需要 binlog，直到哪一天手滑执行了 DROP DATABASE，才发现： ——没有 binlog，数据只能恢复到最近一次全量备份； ——有了 binlog，我们就能基于 时间点恢复（PITR） 把数据救回来。
+这篇文章将从 开启 binlog、误删除恢复演练 到 生产环境最佳实践，带你完整走一遍。
+一、为什么要开启 binlog？ binlog 的作用主要有三点：
+数据恢复：结合全量备份，支持时间点恢复（Point-In-Time Recovery，PITR）。 主从复制：MySQL 主从架构依赖 binlog。 审计与排查：可以追溯数据修改的来源与内容。 不开启 binlog，你的恢复手段就只能依赖全量备份，而全量备份通常是 T+1 或每周一次，数据丢失窗口巨大。
+二、如何开启 binlog 1. 修改 MySQL 配置 在 /etc/my.cnf（或 /etc/mysql/my.cnf）中，[mysqld] 段添加：
+[mysqld] # 开启 binlog log_bin = /var/lib/mysql/mysql-bin # server-id 必须非0（即使单机也要设置） server-id = 1 # binlog 格式：ROW 更安全（记录行级别变化） binlog_format = ROW # binlog 过期清理天数, 5.7 expire_logs_days = 7 # binlog 过期清理天数, 8.</description>
+    </item>
+    
+    <item>
+      <title>MySQL关键参数优化全面指南：从理论到实践</title>
+      <link>https://example.com/posts/mysql-buffer/</link>
+      <pubDate>Thu, 18 Sep 2025 11:06:12 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-buffer/</guid>
+      <description>MySQL作为世界上最流行的开源关系型数据库，其性能很大程度上取决于配置参数的合理设置。本文将深入分析MySQL核心配置参数，提供实用的优化公式和不同环境下的配置建议。
+核心参数详解 1. InnoDB Buffer Pool 配置 innodb_buffer_pool_size - 数据缓存池 InnoDB Buffer Pool是MySQL性能的核心，缓存数据页和索引页，直接影响查询性能。
+作用机制：
+缓存热点数据页，减少磁盘I/O 提供MVCC快照读支持 管理脏页刷新策略 配置公式：
+-- 专用MySQL服务器 innodb_buffer_pool_size = 总内存 × 0.75 到 0.8 -- 混合用途服务器 innodb_buffer_pool_size = 总内存 × 0.5 到 0.6 -- 容器化环境 innodb_buffer_pool_size = 容器内存 × 0.6 到 0.7 innodb_buffer_pool_instances - 实例分割 将Buffer Pool分割成多个实例，减少并发竞争。
+配置规则：
+-- 基础公式 instances = min(CPU核心数 / 2, buffer_pool_size_GB) -- 但需满足：buffer_pool_size = chunk_size × instances 的整数倍 -- 默认chunk_size = 128MB 具体建议：</description>
+    </item>
+    
+    <item>
+      <title>深入理解 MySQL 主从复制：从5.7到8.0的演进与实战优化</title>
+      <link>https://example.com/posts/mysql-replica/</link>
+      <pubDate>Thu, 04 Sep 2025 18:59:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-replica/</guid>
+      <description>一、MySQL 主从复制概述 MySQL 主从复制（Replication）是保障数据库 高可用、读写分离、数据冗余与灾备 的核心机制。 它的本质是：主库记录日志 → 从库拉取日志 → 从库重放日志，最终实现数据同步。
+1.1 应用场景 读写分离：主库写、从库读，缓解单点压力 异地容灾：主库崩溃时，从库快速接管 数据备份：从库承担备份任务，减轻主库负担 数据分析：从库专门用于报表和数据分析 版本升级：通过主从复制实现平滑升级 1.2 MySQL 版本演进对比 特性 MySQL 5.6 MySQL 5.7 MySQL 8.0 GTID 基础支持 完善稳定 增强功能 多线程复制 基于库 基于事务组 基于写集合 Crash Safe 部分支持 完全支持 增强稳定性 在线DDL 有限支持 大幅改进 Instant DDL Clone插件 ❌ ❌ ✅ Redo Log 传统架构 优化改进 重新设计 复制过滤 基础功能 增强功能 更灵活 二、MySQL 5.7 主从复制核心特性 2.1 GTID（全局事务标识符） MySQL 5.7 中 GTID 已经非常成熟稳定，是生产环境的首选：
+GTID 优势：</description>
+    </item>
+    
+    <item>
+      <title>MySQL 主从同步修复完整指南</title>
+      <link>https://example.com/posts/mysql-fix-replica/</link>
+      <pubDate>Thu, 04 Sep 2025 18:30:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-fix-replica/</guid>
+      <description>MySQL 主从同步是保证数据高可用性的重要技术。当主从同步出现问题时，需要通过重新同步来修复。本文将详细介绍修复流程，明确标注每个命令的执行位置。
+环境说明 主库服务器：10.244.1.10（Master） 从库服务器：从库IP（Slave） 数据库：mybook 同步方式：基于 GTID 的主从同步 第一步：主库操作 - 备份数据 1.1 登录主库服务器并执行备份 执行位置：主库服务器（10.244.1.10）
+# 1. SSH 登录主库服务器 ssh root@10.244.1.10 # 2. 执行 mysqldump 备份命令 mysqldump --single-transaction \ --routines \ --triggers \ --master-data=2 \ --set-gtid-purged=ON \ --databases mybook \ -u root -p &amp;gt; /tmp/mybook_backup_$(date +%Y%m%d_%H%M%S).sql # 输入 MySQL root 密码后等待备份完成... 参数说明：
+参数 说明 --single-transaction 保证备份的一致性，适用于 InnoDB 表 --routines 备份存储过程和函数 --triggers 备份触发器 --master-data=2 在备份文件中记录二进制日志位置信息（注释形式） --set-gtid-purged=ON 在备份文件中包含 GTID 信息 --databases mybook 指定要备份的数据库名称 -u root -p 使用 root 用户连接，提示输入密码 1.</description>
+    </item>
+    
+    <item>
+      <title>MySQL Buffer Pool 面试问答</title>
+      <link>https://example.com/posts/mysql-innodb-interview/</link>
+      <pubDate>Wed, 06 Aug 2025 14:25:34 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-innodb-interview/</guid>
+      <description>1. 第一部分：基础概念 1.1. Q1: 什么是InnoDB Buffer Pool？它的作用是什么？ 回答： Buffer Pool是InnoDB存储引擎在内存中维护的一个缓存区域，主要作用包括：
+数据缓存：缓存从磁盘读取的数据页和索引页 减少磁盘I/O：热数据保持在内存中，避免频繁磁盘访问 提升性能：内存访问速度比磁盘快几个数量级 缓冲写操作：通过脏页机制，批量写入磁盘 面试官点评：✅ 回答全面，涵盖了主要功能点
+1.2. Q2: Buffer Pool的内部结构是怎样的？ 回答： Buffer Pool采用链表和哈希表的混合结构：
+Buffer Pool 结构： ┌─────────────────┐ │ Hash Table │ ← 快速定位页面 ├─────────────────┤ │ LRU List │ ← 页面置换算法 │ ┌─ Young ────┐ │ │ │ (新/热数据) │ │ │ └─────────────┘ │ │ ┌─ Old ─────┐ │ │ │ (旧数据) │ │ │ └─────────────┘ │ ├─────────────────┤ │ Flush List │ ← 脏页管理 ├─────────────────┤ │ Free List │ ← 空闲页面 └─────────────────┘ 关键组件：</description>
+    </item>
+    
+    <item>
+      <title>MySQL持久化参数深度解析与面试指南</title>
+      <link>https://example.com/posts/mysql-binlog/</link>
+      <pubDate>Tue, 05 Aug 2025 14:23:49 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog/</guid>
+      <description>1. 核心参数详解 1.1. sync_binlog 参数 1.1.1. 参数含义 sync_binlog 控制MySQL何时将二进制日志从OS缓存同步到磁盘。
+1.1.2. 可选值与含义 sync_binlog = 0：完全依赖操作系统，MySQL不主动同步 sync_binlog = 1：每次事务提交后立即同步到磁盘 sync_binlog = N (N&amp;gt;1)：每N次事务提交后同步一次 1.1.3. 工作机制 事务提交 → 写入binlog buffer → 写入OS cache → sync_binlog控制 → 刷写到磁盘 1.1.4. 配置建议 # 生产环境推荐配置 sync_binlog = 1 # 最高安全级别 # 高并发场景可考虑 sync_binlog = 10 # 平衡性能与安全 # 开发测试环境 sync_binlog = 0 # 最佳性能 1.2. innodb_flush_log_at_trx_commit 参数 1.2.1. 参数含义 控制InnoDB事务日志（redo log）的刷盘策略。
+1.2.2. 可选值详解 0：每秒刷写一次，事务提交时不立即刷盘 1：每次事务提交都立即刷写到磁盘（最安全） 2：每次事务提交写入OS缓存，每秒刷写到磁盘 1.2.3. 工作流程对比 值为0: 事务提交 → redo log buffer → (每秒) → OS cache → 磁盘 值为1: 事务提交 → redo log buffer → OS cache → 立即刷盘 值为2: 事务提交 → redo log buffer → OS cache → (每秒) → 磁盘 1.</description>
+    </item>
+    
+    <item>
+      <title>MySQL v5.7.44 单机部署</title>
+      <link>https://example.com/posts/mysql-standalone/</link>
+      <pubDate>Fri, 30 Aug 2024 11:33:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-standalone/</guid>
+      <description>1. 目录 1. 目录 2. 介绍 3. Docker 4. Docker-Compose 5. 二进制包 5.1. 下载及创建目录 5.2. 配置环境变量 5.3. 配置my.cnf 5.4. 初使化并启动mysql 6. k8s Deployment 7. 参考链接 2. 介绍 MySQL 是一个开源的关系型数据库管理系统，广泛用于各种应用程序中。它支持多种存储引擎，包括 InnoDB、MyISAM 等，并且具有高性能、可靠性和易用性等特点。MySQL 可以在多种操作系统上运行，包括 Windows、Linux 和 macOS 等。
+本次采用多种方式部署 MySQL，包括 Docker、Docker-Compose、二进制包、k8s-Deployment。
+3. Docker docker run -d --name mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=your_power_password -v /data/mysql:/var/lib/mysql mysql:5.7.44 4. Docker-Compose cat &amp;gt; docker-compose.yml &amp;lt;&amp;lt;EOF version: &amp;#39;3&amp;#39; services: mysql: image: mysql:5.7.44 container_name: mysql ports: - 3306:3306 environment: - MYSQL_ROOT_PASSWORD=your_power_password volumes: - /data/mysql:/var/lib/mysql EOF # 创建其它帐号 cat &amp;gt; docker-compose.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 操作手册</title>
+      <link>https://example.com/posts/mysql-operation/</link>
+      <pubDate>Mon, 22 Apr 2024 19:43:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-operation/</guid>
+      <description>1. 查看系统信息 # 查看 MySQL 版本信息 SELECT VERSION(); # 查看 MySQL 服务器启动时间 SHOW GLOBAL STATUS LIKE &amp;#39;Uptime&amp;#39;; # 查看当前连接的用户和主机信息 SELECT USER(), CURRENT_USER(), @@hostname; # 查看帐号列表 SELECT User, Host FROM mysql.user; # 查看 MySQL 数据库中当前可用的存储引擎 SHOW ENGINES; # 检查 MySQL 服务器允许的最大连接数 SHOW VARIABLES LIKE &amp;#39;max_connections&amp;#39;; # 查看 MySQL 服务器当前运行的线程数 SHOW GLOBAL STATUS LIKE &amp;#39;Threads_running&amp;#39;; # 查看 MySQL 当前的连接数 SHOW STATUS WHERE `variable_name` = &amp;#39;Threads_connected&amp;#39;; ## 或 SELECT COUNT(*) FROM information_schema.processlist; # 查看 MySQL 数据库中当前正在运行的进程 SHOW PROCESSLIST; # MySQL 服务器监听的网络地址 SHOW GLOBAL VARIABLES LIKE &amp;#39;bind_address&amp;#39;; # MySQL服务器监听的TCP/IP端口号 SHOW GLOBAL VARIABLES LIKE &amp;#39;port&amp;#39;; # 查看 show global variables like &amp;#39;%messages%&amp;#39;; # 查看模式 SELECT @@sql_mode; -- 设置全局sql_mode SET GLOBAL sql_mode = &amp;#39;modes&amp;#39;; -- 设置当前连接的sql_mode SET SESSION sql_mode = &amp;#39;modes&amp;#39;; -- 或者 SET sql_mode = &amp;#39;modes&amp;#39;; 动态设置变量 SET GLOBAL sql_mode = &amp;#39;ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION&amp;#39;; 2.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 主从极简教程</title>
+      <link>https://example.com/posts/mysql-master-slave/</link>
+      <pubDate>Mon, 22 Apr 2024 19:17:40 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-master-slave/</guid>
+      <description>1. 什么是 MySQL 主从同步 2. 主从原理 3. 主从配置参数 3.1. server_id 3.2. log_bin 3.3. sync_binlog 3.4. relay_log 3.5. log_slave_updates 3.6. read_only 3.7. sync_master_info 3.8. sync_relay_log 3.9. sync_relay_log_info 3.10. expire_logs_days 3.11. max_binlog_size 3.12. binlog_format 3.13. 实例配置 4. 主从常用命令 5. 测试数据 6. 主从同步(docker) 6.1. 准备 6.2. 主库 6.3. 从库 6.4. 停止主从同步 6.5. 删除 mysql 7. 一主多从同步(docker) 7.1. 准备 7.2. 主库 7.3. 从库01 7.4. 从库02 7.5. 停止主从同步 7.6. 删除 mysql 8. 主从(主)从部署(docker) 8.1. 准备 8.</description>
+    </item>
+    
+    <item>
+      <title>Mysql Xtrabackup 极简教程</title>
+      <link>https://example.com/posts/mysql-xtrabackup/</link>
+      <pubDate>Thu, 18 Apr 2024 16:25:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-xtrabackup/</guid>
+      <description>什么是 Xtrabackup 官网: https://docs.percona.com/ Xtrabackup 是 Percona 开发的一个开源工具，用于 MySQL 数据库的物理热备份。它可以在不锁表的情况下备份 InnoDB 和 XtraDB 存储引擎。
+安装 CentOS/RHEL # 安装 Percona 仓库 yum install https://repo.percona.com/yum/percona-release-latest.noarch.rpm # 安装 xtrabackup yum install percona-xtrabackup-80 Ubuntu/Debian # 添加仓库 wget https://repo.percona.com/apt/percona-release_latest.generic_all.deb dpkg -i percona-release_latest.generic_all.deb apt update # 安装 xtrabackup apt install percona-xtrabackup-80 基本使用 1. 完整备份 # 创建备份目录 mkdir -p /backup/mysql # 执行完整备份(备份所有数据库，包括 mysql, sys 等系统库) xtrabackup --backup \ --user=root \ --password=your_password \ --target-dir=/backup/mysql/full_backup_$(date +%Y%m%d_%H%M%S) # 指定数据库 xtrabackup --backup \ --user=root \ --password=your_password \ --databases=&amp;#34;db1 db2&amp;#34; \ --target-dir=/backup/mysql/full_backup_$(date +%Y%m%d_%H%M%S) 2.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 多种部署方式</title>
+      <link>https://example.com/posts/mysql-multi-deploy/</link>
+      <pubDate>Wed, 10 Apr 2024 15:44:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-multi-deploy/</guid>
+      <description>1. MySQL 介绍 2. 常用 MySQL 命令 3. 环境变量 3.1. 可自定义的环境变量 3.1.1. 只读环境变量 4. 快速部署单实例 5. 主从群集 5.1. 步骤 1：创建复制主服务器 5.2. 步骤 2：创建复制从属 5.3. docker-compose 部署 5.4. 主从常用命令 6. mysql 权限问题 7. 参考文档 基于 bitnami/mysql 的文档
+1. MySQL 介绍 MySQL是一个快速、可靠、可扩展且易于使用的开源关系数据库系统。专为处理任务关键型重载生产应用而设计。
+2. 常用 MySQL 命令 # 查看 MySQL 版本信息 SELECT VERSION(); # 查看当前连接的用户和主机信息 SELECT USER(), CURRENT_USER(), @@hostname; # 查看 MySQL 服务器启动时间 SHOW GLOBAL STATUS LIKE &amp;#39;Uptime&amp;#39;; # 查看 MySQL 服务器当前运行的线程数 SHOW GLOBAL STATUS LIKE &amp;#39;Threads_running&amp;#39;; # 查看 MySQL 数据库中当前可用的存储引擎 SHOW ENGINES; # 查看 MySQL 数据库中当前正在运行的进程 SHOW PROCESSLIST; # # 查看帐号列表 SELECT User, Host FROM mysql.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 性能优化</title>
+      <link>https://example.com/posts/mysql-optimize/</link>
+      <pubDate>Fri, 19 Jun 2020 20:23:17 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-optimize/</guid>
+      <description>1. MySQL 并发参数调整 1.1. max_connections 参数 该参数设置mysql连接最大数量. max_connections 默认151个连接.
+show variables like &amp;#39;max_connections&amp;#39; 服务器性能优时可以调节这个参数, 范围: 500~1000
+注 当连接过大时, 查看 Connection_errors_max_connections 参数是否大于0 , 表示连接过多, 错误连接
+show status like &amp;#39;Connection_errors_max_connections&amp;#39;; 2. back_log 参数 积压栈的大小.
+也就是说当 mysql 连接超过 max_connections 连接数时, 如果back_log大小为0时, mysql将授予连接资源. 如果back_log大于零时,则接受多余的请求, 以等待某一连接释放.而等待的连接数大于back_log数时则也将不授予连接资源.
+back_log默认大小: 50 + (max_connections/5), 最大可设置为900
+show variables like &amp;#39;back_log&amp;#39; 3. table_open_cache 该参数用来控制所有SQL语句执行线程可打开表缓存的数量.
+最大数量设定: max_connections * N
+show variables like &amp;#39;table_open_cache&amp;#39; 4. thread_cache_size 该参数可控制 mysql缓存客户服务线程的数量, 相当于mysql的线程池, 也备重用.
+show variables like &amp;#39;thread_cache_size&amp;#39; 5.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 性能分析</title>
+      <link>https://example.com/posts/mysql-analysis/</link>
+      <pubDate>Fri, 19 Jun 2020 19:13:48 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-analysis/</guid>
+      <description>MySQL 运行的状态 重点关注以下参数
+show status like &amp;#39;Queries&amp;#39;;show status like &amp;#39;Threads_connected&amp;#39;;show status like &amp;#39;Threads_running&amp;#39;;show status like &amp;#39;Connection_errors_max_connections&amp;#39;; MySQL 运行线程 show processlist 开启慢查询日志 一、参数查询
+slow_query_log 开启慢查询
+mysql&amp;gt; show variables like &amp;#39;%slow_query_log%&amp;#39;; +---------------------+--------------------------------------+ | Variable_name | Value | +---------------------+--------------------------------------+ | slow_query_log | ON | | slow_query_log_file | /var/lib/mysql/7709d56792f9-slow.log | +---------------------+--------------------------------------+ 2 rows in set (0.00 sec) set global slow_query_log=1; slow_query_log_file 慢日志存放位置
+set global slow_query_log_file=&amp;#39;/data/logs/slow-mysql.log&amp;#39;; long_query_time 表示1秒的SQL就记录
+mysql&amp;gt; show variables like &amp;#39;long_query_time&amp;#39;; +-----------------+-----------+ | Variable_name | Value | +-----------------+-----------+ | long_query_time | 10.</description>
+    </item>
+    
+  </channel>
+</rss>

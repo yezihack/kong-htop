@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - MySQL 监控与告警</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;监控与告警 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;监控与告警 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;监控与告警 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;监控与告警 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/mysql-exporter/" />
+<link rel="canonical" href="https://example.com/posts/mysql-exporter/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/mysql-exporter/" />
+<meta name="twitter:url" content="https://example.com/posts/mysql-exporter/" />
+<meta property="og:url" content="https://example.com/posts/mysql-exporter/" />
+
+
+
+
+
+<meta property="og:updated_time" content=22009-22-03T922:04:25&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=22009-22-03T922:04:25&#43;0800 />
+<meta property="article:published_time" content=22009-22-03T922:04:25&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "MySQL 监控与告警",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2025-09-22",
+    "description": "",
+    "wordCount": "1190",
+    "mainEntityOfPage": "True",
+    "dateModified": "2025-09-22",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-exporter/">MySQL 监控与告警</a>
+    </h1>
+    
+        <time datetime="2025-09-22T15:22:04&#43;0800" class="post-date">
+            September 22, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1190</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">6 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-监控">
+            <a href="https://example.com/tags/%E7%9B%91%E6%8E%A7">监控</a>
+        </li>
+        
+        <li class="tag-告警">
+            <a href="https://example.com/tags/%E5%91%8A%E8%AD%A6">告警</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%E5%BC%80%E5%90%AF%E6%80%A7%E8%83%BD%E6%A8%A1%E5%BC%8F">1. 开启性能模式</a></li>
+<li><a href="#2-%E9%83%A8%E7%BD%B2-mysqld-exporter">2. 部署 mysqld-exporter</a>
+<ul>
+<li><a href="#21-collectors-%E8%A7%A3%E8%AF%BB">2.1. collectors 解读</a></li>
+<li><a href="#22-%E5%8D%95%E5%AE%9E%E4%BE%8B">2.2. 单实例</a></li>
+<li><a href="#23-%E4%B8%BB%E4%BB%8E%E5%AE%9E%E4%BE%8B">2.3. 主从实例</a></li>
+</ul>
+</li>
+<li><a href="#3-%E5%91%8A%E8%AD%A6%E8%A7%84%E5%88%99">3. 告警规则</a>
+<ul>
+<li><a href="#31-mysql-%E6%9C%8D%E5%8A%A1%E5%8F%AF%E7%94%A8%E6%80%A7%E5%91%8A%E8%AD%A6">3.1. MySQL 服务可用性告警</a></li>
+<li><a href="#32-%E4%B8%BB%E4%BB%8E%E5%A4%8D%E5%88%B6%E7%8A%B6%E6%80%81%E5%91%8A%E8%AD%A6">3.2. 主从复制状态告警</a></li>
+<li><a href="#33-%E8%BF%9E%E6%8E%A5%E6%95%B0%E5%91%8A%E8%AD%A6">3.3. 连接数告警</a></li>
+<li><a href="#34-innodb-%E7%BC%93%E5%86%B2%E6%B1%A0%E5%91%8A%E8%AD%A6">3.4. InnoDB 缓冲池告警</a></li>
+<li><a href="#35-%E6%9F%A5%E8%AF%A2%E6%80%A7%E8%83%BD%E5%91%8A%E8%AD%A6">3.5. 查询性能告警</a></li>
+<li><a href="#36-%E9%94%81%E7%AD%89%E5%BE%85%E5%91%8A%E8%AD%A6">3.6. 锁等待告警</a></li>
+<li><a href="#37-%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%97%A5%E5%BF%97%E5%91%8A%E8%AD%A6">3.7. 二进制日志告警</a></li>
+<li><a href="#38-%E5%A4%8D%E5%88%B6%E9%94%99%E8%AF%AF%E5%91%8A%E8%AD%A6">3.8. 复制错误告警</a></li>
+</ul>
+</li>
+<li><a href="#4-%E9%83%A8%E7%BD%B2%E5%BB%BA%E8%AE%AE">4. 部署建议</a></li>
+<li><a href="#5-%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9">5. 注意事项</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="1-开启性能模式">1. 开启性能模式</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#f92672">[</span>mysqld<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>performance_schema<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>optimizer_search_depth <span style="color:#f92672">=</span> <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>optimizer_switch <span style="color:#f92672">=</span> index_merge<span style="color:#f92672">=</span>on,index_merge_union<span style="color:#f92672">=</span>on,index_merge_sort_union<span style="color:#f92672">=</span>on,index_merge_intersection<span style="color:#f92672">=</span>on
+</span></span></code></pre></div><p><code>performance_schema</code> 解释：</p>
+<ol>
+<li>1 或 ON：启用（推荐）</li>
+<li>0 或 OFF：禁用</li>
+</ol>
+<p><code>optimizer_search_depth</code> 解释：</p>
+<ol>
+<li>控制 MySQL 查询优化器在探索执行计划时的搜索深度</li>
+<li>默认值：62（表示“自动”）</li>
+<li>设置为 0：表示“自动深度”</li>
+<li>设置为 1-62：限制搜索范围</li>
+</ol>
+<p><code>optimizer_switch</code> 解释：</p>
+<ol>
+<li><code>index_merge=on</code> 启用索引合并优化（总开关）</li>
+<li>&lsquo;index_merge_union=on&rsquo; 启用 OR 条件下的索引联合（如 WHERE a=1 OR b=2）</li>
+<li>&lsquo;index_merge_sort_union=on&rsquo; 启用排序后的索引联合（适用于无索引排序的 OR）</li>
+<li>&lsquo;index_merge_intersection=on&rsquo; 启用 AND 条件下的索引交集（如 WHERE a=1 AND b=2，但 a、b 分属不同索引）</li>
+</ol>
+<h2 id="2-部署-mysqld-exporter">2. 部署 mysqld-exporter</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 添加 Helm 仓库</span>
+</span></span><span style="display:flex;"><span>helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 更新 Helm 仓库</span>
+</span></span><span style="display:flex;"><span>helm repo update
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 搜索</span>
+</span></span><span style="display:flex;"><span>helm search repo prometheus-mysql-exporter
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 下载</span>
+</span></span><span style="display:flex;"><span>helm pull prometheus-community/prometheus-mysql-exporter --version 2.11.0 
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 下载并解压</span>
+</span></span><span style="display:flex;"><span>helm pull prometheus-community/prometheus-mysql-exporter --version 2.11.0 --untar
+</span></span></code></pre></div><h3 id="21-collectors-解读">2.1. collectors 解读</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">collectors</span>: {}
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># auto_increment.columns: false # 抓取自增列使用情况（接近上限会告警）。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># binlog_size: false # 当前 binlog 文件大小，👉 用于监控 binlog 膨胀，防止磁盘爆掉。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># engine_innodb_status: false # 解析 SHOW ENGINE INNODB STATUS（锁等待、死锁、事务信息）。👉 对调优事务和死锁有用。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># engine_tokudb_status: false # </span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># global_status: true # 从 SHOW GLOBAL STATUS 抓取 MySQL 的运行状态（QPS、TPS、连接数、缓冲池使用等核心指标）。👉 生产强烈建议开启。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># global_variables: true # 从 SHOW GLOBAL VARIABLES 抓取配置参数。👉 用于监控参数变动。</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.innodb_metrics: false # 采集 information_schema.innodb_metrics 的数据，更细粒度的 InnoDB 指标（buffer pool、事务、IO）。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.innodb_tablespaces: false # 各个表空间大小、空间使用。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.innodb_cmp: false # InnoDB 压缩表相关的指标。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.innodb_cmpmem: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.processlist: false # 当前连接信息（类似 SHOW PROCESSLIST）。👉 可看阻塞线程、长事务。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.processlist.min_time: 0 # 只采集运行超过 N 秒的 SQL，避免噪音。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.query_response_time: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.tables: true # 采集表大小、行数、索引大小等。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.tables.databases: &#39;*&#39; # 表示采集所有库的表。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.tablestats: false # 表级别的统计数据。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.schemastats: false # 库级别的统计数据。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.userstats: false # 用户维度维度的连接/查询统计（需要 userstat=1 编译 MySQL）。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># info_schema.clientstats: false # 客户端维度的连接/查询统计（需要 userstat=1 编译 MySQL）。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.digest_text_limit: 120</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.limit: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.timelimit: 86400</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventswaits: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.file_events: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.file_instances: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.indexiowaits: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.tableiowaits: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.tablelocks: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.replication_group_member_stats: false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># slave_status: true # 采集 SHOW SLAVE STATUS，监控主从复制延迟。👉 必须开。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># slave_hosts: false # 采集 SHOW SLAVE HOSTS，查看从库信息。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat: false # 配合 pt-heartbeat 或自建心跳表，计算主从复制延迟（比 Seconds_Behind_Master 更准确）。</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat.database: heartbeat</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat.table: heartbeat</span>
+</span></span></code></pre></div><p>必开:
+global_status, global_variables, slave_status, info_schema.tables
+（这是 QPS/TPS/连接数/表大小/复制延迟的核心指标）</p>
+<p>视情况开:</p>
+<p>高并发事务库：engine_innodb_status, info_schema.innodb_metrics</p>
+<p>调优/慢 SQL 分析：perf_schema.eventsstatements</p>
+<p>有复制心跳表：heartbeat</p>
+<p>存储膨胀风险：binlog_size, info_schema.innodb_tablespaces</p>
+<p>一般不开:
+innodb_cmp, userstats, 各种 iowaits （指标太多，Prometheus 压力大，除非专门调优）。</p>
+<p>推荐配置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">collectors</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 基础状态</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">global_status</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">global_variables</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 表大小监控</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.tables</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.tables.databases</span>: <span style="color:#e6db74">&#39;*&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 主从复制</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">slave_status</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 如果有 pt-heartbeat 或自建心跳表，启用下面</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat: true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat.database: heartbeat</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># heartbeat.table: heartbeat</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># InnoDB 引擎</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">engine_innodb_status</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.innodb_metrics</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Binlog 监控（防止磁盘爆掉）</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">binlog_size</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># SQL 分析（可选，打开会有较大开销）</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.eventsstatements</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.digest_text_limit: 120</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.limit: 500</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># perf_schema.eventsstatements.timelimit: 86400</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 进程/长事务（只监控运行超过30s的SQL）</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.processlist</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.processlist.min_time</span>: <span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># 不常用，默认关闭（需要时再开）</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">auto_increment.columns</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.userstats</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.clientstats</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.innodb_tablespaces</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.innodb_cmp</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">info_schema.innodb_cmpmem</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.eventswaits</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.file_events</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.file_instances</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.indexiowaits</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.tableiowaits</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.tablelocks</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">perf_schema.replication_group_member_stats</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">slave_hosts</span>: <span style="color:#66d9ef">false</span>
+</span></span></code></pre></div><h3 id="22-单实例">2.2. 单实例</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># set values</span>
+</span></span><span style="display:flex;"><span>cat &gt; mysqld-exporter-standalone-values.yaml <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">image:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  registry: quay.io
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  repository: prometheus/mysqld-exporter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  tag: &#34;v0.17.2&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">mysql:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  host: &#34;localhost&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  port: 3306
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  pass: &#34;password&#34;  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">collectors: 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 基础状态
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_variables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 表大小监控
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables.databases: &#39;*&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 主从复制
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_status: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_hosts: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # InnoDB 引擎
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  engine_innodb_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.innodb_metrics: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # Binlog 监控（防止磁盘爆掉）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  binlog_size: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 进程/长事务（只监控运行超过30s的SQL）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist.min_time: 30
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># install</span>
+</span></span><span style="display:flex;"><span>helm upgrade --install prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  prometheus-community/prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --version 2.11.0 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -n db <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set serviceMonitor.enabled<span style="color:#f92672">=</span>true <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -f mysqld-exporter-standalone-values.yaml
+</span></span></code></pre></div><h3 id="23-主从实例">2.3. 主从实例</h3>
+<p>主服务器 exporter</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># set values</span>
+</span></span><span style="display:flex;"><span>cat &gt; mysqld-exporter-standalone-values.yaml <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">image:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  registry: quay.io
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  repository: prometheus/mysqld-exporter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  tag: &#34;v0.17.2&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">mysql:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  host: &#34;localhost&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  port: 3306
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  pass: &#34;password&#34;  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">collectors: 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 基础状态
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_variables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 表大小监控
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables.databases: &#39;*&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 主从复制
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_status: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_hosts: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # InnoDB 引擎
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  engine_innodb_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.innodb_metrics: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # Binlog 监控（防止磁盘爆掉）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  binlog_size: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 进程/长事务（只监控运行超过30s的SQL）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist.min_time: 30
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># install</span>
+</span></span><span style="display:flex;"><span>helm upgrade --install prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  prometheus-community/prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --version 2.11.0 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -n db <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set serviceMonitor.enabled<span style="color:#f92672">=</span>true <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -f mysqld-exporter-standalone-values.yaml
+</span></span></code></pre></div><p>从服务器 exporter</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># set values</span>
+</span></span><span style="display:flex;"><span>cat &gt; mysqld-exporter-standalone-values.yaml <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">image:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  registry: quay.io
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  repository: prometheus/mysqld-exporter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  tag: &#34;v0.17.2&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">mysql:
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  host: &#34;localhost&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  port: 3306
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  pass: &#34;password&#34;  
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">collectors: 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 基础状态
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  global_variables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 表大小监控
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.tables.databases: &#39;*&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 主从复制
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  slave_hosts: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # InnoDB 引擎
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  engine_innodb_status: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.innodb_metrics: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # Binlog 监控（防止磁盘爆掉）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  binlog_size: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  # 进程/长事务（只监控运行超过30s的SQL）
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  info_schema.processlist.min_time: 30
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># install</span>
+</span></span><span style="display:flex;"><span>helm upgrade --install prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  prometheus-community/prometheus-mysql-exporter <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --version 2.11.0 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -n db <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --set serviceMonitor.enabled<span style="color:#f92672">=</span>true <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -f mysqld-exporter-standalone-values.yaml
+</span></span></code></pre></div><h2 id="3-告警规则">3. 告警规则</h2>
+<h3 id="31-mysql-服务可用性告警">3.1. MySQL 服务可用性告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>:  
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_up == 0</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 服务不可用&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} MySQL 服务已停止运行&#34;</span>
+</span></span></code></pre></div><h3 id="32-主从复制状态告警">3.2. 主从复制状态告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 从库 IO 线程停止</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlaveIOThreadStopped</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_slave_sql_running == 0</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 从库 IO 线程停止&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 从库 IO 线程已停止，复制中断&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 从库 SQL 线程停止</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlaveSQLThreadStopped</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_slave_io_running == 0</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 从库 SQL 线程停止&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 从库 SQL 线程已停止，复制中断&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 主从延迟过高</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlaveReplicationLag</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_slave_lag_seconds &gt; 300</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">2m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 主从复制延迟过高&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 主从复制延迟 {{ $value }} 秒，超过 5 分钟&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 主从延迟严重</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlaveReplicationLagCritical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_slave_lag_seconds &gt; 3600</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 主从复制延迟严重&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 主从复制延迟 {{ $value }} 秒，超过 1 小时&#34;</span>
+</span></span></code></pre></div><h3 id="33-连接数告警">3.3. 连接数告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 连接数过高</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLTooManyConnections</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_threads_connected / mysql_global_variables_max_connections * 100 &gt; 80</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">2m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 连接数过高&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 当前连接数占最大连接数的 {{ $value }}%，超过 80%&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 连接数达到上限</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLConnectionsNearLimit</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_threads_connected / mysql_global_variables_max_connections * 100 &gt; 95</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 连接数接近上限&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 当前连接数占最大连接数的 {{ $value }}%，超过 95%&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 异常连接中断</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLAbortedConnections</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">rate(mysql_global_status_aborted_connects[5m]) &gt; 5</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">2m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 异常连接中断过多&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 连接中断速率 {{ $value }}/秒，超过正常水平&#34;</span>
+</span></span></code></pre></div><h3 id="34-innodb-缓冲池告警">3.4. InnoDB 缓冲池告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 缓冲池命中率低</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLInnoDBBufferPoolHitRateLow</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">(mysql_global_status_innodb_buffer_pool_read_requests - mysql_global_status_innodb_buffer_pool_reads) / mysql_global_status_innodb_buffer_pool_read_requests * 100 &lt; 95</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL InnoDB 缓冲池命中率低&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} InnoDB 缓冲池命中率 {{ $value }}%，低于 95%&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 脏页比例过高</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLInnoDBDirtyPagesHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_buffer_pool_dirty_pages / (mysql_global_status_buffer_pool_pages{state=&#34;data&#34;} + mysql_global_status_buffer_pool_pages{state=&#34;free&#34;} + mysql_global_status_buffer_pool_pages{state=&#34;misc&#34;}) * 100 &gt; 75</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL InnoDB 脏页比例过高&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} InnoDB 脏页占比 {{ $value }}%，超过 75%&#34;</span>
+</span></span></code></pre></div><h3 id="35-查询性能告警">3.5. 查询性能告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 慢查询增长过快</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlowQueriesHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">rate(mysql_global_status_slow_queries[5m]) &gt; 2</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 慢查询过多&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 慢查询频率 {{ $value }}/秒，需要优化查询&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 全表扫描过多</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSelectScanHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">rate(mysql_global_status_select_scan[5m]) &gt; 100</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 全表扫描过多&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 全表扫描频率 {{ $value }}/秒，建议优化索引&#34;</span>
+</span></span></code></pre></div><h3 id="36-锁等待告警">3.6. 锁等待告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># InnoDB 行锁等待时间过长</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLInnoDBRowLockWaitHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_innodb_row_lock_time_avg &gt; 5000</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">2m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL InnoDB 行锁等待时间过长&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 平均行锁等待时间 {{ $value }} 毫秒，超过 5 秒&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 表锁等待</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLTableLocksWaitingHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_table_locks_waited &gt; 0</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 表锁等待&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 存在表锁等待情况&#34;</span>
+</span></span></code></pre></div><h3 id="37-二进制日志告警">3.7. 二进制日志告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 二进制日志空间使用率高（适用于主库）</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLBinlogSpaceHigh</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_variables_binlog_cache_use / mysql_global_variables_max_binlog_cache_size * 100 &gt; 80</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">5m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">warning</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 二进制日志缓存使用率高&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 二进制日志缓存使用率 {{ $value }}%，超过 80%&#34;</span>
+</span></span></code></pre></div><h3 id="38-复制错误告警">3.8. 复制错误告警</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 检测主从数据不一致（基于 mysqld-exporter 0.11+ 版本）</span>
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">alert</span>: <span style="color:#ae81ff">MySQLSlaveReplicationError</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">expr</span>: <span style="color:#ae81ff">mysql_global_status_slave_retried_transactions &gt; 0</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">for</span>: <span style="color:#ae81ff">1m</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">labels</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">severity</span>: <span style="color:#ae81ff">critical</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">annotations</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">summary</span>: <span style="color:#e6db74">&#34;MySQL 从库复制出现错误&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">description</span>: <span style="color:#e6db74">&#34;{{ $labels.instance }} 从库复制出现错误，需要人工介入&#34;</span>
+</span></span></code></pre></div><h2 id="4-部署建议">4. 部署建议</h2>
+<ol>
+<li><strong>阈值调整</strong>：根据业务实际情况调整各项告警阈值</li>
+<li><strong>告警分级</strong>：critical 级别需要立即处理，warning 级别需要关注</li>
+<li><strong>监控频率</strong>：建议 mysqld-exporter 抓取间隔设置为 15-30 秒</li>
+<li><strong>标签管理</strong>：为主库和从库实例添加适当的标签区分</li>
+</ol>
+<h2 id="5-注意事项">5. 注意事项</h2>
+<ul>
+<li>某些指标（如 <code>mysql_slave_*</code>）仅在从库实例中存在</li>
+<li>根据实际的 mysqld-exporter 版本，部分指标名称可能需要调整</li>
+<li>建议结合业务监控一起使用，形成完整的监控体系</li>
+</ul>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/mysql-binlog-use/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    MySQL 开启 Binlog 与误删除后的数据库恢复实战
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/license/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    GitHub 开源协议完全指南：个人项目如何选择合适的许可证
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-开启性能模式">1. 开启性能模式</a></li>
+    <li><a href="#2-部署-mysqld-exporter">2. 部署 mysqld-exporter</a>
+      <ul>
+        <li><a href="#21-collectors-解读">2.1. collectors 解读</a></li>
+        <li><a href="#22-单实例">2.2. 单实例</a></li>
+        <li><a href="#23-主从实例">2.3. 主从实例</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-告警规则">3. 告警规则</a>
+      <ul>
+        <li><a href="#31-mysql-服务可用性告警">3.1. MySQL 服务可用性告警</a></li>
+        <li><a href="#32-主从复制状态告警">3.2. 主从复制状态告警</a></li>
+        <li><a href="#33-连接数告警">3.3. 连接数告警</a></li>
+        <li><a href="#34-innodb-缓冲池告警">3.4. InnoDB 缓冲池告警</a></li>
+        <li><a href="#35-查询性能告警">3.5. 查询性能告警</a></li>
+        <li><a href="#36-锁等待告警">3.6. 锁等待告警</a></li>
+        <li><a href="#37-二进制日志告警">3.7. 二进制日志告警</a></li>
+        <li><a href="#38-复制错误告警">3.8. 复制错误告警</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-部署建议">4. 部署建议</a></li>
+    <li><a href="#5-注意事项">5. 注意事项</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

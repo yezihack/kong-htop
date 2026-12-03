@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dashboard on Kong-Htop Example</title>
+    <link>https://example.com/tags/dashboard/</link>
+    <description>Recent content in dashboard on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 16 Jun 2025 17:32:24 +0800</lastBuildDate><atom:link href="https://example.com/tags/dashboard/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Helm 安装 Kubernetes Dashboard</title>
+      <link>https://example.com/posts/k8s-dashboard-helm/</link>
+      <pubDate>Mon, 16 Jun 2025 17:32:24 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard-helm/</guid>
+      <description>1. 为什么使用 helm 安装 https://github.com/kubernetes/dashboard/?tab=readme-ov-file#introduction 从版本 7.0.0 开始，我们不再支持基于 Manifest 的安装。现在仅支持基于 Helm 的安装。 由于多容器设置和对 Kong 网关 API 代理的硬依赖，因此无法轻松支持基于 Manifest 的安装。
+2. Helm 安装 本次以 k8s 1.27 版本为例 找到适配的版本，即 Helm Chart 7.5.0, See: https://github.com/kubernetes/dashboard/releases?page=5
+# 添加 helm 仓库 helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/ # 更新仓库 helm repo update # 查找 kubernetes-dashboard helm search repo kubernetes-dashboard/kubernetes-dashboard -l # 列出所有版本 helm search repo kubernetes-dashboard/kubernetes-dashboard --version 7.5.0 # 查看指定版本 # 安装(不含 metrics-server、使用事先安装好的 metrics-server) helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard \ --version 7.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(3) k8s 安装 dashboard 配置 ingress</title>
+      <link>https://example.com/posts/k8s-dashboard-ingress/</link>
+      <pubDate>Tue, 08 Nov 2022 16:47:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard-ingress/</guid>
+      <description>1. 回顾 之前写过一篇 kuberntes-dashboard 的文章，介绍如何使用 nodeport 方式部署与访问。
+参考：第十一章 Kubernetes Dashboard
+本次介绍使用 ingress 域名方式访问 dashboard。
+采用 tls 方式配置 ingress-nginx 访问 dashboard。 2. 下载对应的版本 访问 github 仓库：https://github.com/kubernetes/dashboard/
+如何安装合适自己 kuberntes 版本的 Dashboard 的呢？官方发布 release 时，每个版本都有测试，当前版本支持哪些范围的 kubernetes 版本。还特意列出不完全兼容的版本信息。
+在 https://github.com/kubernetes/dashboard/releases 找到&amp;quot;Compatibility&amp;quot;能找到完合兼容的版本信息，如图：
+本次安装使用的 kubernetes 版本为：1.20
+找到适合的 dashboard 版本：https://github.com/kubernetes/dashboard/releases/tag/v20
+# 下载 YAML wget -O dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v20/aio/deploy/recommended.yaml # YAML 里含有的镜像： kubernetesui/dashboard:v20 kubernetesui/metrics-scraper:v17 3. 生成自签名的证书 如果是公网证书则跳过
+使用自签名证书，去掉 dashboard.yaml 生成证书。 # 创建目录 mkdir certs # 进入目录，准备生成证书 cd certs # req 生成证书签名请求 # -newkey 生成新的私钥文件 # -keyout 生成新的私钥文件 # -out 生成的CS文件 # -days 证书有效期，3650天，即10年 # -subj 生成CSR证书的参数 openssl req -newkey rsa:2048 -nodes -keyout dash.</description>
+    </item>
+    
+    <item>
+      <title>第十一章 Kubernetes Dashboard</title>
+      <link>https://example.com/posts/k8s-dashboard/</link>
+      <pubDate>Thu, 28 Oct 2021 18:18:16 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard/</guid>
+      <description>本章节主要介绍 kubernetes 的 Dashboard。
+找不到目录, 传送门：Kubernetes 总纲及脑图
+下载yaml，并运行Dashboard # 下载yaml [root@master ~]# wget https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0/aio/deploy/recommended.yaml # 修改kubernetes-dashboard的Service类型 kind: Service apiVersion: v1 metadata: labels: k8s-app: kubernetes-dashboard name: kubernetes-dashboard namespace: kubernetes-dashboard spec: type: NodePort # 新增 ports: - port: 443 targetPort: 8443 nodePort: 30009 # 新增 selector: k8s-app: kubernetes-dashboard # 部署 [root@master ~]# kubectl create -f recommended.yaml # 查看namespace下的kubernetes-dashboard下的资源 [root@master ~]# kubectl get pod,svc -n kubernetes-dashboard NAME READY STATUS RESTARTS AGE pod/dashboard-metrics-scraper-c79c65bb7-zwfvw 1/1 Running 0 111s pod/kubernetes-dashboard-56484d4c5-z95z5 1/1 Running 0 111s NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE service/dashboard-metrics-scraper ClusterIP 10.</description>
+    </item>
+    
+  </channel>
+</rss>

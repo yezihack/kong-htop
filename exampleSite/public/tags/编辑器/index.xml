@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>编辑器 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E7%BC%96%E8%BE%91%E5%99%A8/</link>
+    <description>Recent content in 编辑器 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 23 Feb 2025 20:10:35 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E7%BC%96%E8%BE%91%E5%99%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vim 编辑器完全指南</title>
+      <link>https://example.com/posts/vim/</link>
+      <pubDate>Sun, 23 Feb 2025 20:10:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/vim/</guid>
+      <description>Vim 是一个功能强大的文本编辑器，被广泛应用于 Linux/Unix 系统中。本文将从基础操作开始，逐步介绍 Vim 的各种功能和使用技巧。
+基础操作 模式切换 Vim 有几种不同的工作模式：
+普通模式（Normal Mode）：默认模式，用于浏览和操作文本 插入模式（Insert Mode）：用于输入文本 可视模式（Visual Mode）：用于选择文本 命令模式（Command Mode）：用于执行命令 模式切换快捷键 i - 在光标前进入插入模式 I - 在行首进入插入模式 a - 在光标后进入插入模式 A - 在行尾进入插入模式 o - 在下一行进入插入模式 O - 在上一行进入插入模式 Esc - 返回普通模式 v - 进入可视模式 V - 进入行可视模式 Ctrl+v - 进入块可视模式 : - 进入命令模式 光标移动 基本移动 h - 左移一个字符 j - 下移一行 k - 上移一行 l - 右移一个字符 w - 移动到下一个单词开头 b - 移动到上一个单词开头 e - 移动到当前单词结尾 快速移动 0 - 移动到行首 ^ - 移动到行首第一个非空字符 $ - 移动到行尾 gg - 移动到文件开头 G - 移动到文件结尾 nG - 移动到第 n 行（如 10G 移动到第10行） Ctrl+f - 向下翻页 Ctrl+b - 向上翻页 Ctrl+d - 向下翻半页 Ctrl+u - 向上翻半页 文本编辑 删除操作 x - 删除光标下的字符 X - 删除光标前的字符 dd - 删除当前行 ndd - 删除 n 行（如 3dd 删除3行） dw - 删除到下一个单词 db - 删除到上一个单词 d$ - 删除到行尾 d0 - 删除到行首 复制和粘贴 yy - 复制当前行 nyy - 复制 n 行 yw - 复制一个单词 y$ - 复制到行尾 p - 在光标后粘贴 P - 在光标前粘贴 撤销和重做 u - 撤销上一次操作 Ctrl+r - 重做被撤销的操作 U - 撤销对当前行的所有修改 查找和替换 查找操作 /pattern - 向下查找 pattern ?</description>
+    </item>
+    
+  </channel>
+</rss>

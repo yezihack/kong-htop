@@ -57,6 +57,7 @@ layouts/
     │   ├── meta.html               # 元标签
     │   ├── scripts.html            # 脚本链接
     │   └── stylesheets.html        # 样式表
+    ├── floating-menu.html          # 悬浮快捷导航与返回顶部
     ├── light_dark.html             # 深浅模式切换
     ├── pagination.html             # 分页
     ├── table_of_contents.html      # 目录导航
@@ -71,10 +72,12 @@ layouts/
     │   ├── socials.html            # 社交媒体
     │   └── title.html              # 标题
     └── shortcodes/
+        ├── bilibili.html           # Bilibili 视频嵌入
         ├── mermaid.html            # Mermaid 图
         ├── plantuml.html           # PlantUML
         ├── tab.html                # 单个标签页
-        └── tabs.html               # 标签页组
+        ├── tabs.html               # 标签页组
+        └── youtube.html            # YouTube 视频嵌入
 ```
 
 ### 2. assets/ - 样式和脚本 (4000+ 行代码)
@@ -85,6 +88,7 @@ assets/
 │   ├── poison.css                  # 基础样式 (1500行)
 │   ├── custom.css                  # 自定义优化 (2800+行)
 │   ├── codeblock.css               # 代码块样式
+│   ├── floating-menu.css           # 悬浮导航菜单
 │   ├── fonts.css                   # 字体定义
 │   ├── hyde.css                    # Hyde 设计
 │   ├── poole.css                   # Poole 库
@@ -217,7 +221,7 @@ exampleSite/
 |------|------|--------|
 | `light_dark.js` | 深浅模式切换 | ~100 |
 | `search.js` | 本地全文搜索 | ~200 |
-| `back_to_top.js` | 返回顶部 | ~80 |
+| `back_to_top.js` | 返回顶部（保留兼容；页面默认由悬浮菜单提供） | ~80 |
 | `toc.js` | 目录导航 | ~100 |
 | `codeblock.js` | 一键复制 | ~80 |
 | `random-post.js` | 随机文章 | ~50 |

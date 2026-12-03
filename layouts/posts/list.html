@@ -7,20 +7,22 @@
     </p>
 
     <!-- Group articles by year -->
-    {{ range .Pages.GroupByDate "2006" }}
-        {{ $year := .Key }}
-        {{ $yearPages := .Pages }}
+    {{ range $group := .Pages.GroupByDate "2006" }}
+        {{ $year := $group.Key }}
+        {{ $yearPages := $group.Pages }}
         {{ $count := len $yearPages }}
 
-        <div class="year-section" data-year="{{ $year }}">
+        <div class="year-section is-collapsed" data-year="{{ $year }}">
             <!-- Year header -->
-            <div class="year-header">
+            <button type="button" class="year-header" aria-expanded="false" aria-controls="posts-{{ $year }}">
                 <h2 class="year-title">{{ $year }}</h2>
+                <span class="year-rule" aria-hidden="true"></span>
                 <span class="year-count">{{ $count }} posts</span>
-            </div>
+                <span class="year-toggle" aria-hidden="true"></span>
+            </button>
 
             <!-- Article list for this year - compact list -->
-            <ul class="posts-list">
+            <ul class="posts-list" id="posts-{{ $year }}">
                 {{ range $yearPages }}
                     <li class="post-item">
                         <a href="{{ .RelPermalink }}" class="post-item-link">
@@ -44,5 +46,6 @@
         </div>
     {{ end }}
 </div>
-{{- end }}
 
+{{ partial "heatmap.html" . }}
+{{- end }}

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>云运维笔记 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/</link>
+    <description>Recent content in 云运维笔记 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 12 Aug 2024 16:40:47 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kubernetes v1.22 升级至 v1.23</title>
+      <link>https://example.com/posts/k8s-upgrade-1.23/</link>
+      <pubDate>Mon, 12 Aug 2024 16:40:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-upgrade-1.23/</guid>
+      <description>Kubernetes 升级操作 1. 目录 Kubernetes 升级操作 1. 目录 2. 升级需知 3. 升级流程 4. 检查集群 5. 备份操作 5.1. 备份 etcd 数据 5.2. 备份 flannel 二进制文件 5.3. 备份 kubernetes 文件 6. 升级主master 6.1. 查看当前版本 6.2. 设置版本号 7. 规划升级版本 8. 查询 9. 升级主master 9.1. 设置版本号 9.2. 获取当前集群配置 9.3. kubeadm 升级 9.4. 查看计划&amp;amp;差异 9.5. 升级主master 9.6. 升级组件 9.7. 验证升级 10. 升级其它 master 11. 升级 worker 节点 11.1. 排空节点 11.2. 升级节点 11.3. 验证 12. 回滚 13.</description>
+    </item>
+    
+    <item>
+      <title>Haproxy &#43; Keepalived 实现 k8s 集群高可用</title>
+      <link>https://example.com/posts/k8s-haproxy-keepalived/</link>
+      <pubDate>Wed, 05 Jul 2023 11:41:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-haproxy-keepalived/</guid>
+      <description>1. 目录 1. 目录 2. 什么是 Kubernetes 的高可用 3. Haproxy + Keepalived 优缺点 3.1. Haproxy 3.2. Keepalived 4. 架构图 5. Haproxy 5.1. 底层原理 5.2. VRRP 底层原理 5.4. 安装(二进制方式) 6. KeepAlived 6.1. 底层原理 6.3. 安装 7. 参考 8. 关于作者 2. 什么是 Kubernetes 的高可用 高可用性是指系统或应用程序在面对故障或异常情况时能够保持持续运行和提供服务的能力。在构建高可用的Kubernetes集群时，可以采取以下一些高级方法和策略：
+多节点部署：使用多个节点来部署Kubernetes集群，确保即使某个节点发生故障，其他节点仍然可以继续提供服务。
+负载均衡：通过在集群前端引入负载均衡器，将流量分发到多个节点上，实现负载均衡和故障转移。这样即使某个节点发生故障，负载均衡器可以将流量重新路由到其他健康的节点上。
+自动伸缩：利用Kubernetes的自动伸缩功能，根据实际负载情况自动调整集群的节点数量，以满足应用程序的需求。这样可以在高负载时增加节点数量，保证性能，而在低负载时减少节点数量，节省资源。
+容器健康检查：通过定义容器的健康检查机制，Kubernetes可以监控容器的运行状态，并在容器出现故障或异常时自动重启或替换容器，确保应用程序的持续可用性。
+数据备份和恢复：定期对关键数据进行备份，并建立可靠的数据恢复机制，以防止数据丢失或损坏。这可以通过使用Kubernetes的持久化存储卷（Persistent Volume）和备份工具来实现。
+故障切换和容错：通过使用Kubernetes的故障切换功能，可以在节点或容器发生故障时自动将服务切换到备用节点或容器上，确保应用程序的连续性和可用性。
+监控和告警：建立全面的监控系统，实时监测集群和应用程序的运行状态，并设置告警机制，及时发现和处理潜在的故障或异常情况。
+通过采取这些高级方法和策略，可以有效地提高Kubernetes集群的可用性和稳定性，确保应用程序在运行时不会出现服务中断。
+3. Haproxy + Keepalived 优缺点 Haproxy和Keepalived是常用的组合，用于实现负载均衡和高可用性的解决方案。下面是它们的优缺点：
+3.1. Haproxy Haproxy的优点：
+高性能：Haproxy是一个高性能的负载均衡器，能够处理大量的并发连接和请求。 灵活的配置：Haproxy提供了丰富的配置选项，可以根据需求进行灵活的负载均衡策略和规则配置。 健康检查：Haproxy支持对后端服务器进行健康检查，可以自动排除故障的服务器，确保只将请求转发到健康的服务器上。 SSL终止：Haproxy可以作为SSL终止器，将SSL/TLS连接解密后再转发给后端服务器，减轻服务器的负担。 Haproxy 的缺点：
+单点故障：Haproxy本身是单点，如果Haproxy节点发生故障，可能会导致服务中断。 配置复杂：Haproxy的配置相对复杂，需要一定的学习和经验来正确配置和管理。 3.2. Keepalived Keepalived 的优点：</description>
+    </item>
+    
+    <item>
+      <title>K8s 跨 Node 机器 Pod 网络异常</title>
+      <link>https://example.com/posts/k8s-bug-pod-network/</link>
+      <pubDate>Tue, 07 Feb 2023 18:07:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-bug-pod-network/</guid>
+      <description>背景 在 k8s 里部署了应用需要通过 ingress 提供外部调用. ingressController Pod 应用部署在 A 机器上, 应用部署在 B 机器上.
+通过自定义域名调用应用,则需要经过自定义域名配置的 host 的 kube-proxy 到 IngressController Pod 机器,再由 Ingress 负载找到应用的 Service 负载的 endpoint.
+最终请求到应用的 Pod.
+环境 k8s: 1.19 docker: 19.10 linux: CentOS7.6 分析思路 先确定 host:port 端口是否通达？ 再确认 ingress 是否可以访问到 service IP ingress 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(9) Kubernetes Pod 调度策略</title>
+      <link>https://example.com/posts/k8s-dispatch/</link>
+      <pubDate>Fri, 16 Dec 2022 18:14:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dispatch/</guid>
+      <description>1.1. 四大调度方式 1.1.1. 自动调试 1.1.2. 定向调度 1.1.2.1. NodeName 1.1.2.2. NodeSelector 1.1.3. 亲和性调度 1.1.3.1. NodeAffinity 1.1.3.2. PodAffinity 1.1.3.3. PodAntiAffinity 1.1.4. 污点（容忍）调度 1.1.4.1. 污点 1.1.4.2. 容忍 1.2. 参考 关于作者 1.1. 四大调度方式 自动调度：运行在哪个节点上完全由Scheduler经过一系列的算法计算得出 定向调度：NodeName、NodeSelector 亲和性调度：NodeAffinity、PodAffinity、PodAntiAffinity 污点（容忍）调度：Taints、Toleration 1.1.1. 自动调试 完全交由 kube-scheduler 来决定 pod 调度到哪里，不受人为控制。
+1.1.2. 定向调度 1.1.2.1. NodeName NodeName用于强制约束将Pod调度到指定的Name的Node节点上。这种方式，其实是直接跳过Scheduler的调度逻辑，直接将Pod调度到指定名称的节点。
+使用实例：
+apiVersion: v1 kind: Pod metadata: name: pod-nodename namespace: dev spec: nodeName: kube-11 # 指定调度到node1节点上 containers: - name: nginx image: nginx:1.17.1 tip: 这种调度不够灵活，必须指定某 node 节点，若 node 异常会导致调度失败。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(8) Kubeadm 内网补丁版本升级，从v1.16.0至v1.16.15</title>
+      <link>https://example.com/posts/kubeadm-upgrade-v1.16/</link>
+      <pubDate>Fri, 09 Dec 2022 16:26:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-upgrade-v1.16/</guid>
+      <description>.1. 为什么升级 漏洞问题 使用新功能 .2. 特殊性 内网环境，没有外网。 多 master 集群。 外置 Etcd。 .3. 版本 kubeadm升级前版本：v1.16.0 kubeadm升级后版本：v1.16.15 .4. 升级前的检查 .4.1. 查看当前版本 kubeadm version kubeadm version: &amp;amp;version.Info{Major:&amp;#34;1&amp;#34;, Minor:&amp;#34;16&amp;#34;, GitVersion:&amp;#34;v1.16.0&amp;#34;, GitCommit:&amp;#34;72c30166b2105cd7d3350f2c28a219e6abcd79eb&amp;#34;, GitTreeState:&amp;#34;clean&amp;#34;, BuildDate:&amp;#34;2020-01-18T23:29:13Z&amp;#34;, GoVersion:&amp;#34;go1.13.5&amp;#34;, Compiler:&amp;#34;gc&amp;#34;, Platform:&amp;#34;linux/amd64&amp;#34;} .4.2. 离线下载 kubectl,kubeadm,kubelet 下载 # 必须本机没有安装以下软件 version=&amp;#34;1.16.15&amp;#34; yumdownloader --resolve --destdir=/opt/local-packages/ kubelet-${version} kubeadm-${version} kubectl-${version} .4.3. 制作共享 YUM 源 使用工具：saber
+假定本机IP：192.168.10.10
+# 安装 Createrepo yum install createrepo -y createrepo /opt/local-packages/ # 如果存在 repodata 则使用更新 createrepo --update /opt/local-packages/ # 共享文件 saber fs /opt/local-packages/ .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(7) kubernetes 错误收集</title>
+      <link>https://example.com/posts/k8s-error/</link>
+      <pubDate>Wed, 07 Dec 2022 11:31:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-error/</guid>
+      <description>.1. 为什么 Kubernetes 众多组件汇集于一身，插件也是多如牛毛，在运维中或日常安装中难免会遇到各种各样的错误，有些错误并不好排查，让人火急火燎搜索一翻，半天已经过去。在此收集日常使用 kubernetes 遇到的问题。
+.2. Ingress-nginx .2.1. Internal error occurred: failed calling webhook &amp;ldquo;validate.nginx.ingress.kubernetes.io&amp;rdquo; .2.1.1. 详细错误信息 Error from server (InternalError): error when creating &amp;#34;ingress.yaml&amp;#34;: Internal error occurred: failed calling webhook &amp;#34;validate.nginx.ingress.kubernetes.io&amp;#34;: Post &amp;#34;https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1beta1/ingresses?timeout=10s&amp;#34;: context deadline exceeded .2.1.2. 解决方法 删除验证
+# 查看 kubectl get validatingwebhookconfigurations # 删除 kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission .3. 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(6) k1s 工具使用教程</title>
+      <link>https://example.com/posts/k1s/</link>
+      <pubDate>Tue, 06 Dec 2022 16:46:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k1s/</guid>
+      <description>.1. k1s 是 kubectl 辅助工具 .2. 什么是 k1s .3. k1s 特色 .4. 安装 .5. 快速上手 .6. 功能 .6.1. Resources 列表( kubectl 系统对应) .6.2. Resources 列表(扩展功能) .6.3. Action 列表 .6.4. Extend 扩展功能 .6.5. 环境变量 .7. 使用说明 .7.1. 设置环境变量 .7.2. 日志查看 .7.3. 进入容器 .7.4. 资源操作 .7.4.1. nodes 资源 .7.4.2. pods 资源 .7.4.3. deployments 资源 .7.4.4. daemonsets 资源 .7.4.5. services 资源 .7.4.6. 清理垃圾 .8. 关于作者 .1. k1s 是 kubectl 辅助工具 so easy, so fast.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(5) Kubernetes GPU 支持与驱动安装</title>
+      <link>https://example.com/posts/k8s-gpu/</link>
+      <pubDate>Wed, 23 Nov 2022 08:42:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-gpu/</guid>
+      <description>1. 安装 GPU 驱动 1.1. 查看 GPU 硬件 1.2. 检查自带 GPU 驱动 1.3. .1.3. 官方下载 GPU 驱动 1.4. 卸载驱动 1.5. 安装 GPU 驱动 1.6. 安装失败 1.6.1. ERROR: An NVIDIA kernel module &amp;rsquo;nvidia-uvm&amp;rsquo; appears to already be loaded in your kernel 1.6.2. ERROR: Unable to find the kernel source tree for the currently running kernel 1.7. 重装内核：方法一 1.8. 重装内核：方法二 1.9. 设置默认内核 1.10. 再次安装 GPU 驱动包 1.10.1. 先卸载之前的驱动 1.10.2. 安装 .run 文件 1.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</title>
+      <link>https://example.com/posts/kubeadm-install-v1.20/</link>
+      <pubDate>Mon, 14 Nov 2022 18:27:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.20/</guid>
+      <description>.1. 回顾 .2. 安装前的准备 .2.1. 安装要求 .2.2. 集群规划 .2.3. 版本选择 .2.4. 基本设置 .3. Kubernetes 设置的参数 .3.1. br_netfilter 模块 .3.2. 桥接的IPv4流量传递到iptables的链 .3.3. 加载 IPVS .4. Docker 部署 .4.1. 设置 Docker 镜像源 .4.2. 列出 Docker 所有的版本 .4.3. 安装 docker .4.4. 设置 daemon.json .4.4.1. 设置CPU .4.4.2. 支持GPU .4.5. 启动 docker .5. 设置 firewall 防火墙规则 .5.1. k8s master需要开启以下端口 .5.2. k8s node需要开启以下端口 .5.3. 打开 NAT 转发功能 .5.4. calico 需要开启以下端口 .5.5. NFS 防火墙规则设置 .5.6. 其它端口 .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(3) k8s 安装 dashboard 配置 ingress</title>
+      <link>https://example.com/posts/k8s-dashboard-ingress/</link>
+      <pubDate>Tue, 08 Nov 2022 16:47:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard-ingress/</guid>
+      <description>1. 回顾 之前写过一篇 kuberntes-dashboard 的文章，介绍如何使用 nodeport 方式部署与访问。
+参考：第十一章 Kubernetes Dashboard
+本次介绍使用 ingress 域名方式访问 dashboard。
+采用 tls 方式配置 ingress-nginx 访问 dashboard。 2. 下载对应的版本 访问 github 仓库：https://github.com/kubernetes/dashboard/
+如何安装合适自己 kuberntes 版本的 Dashboard 的呢？官方发布 release 时，每个版本都有测试，当前版本支持哪些范围的 kubernetes 版本。还特意列出不完全兼容的版本信息。
+在 https://github.com/kubernetes/dashboard/releases 找到&amp;quot;Compatibility&amp;quot;能找到完合兼容的版本信息，如图：
+本次安装使用的 kubernetes 版本为：1.20
+找到适合的 dashboard 版本：https://github.com/kubernetes/dashboard/releases/tag/v20
+# 下载 YAML wget -O dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v20/aio/deploy/recommended.yaml # YAML 里含有的镜像： kubernetesui/dashboard:v20 kubernetesui/metrics-scraper:v17 3. 生成自签名的证书 如果是公网证书则跳过
+使用自签名证书，去掉 dashboard.yaml 生成证书。 # 创建目录 mkdir certs # 进入目录，准备生成证书 cd certs # req 生成证书签名请求 # -newkey 生成新的私钥文件 # -keyout 生成新的私钥文件 # -out 生成的CS文件 # -days 证书有效期，3650天，即10年 # -subj 生成CSR证书的参数 openssl req -newkey rsa:2048 -nodes -keyout dash.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(2) Kubeadm etcd 堆叠式安装 k8s 1.16</title>
+      <link>https://example.com/posts/kubeadm-install-v1.16/</link>
+      <pubDate>Thu, 04 Aug 2022 10:40:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.16/</guid>
+      <description>1. .1. Kubeadm 高可用集群 2. .2. 安装前的准备 2.1. .2.1. 安装要求 2.2. .2.2. 集群规划 2.3. .2.3. 版本选择 2.4. .2.4. 设置IP 2.5. .2.5. 设置 HOSTNAME 2.6. .2.6. 添加阿里源 2.7. .2.7. 安装基础软件 2.8. .2.8. 关闭防火墙 2.9. .2.9. 关闭 selinux 2.10. .2.10. 关闭 swap 2.11. .2.11. 添加 HOST 2.12. .2.12. 时间同步 2.12.1. .2.12.1. chrony 安装 2.12.2. .2.12.2. 修改为中国时区 2.12.3. .2.12.3. 修改配置 2.12.4. .2.12.4. 同步时间 2.12.5. .2.12.5. 加入防火墙 3. .3. Kubernetes 设置的参数 3.1. .3.1. br_netfilter 模块 3.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(1) CentOS7 安装</title>
+      <link>https://example.com/posts/centos-install/</link>
+      <pubDate>Wed, 03 Aug 2022 16:54:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/centos-install/</guid>
+      <description>1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
+CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
+2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
+新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&amp;gt; 编辑 -&amp;gt; 虚拟网络编辑器：</description>
+    </item>
+    
+  </channel>
+</rss>

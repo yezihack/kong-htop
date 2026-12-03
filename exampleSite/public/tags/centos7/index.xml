@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>centos7 on Kong-Htop Example</title>
+    <link>https://example.com/tags/centos7/</link>
+    <description>Recent content in centos7 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Dec 2025 10:30:17 +0800</lastBuildDate><atom:link href="https://example.com/tags/centos7/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Rocky Linux 完全指南：从入门到实践</title>
+      <link>https://example.com/posts/rocky-linux/</link>
+      <pubDate>Mon, 22 Dec 2025 10:30:17 +0800</pubDate>
+      
+      <guid>https://example.com/posts/rocky-linux/</guid>
+      <description>1. 目录 什么是 Rocky Linux Rocky Linux 与 CentOS 的关系 版本选择指南 镜像类型详解 安装教程 初始配置与使用 实用场景 总结与建议 2. 什么是 Rocky Linux Rocky Linux 是一个企业级 Linux 发行版，由 CentOS 原创始人 Gregory Kurtzer 于 2020 年创建。它的诞生源于 Red Hat 宣布停止传统 CentOS 开发并转向 CentOS Stream 的决定。
+2.1. 核心特点 完全开源免费
+100% 开源，无商业限制 社区驱动，不受单一公司控制 可用于生产环境，无需付费 企业级稳定性
+与 Red Hat Enterprise Linux (RHEL) 完全二进制兼容 为 RHEL 编译的软件可直接在 Rocky Linux 上运行 长期支持周期（10+ 年） 生产就绪
+经过严格测试和验证 适合关键业务应用 广泛的企业级应用支持 2.2. 应用场景 Rocky Linux 适用于：</description>
+    </item>
+    
+  </channel>
+</rss>

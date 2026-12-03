@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>艾宾浩斯遗忘曲线 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E8%89%BE%E5%AE%BE%E6%B5%A9%E6%96%AF%E9%81%97%E5%BF%98%E6%9B%B2%E7%BA%BF/</link>
+    <description>Recent content in 艾宾浩斯遗忘曲线 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2020 19:26:36 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E8%89%BE%E5%AE%BE%E6%B5%A9%E6%96%AF%E9%81%97%E5%BF%98%E6%9B%B2%E7%BA%BF/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Forgetting Curve</title>
+      <link>https://example.com/posts/forgetting-curve/</link>
+      <pubDate>Fri, 20 Nov 2020 19:26:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/forgetting-curve/</guid>
+      <description>48天计划表 365天计划表(只显示部分) 下载 https://pan.baidu.com/s/1SNhx_N3mkELewuJdPiOj7w 密码:fdd7</description>
+    </item>
+    
+  </channel>
+</rss>

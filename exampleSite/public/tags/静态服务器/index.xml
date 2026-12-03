@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>静态服务器 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E9%9D%99%E6%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8/</link>
+    <description>Recent content in 静态服务器 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 11 Nov 2020 17:34:48 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E9%9D%99%E6%80%81%E6%9C%8D%E5%8A%A1%E5%99%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Nginx 搭建静态服务器</title>
+      <link>https://example.com/posts/nginx-static/</link>
+      <pubDate>Wed, 11 Nov 2020 17:34:48 +0800</pubDate>
+      
+      <guid>https://example.com/posts/nginx-static/</guid>
+      <description>快捷安装 nginx CentOS 安装
+yum -y install nginx 源码安装
+# 下载, 解包 wget http://nginx.org/download/nginx-1.19.4.tar.gz &amp;amp;&amp;amp; tar -zxvf nginx-1.19.4.tar.gz &amp;amp;&amp;amp; cd nginx-1.19.4 # 编译安装 ./configure --prefix=/usr/local/nginx --without-http_rewrite_module make &amp;amp;&amp;amp; make install # 建立软链 ln -s /usr/local/nginx/sbin/nginx /usr/sbin/ 配置静态服务器 yum 安装的配置文件目录在 /etc/nginx
+手动安装目录在: /usr/local/nginx
+关键参数配置
+root /data/wwwroot/;# 指向你的文件目录 autoindex on;# 显示目录 autoindex_exact_size on;# 显示文件大小 autoindex_localtime on;# 显示文件时间 yum 安装方式配置
+vim /etc/nginx/nginx.conf 手动安装方式配置
+vim /usr/local/nginx/conf/nginx.conf 可以找到默认的 server {}
+server { listen 80 default_server; listen [::]:80 default_server; server_name _; #root /usr/share/nginx/html; root /data/wwwroot/; autoindex on;# 显示目录 autoindex_exact_size on;# 显示文件大小 autoindex_localtime on;# 显示文件时间 # Load configuration files for the default server block.</description>
+    </item>
+    
+  </channel>
+</rss>

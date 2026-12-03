@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>conntrack on Kong-Htop Example</title>
+    <link>https://example.com/tags/conntrack/</link>
+    <description>Recent content in conntrack on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 26 Nov 2025 19:53:07 +0800</lastBuildDate><atom:link href="https://example.com/tags/conntrack/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>深入理解 Linux conntrack：原理、用途、调优与生产实践</title>
+      <link>https://example.com/posts/linux-conntrack/</link>
+      <pubDate>Wed, 26 Nov 2025 19:53:07 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-conntrack/</guid>
+      <description>一、什么是 conntrack？ conntrack（全称 Connection Tracking，连接跟踪）是 Linux 内核 Netfilter 框架中的一个核心子系统，用于跟踪和记录主机上所有网络连接的状态信息。
+它不是用户态程序，而是内核模块（nf_conntrack），为有状态防火墙、NAT（网络地址转换）、负载均衡等高级网络功能提供基础支持。
+简单来说：
+conntrack 让 Linux 能“记住”每一个网络连接，而不仅仅处理孤立的数据包。
+二、conntrack 能做什么？有什么用？ ✅ 核心能力 功能 说明 有状态包过滤 允许 iptables 基于连接状态（如 ESTABLISHED, NEW）做策略，例如：“只放行已建立连接的返回流量”。 NAT 支持 实现 SNAT（源地址转换）和 DNAT（目标地址转换）的关键。没有 conntrack，NAT 无法知道如何将返回包正确转发回原始客户端。 连接状态管理 跟踪 TCP/UDP/ICMP 等协议的连接生命周期，自动清理超时连接。 安全防护 拦截不符合连接状态的异常包（如伪造的 RST 包）。 🌐 典型应用场景 Docker / Kubernetes 网络：容器端口映射（-p 8080:8080）依赖 DNAT + conntrack。 云服务器 NAT 网关：私有网络访问公网需 SNAT。 Web 服务器防火墙：仅允许 80/443 入站，但放行所有出站响应。 透明代理、LVS 负载均衡：依赖连接状态做流量调度。 三、如何安装和使用 conntrack 工具？ 虽然 conntrack 内核模块默认随系统加载，但用户态工具需单独安装。
+🔧 安装（以主流 Linux 发行版为例） # Ubuntu / Debian sudo apt install conntrack # CentOS / Rocky / AlmaLinux sudo yum install conntrack-tools # 或 sudo dnf install conntrack-tools 🛠️ 常用命令 命令 作用 conntrack -L 列出当前所有被跟踪的连接 conntrack -E 实时监控连接事件（新建、更新、销毁） conntrack -S 显示各 CPU 的 conntrack 统计信息 conntrack -C 显示当前 conntrack 表中的连接总数 conntrack -D -s 192.</description>
+    </item>
+    
+  </channel>
+</rss>

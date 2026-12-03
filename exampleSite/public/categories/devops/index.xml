@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>devops on Kong-Htop Example</title>
+    <link>https://example.com/categories/devops/</link>
+    <description>Recent content in devops on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 02 Apr 2026 17:06:36 +0800</lastBuildDate><atom:link href="https://example.com/categories/devops/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vercel - 现代化的 AI 云部署平台完全指南</title>
+      <link>https://example.com/posts/vercel/</link>
+      <pubDate>Thu, 02 Apr 2026 17:06:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/vercel/</guid>
+      <description>简介 Vercel 是一个现代化的云部署平台，致力于让开发者能够更快地构建、部署和扩展网络应用。从个人项目到企业级应用，Vercel 提供了完整的工具链和基础设施支持。
+官网地址：https://vercel.com/
+什么是 Vercel？ Vercel 是一个全栈云计算平台，为开发者提供：
+核心功能 一键部署：从 Git 直接部署到全球 CDN AI 云基础设施：支持 AI 应用和模型集成 无服务器函数：轻松创建和部署后端 API 全球边缘网络：自动在全球范围内分发内容 零配置：自动识别项目类型，智能配置 实时预览：每次 Git 推送都自动生成预览链接 自动 HTTPS：所有域名都支持 SSL/TLS Vercel 的核心特点 1. 框架支持 Vercel 支持多种现代前端框架：
+框架 支持状态 推荐指数 Next.js ✅ 官方支持 ⭐⭐⭐⭐⭐ React ✅ 完美支持 ⭐⭐⭐⭐⭐ Svelte ✅ 完整支持 ⭐⭐⭐⭐ Vue/Nuxt ✅ 完整支持 ⭐⭐⭐⭐ Astro ✅ 完整支持 ⭐⭐⭐⭐ Python ✅ 支持 ⭐⭐⭐ Static HTML ✅ 支持 ⭐⭐⭐⭐ 2. 全球基础设施 60+ 个全球节点：确保内容快速交付 自动地理优化：根据用户位置选择最近的服务器 智能缓存：边缘计算和智能缓存策略 高可用性：99.</description>
+    </item>
+    
+  </channel>
+</rss>

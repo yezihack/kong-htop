@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Claude-Mem：AI代理的持久化内存系统</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Claude-Mem：AI代理的持久化内存系统 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Claude-Mem：AI代理的持久化内存系统 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Claude-Mem：AI代理的持久化内存系统 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Claude-Mem：AI代理的持久化内存系统 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="深入了解Claude-Mem，这个为Claude Code构建的持久化内存压缩系统，如何跨会话保持上下文，实现AI代理的连续性学习。" />
+<meta itemprop="description" content="深入了解Claude-Mem，这个为Claude Code构建的持久化内存压缩系统，如何跨会话保持上下文，实现AI代理的连续性学习。" />
+<meta property="og:description" content="深入了解Claude-Mem，这个为Claude Code构建的持久化内存压缩系统，如何跨会话保持上下文，实现AI代理的连续性学习。" />
+<meta name="twitter:description" content="深入了解Claude-Mem，这个为Claude Code构建的持久化内存压缩系统，如何跨会话保持上下文，实现AI代理的连续性学习。" />
+
+
+<base href="https://example.com/posts/claude-mem-guide/" />
+<link rel="canonical" href="https://example.com/posts/claude-mem-guide/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/claude-mem-guide/" />
+<meta name="twitter:url" content="https://example.com/posts/claude-mem-guide/" />
+<meta property="og:url" content="https://example.com/posts/claude-mem-guide/" />
+
+
+
+
+
+<meta property="og:updated_time" content=19005-19-12T50:00:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=19005-19-12T50:00:26&#43;0800 />
+<meta property="article:published_time" content=19005-19-12T50:00:26&#43;0800 />
+
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Claude-Mem：AI代理的持久化内存系统",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-05-19",
+    "description": "深入了解Claude-Mem，这个为Claude Code构建的持久化内存压缩系统，如何跨会话保持上下文，实现AI代理的连续性学习。",
+    "wordCount": "1393",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-05-19",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/claude-mem-guide/">Claude-Mem：AI代理的持久化内存系统</a>
+    </h1>
+    
+        <time datetime="2026-05-19T00:00:00&#43;0800" class="post-date">
+            May 19, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1393</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-Claude-Code">
+            <a href="https://example.com/tags/claude-code">Claude-Code</a>
+        </li>
+        
+        <li class="tag-内存系统">
+            <a href="https://example.com/tags/%E5%86%85%E5%AD%98%E7%B3%BB%E7%BB%9F">内存系统</a>
+        </li>
+        
+        <li class="tag-AI代理">
+            <a href="https://example.com/tags/ai%E4%BB%A3%E7%90%86">AI代理</a>
+        </li>
+        
+        <li class="tag-RAG">
+            <a href="https://example.com/tags/rag">RAG</a>
+        </li>
+        
+        <li class="tag-持久化">
+            <a href="https://example.com/tags/%E6%8C%81%E4%B9%85%E5%8C%96">持久化</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="什么是claude-mem">什么是Claude-Mem？</h2>
+<p><a href="https://github.com/thedotmack/claude-mem" target="_blank">Claude-Mem</a> 是一个为 Claude Code 构建的<strong>持久化内存压缩系统</strong>，它能够在 AI 代理的多个会话之间无缝地保持和延续上下文。通过自动捕获工具使用观察、生成语义总结，使得 Claude 能够在会话结束后仍然保持对项目的连续性认识。</p>
+<p>核心理念很简单但强大：<strong>让你的 AI 代理记住它所做的一切</strong>。</p>
+<h2 id="项目特性">项目特性</h2>
+<h3 id="-核心功能">🧠 核心功能</h3>
+<ol>
+<li><strong>跨会话持久化内存</strong> - 即使会话中断或重新连接，上下文也能保持</li>
+<li><strong>智能上下文压缩</strong> - 使用 AI 生成语义总结，优化 token 使用</li>
+<li><strong>渐进式信息披露</strong> - 分层显示内存内容，控制 token 成本</li>
+<li><strong>技能化搜索</strong> - 通过 <code>mem-search</code> 技能使用自然语言查询项目历史</li>
+<li><strong>Web 查看器 UI</strong> - 在 <code>http://localhost:37777</code> 实时查看内存流</li>
+<li><strong>隐私控制</strong> - 使用 <code>&lt;private&gt;</code> 标签排除敏感内容</li>
+<li><strong>自动运行</strong> - 无需手动干预，自动捕获和管理上下文</li>
+<li><strong>引用链接</strong> - 通过 ID 引用过去的观察</li>
+</ol>
+<h3 id="-核心特点">📊 核心特点</h3>
+<ul>
+<li><strong>77.7k+ Stars</strong> - 在 GitHub 上备受瞩目</li>
+<li><strong>109+ 贡献者</strong> - 活跃的开源社区</li>
+<li><strong>多 IDE 支持</strong> - Claude Code、Gemini CLI、OpenCode</li>
+<li><strong>多语言支持</strong> - 简体中文、繁体中文、日语等</li>
+<li><strong>Apache 2.0 开源</strong> - 易于嵌入商业系统</li>
+</ul>
+<h2 id="工作原理">工作原理</h2>
+<h3 id="系统架构">系统架构</h3>
+<p>Claude-Mem 由以下核心组件组成：</p>
+<pre tabindex="0"><code>┌─────────────────────────────────────────────┐
+│       5 个生命周期钩子 (Lifecycle Hooks)     │
+│  SessionStart → UserPromptSubmit → PostToolUse
+│         Stop → SessionEnd                    │
+└────────────────┬────────────────────────────┘
+                 │
+        ┌────────▼────────┐
+        │   Worker 服务   │
+        │  (HTTP API)     │
+        │  Port: 37777    │
+        └────────┬────────┘
+                 │
+      ┌──────────┼──────────┐
+      │          │          │
+      ▼          ▼          ▼
+   SQLite    Chroma 向量库  Web 查看器
+   数据库     (混合搜索)    (实时 UI)
+</code></pre><h3 id="工作流程">工作流程</h3>
+<ol>
+<li><strong>捕获阶段</strong> - 通过生命周期钩子自动捕获会话中的工具使用和观察</li>
+<li><strong>处理阶段</strong> - Worker 服务处理捕获的数据</li>
+<li><strong>存储阶段</strong> - 生成语义总结并存储到 SQLite 数据库</li>
+<li><strong>检索阶段</strong> - 使用混合搜索（全文 + 向量）从 Chroma 检索相关上下文</li>
+<li><strong>注入阶段</strong> - 将相关上下文自动注入到新会话中</li>
+</ol>
+<h3 id="三层搜索工作流">三层搜索工作流</h3>
+<p>Claude-Mem 采用高效的三层搜索模式，大幅降低 token 成本：</p>
+<pre tabindex="0"><code>层级 1: search() 
+  └─ 获取紧凑索引（50-100 tokens/结果）
+     ├─ 支持全文搜索
+     ├─ 按类型/日期/项目过滤
+     └─ 返回 ID 列表
+
+层级 2: timeline()
+  └─ 获取特定观察周围的上下文
+     ├─ 时间序列视图
+     └─ 帮助理解发生了什么
+
+层级 3: get_observations()
+  └─ 仅获取过滤 ID 的完整详情
+     ├─ 避免浪费 tokens
+     └─ 批量获取多个 ID
+</code></pre><p><strong>效果</strong>：通过分层过滤，可以节省约 <strong>10 倍的 token 成本</strong>！</p>
+<h2 id="快速开始">快速开始</h2>
+<h3 id="安装方法">安装方法</h3>
+<h4 id="方式一标准安装推荐">方式一：标准安装（推荐）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npx claude-mem install
+</span></span></code></pre></div><h4 id="方式二指定-ide">方式二：指定 IDE</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 为 Gemini CLI 安装（自动检测 ~/.gemini）</span>
+</span></span><span style="display:flex;"><span>npx claude-mem install --ide gemini-cli
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 为 OpenCode 安装</span>
+</span></span><span style="display:flex;"><span>npx claude-mem install --ide opencode
+</span></span></code></pre></div><h4 id="方式三从-claude-code-插件市场安装">方式三：从 Claude Code 插件市场安装</h4>
+<pre tabindex="0"><code>/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem
+</code></pre><h4 id="方式四openclaw-网关安装">方式四：OpenClaw 网关安装</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>curl -fsSL https://install.cmem.ai/openclaw.sh | bash
+</span></span></code></pre></div><p>重启 Claude Code 后，前一个会话的上下文会自动出现在新会话中。</p>
+<h3 id="-windows-用户必读bun-安装指南">🪟 Windows 用户必读：Bun 安装指南</h3>
+<p>Claude-Mem 的后台服务依赖 <strong>Bun</strong> 这个 JavaScript 运行时环境。如果你收到 <code>Bun not found</code> 或类似错误，请按以下步骤安装：</p>
+<h4 id="1-安装-bun在-powershell-中执行">1️⃣ 安装 Bun（在 PowerShell 中执行）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>powershell -c <span style="color:#e6db74">&#34;irm bun.sh/install.ps1 | iex&#34;</span>
+</span></span></code></pre></div><p>完成后会看到类似提示：</p>
+<pre tabindex="0"><code>The binary is located at C:\Users\&lt;username&gt;\.bun\bin\bun.exe
+</code></pre><h4 id="2--关键步骤重启终端">2️⃣ ⚠️ 关键步骤：重启终端</h4>
+<p><strong>必须关闭并重启你的 PowerShell 或 Windows Terminal 窗口</strong>，否则系统找不到 bun 命令。新终端会自动加载最新的环境变量。</p>
+<h4 id="3-验证-bun-安装">3️⃣ 验证 Bun 安装</h4>
+<p>在新终端中运行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>bun --version
+</span></span></code></pre></div><p>如果显示版本号（如 <code>1.0.0</code>），说明安装成功 ✅</p>
+<h4 id="4-处理依赖问题如果出现-zod-错误">4️⃣ 处理依赖问题（如果出现 zod 错误）</h4>
+<p>如果启动时出现 <code>Cannot find module 'zod'</code> 错误，说明缺少依赖包。进入插件脚本目录并安装：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>cd C:\Users\&lt;username&gt;\.claude\plugins\marketplaces\thedotmack\plugin\scripts
+</span></span><span style="display:flex;"><span>bun add zod
+</span></span></code></pre></div><p>如果 PowerShell 仍提示找不到 bun，使用绝对路径：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>C:\Users\&lt;username&gt;\.bun\bin\bun.exe add zod
+</span></span></code></pre></div><p>或者刷新环境变量：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>$env:PATH = <span style="color:#e6db74">&#34;C:\Users\&lt;username&gt;\.bun\bin;</span>$env:PATH<span style="color:#e6db74">&#34;</span>
+</span></span></code></pre></div><h4 id="5-启动-claude-mem-服务">5️⃣ 启动 Claude-Mem 服务</h4>
+<p>所有依赖安装完成后，运行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npx claude-mem start
+</span></span></code></pre></div><p>成功启动后会看到：</p>
+<pre tabindex="0"><code>✓ Worker service running on http://localhost:37777
+</code></pre><h4 id="6-访问-web-ui">6️⃣ 访问 Web UI</h4>
+<p>在浏览器中打开：<code>http://localhost:37777</code></p>
+<p>你就能看到实时的 AI 记忆界面了！🎉</p>
+<h3 id="系统要求">系统要求</h3>
+<ul>
+<li><strong>Node.js</strong>: 18.0.0 或更高</li>
+<li><strong>Claude Code</strong>: 最新版本，支持插件</li>
+<li><strong>Bun</strong>: JavaScript 运行时和进程管理器（<strong>Windows 用户必须手动安装，见上文</strong>）</li>
+<li><strong>uv</strong>: Python 包管理器（用于向量搜索，缺失时自动安装）</li>
+<li><strong>SQLite 3</strong>: 持久化存储（内置）</li>
+</ul>
+<h4 id="-windows-常见问题">⚠️ Windows 常见问题</h4>
+<p>如果在 Windows 上遇到错误，最常见的原因是：</p>
+<ol>
+<li><strong>Bun 未安装或未在 PATH 中</strong> → 按上面的 Windows 安装指南操作</li>
+<li><strong>终端未重启</strong> → 关闭并重新打开 PowerShell/Terminal</li>
+<li><strong>缺少依赖包</strong> → 运行 <code>bun add zod</code> 补充缺失的包</li>
+<li><strong>端口被占用</strong> → 改用其他端口：<code>npx claude-mem start --port 37778</code></li>
+</ol>
+<h2 id="配置">配置</h2>
+<h3 id="模式和语言配置">模式和语言配置</h3>
+<p>编辑 <code>~/.claude-mem/settings.json</code>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;CLAUDE_MEM_MODE&#34;</span>: <span style="color:#e6db74">&#34;code--zh&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h4 id="可用模式">可用模式</h4>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>code</code></td>
+<td>默认英文模式</td>
+</tr>
+<tr>
+<td><code>code--zh</code></td>
+<td>简体中文模式</td>
+</tr>
+<tr>
+<td><code>code--ja</code></td>
+<td>日语模式</td>
+</tr>
+</tbody>
+</table>
+<p>语言模式遵循模式 <code>code--[lang]</code>，其中 <code>[lang]</code> 是 ISO 639-1 语言代码。</p>
+<h3 id="关键配置项">关键配置项</h3>
+<p>设置位于 <code>~/.claude-mem/settings.json</code>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;CLAUDE_MEM_MODE&#34;</span>: <span style="color:#e6db74">&#34;code--zh&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;AI_MODEL&#34;</span>: <span style="color:#e6db74">&#34;claude-3-5-sonnet-20241022&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;WORKER_PORT&#34;</span>: <span style="color:#ae81ff">37777</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;DATA_DIR&#34;</span>: <span style="color:#e6db74">&#34;~/.claude-mem/data&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;LOG_LEVEL&#34;</span>: <span style="color:#e6db74">&#34;info&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>修改模式后需要重启 Claude Code。</p>
+<h2 id="使用场景">使用场景</h2>
+<h3 id="1-长期项目开发">1. 长期项目开发</h3>
+<p>Claude-Mem 特别适合长期项目，在这些项目中：</p>
+<ul>
+<li>项目历史很重要</li>
+<li>需要保持设计决策的连续性</li>
+<li>代码库知识需要在多个会话中累积</li>
+</ul>
+<h3 id="2-复杂系统理解">2. 复杂系统理解</h3>
+<pre tabindex="0"><code>会话 1: 初始代码审查 → 理解架构
+   │
+   ├─ 存储: 系统架构、设计模式、依赖关系
+   │
+会话 2: 实现新功能 → 自动加载前次学习
+   │
+   ├─ Claude 已经知道架构！
+   ├─ 避免重复解释
+   └─ 新建议基于完整上下文
+</code></pre><h3 id="3-调试和故障排除">3. 调试和故障排除</h3>
+<p>保持过去的调试会话上下文，追踪问题解决过程。</p>
+<h3 id="4-文档生成">4. 文档生成</h3>
+<p>自动从项目历史中总结和生成文档。</p>
+<h2 id="mcp-搜索工具">MCP 搜索工具</h2>
+<p>Claude-Mem 提供 4 个 MCP 工具用于智能内存搜索：</p>
+<h3 id="1-search-工具">1. <code>search</code> 工具</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#a6e22e">search</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">query</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;认证 bug&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">type</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;bugfix&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">limit</span><span style="color:#f92672">=</span><span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 返回: 紧凑索引 (~50-100 tokens)
+</span></span></span></code></pre></div><h3 id="2-timeline-工具">2. <code>timeline</code> 工具</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#a6e22e">timeline</span>(
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">query</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#34;性能优化&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">hours</span><span style="color:#f92672">=</span><span style="color:#ae81ff">24</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 返回: 时间序列上下文
+</span></span></span></code></pre></div><h3 id="3-get_observations-工具">3. <code>get_observations</code> 工具</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#a6e22e">get_observations</span>(<span style="color:#a6e22e">ids</span><span style="color:#f92672">=</span>[<span style="color:#ae81ff">123</span>, <span style="color:#ae81ff">456</span>, <span style="color:#ae81ff">789</span>])
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 返回: 完整观察详情 (~500-1000 tokens)
+</span></span></span></code></pre></div><h3 id="完整搜索示例">完整搜索示例</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span><span style="color:#75715e">// 步骤 1: 搜索索引
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">index</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">search</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">query</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;数据库连接问题&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">type</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;bug&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">limit</span>: <span style="color:#66d9ef">10</span>
+</span></span><span style="display:flex;"><span>});
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 步骤 2: 审查索引，识别相关 ID
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">// 例如：#123, #456
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 步骤 3: 仅获取必要的详情
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">details</span> <span style="color:#f92672">=</span> <span style="color:#66d9ef">await</span> <span style="color:#a6e22e">get_observations</span>({
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">ids</span><span style="color:#f92672">:</span> [<span style="color:#ae81ff">123</span>, <span style="color:#ae81ff">456</span>]
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><h2 id="高级特性">高级特性</h2>
+<h3 id="beta-功能">Beta 功能</h3>
+<p>Claude-Mem 提供 Beta 频道，包含实验性功能，如：</p>
+<ul>
+<li><strong>Endless Mode</strong> - 仿生记忆架构，用于扩展会话</li>
+</ul>
+<p>从 Web 查看器 UI（<code>http://localhost:37777</code> → 设置）可在稳定版和 Beta 版之间切换。</p>
+<h3 id="隐私保护">隐私保护</h3>
+<p>使用 <code>&lt;private&gt;</code> 标签排除敏感内容：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>&lt;<span style="color:#f92672">private</span>&gt;
+</span></span><span style="display:flex;"><span>API 密钥: sk-xxxxxxxxxxxx
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">private</span>&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>这部分不会被存储
+</span></span></code></pre></div><h3 id="自定义观察元数据">自定义观察元数据</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-typescript" data-lang="typescript"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;id&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;obs-123&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;timestamp&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;2026-05-19T10:30:00Z&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;type&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;bugfix&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;project&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;my-project&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;summary&#34;</span><span style="color:#f92672">:</span> <span style="color:#e6db74">&#34;修复登录页面渲染问题&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;tags&#34;</span><span style="color:#f92672">:</span> [<span style="color:#e6db74">&#34;authentication&#34;</span>, <span style="color:#e6db74">&#34;ui&#34;</span>, <span style="color:#e6db74">&#34;critical&#34;</span>]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h2 id="架构深度解析">架构深度解析</h2>
+<h3 id="5-个生命周期钩子">5 个生命周期钩子</h3>
+<table>
+<thead>
+<tr>
+<th>钩子</th>
+<th>触发时机</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SessionStart</code></td>
+<td>会话开始</td>
+<td>加载先前的上下文</td>
+</tr>
+<tr>
+<td><code>UserPromptSubmit</code></td>
+<td>用户提交提示</td>
+<td>捕获用户意图</td>
+</tr>
+<tr>
+<td><code>PostToolUse</code></td>
+<td>工具执行后</td>
+<td>记录工具输出和结果</td>
+</tr>
+<tr>
+<td><code>Stop</code></td>
+<td>工作中断</td>
+<td>保存当前状态</td>
+</tr>
+<tr>
+<td><code>SessionEnd</code></td>
+<td>会话结束</td>
+<td>生成总结，清理资源</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sqlite-数据库架构">SQLite 数据库架构</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 会话表
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> sessions (
+</span></span><span style="display:flex;"><span>  id TEXT <span style="color:#66d9ef">PRIMARY</span> <span style="color:#66d9ef">KEY</span>,
+</span></span><span style="display:flex;"><span>  created_at <span style="color:#66d9ef">TIMESTAMP</span>,
+</span></span><span style="display:flex;"><span>  updated_at <span style="color:#66d9ef">TIMESTAMP</span>,
+</span></span><span style="display:flex;"><span>  project TEXT,
+</span></span><span style="display:flex;"><span>  summary TEXT
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 观察表
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> observations (
+</span></span><span style="display:flex;"><span>  id TEXT <span style="color:#66d9ef">PRIMARY</span> <span style="color:#66d9ef">KEY</span>,
+</span></span><span style="display:flex;"><span>  session_id TEXT,
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">type</span> TEXT,  <span style="color:#75715e">-- &#39;tool_use&#39;, &#39;error&#39;, &#39;insight&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  content TEXT,
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">timestamp</span> <span style="color:#66d9ef">TIMESTAMP</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">FOREIGN</span> <span style="color:#66d9ef">KEY</span>(session_id) <span style="color:#66d9ef">REFERENCES</span> sessions(id)
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- FTS5 全文搜索索引
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">CREATE</span> VIRTUAL <span style="color:#66d9ef">TABLE</span> observations_fts <span style="color:#66d9ef">USING</span> fts5(
+</span></span><span style="display:flex;"><span>  content,
+</span></span><span style="display:flex;"><span>  metadata
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><h3 id="混合搜索策略">混合搜索策略</h3>
+<ul>
+<li><strong>关键字搜索</strong> - FTS5 全文搜索</li>
+<li><strong>语义搜索</strong> - Chroma 向量数据库</li>
+<li><strong>时间过滤</strong> - 按日期范围过滤</li>
+<li><strong>类型分类</strong> - 按观察类型分类</li>
+</ul>
+<h2 id="与其他工具的比较">与其他工具的比较</h2>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Claude-Mem</th>
+<th>Mem0</th>
+<th>Supermemory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>开源</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>跨会话上下文</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>自动捕获</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Claude Code 集成</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>MCP 工具</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>向量搜索</td>
+<td>✅ (Chroma)</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Web UI</td>
+<td>✅</td>
+<td>❌</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>本地运行</td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+<h2 id="常见问题">常见问题</h2>
+<h3 id="q-claude-mem-会存储我的代码吗">Q: Claude-Mem 会存储我的代码吗？</h3>
+<p>A: Claude-Mem 存储的是观察和总结，而不是原始代码。你可以使用 <code>&lt;private&gt;</code> 标签排除敏感内容。</p>
+<h3 id="q-支持哪些-ide">Q: 支持哪些 IDE？</h3>
+<p>A: 支持 Claude Code、Gemini CLI、OpenCode 等。</p>
+<h3 id="q-数据存储在哪里">Q: 数据存储在哪里？</h3>
+<p>A: 默认存储在 <code>~/.claude-mem/data/</code>，这是本地的，不会上传到云端。</p>
+<h3 id="q-如何重置内存">Q: 如何重置内存？</h3>
+<p>A: 删除 <code>~/.claude-mem/data/</code> 目录，重启 Claude Code。</p>
+<h3 id="q-支持离线使用吗">Q: 支持离线使用吗？</h3>
+<p>A: 支持！Claude-Mem 完全在本地运行，不需要互联网连接。</p>
+<h2 id="性能数据">性能数据</h2>
+<p>根据官方报告：</p>
+<ul>
+<li><strong>Token 节省</strong> - 三层搜索模式可节省约 10 倍 token</li>
+<li><strong>搜索速度</strong> - 本地 SQLite 查询 &lt; 100ms</li>
+<li><strong>存储成本</strong> - 平均 ~1-5MB/项目（取决于会话长度）</li>
+<li><strong>内存占用</strong> - Worker 服务 ~50-100MB</li>
+</ul>
+<h2 id="最佳实践">最佳实践</h2>
+<h3 id="1-合理使用隐私标签">1. 合理使用隐私标签</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-markdown" data-lang="markdown"><span style="display:flex;"><span>&lt;<span style="color:#f92672">private</span>&gt;
+</span></span><span style="display:flex;"><span>API_KEY=sk-xxxxxxx
+</span></span><span style="display:flex;"><span>DATABASE_URL=postgresql://...
+</span></span><span style="display:flex;"><span>AWS_SECRET_ACCESS_KEY=...
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#f92672">private</span>&gt;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>这些敏感信息不会被存储
+</span></span></code></pre></div><h3 id="2-编写清晰的总结">2. 编写清晰的总结</h3>
+<p>让观察总结简洁明了，便于未来搜索。</p>
+<p><strong>好的例子</strong>：<code>修复登录页面的响应式设计问题，改进了移动端体验</code></p>
+<p><strong>不好的例子</strong>：<code>处理了一些 UI 问题</code></p>
+<h3 id="3-定期清理数据">3. 定期清理数据</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 清理旧观察（&gt;30天）</span>
+</span></span><span style="display:flex;"><span>npm run cleanup --days<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 只保留最近 7 天</span>
+</span></span><span style="display:flex;"><span>npm run cleanup --days<span style="color:#f92672">=</span><span style="color:#ae81ff">7</span>
+</span></span></code></pre></div><h3 id="4-使用项目标签">4. 使用项目标签</h3>
+<p>在配置中指定项目名称，方便按项目搜索：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;PROJECT_NAME&#34;</span>: <span style="color:#e6db74">&#34;my-awesome-project&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;PROJECT_TAG&#34;</span>: <span style="color:#e6db74">&#34;frontend&#34;</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h3 id="5-定期备份内存数据">5. 定期备份内存数据</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 导出所有观察为 JSON</span>
+</span></span><span style="display:flex;"><span>npm run export &gt; backup-<span style="color:#66d9ef">$(</span>date +%Y%m%d<span style="color:#66d9ef">)</span>.json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 手动备份数据目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows</span>
+</span></span><span style="display:flex;"><span>xcopy %USERPROFILE%<span style="color:#ae81ff">\.</span>claude-mem<span style="color:#ae81ff">\d</span>ata backup<span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># macOS/Linux</span>
+</span></span><span style="display:flex;"><span>cp -r ~/.claude-mem/data backup/
+</span></span></code></pre></div><h3 id="6-windows-用户的最佳做法">6. Windows 用户的最佳做法</h3>
+<ul>
+<li>📌 <strong>始终使用新的终端窗口</strong> - 在重装软件后，务必关闭并重新打开终端</li>
+<li>🔧 <strong>保存绝对路径快捷方式</strong> - 把 <code>C:\Users\&lt;username&gt;\.bun\bin\bun.exe</code> 加入你的 PowerShell Profile</li>
+<li>🌐 <strong>检查防火墙</strong> - 确保 localhost:37777 未被防火墙阻止</li>
+<li>💾 <strong>定期检查端口</strong> - 使用 <code>netstat -ano | findstr :37777</code> 检查端口状态</li>
+</ul>
+<hr>
+<h2 id="-快速参考指南">🚀 快速参考指南</h2>
+<h3 id="日常命令">日常命令</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 安装</span>
+</span></span><span style="display:flex;"><span>npx claude-mem install
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启动服务</span>
+</span></span><span style="display:flex;"><span>npx claude-mem start
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看状态</span>
+</span></span><span style="display:flex;"><span>npx claude-mem status
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看日志</span>
+</span></span><span style="display:flex;"><span>npx claude-mem logs
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重启</span>
+</span></span><span style="display:flex;"><span>npx claude-mem restart
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 停止</span>
+</span></span><span style="display:flex;"><span>npx claude-mem stop
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 卸载</span>
+</span></span><span style="display:flex;"><span>npx claude-mem uninstall
+</span></span></code></pre></div><h3 id="配置文件位置">配置文件位置</h3>
+<table>
+<thead>
+<tr>
+<th>系统</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>C:\Users\&lt;username&gt;\.claude-mem\</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>~/.claude-mem/</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.claude-mem/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="关键目录">关键目录</h3>
+<table>
+<thead>
+<tr>
+<th>目录</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.claude-mem/settings.json</code></td>
+<td>配置文件</td>
+</tr>
+<tr>
+<td><code>~/.claude-mem/data/</code></td>
+<td>SQLite 数据库</td>
+</tr>
+<tr>
+<td><code>~/.claude/plugins/marketplaces/thedotmack/</code></td>
+<td>插件源码</td>
+</tr>
+</tbody>
+</table>
+<h3 id="web-ui-功能">Web UI 功能</h3>
+<ul>
+<li>📊 <strong>观察流</strong> - 实时查看捕获的所有数据</li>
+<li>🔍 <strong>搜索</strong> - 全文和语义搜索</li>
+<li>📈 <strong>统计</strong> - 会话统计和数据量分析</li>
+<li>⚙️ <strong>设置</strong> - 模式切换、版本选择</li>
+<li>🔗 <strong>引用链接</strong> - 按 ID 访问特定观察</li>
+</ul>
+<h2 id="故障排除">故障排除</h2>
+<h3 id="-windows-特定问题">❌ Windows 特定问题</h3>
+<h4 id="问题-bun-not-found-或-bun-command-not-found">问题: <code>Bun not found</code> 或 <code>bun: command not found</code></h4>
+<p><strong>根本原因</strong>: Windows 系统还未加载最新的环境变量</p>
+<p><strong>解决方案</strong>（选一种）:</p>
+<p><strong>方案 A：使用绝对路径运行</strong>（最稳妥）</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>C:\Users\&lt;username&gt;\.bun\bin\bun.exe add zod
+</span></span><span style="display:flex;"><span>C:\Users\&lt;username&gt;\.bun\bin\bun.exe install
+</span></span></code></pre></div><p><strong>方案 B：刷新环境变量</strong>（当前会话）</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>$env:PATH = <span style="color:#e6db74">&#34;C:\Users\&lt;username&gt;\.bun\bin;</span>$env:PATH<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>bun --version
+</span></span></code></pre></div><p><strong>方案 C：重启终端</strong>（最简单）</p>
+<ul>
+<li>完全关闭 PowerShell / Windows Terminal 窗口</li>
+<li>重新打开一个新窗口</li>
+<li>新窗口会自动加载最新的 PATH</li>
+</ul>
+<h4 id="问题-cannot-find-module-zod">问题: <code>Cannot find module 'zod'</code></h4>
+<p><strong>根本原因</strong>: claude-mem 的依赖包缺失</p>
+<p><strong>解决方案</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>cd C:\Users\&lt;username&gt;\.claude\plugins\marketplaces\thedotmack\plugin\scripts
+</span></span><span style="display:flex;"><span>bun add zod
+</span></span></code></pre></div><p>或者用绝对路径版本:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>cd C:\Users\&lt;username&gt;\.claude\plugins\marketplaces\thedotmack\plugin\scripts
+</span></span><span style="display:flex;"><span>C:\Users\&lt;username&gt;\.bun\bin\bun.exe add zod
+</span></span></code></pre></div><p>重新启动后:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npx claude-mem start
+</span></span></code></pre></div><h4 id="问题-error-listen-eaddrinuse-address-already-in-use-37777">问题: <code>Error: listen EADDRINUSE: address already in use :::37777</code></h4>
+<p><strong>根本原因</strong>: 默认端口 37777 已被占用</p>
+<p><strong>解决方案</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;WORKER_PORT&#34;</span>: <span style="color:#ae81ff">37778</span>
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>保存到 <code>~/.claude-mem/settings.json</code>，然后访问 <code>http://localhost:37778</code></p>
+<h4 id="问题-npm-the-term-npm-is-not-recognized">问题: <code>npm: The term 'npm' is not recognized</code></h4>
+<p><strong>根本原因</strong>: Node.js 未正确安装或未在 PATH 中</p>
+<p><strong>解决方案</strong>:</p>
+<ol>
+<li>下载并安装 <a href="https://nodejs.org/" target="_blank">Node.js</a>（推荐 LTS 版本）</li>
+<li>重启 PowerShell 或 Windows Terminal</li>
+<li>验证: <code>npm --version</code> 和 <code>node --version</code></li>
+</ol>
+<hr>
+<h3 id="-通用问题">🔍 通用问题</h3>
+<h4 id="问题-worker-服务无法启动">问题: Worker 服务无法启动</h4>
+<p><strong>解决方案</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 检查服务是否在运行</span>
+</span></span><span style="display:flex;"><span>npx claude-mem status
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看日志</span>
+</span></span><span style="display:flex;"><span>npx claude-mem logs
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重启服务</span>
+</span></span><span style="display:flex;"><span>npx claude-mem restart
+</span></span></code></pre></div><h4 id="问题-搜索结果不准确">问题: 搜索结果不准确</h4>
+<p><strong>解决方案</strong>:</p>
+<ul>
+<li>使用更具体的查询词</li>
+<li>检查观察是否包含相关关键词</li>
+<li>重新生成向量索引: <code>npm run rebuild-index</code></li>
+<li>确保 Chroma 向量库正常运行</li>
+</ul>
+<h4 id="问题-claude-code-无法加载插件">问题: Claude Code 无法加载插件</h4>
+<p><strong>解决方案</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 完全重新安装</span>
+</span></span><span style="display:flex;"><span>npx claude-mem install --force
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 或手动清理后重装</span>
+</span></span><span style="display:flex;"><span>rm -r ~/.claude/plugins/marketplaces/thedotmack
+</span></span><span style="display:flex;"><span>npx claude-mem install
+</span></span></code></pre></div><h4 id="问题-内存占用过高">问题: 内存占用过高</h4>
+<p><strong>解决方案</strong>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 清理旧观察数据（&gt;30天）</span>
+</span></span><span style="display:flex;"><span>npm run cleanup --days<span style="color:#f92672">=</span><span style="color:#ae81ff">30</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重建索引</span>
+</span></span><span style="display:flex;"><span>npm run rebuild-index
+</span></span></code></pre></div><h4 id="问题-搜索功能缓慢">问题: 搜索功能缓慢</h4>
+<p><strong>解决方案</strong>:</p>
+<ul>
+<li>检查数据库大小: <code>du -sh ~/.claude-mem/data/</code></li>
+<li>如果超过 500MB，执行清理</li>
+<li>确保有足够的磁盘空间（建议 1GB+）</li>
+</ul>
+<h2 id="开发和贡献">开发和贡献</h2>
+<h3 id="本地开发设置">本地开发设置</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git clone https://github.com/thedotmack/claude-mem.git
+</span></span><span style="display:flex;"><span>cd claude-mem
+</span></span><span style="display:flex;"><span>npm install
+</span></span><span style="display:flex;"><span>npm run dev
+</span></span></code></pre></div><h4 id="-windows-开发注意事项">⚠️ Windows 开发注意事项</h4>
+<ol>
+<li><strong>使用 PowerShell 或 Git Bash</strong>，避免使用 cmd.exe</li>
+<li><strong>确保 Bun 已安装</strong> - 大部分开发命令都依赖它</li>
+<li><strong>文件路径使用正斜杠</strong> - 在脚本中使用 <code>/</code> 而不是 <code>\</code></li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 正确 ✅</span>
+</span></span><span style="display:flex;"><span>npm run dev
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 不使用反斜杠的绝对路径</span>
+</span></span><span style="display:flex;"><span>C:\Users\&lt;username&gt;\.bun\bin\bun.exe run dev
+</span></span></code></pre></div><h3 id="运行测试">运行测试</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npm test
+</span></span><span style="display:flex;"><span>npm run test:e2e
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Windows 上如果出现权限问题</span>
+</span></span><span style="display:flex;"><span>npm run test -- --no-sandbox
+</span></span></code></pre></div><h3 id="生成-bug-报告">生成 Bug 报告</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npm run bug-report
+</span></span></code></pre></div><h3 id="提交-pull-request">提交 Pull Request</h3>
+<ol>
+<li>Fork 项目</li>
+<li>创建特性分支: <code>git checkout -b feat/amazing-feature</code></li>
+<li>提交更改: <code>git commit -m 'feat: add amazing feature'</code></li>
+<li>推送到分支: <code>git push origin feat/amazing-feature</code></li>
+<li>开启 Pull Request</li>
+</ol>
+<h2 id="许可证">许可证</h2>
+<p>Claude-Mem 采用 <strong>Apache License 2.0</strong>，便于在开发者工具、本地代理、MCP 服务器、企业系统、机器人和生产代理中嵌入。</p>
+<p>选择 Apache 2.0 是因为持久的代理内存应该易于嵌入到各种系统中。</p>
+<h2 id="社区和支持">社区和支持</h2>
+<ul>
+<li><strong>官方文档</strong>: <a href="https://docs.claude-mem.ai/" target="_blank">docs.claude-mem.ai</a></li>
+<li><strong>GitHub Issues</strong>: <a href="https://github.com/thedotmack/claude-mem/issues" target="_blank">Report bugs</a></li>
+<li><strong>官方 X 账号</strong>: <a href="https://x.com/Claude_Memory" target="_blank">@Claude_Memory</a></li>
+<li><strong>Discord 社区</strong>: <a href="https://discord.com/invite/J4wttp9vDu" target="_blank">Join Server</a></li>
+<li><strong>作者</strong>: Alex Newman (<a href="https://github.com/thedotmack" target="_blank">@thedotmack</a>)</li>
+</ul>
+<h2 id="总结">总结</h2>
+<p>Claude-Mem 是一个革命性的工具，解决了 AI 代理在跨会话保持上下文的根本问题。通过智能的内存压缩、渐进式信息披露和混合搜索，它使得 AI 代理能够真正&quot;记住&quot;它所做的一切。</p>
+<p>无论你是在进行长期项目开发，还是需要复杂系统的连续上下文，Claude-Mem 都能显著提升工作效率。最棒的是，它完全在本地运行，开源免费，支持多种 IDE。</p>
+<h3 id="-windows-用户快速开始">🪟 Windows 用户快速开始</h3>
+<p>如果你在 Windows 上，按这个顺序执行：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 1️⃣ 安装 Bun（如果还没有）</span>
+</span></span><span style="display:flex;"><span>powershell -c <span style="color:#e6db74">&#34;irm bun.sh/install.ps1 | iex&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2️⃣ 重启 PowerShell（关闭再打开）</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3️⃣ 验证安装</span>
+</span></span><span style="display:flex;"><span>bun --version
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4️⃣ 安装 Claude-Mem</span>
+</span></span><span style="display:flex;"><span>npx claude-mem install
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5️⃣ 重启 Claude Code</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 6️⃣ 启动 Worker 服务</span>
+</span></span><span style="display:flex;"><span>npx claude-mem start
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 7️⃣ 打开浏览器访问</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># http://localhost:37777</span>
+</span></span></code></pre></div><p><strong>遇到问题？</strong> 参考上面的&quot;故障排除&quot;部分，特别是 Windows 特定问题。</p>
+<h3 id="-立即开始">🚀 立即开始</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>npx claude-mem install
+</span></span></code></pre></div><p>然后重启 Claude Code，享受跨会话的持久内存！</p>
+<hr>
+<p><strong>相关资源</strong>:</p>
+<ul>
+<li><a href="https://github.com/thedotmack/claude-mem" target="_blank">Claude-Mem GitHub 仓库</a></li>
+<li><a href="https://docs.claude-mem.ai/" target="_blank">官方文档</a></li>
+<li><a href="https://claude.com/claude-code" target="_blank">Claude Code 官方网站</a></li>
+<li><a href="https://discord.com/invite/J4wttp9vDu" target="_blank">Discord 社区</a></li>
+</ul>
+<p><strong>更新日期</strong>: 2026-05-19<br>
+<strong>版本</strong>: Claude-Mem v13.2.0 及以上</p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/certbot/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Certbot 入门使用
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/llama-cpp/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Llama.cpp 本地部署与工具接入指南
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#什么是claude-mem">什么是Claude-Mem？</a></li>
+    <li><a href="#项目特性">项目特性</a>
+      <ul>
+        <li><a href="#-核心功能">🧠 核心功能</a></li>
+        <li><a href="#-核心特点">📊 核心特点</a></li>
+      </ul>
+    </li>
+    <li><a href="#工作原理">工作原理</a>
+      <ul>
+        <li><a href="#系统架构">系统架构</a></li>
+        <li><a href="#工作流程">工作流程</a></li>
+        <li><a href="#三层搜索工作流">三层搜索工作流</a></li>
+      </ul>
+    </li>
+    <li><a href="#快速开始">快速开始</a>
+      <ul>
+        <li><a href="#安装方法">安装方法</a></li>
+        <li><a href="#-windows-用户必读bun-安装指南">🪟 Windows 用户必读：Bun 安装指南</a></li>
+        <li><a href="#系统要求">系统要求</a></li>
+      </ul>
+    </li>
+    <li><a href="#配置">配置</a>
+      <ul>
+        <li><a href="#模式和语言配置">模式和语言配置</a></li>
+        <li><a href="#关键配置项">关键配置项</a></li>
+      </ul>
+    </li>
+    <li><a href="#使用场景">使用场景</a>
+      <ul>
+        <li><a href="#1-长期项目开发">1. 长期项目开发</a></li>
+        <li><a href="#2-复杂系统理解">2. 复杂系统理解</a></li>
+        <li><a href="#3-调试和故障排除">3. 调试和故障排除</a></li>
+        <li><a href="#4-文档生成">4. 文档生成</a></li>
+      </ul>
+    </li>
+    <li><a href="#mcp-搜索工具">MCP 搜索工具</a>
+      <ul>
+        <li><a href="#1-search-工具">1. <code>search</code> 工具</a></li>
+        <li><a href="#2-timeline-工具">2. <code>timeline</code> 工具</a></li>
+        <li><a href="#3-get_observations-工具">3. <code>get_observations</code> 工具</a></li>
+        <li><a href="#完整搜索示例">完整搜索示例</a></li>
+      </ul>
+    </li>
+    <li><a href="#高级特性">高级特性</a>
+      <ul>
+        <li><a href="#beta-功能">Beta 功能</a></li>
+        <li><a href="#隐私保护">隐私保护</a></li>
+        <li><a href="#自定义观察元数据">自定义观察元数据</a></li>
+      </ul>
+    </li>
+    <li><a href="#架构深度解析">架构深度解析</a>
+      <ul>
+        <li><a href="#5-个生命周期钩子">5 个生命周期钩子</a></li>
+        <li><a href="#sqlite-数据库架构">SQLite 数据库架构</a></li>
+        <li><a href="#混合搜索策略">混合搜索策略</a></li>
+      </ul>
+    </li>
+    <li><a href="#与其他工具的比较">与其他工具的比较</a></li>
+    <li><a href="#常见问题">常见问题</a>
+      <ul>
+        <li><a href="#q-claude-mem-会存储我的代码吗">Q: Claude-Mem 会存储我的代码吗？</a></li>
+        <li><a href="#q-支持哪些-ide">Q: 支持哪些 IDE？</a></li>
+        <li><a href="#q-数据存储在哪里">Q: 数据存储在哪里？</a></li>
+        <li><a href="#q-如何重置内存">Q: 如何重置内存？</a></li>
+        <li><a href="#q-支持离线使用吗">Q: 支持离线使用吗？</a></li>
+      </ul>
+    </li>
+    <li><a href="#性能数据">性能数据</a></li>
+    <li><a href="#最佳实践">最佳实践</a>
+      <ul>
+        <li><a href="#1-合理使用隐私标签">1. 合理使用隐私标签</a></li>
+        <li><a href="#2-编写清晰的总结">2. 编写清晰的总结</a></li>
+        <li><a href="#3-定期清理数据">3. 定期清理数据</a></li>
+        <li><a href="#4-使用项目标签">4. 使用项目标签</a></li>
+        <li><a href="#5-定期备份内存数据">5. 定期备份内存数据</a></li>
+        <li><a href="#6-windows-用户的最佳做法">6. Windows 用户的最佳做法</a></li>
+      </ul>
+    </li>
+    <li><a href="#-快速参考指南">🚀 快速参考指南</a>
+      <ul>
+        <li><a href="#日常命令">日常命令</a></li>
+        <li><a href="#配置文件位置">配置文件位置</a></li>
+        <li><a href="#关键目录">关键目录</a></li>
+        <li><a href="#web-ui-功能">Web UI 功能</a></li>
+      </ul>
+    </li>
+    <li><a href="#故障排除">故障排除</a>
+      <ul>
+        <li><a href="#-windows-特定问题">❌ Windows 特定问题</a></li>
+        <li><a href="#-通用问题">🔍 通用问题</a></li>
+      </ul>
+    </li>
+    <li><a href="#开发和贡献">开发和贡献</a>
+      <ul>
+        <li><a href="#本地开发设置">本地开发设置</a></li>
+        <li><a href="#运行测试">运行测试</a></li>
+        <li><a href="#生成-bug-报告">生成 Bug 报告</a></li>
+        <li><a href="#提交-pull-request">提交 Pull Request</a></li>
+      </ul>
+    </li>
+    <li><a href="#许可证">许可证</a></li>
+    <li><a href="#社区和支持">社区和支持</a></li>
+    <li><a href="#总结">总结</a>
+      <ul>
+        <li><a href="#-windows-用户快速开始">🪟 Windows 用户快速开始</a></li>
+        <li><a href="#-立即开始">🚀 立即开始</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

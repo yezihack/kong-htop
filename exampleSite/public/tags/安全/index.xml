@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>安全 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E5%AE%89%E5%85%A8/</link>
+    <description>Recent content in 安全 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 23 Feb 2021 11:53:51 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E5%AE%89%E5%85%A8/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Iptables 防火墙基础操作(一)</title>
+      <link>https://example.com/posts/iptables/</link>
+      <pubDate>Tue, 23 Feb 2021 11:53:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/iptables/</guid>
+      <description> 基于 linxu centos 7
+查看防火墙 iptables 命令大小写敏感
+iptables -nL 添加一条规则 添加一条开放 9090 端口的规则
+# 插入最前面 iptables -I INPUT -p tcp --dport 9090 -j ACCEPT # 追加最后面 iptables -A INPUT -p tcp --dport 9090 -j ACCEPT # 插入某指定位置 iptables -I INPUT 3 -p tcp --dport 9090 -j ACCEPT 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+  </channel>
+</rss>

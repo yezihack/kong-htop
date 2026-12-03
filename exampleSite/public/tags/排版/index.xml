@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>排版 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%8E%92%E7%89%88/</link>
+    <description>Recent content in 排版 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 13 May 2020 12:47:13 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%8E%92%E7%89%88/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>2020年5月份的分享</title>
+      <link>https://example.com/posts/share-5month/</link>
+      <pubDate>Wed, 13 May 2020 12:47:13 +0800</pubDate>
+      
+      <guid>https://example.com/posts/share-5month/</guid>
+      <description>2020.05.13 第1期 Golang 标准库限流器 time/rate 实现剖析 Makedown排版 中文文案排版指北 技术文章配图指南 Google网站打分工具 给文章自动添加空格 编程沉思录之个人博客及公众号常用工具 </description>
+    </item>
+    
+  </channel>
+</rss>

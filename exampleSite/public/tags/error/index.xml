@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>error on Kong-Htop Example</title>
+    <link>https://example.com/tags/error/</link>
+    <description>Recent content in error on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 19 Dec 2020 18:00:57 +0800</lastBuildDate><atom:link href="https://example.com/tags/error/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>解决tcp6问题</title>
+      <link>https://example.com/posts/fix-tcp-tcp6/</link>
+      <pubDate>Sat, 19 Dec 2020 18:00:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/fix-tcp-tcp6/</guid>
+      <description>背景: 在 windows 上安装了 vmware linux . 在 linux 上开启一个服务对外提供8080端口, 而在 windows 上无法访问到.
+解决思路 使用 netstat -nplt 查看端口上 tcp, 还是 tcp6 查看是否只绑定在 ipv6 上 sysctl net.ipv6.bindv6only 查看ipv4 上可以转发数据 : sysctl net.ipv4.ip_forward 查看防火墙是否禁用端口. 第一步: 查看端口 netstat -nplt
+-&amp;gt; # netstat -nplt Active Internet connections (only servers) Proto Recv-Q Send-Q Local Address Foreign Address State PID/Program name tcp 0 0 0.0.0.0:22 0.0.0.0:* LISTEN 1001/sshd tcp 0 0 127.0.0.1:25 0.0.0.0:* LISTEN 1156/master tcp6 0 0 :::8080 :::* LISTEN 28187/output/bin/go 可以看出 8080端口只出现在 tcp6 上.</description>
+    </item>
+    
+    <item>
+      <title>Go Mod 引用私有仓库</title>
+      <link>https://example.com/posts/go-mod-private/</link>
+      <pubDate>Fri, 30 Oct 2020 16:01:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/go-mod-private/</guid>
+      <description>在做 go 开发, 如果是使用 go1.11 版本, 相信大家都会使用到 go mod 做为依赖管理, 因为 go mod 可以设置代理,国外的包,轻松下载. 但是在某一天你使用公司自建的 gitlab ,需要引用 gitlab 上面的依赖包,就需要做一些设置才会正常 go mod tidy,否则会出现无法引用的问题. 本文介绍一下如何操作.
+适用于 window, linux 环境, 本人没 macOSX
+你将学到:
+如何设置 go mod 代理 如何设置 go env GOPRIVATE 变量 如何在代码里引用自建的 gitlab 依赖代码 设置 go mod 代理 linux, window 设置
+go env -w GO111MODULE=ongo env -w GOPROXY=https://goproxy.io,direct 实践 假定私有 gitlab 仓库地址为: http://mygit.sgfoot.com/ (注意只支持http, 不支持https)
+创建一个 gitlab 依赖代码 仓库地址HTTP: http://mygit.sgfoot.com/common.git 仓库地址SSH: git@mygit.</description>
+    </item>
+    
+  </channel>
+</rss>

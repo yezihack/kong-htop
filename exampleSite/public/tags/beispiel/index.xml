@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>beispiel on Kong-Htop Example</title>
+    <link>https://example.com/tags/beispiel/</link>
+    <description>Recent content in beispiel on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/beispiel/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Willkommen beim Kong-Htop Theme</title>
+      <link>https://example.com/posts/welcome-de/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-de/</guid>
+      <description>👋 Willkommen Willkommen beim Kong-Htop Theme! Dies ist ein modernes und elegantes Hugo-Theme mit Glassmorphismus-Designstil.
+✨ Theme-Funktionen Dieses Theme bietet viele leistungsstarke Funktionen:
+🎨 Modernes Glassmorphismus-Design - UI-Designstil mit Glaseffekt 🌓 Vollständige Unterstützung für Dark Mode - Automatische Erkennung der Systemthemen-Präferenz 📱 Responsives Design - Perfekte Unterstützung für Desktop, Tablet und Mobilgeräte 🏷️ Moderne Tag Cloud - Dynamische Schriftgröße und Hover-Animationen 📝 Artikel-Zeitleiste - Kompakte Listenansicht nach Jahren gruppiert 🔍 Lokale Suchfunktion - Volltext-Lokalsuche basierend auf JSON 📚 Artikel-Inhaltsverzeichnis - Automatisch generierte Seitenleisten-Navigation ⚡ Hohe Leistung - GPU-beschleunigte Animationen und optimiertes CSS 🚀 Schnellstart 1.</description>
+    </item>
+    
+  </channel>
+</rss>

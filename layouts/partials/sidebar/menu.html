@@ -25,18 +25,8 @@
         </button>
     </div>
 
-    {{ $Site := .Site }}
     {{ range .Site.Params.menu }}
-        {{ if .HasChildren }}
-            <p>{{ .Pre }}</p>
-            {{ $name := .Name }}
-            {{ range first (.Limit) (where $Site.RegularPages "Type" "in" $Site.Params.mainSections) }}
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            {{ end }}
-            <a href="{{ .URL }}">See All {{ .Name }} →</a>
-        {{ else }}
-            <a href="{{ .URL }}">{{ .Name }}</a>
-        {{ end }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
     {{ end }}
 </nav>
 

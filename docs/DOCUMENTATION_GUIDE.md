@@ -20,6 +20,10 @@ The Kong-Htop theme documentation has been reorganized for better clarity and ea
   - 常见用例
   - 约200行，易于阅读
 
+- **[GETTING_STARTED.md](../GETTING_STARTED.md)** - 5-minute quick start for beginners
+  - Install, configure, first post, preview
+  - Common settings and troubleshooting
+
 - **[CHANGELOG.md](../CHANGELOG.md)** - Version history and updates
 
 - **[LICENSE](../LICENSE)** - GPL-3.0 license

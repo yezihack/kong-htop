@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>云运维笔记 on Kong-Htop Example</title>
+    <link>https://example.com/categories/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/</link>
+    <description>Recent content in 云运维笔记 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 12 Jun 2023 15:29:48 +0800</lastBuildDate><atom:link href="https://example.com/categories/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Istio 限流实现</title>
+      <link>https://example.com/posts/istio-ratelimit/</link>
+      <pubDate>Mon, 12 Jun 2023 15:29:48 +0800</pubDate>
+      
+      <guid>https://example.com/posts/istio-ratelimit/</guid>
+      <description>1. 介绍限流 限流是一种通过对系统请求进行限制和控制，避免系统过载，保证系统稳定性和安全性的技术手段。
+2. Istio 限流 首先确认需要限流的应用是否已经加载了 sidecar，如果还未安装 istio, 请参考:https://yezihack.github.io/posts/istio-install 创建 app-ratelimit.yaml：
+设置流速间隔时间：token_bucket.fill_interval 设置流速令牌数量：token_bucket.max_tokens 选择哪些应用限流：workloadSelector.labels apiVersion: networking.istio.io/v1alpha3 kind: EnvoyFilter metadata: name: app-ratelimit spec: workloadSelector: labels: app: my-app # 用来选择需要进行配置的工作负载 configPatches: - applyTo: HTTP_FILTER match: listener: filterChain: filter: name: &amp;#34;envoy.filters.network.http_connection_manager&amp;#34; patch: operation: INSERT_BEFORE value: name: envoy.filters.http.local_ratelimit typed_config: &amp;#34;@type&amp;#34;: type.googleapis.com/udpa.type.v1.TypedStruct type_url: type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit value: stat_prefix: http_local_rate_limiter token_bucket: # 令牌桶算法的配置信息，用于控制每秒放行的请求数量。 max_tokens: 10 # 指定令牌桶中最多可以存储的令牌数，即最大可用令牌数 tokens_per_fill: 10 # 指定每次填充令牌桶的令牌数，即每次可用令牌数。 fill_interval: 60s # 定填充令牌桶的时间间隔，即每隔多长时间填充一次令牌桶。 filter_enabled: # 控制是否启用该过滤器的开关。 runtime_key: local_rate_limit_enabled default_value: numerator: 100 denominator: HUNDRED filter_enforced: # 制是否强制执行该过滤器的开关。 runtime_key: local_rate_limit_enforced default_value: numerator: 100 denominator: HUNDRED response_headers_to_add: - append: false header: key: x-local-rate-limit value: &amp;#39;true&amp;#39; kubectl apply -f app-ratelimit.</description>
+    </item>
+    
+    <item>
+      <title>Istio 安装</title>
+      <link>https://example.com/posts/istio-install/</link>
+      <pubDate>Mon, 12 Jun 2023 14:26:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/istio-install/</guid>
+      <description>1. Istio 介绍 Istio 是由 Google、IBM 和 Lyft 开源的微服务管理、保护和监控框架。Istio 为希腊语，意思是”起航“。
+Istio 使用功能强大的 Envoy 服务代理扩展了 Kubernetes，以建立一个可编程的、可感知的应用程序网络。
+Istio 与 Kubernetes 和传统工作负载一起使用，为复杂的部署带来了标准的通用流量管理、遥测和安全性。
+2. 下载 istio 以 CentOS7 为例
+官方下载：https://github.com/istio/istio/releases/
+截止写本文时，版本更新到 v1.18.0。
+2.1. 版本的选择 https://istio.io/latest/zh/docs/releases/supported-releases/
+v1.18.0 适合 k8s 1.24, 1.25, 1.26, 1.27。
+根据你的 kubernetes 版本进行下载相应的 istio 版本。
+cd /opt/src wget https://github.com/istio/istio/releases/download/1.18.0/istio-1.18.0-linux-amd64.tar.gz tar -zxvf istio-1.18.0-linux-amd64.tar.gz cd istio-1.18.0 cp istio-1.18.0/bin/istioctl /usr/local/bin # 查看版本 istioctl version # 如果显示如下，则表示你未设置 KUBECONFIG 环境变量 unable to retrieve Pods: Get &amp;#34;http://localhost:8080/api/v1/namespaces/istio-system/pods?fieldSelector=status.phase%3DRunning&amp;amp;labelSelector=app%3Distiod&amp;#34;: dial tcp [::1]:8080: connect: connection refused 1.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(10) Etcd V3.2 集群二进制搭建</title>
+      <link>https://example.com/posts/etcd-v3.2/</link>
+      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/etcd-v3.2/</guid>
+      <description>1. 准备工作 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
+序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
+bin 存储 etcd 二进制文件 data 存储数据目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd/{bin,data,sh,ssl} 2. 证书生成 2.1. cfssl 工具 cd /opt/src # 下载 wget https://pkg.cfssl.org/R1.2/cfssl_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssljson_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssl-certinfo_linux-amd64 # 改名 mv cfssl_linux-amd64 cfssl mv cfssljson_linux-amd64 cfssljson mv cfssl-certinfo_linux-amd64 cfssl-certinfo # 添加执行权限 chmod +x cfssl cfssljson cfssl-certinfo # 复制到 /usr/local/bin cp cfssl cfssl-cerinfo cfssljson /usr/local/bin 2.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(11) Etcd V3.4 集群二进制搭建</title>
+      <link>https://example.com/posts/etcd-v3.4/</link>
+      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/etcd-v3.4/</guid>
+      <description>1. 准备工作 适合于 kubernetes 1.17/1.18/1.19/1.20/1.21 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
+序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
+bin 存储 etcd 二进制文件 data 存储数据目录 conf 配置目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd-3.4/{bin,data,sh,ssl,conf} 时间同步 # 安装 yum install chrony -y # 管理 systemctl start chronyd #启动 systemctl status chronyd #查看 systemctl restart chronyd #重启 systemctl stop chronyd #停止 systemctl enable chronyd #设置开机启动 # 修改时区 timedatectl set-timezone Asia/Shanghai # 设置完时区后，强制同步下系统时钟： chronyc -a makestep 设置与指定服务器时间同步</description>
+    </item>
+    
+    <item>
+      <title>K8s 跨 Node 机器 Pod 网络异常</title>
+      <link>https://example.com/posts/k8s-bug-pod-network/</link>
+      <pubDate>Tue, 07 Feb 2023 18:07:36 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-bug-pod-network/</guid>
+      <description>背景 在 k8s 里部署了应用需要通过 ingress 提供外部调用. ingressController Pod 应用部署在 A 机器上, 应用部署在 B 机器上.
+通过自定义域名调用应用,则需要经过自定义域名配置的 host 的 kube-proxy 到 IngressController Pod 机器,再由 Ingress 负载找到应用的 Service 负载的 endpoint.
+最终请求到应用的 Pod.
+环境 k8s: 1.19 docker: 19.10 linux: CentOS7.6 分析思路 先确定 host:port 端口是否通达？ 再确认 ingress 是否可以访问到 service IP ingress 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(9) Kubernetes Pod 调度策略</title>
+      <link>https://example.com/posts/k8s-dispatch/</link>
+      <pubDate>Fri, 16 Dec 2022 18:14:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dispatch/</guid>
+      <description>1.1. 四大调度方式 1.1.1. 自动调试 1.1.2. 定向调度 1.1.2.1. NodeName 1.1.2.2. NodeSelector 1.1.3. 亲和性调度 1.1.3.1. NodeAffinity 1.1.3.2. PodAffinity 1.1.3.3. PodAntiAffinity 1.1.4. 污点（容忍）调度 1.1.4.1. 污点 1.1.4.2. 容忍 1.2. 参考 关于作者 1.1. 四大调度方式 自动调度：运行在哪个节点上完全由Scheduler经过一系列的算法计算得出 定向调度：NodeName、NodeSelector 亲和性调度：NodeAffinity、PodAffinity、PodAntiAffinity 污点（容忍）调度：Taints、Toleration 1.1.1. 自动调试 完全交由 kube-scheduler 来决定 pod 调度到哪里，不受人为控制。
+1.1.2. 定向调度 1.1.2.1. NodeName NodeName用于强制约束将Pod调度到指定的Name的Node节点上。这种方式，其实是直接跳过Scheduler的调度逻辑，直接将Pod调度到指定名称的节点。
+使用实例：
+apiVersion: v1 kind: Pod metadata: name: pod-nodename namespace: dev spec: nodeName: kube-11 # 指定调度到node1节点上 containers: - name: nginx image: nginx:1.17.1 tip: 这种调度不够灵活，必须指定某 node 节点，若 node 异常会导致调度失败。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(8) Kubeadm 内网补丁版本升级，从v1.16.0至v1.16.15</title>
+      <link>https://example.com/posts/kubeadm-upgrade-v1.16/</link>
+      <pubDate>Fri, 09 Dec 2022 16:26:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-upgrade-v1.16/</guid>
+      <description>.1. 为什么升级 漏洞问题 使用新功能 .2. 特殊性 内网环境，没有外网。 多 master 集群。 外置 Etcd。 .3. 版本 kubeadm升级前版本：v1.16.0 kubeadm升级后版本：v1.16.15 .4. 升级前的检查 .4.1. 查看当前版本 kubeadm version kubeadm version: &amp;amp;version.Info{Major:&amp;#34;1&amp;#34;, Minor:&amp;#34;16&amp;#34;, GitVersion:&amp;#34;v1.16.0&amp;#34;, GitCommit:&amp;#34;72c30166b2105cd7d3350f2c28a219e6abcd79eb&amp;#34;, GitTreeState:&amp;#34;clean&amp;#34;, BuildDate:&amp;#34;2020-01-18T23:29:13Z&amp;#34;, GoVersion:&amp;#34;go1.13.5&amp;#34;, Compiler:&amp;#34;gc&amp;#34;, Platform:&amp;#34;linux/amd64&amp;#34;} .4.2. 离线下载 kubectl,kubeadm,kubelet 下载 # 必须本机没有安装以下软件 version=&amp;#34;1.16.15&amp;#34; yumdownloader --resolve --destdir=/opt/local-packages/ kubelet-${version} kubeadm-${version} kubectl-${version} .4.3. 制作共享 YUM 源 使用工具：saber
+假定本机IP：192.168.10.10
+# 安装 Createrepo yum install createrepo -y createrepo /opt/local-packages/ # 如果存在 repodata 则使用更新 createrepo --update /opt/local-packages/ # 共享文件 saber fs /opt/local-packages/ .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(7) kubernetes 错误收集</title>
+      <link>https://example.com/posts/k8s-error/</link>
+      <pubDate>Wed, 07 Dec 2022 11:31:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-error/</guid>
+      <description>.1. 为什么 Kubernetes 众多组件汇集于一身，插件也是多如牛毛，在运维中或日常安装中难免会遇到各种各样的错误，有些错误并不好排查，让人火急火燎搜索一翻，半天已经过去。在此收集日常使用 kubernetes 遇到的问题。
+.2. Ingress-nginx .2.1. Internal error occurred: failed calling webhook &amp;ldquo;validate.nginx.ingress.kubernetes.io&amp;rdquo; .2.1.1. 详细错误信息 Error from server (InternalError): error when creating &amp;#34;ingress.yaml&amp;#34;: Internal error occurred: failed calling webhook &amp;#34;validate.nginx.ingress.kubernetes.io&amp;#34;: Post &amp;#34;https://ingress-nginx-controller-admission.ingress-nginx.svc:443/networking/v1beta1/ingresses?timeout=10s&amp;#34;: context deadline exceeded .2.1.2. 解决方法 删除验证
+# 查看 kubectl get validatingwebhookconfigurations # 删除 kubectl delete -A ValidatingWebhookConfiguration ingress-nginx-admission .3. 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(6) k1s 工具使用教程</title>
+      <link>https://example.com/posts/k1s/</link>
+      <pubDate>Tue, 06 Dec 2022 16:46:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k1s/</guid>
+      <description>.1. k1s 是 kubectl 辅助工具 .2. 什么是 k1s .3. k1s 特色 .4. 安装 .5. 快速上手 .6. 功能 .6.1. Resources 列表( kubectl 系统对应) .6.2. Resources 列表(扩展功能) .6.3. Action 列表 .6.4. Extend 扩展功能 .6.5. 环境变量 .7. 使用说明 .7.1. 设置环境变量 .7.2. 日志查看 .7.3. 进入容器 .7.4. 资源操作 .7.4.1. nodes 资源 .7.4.2. pods 资源 .7.4.3. deployments 资源 .7.4.4. daemonsets 资源 .7.4.5. services 资源 .7.4.6. 清理垃圾 .8. 关于作者 .1. k1s 是 kubectl 辅助工具 so easy, so fast.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(5) Kubernetes GPU 支持与驱动安装</title>
+      <link>https://example.com/posts/k8s-gpu/</link>
+      <pubDate>Wed, 23 Nov 2022 08:42:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-gpu/</guid>
+      <description>1. 安装 GPU 驱动 1.1. 查看 GPU 硬件 1.2. 检查自带 GPU 驱动 1.3. .1.3. 官方下载 GPU 驱动 1.4. 卸载驱动 1.5. 安装 GPU 驱动 1.6. 安装失败 1.6.1. ERROR: An NVIDIA kernel module &amp;rsquo;nvidia-uvm&amp;rsquo; appears to already be loaded in your kernel 1.6.2. ERROR: Unable to find the kernel source tree for the currently running kernel 1.7. 重装内核：方法一 1.8. 重装内核：方法二 1.9. 设置默认内核 1.10. 再次安装 GPU 驱动包 1.10.1. 先卸载之前的驱动 1.10.2. 安装 .run 文件 1.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</title>
+      <link>https://example.com/posts/kubeadm-install-v1.20/</link>
+      <pubDate>Mon, 14 Nov 2022 18:27:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.20/</guid>
+      <description>.1. 回顾 .2. 安装前的准备 .2.1. 安装要求 .2.2. 集群规划 .2.3. 版本选择 .2.4. 基本设置 .3. Kubernetes 设置的参数 .3.1. br_netfilter 模块 .3.2. 桥接的IPv4流量传递到iptables的链 .3.3. 加载 IPVS .4. Docker 部署 .4.1. 设置 Docker 镜像源 .4.2. 列出 Docker 所有的版本 .4.3. 安装 docker .4.4. 设置 daemon.json .4.4.1. 设置CPU .4.4.2. 支持GPU .4.5. 启动 docker .5. 设置 firewall 防火墙规则 .5.1. k8s master需要开启以下端口 .5.2. k8s node需要开启以下端口 .5.3. 打开 NAT 转发功能 .5.4. calico 需要开启以下端口 .5.5. NFS 防火墙规则设置 .5.6. 其它端口 .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(3) k8s 安装 dashboard 配置 ingress</title>
+      <link>https://example.com/posts/k8s-dashboard-ingress/</link>
+      <pubDate>Tue, 08 Nov 2022 16:47:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard-ingress/</guid>
+      <description>1. 回顾 之前写过一篇 kuberntes-dashboard 的文章，介绍如何使用 nodeport 方式部署与访问。
+参考：第十一章 Kubernetes Dashboard
+本次介绍使用 ingress 域名方式访问 dashboard。
+采用 tls 方式配置 ingress-nginx 访问 dashboard。 2. 下载对应的版本 访问 github 仓库：https://github.com/kubernetes/dashboard/
+如何安装合适自己 kuberntes 版本的 Dashboard 的呢？官方发布 release 时，每个版本都有测试，当前版本支持哪些范围的 kubernetes 版本。还特意列出不完全兼容的版本信息。
+在 https://github.com/kubernetes/dashboard/releases 找到&amp;quot;Compatibility&amp;quot;能找到完合兼容的版本信息，如图：
+本次安装使用的 kubernetes 版本为：1.20
+找到适合的 dashboard 版本：https://github.com/kubernetes/dashboard/releases/tag/v20
+# 下载 YAML wget -O dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v20/aio/deploy/recommended.yaml # YAML 里含有的镜像： kubernetesui/dashboard:v20 kubernetesui/metrics-scraper:v17 3. 生成自签名的证书 如果是公网证书则跳过
+使用自签名证书，去掉 dashboard.yaml 生成证书。 # 创建目录 mkdir certs # 进入目录，准备生成证书 cd certs # req 生成证书签名请求 # -newkey 生成新的私钥文件 # -keyout 生成新的私钥文件 # -out 生成的CS文件 # -days 证书有效期，3650天，即10年 # -subj 生成CSR证书的参数 openssl req -newkey rsa:2048 -nodes -keyout dash.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(2) Kubeadm etcd 堆叠式安装 k8s 1.16</title>
+      <link>https://example.com/posts/kubeadm-install-v1.16/</link>
+      <pubDate>Thu, 04 Aug 2022 10:40:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.16/</guid>
+      <description>1. .1. Kubeadm 高可用集群 2. .2. 安装前的准备 2.1. .2.1. 安装要求 2.2. .2.2. 集群规划 2.3. .2.3. 版本选择 2.4. .2.4. 设置IP 2.5. .2.5. 设置 HOSTNAME 2.6. .2.6. 添加阿里源 2.7. .2.7. 安装基础软件 2.8. .2.8. 关闭防火墙 2.9. .2.9. 关闭 selinux 2.10. .2.10. 关闭 swap 2.11. .2.11. 添加 HOST 2.12. .2.12. 时间同步 2.12.1. .2.12.1. chrony 安装 2.12.2. .2.12.2. 修改为中国时区 2.12.3. .2.12.3. 修改配置 2.12.4. .2.12.4. 同步时间 2.12.5. .2.12.5. 加入防火墙 3. .3. Kubernetes 设置的参数 3.1. .3.1. br_netfilter 模块 3.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(1) CentOS7 安装</title>
+      <link>https://example.com/posts/centos-install/</link>
+      <pubDate>Wed, 03 Aug 2022 16:54:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/centos-install/</guid>
+      <description>1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
+CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
+2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
+新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&amp;gt; 编辑 -&amp;gt; 虚拟网络编辑器：</description>
+    </item>
+    
+  </channel>
+</rss>

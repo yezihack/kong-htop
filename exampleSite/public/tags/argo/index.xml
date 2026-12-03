@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>argo on Kong-Htop Example</title>
+    <link>https://example.com/tags/argo/</link>
+    <description>Recent content in argo on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 24 Dec 2025 14:47:58 +0800</lastBuildDate><atom:link href="https://example.com/tags/argo/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
+      <link>https://example.com/posts/argo-start/</link>
+      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
+      
+      <guid>https://example.com/posts/argo-start/</guid>
+      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
+目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
+家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
+    </item>
+    
+  </channel>
+</rss>

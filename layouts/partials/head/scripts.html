@@ -28,6 +28,15 @@
 {{/* 新增: 随机访问文章功能 */}}
 {{ $js = $js | append (resources.Get "js/random-post.js") }}
 
+{{/* 新增: 文章列表按年份折叠 */}}
+{{ $js = $js | append (resources.Get "js/year-collapse.js") }}
+
+{{/* 新增: 分类索引聚焦交互 */}}
+{{ $js = $js | append (resources.Get "js/category-index.js") }}
+
+{{/* 新增: 文章热力图（年份切换） */}}
+{{ $js = $js | append (resources.Get "js/heatmap.js") }}
+
 {{/* 新增: 搜索功能 - 仅在搜索页面加载 */}}
 {{ if eq .Type "search" }}
     {{ $js = $js | append (resources.Get "js/search.js") }}

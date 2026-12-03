@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>故障排查 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/</link>
+    <description>Recent content in 故障排查 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 05 Sep 2025 16:03:59 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kubernetes 网络排障手册：从容器网络到服务发现的完整解决方案</title>
+      <link>https://example.com/posts/k8s-troubleshooting-network/</link>
+      <pubDate>Fri, 05 Sep 2025 16:03:59 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-troubleshooting-network/</guid>
+      <description>在 Kubernetes 集群的运维过程中，网络问题是最常见也是最复杂的故障类型之一。本文将基于一个真实的生产环境案例，详细介绍如何系统性地排查和解决 K8s 网络问题，涵盖从基础网络连通性到 DNS 解析的完整故障链条。
+案例背景 在一个运行 Kubernetes 1.29 的生产集群中，我们遇到了以下问题：
+宿主机网络正常，可以访问外网 容器内无法访问外网 使用 Flannel 作为 CNI 网络插件 后续发现容器无法 ping 通 CoreDNS Service IP 通过深入排查，我们发现了一个有趣的现象：DNS 配置错误不仅影响域名解析，还会导致整个 Service 网络不可达。
+第一部分：容器外网访问故障排查 1.1 基础网络连通性检查 当容器无法访问外网时，首先需要验证网络的分层连通性：
+# 进入问题 Pod 测试网络 kubectl exec -it &amp;lt;pod-name&amp;gt; -- /bin/sh # 测试容器到节点网络 ping 10.244.0.1 # Pod 网关，通常是节点IP # 测试集群内部网络 nslookup kubernetes.default.svc.cluster.local # 测试外网IP连通性 ping 8.8.8.8 # 测试外网DNS解析 nslookup google.com 诊断要点：
+如果 ping 节点 IP 不通：CNI 网络问题 如果 ping 外网 IP 不通：NAT/路由问题 如果 IP 通但 DNS 不通：DNS 配置问题 1.</description>
+    </item>
+    
+  </channel>
+</rss>

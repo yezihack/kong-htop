@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Harbor 安装（TLS）</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Harbor&#32;安装（TLS） />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Harbor&#32;安装（TLS） />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Harbor&#32;安装（TLS） />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Harbor&#32;安装（TLS） />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/harbor-install/" />
+<link rel="canonical" href="https://example.com/posts/harbor-install/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/harbor-install/" />
+<meta name="twitter:url" content="https://example.com/posts/harbor-install/" />
+<meta property="og:url" content="https://example.com/posts/harbor-install/" />
+
+
+
+
+
+<meta property="og:updated_time" content=1001-01-11T10:33:22&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=1001-01-11T10:33:22&#43;0800 />
+<meta property="article:published_time" content=1001-01-11T10:33:22&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Harbor 安装（TLS）",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2022-01-01",
+    "description": "",
+    "wordCount": "713",
+    "mainEntityOfPage": "True",
+    "dateModified": "2022-01-01",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/harbor-install/">Harbor 安装（TLS）</a>
+    </h1>
+    
+        <time datetime="2022-01-01T23:00:33&#43;0800" class="post-date">
+            January 1, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">713</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-安装">
+            <a href="https://example.com/tags/%E5%AE%89%E8%A3%85">安装</a>
+        </li>
+        
+        <li class="tag-GitOps">
+            <a href="https://example.com/tags/gitops">GitOps</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%E5%89%8D%E6%8F%90%E5%87%86%E5%A4%87">.1. 前提准备</a></li>
+<li><a href="#2-%E5%AE%89%E8%A3%85-docker-%E5%92%8C-docker-compose">.2. 安装 Docker 和 Docker-Compose</a></li>
+<li><a href="#3-%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85%E4%B9%8B%E9%9D%9E%E5%AE%89%E5%85%A8%E6%A8%A1%E5%BC%8F">.3. 离线安装之非安全模式</a>
+<ul>
+<li><a href="#31-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6">.3.1. 下载安装软件</a></li>
+<li><a href="#32-%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6">.3.2. 编辑配置文件</a></li>
+<li><a href="#33-%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC">.3.3. 运行安装脚本</a></li>
+<li><a href="#34-%E6%9F%A5%E7%9C%8B%E9%AA%8C%E8%AF%81">.3.4. 查看验证</a></li>
+<li><a href="#35-%E7%99%BB%E9%99%86-harbor-%E7%AE%A1%E7%90%86%E9%A1%B5%E9%9D%A2">.3.5. 登陆 Harbor 管理页面</a></li>
+<li><a href="#36-docker-%E9%85%8D%E7%BD%AE">.3.6. Docker 配置</a></li>
+<li><a href="#37-docker-%E7%99%BB%E9%99%86-harbor">.3.7. Docker 登陆 harbor</a></li>
+<li><a href="#38-%E6%B5%8B%E8%AF%95%E4%B8%8A%E4%BC%A0%E9%95%9C%E5%83%8F">.3.8. 测试上传镜像</a></li>
+</ul>
+</li>
+<li><a href="#4-%E7%94%9F%E6%88%90%E8%87%AA%E7%AD%BE%E5%90%8D">.4. 生成自签名</a>
+<ul>
+<li><a href="#41-%E7%94%9F%E6%88%90%E8%AF%81%E4%B9%A6%E9%A2%81%E5%8F%91%E6%9C%BA%E6%9E%84%E8%AF%81%E4%B9%A6">.4.1. 生成证书颁发机构证书</a></li>
+<li><a href="#42-%E7%94%9F%E6%88%90%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%AF%81%E4%B9%A6">.4.2. 生成服务器证书</a></li>
+</ul>
+</li>
+<li><a href="#5-%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85%E4%B9%8B%E5%AE%89%E5%85%A8%E6%A8%A1%E5%BC%8F">.5. 离线安装之安全模式</a>
+<ul>
+<li><a href="#51-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E8%BD%AF%E4%BB%B6">.5.1. 下载安装软件</a></li>
+<li><a href="#52-%E5%90%91-harbor-%E6%8F%90%E4%BE%9B%E8%AF%81%E4%B9%A6">.5.2. 向 Harbor 提供证书</a></li>
+<li><a href="#53-%E7%BC%96%E8%BE%91%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6">.5.3. 编辑配置文件</a></li>
+<li><a href="#54-%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC">.5.4. 运行安装脚本</a></li>
+<li><a href="#55-docker-%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E8%AF%81%E4%B9%A6">.5.5. Docker 客户端使用证书</a></li>
+<li><a href="#56-docker-%E7%99%BB%E9%99%86%E6%B5%8B%E8%AF%95">.5.6. Docker 登陆测试</a></li>
+</ul>
+</li>
+<li><a href="#6-%E5%8F%82%E8%80%83">.6. 参考</a></li>
+<li><a href="#7-%E5%85%B3%E4%BA%8E%E4%BD%9C%E8%80%85">.7. 关于作者</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="1-前提准备">.1. 前提准备</h2>
+<ol>
+<li>harbor 2.4.1 版本</li>
+<li>基于 CentOS 7</li>
+<li>假设我们的 IP 是：192.168.100.8</li>
+<li>自定义域名: harbor.me</li>
+<li>Harbor 安装目录：/data/harbor</li>
+</ol>
+<h2 id="2-安装-docker-和-docker-compose">.2. 安装 Docker 和 Docker-Compose</h2>
+<p>参考：<a href="https://yezihack.github.io/posts/docker-install#docker-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85" target="_blank">https://yezihack.github.io/posts/docker-install</a></p>
+<h2 id="3-离线安装之非安全模式">.3. 离线安装之非安全模式</h2>
+<blockquote>
+<p>分离线与在线安装。自由选择。offline 表示离线，online 表示在线。
+本文选择离线安装</p>
+</blockquote>
+<p>从 github 下载：<a href="https://github.com/goharbor/harbor/releases" target="_blank">https://github.com/goharbor/harbor/releases</a></p>
+<p>选择对应的安装版本</p>
+<h3 id="31-下载安装软件">.3.1. 下载安装软件</h3>
+<blockquote>
+<p>只配置 http，此步不配置 https，配置 https 往下看, <a href="#5-%e7%a6%bb%e7%ba%bf%e5%ae%89%e8%a3%85%e4%b9%8b%e5%ae%89%e5%85%a8%e6%a8%a1%e5%bc%8f">传送门</a></p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 下载离线包：</span>
+</span></span><span style="display:flex;"><span>wget https://github.com/goharbor/harbor/releases/download/v2.4.1/harbor-offline-installer-v2.4.1.tgz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 解压</span>
+</span></span><span style="display:flex;"><span>tar -zxvf harbor-offline-installer-v2.4.1.tgz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 复制配置文件</span>
+</span></span><span style="display:flex;"><span>cd harbor
+</span></span><span style="display:flex;"><span>cp harbor.yml.tmpl harbor.yml
+</span></span></code></pre></div><h3 id="32-编辑配置文件">.3.2. 编辑配置文件</h3>
+<p>编辑 <code>vim harbor.yml</code> 文件</p>
+<p>共5处修改。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 5行，修改 hostname，可以是ip，域名，不建议使用 localhost, 127.0.0.1</span>
+</span></span><span style="display:flex;"><span>hostname: 192.168.100.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 10行，修改端口，默认80，建议修改其它端口，此区修改为9900</span>
+</span></span><span style="display:flex;"><span>http:
+</span></span><span style="display:flex;"><span>    port: <span style="color:#ae81ff">9900</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此处不采用 https，建议注释掉 13～18行</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># https related config</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#https:</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># https port for harbor, default is 443</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># port: 443</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># The path of cert and key files for nginx</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># certificate: /your/certificate/path</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># private_key: /your/private/key/path</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 34行，修改 UI 界面的登陆密码,推荐随机16位密码。</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在线随机密码：https://suijimimashengcheng.bmcx.com/</span>
+</span></span><span style="display:flex;"><span>harbor_admin_password: 请替换您的密码
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 47行，修改 harbor 数据存储目录。默认 /data</span>
+</span></span><span style="display:flex;"><span>data_volume: /data/harbor/data
+</span></span></code></pre></div><h3 id="33-运行安装脚本">.3.3. 运行安装脚本</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建目录和删除旧版本的镜像</span>
+</span></span><span style="display:flex;"><span>./prepare
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装脚本，实际是通过 docker-compose up -d 进行安装 harbor 镜像的</span>
+</span></span><span style="display:flex;"><span>./install
+</span></span></code></pre></div><h3 id="34-查看验证">.3.4. 查看验证</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看安装的容器,必须在 harbor 目录，含有 docker-compose.yml 运行才有效</span>
+</span></span><span style="display:flex;"><span>docker-compose ps 
+</span></span></code></pre></div><h3 id="35-登陆-harbor-管理页面">.3.5. 登陆 Harbor 管理页面</h3>
+<p><a href="http://192.168.100.8:9900" target="_blank">http://192.168.100.8:9900</a></p>
+<p>这里的 hostname 是指 <code>harbor.yml</code> 配置项 hostname 的值</p>
+<p>用户名默认为 admin 和密码即是 <code>harbor.yml</code> 配置 harbor_admin_password 项</p>
+<h3 id="36-docker-配置">.3.6. Docker 配置</h3>
+<blockquote>
+<p>客户端的 Docker</p>
+</blockquote>
+<p>因为采用非安全模式，需要在客户端的 Docker 配置一个不安全项。</p>
+<p><code>vim /etc/docker/daemon.json</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 其它配置项</span>
+</span></span><span style="display:flex;"><span>    ,<span style="color:#e6db74">&#34;insecure-registries&#34;</span>:<span style="color:#f92672">[</span><span style="color:#e6db74">&#34;192.168.100.8:9900&#34;</span><span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>不配置以上，则会报错：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>Error response from daemon: Get https://192.168.100.8:9900/v2/: http: server gave HTTP response to HTTPS client
+</span></span></code></pre></div><h3 id="37-docker-登陆-harbor">.3.7. Docker 登陆 harbor</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-&gt; % docker login 192.168.100.8:9900
+</span></span><span style="display:flex;"><span>Username: admin
+</span></span><span style="display:flex;"><span>Password:
+</span></span><span style="display:flex;"><span>Login Succeeded
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 这里使用的帐号和密码与页面上使用的是一样的，也可以自建专属帐号进行登陆</span>
+</span></span></code></pre></div><h3 id="38-测试上传镜像">.3.8. 测试上传镜像</h3>
+<p>Docker 推送与拉取命令格式</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 推送命令</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 先打 tag</span>
+</span></span><span style="display:flex;"><span>docker tag SOURCE_IMAGE<span style="color:#f92672">[</span>:TAG<span style="color:#f92672">]</span> 192.168.100.8:9900/library/REPOSITORY<span style="color:#f92672">[</span>:TAG<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># 再推送</span>
+</span></span><span style="display:flex;"><span>docker push 192.168.100.8:9900/library/REPOSITORY<span style="color:#f92672">[</span>:TAG<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 拉取命令</span>
+</span></span><span style="display:flex;"><span>docker pull 192.168.100.8:9900/library/REPOSITORY<span style="color:#f92672">[</span>:TAG<span style="color:#f92672">]</span>
+</span></span></code></pre></div><p>测试一个简单的 nginx 镜像</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 推送</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>docker pull nginx:1.21.5
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>docker tag nginx:1.21.5 192.168.100.8:9900/library/nginx:1.21.5
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>docker push 192.168.100.8:9900/library/nginx:1.21.5
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 拉取</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>docker pull 192.168.100.8:9900/library/nginx:1.21.5
+</span></span></code></pre></div><h2 id="4-生成自签名">.4. 生成自签名</h2>
+<blockquote>
+<p>💡 安全模式，即使用 https 签名方式访问，这样更加安全。
+签名分 CA 机构购买或免费自签名
+本文采用：生成自签名</p>
+</blockquote>
+<p>自签名的域名，假定域名为：harhor.me</p>
+<p>生成目录：<code>mkdir -p ~/cert</code></p>
+<h3 id="41-生成证书颁发机构证书">.4.1. 生成证书颁发机构证书</h3>
+<p>生成CA证书私钥</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>openssl genrsa -out ca.key <span style="color:#ae81ff">4096</span>
+</span></span></code></pre></div><p>生成CA证书，10年有效期，也可以设置更长时间，将 3650 改成 36500，即 100 年</p>
+<blockquote>
+<p>注意 harbor.me 修改自已定义的域名</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>openssl req -x509 -new -nodes -sha512 -days <span style="color:#ae81ff">3650</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> -subj <span style="color:#e6db74">&#34;/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=harhor.me&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> -key ca.key <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> -out ca.crt
+</span></span></code></pre></div><h3 id="42-生成服务器证书">.4.2. 生成服务器证书</h3>
+<p>生成私钥</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>openssl genrsa -out harhor.me.key <span style="color:#ae81ff">4096</span>
+</span></span></code></pre></div><p>生成证书签名请求(CSR)</p>
+<blockquote>
+<p>注意 harbor.me 修改自已定义的域名</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>openssl req -sha512 -new <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -subj <span style="color:#e6db74">&#34;/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=harhor.me&#34;</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -key harhor.me.key <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -out harhor.me.csr
+</span></span></code></pre></div><p>生成x509 v3扩展文件</p>
+<blockquote>
+<p>注意 harbor.me 修改自已定义的域名</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat &gt; v3.ext <span style="color:#e6db74">&lt;&lt;-EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">authorityKeyIdentifier=keyid,issuer
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">basicConstraints=CA:FALSE
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">extendedKeyUsage = serverAuth
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">subjectAltName = @alt_names
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[alt_names]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">DNS.1=harhor.me
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>使用 v3.ext 文件为您的 Harbor 主机生成证书</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>openssl x509 -req -sha512 -days <span style="color:#ae81ff">3650</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -extfile v3.ext <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -CA ca.crt -CAkey ca.key -CAcreateserial <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -in harhor.me.csr <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>    -out harhor.me.crt
+</span></span></code></pre></div><p>全部证书列表,目录：<code>~/cert</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   1.9K <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 17:59 ca.crt
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   3.2K <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 17:59 ca.key
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff    17B <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 18:00 ca.srl
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   2.1K <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 18:00 harhor.me.crt
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   1.7K <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 18:00 harhor.me.csr
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   3.2K <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 17:59 harhor.me.key
+</span></span><span style="display:flex;"><span>-rw-r--r--  <span style="color:#ae81ff">1</span> root  staff   228B <span style="color:#ae81ff">12</span> <span style="color:#ae81ff">31</span> 18:00 v3.ext
+</span></span></code></pre></div><h2 id="5-离线安装之安全模式">.5. 离线安装之安全模式</h2>
+<h3 id="51-下载安装软件">.5.1. 下载安装软件</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 下载离线包：</span>
+</span></span><span style="display:flex;"><span>wget <span style="color:#f92672">[</span>https://github.com/goharbor/harbor/releases/download/v2.4.1/harbor-offline-installer-v2.4.1.tgz<span style="color:#f92672">](</span>https://github.com/goharbor/harbor/releases/download/v2.4.1/harbor-offline-installer-v2.4.1.tgz<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 解压</span>
+</span></span><span style="display:flex;"><span>tar -zxvf harbor-offline-installer-v2.4.1.tgz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 复制配置文件</span>
+</span></span><span style="display:flex;"><span>cd harbor
+</span></span><span style="display:flex;"><span>cp harbor.yml.tmpl harbor.yml
+</span></span></code></pre></div><h3 id="52-向-harbor-提供证书">.5.2. 向 Harbor 提供证书</h3>
+<blockquote>
+<p>查看第4步骤生成的证书，目录：<code>ls -l ~/cert</code></p>
+</blockquote>
+<p>生成的 <code>harhor.me.csr</code> 和 <code>harhor.me.key</code> 复制到新的 /data/harbor/cert 目录下</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mkdir -p /data/harbor/cert/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cp ~/cert/harhor.me.crt /data/harbor/cert/
+</span></span><span style="display:flex;"><span>cp ~/cert/harbor.me.key /data/harbor/cert/ 
+</span></span></code></pre></div><h3 id="53-编辑配置文件">.5.3. 编辑配置文件</h3>
+<blockquote>
+<p>需要配置 https 项</p>
+</blockquote>
+<p>编辑 <code>vim harbor.yml</code> 文件</p>
+<p>共5处修改。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 5行，修改 hostname，可以是ip，域名，不建议使用 localhost, 127.0.0.1</span>
+</span></span><span style="display:flex;"><span>hostname: 192.168.100.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 10行，修改端口，默认80，建议修改其它端口，此区修改为9900</span>
+</span></span><span style="display:flex;"><span>http:
+</span></span><span style="display:flex;"><span>    port: <span style="color:#ae81ff">9900</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 此处不采用 https，建议注释掉 13～18行</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># https related config</span>
+</span></span><span style="display:flex;"><span>https:
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># https port for harbor, default is 443</span>
+</span></span><span style="display:flex;"><span>    port: <span style="color:#ae81ff">443</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># The path of cert and key files for nginx</span>
+</span></span><span style="display:flex;"><span>    certificate: /data/harbor/cert/harhor.me.crt
+</span></span><span style="display:flex;"><span>    private_key: /data/harbor/cert/harbor.me.key
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 34行，修改 UI 界面的登陆密码,推荐随机16位密码。</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在线随机密码：https://suijimimashengcheng.bmcx.com/</span>
+</span></span><span style="display:flex;"><span>harbor_admin_password: 请替换您的密码
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 47行，修改 harbor 数据存储目录。默认 /data</span>
+</span></span><span style="display:flex;"><span>data_volume: /data/harbor/data
+</span></span></code></pre></div><h3 id="54-运行安装脚本">.5.4. 运行安装脚本</h3>
+<p>如何之前没有配置过非安全模式，运行以下即可</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建目录和删除旧版本的镜像</span>
+</span></span><span style="display:flex;"><span>./prepare
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装脚本，实际是通过 docker-compose up -d 进行安装 harbor 镜像的</span>
+</span></span><span style="display:flex;"><span>./install
+</span></span></code></pre></div><p>之前配置过非安全模式，采用重启方式启动</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 清理配置数据，然后重建。不会清理镜像和用户信息。</span>
+</span></span><span style="display:flex;"><span>./prepare
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 停止 docker 容器</span>
+</span></span><span style="display:flex;"><span>sudo docker-compose down -v
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启动服务</span>
+</span></span><span style="display:flex;"><span>sudo docker-compose up -d 
+</span></span></code></pre></div><h3 id="55-docker-客户端使用证书">.5.5. Docker 客户端使用证书</h3>
+<p>将 crt 转换为 cert ，以供客户端的 Docker 使用</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd ~/cert/
+</span></span><span style="display:flex;"><span>openssl x509 -inform PEM -in harhor.me.crt -out harhor.me.cert
+</span></span></code></pre></div><p>将 cert 和 key 文件复制到 Docker 配置目录下的 <code>certs.d</code></p>
+<blockquote>
+<p>找到自己的 Docker 配置目录。</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>mkdir -p /etc/docker/certs.d/harhor.me/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cp harhor.me.cert /etc/docker/certs.d/harhor.me/
+</span></span><span style="display:flex;"><span>cp harhor.me.key /etc/docker/certs.d/harhor.me/
+</span></span><span style="display:flex;"><span>cp ca.crt /etc/docker/certs.d/harhor.me/
+</span></span></code></pre></div><h3 id="56-docker-登陆测试">.5.6. Docker 登陆测试</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 先配置 host </span>
+</span></span><span style="display:flex;"><span>vim /etc/hosts
+</span></span><span style="display:flex;"><span>192.168.100.8 harhor.me
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>docker login harbor.me
+</span></span></code></pre></div><h2 id="6-参考">.6. 参考</h2>
+<ol>
+<li><a href="https://goharbor.io/docs/1.10/install-config/configure-https/" target="_blank">https://goharbor.io/docs/1.10/install-config/configure-https/</a></li>
+</ol>
+<h2 id="7-关于作者">.7. 关于作者</h2>
+<p>我的博客：<a href="https://yezihack.github.io" target="_blank">https://yezihack.github.io</a></p>
+<p>欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~
+<img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20210122112114.png?imageslim" alt="空树之空"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-minikube/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    第十二章 Minikube 安装
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/gitignore/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Git Ignore 常用文件
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-前提准备">.1. 前提准备</a></li>
+    <li><a href="#2-安装-docker-和-docker-compose">.2. 安装 Docker 和 Docker-Compose</a></li>
+    <li><a href="#3-离线安装之非安全模式">.3. 离线安装之非安全模式</a>
+      <ul>
+        <li><a href="#31-下载安装软件">.3.1. 下载安装软件</a></li>
+        <li><a href="#32-编辑配置文件">.3.2. 编辑配置文件</a></li>
+        <li><a href="#33-运行安装脚本">.3.3. 运行安装脚本</a></li>
+        <li><a href="#34-查看验证">.3.4. 查看验证</a></li>
+        <li><a href="#35-登陆-harbor-管理页面">.3.5. 登陆 Harbor 管理页面</a></li>
+        <li><a href="#36-docker-配置">.3.6. Docker 配置</a></li>
+        <li><a href="#37-docker-登陆-harbor">.3.7. Docker 登陆 harbor</a></li>
+        <li><a href="#38-测试上传镜像">.3.8. 测试上传镜像</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-生成自签名">.4. 生成自签名</a>
+      <ul>
+        <li><a href="#41-生成证书颁发机构证书">.4.1. 生成证书颁发机构证书</a></li>
+        <li><a href="#42-生成服务器证书">.4.2. 生成服务器证书</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-离线安装之安全模式">.5. 离线安装之安全模式</a>
+      <ul>
+        <li><a href="#51-下载安装软件">.5.1. 下载安装软件</a></li>
+        <li><a href="#52-向-harbor-提供证书">.5.2. 向 Harbor 提供证书</a></li>
+        <li><a href="#53-编辑配置文件">.5.3. 编辑配置文件</a></li>
+        <li><a href="#54-运行安装脚本">.5.4. 运行安装脚本</a></li>
+        <li><a href="#55-docker-客户端使用证书">.5.5. Docker 客户端使用证书</a></li>
+        <li><a href="#56-docker-登陆测试">.5.6. Docker 登陆测试</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-参考">.6. 参考</a></li>
+    <li><a href="#7-关于作者">.7. 关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>kiniko on Kong-Htop Example</title>
+    <link>https://example.com/tags/kiniko/</link>
+    <description>Recent content in kiniko on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 25 Dec 2025 15:30:38 +0800</lastBuildDate><atom:link href="https://example.com/tags/kiniko/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kaniko 完全指南：在 Kubernetes 中构建容器镜像</title>
+      <link>https://example.com/posts/lkaniko/</link>
+      <pubDate>Thu, 25 Dec 2025 15:30:38 +0800</pubDate>
+      
+      <guid>https://example.com/posts/lkaniko/</guid>
+      <description>引言 在容器化时代，构建 Docker 镜像是开发流程中不可或缺的一环。传统上，我们依赖 Docker daemon 来构建镜像，但在 Kubernetes 集群或容器环境中，运行 Docker daemon 会带来安全隐患和权限问题。这就是 Kaniko 诞生的背景——一个无需 Docker daemon 就能在容器内构建镜像的革命性工具。
+什么是 Kaniko？ Kaniko 是 Google 开发的开源工具，它能够在容器或 Kubernetes Pod 中从 Dockerfile 构建容器镜像，而无需依赖 Docker daemon。Kaniko 以普通用户权限运行，不需要特权访问，这使它成为 CI/CD 流水线中构建镜像的理想选择。
+核心特性 无需 Docker daemon：完全在用户空间执行，避免了 Docker-in-Docker 的复杂性 安全性：不需要特权容器，降低安全风险 Kubernetes 原生：专为 Kubernetes 环境设计 多种缓存策略：支持层缓存以加速构建 多镜像仓库支持：可推送到 Docker Hub、GCR、ECR、Harbor 等 Kaniko vs Docker 特性 Docker Kaniko 需要 daemon 是 否 特权模式 通常需要 不需要 运行环境 主机或特权容器 普通容器 Kubernetes 集成 需要额外配置 原生支持 安全性 中等 高 快速入门 工作原理 Kaniko 的工作流程可以分为以下步骤：</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>asciinema on Kong-Htop Example</title>
+    <link>https://example.com/tags/asciinema/</link>
+    <description>Recent content in asciinema on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Nov 2022 17:40:13 +0800</lastBuildDate><atom:link href="https://example.com/tags/asciinema/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Asciinema 搭配 asciicast2gif 终端录屏专家</title>
+      <link>https://example.com/posts/asciinema/</link>
+      <pubDate>Tue, 29 Nov 2022 17:40:13 +0800</pubDate>
+      
+      <guid>https://example.com/posts/asciinema/</guid>
+      <description>.1. 一点点 喜欢写博客的你，曾几何时开启录屏软件进行你的命令行录制，然后再转成 gif 动画图片。
+此刻你看着几兆大小的gif或几十兆大小的gif，是不是有种别无办法的选择了。
+现在告诉你有一种不行帧录制，而是文本录制，大小在 10 kb左右。神器就是：https://asciinema.org/
+如同它的名称，ascii + nema，存储文件里是字符，自然轻盈。
+.2. 介绍 asciinema 录制成文本文件,需要跳转到官方才能播放。 asciicast2gif 将录制的文本文件转成 gif .3. 安装 asciinema 由 python 编写
+CentOS：
+sudo yum install asciinema Ubuntu：
+sudo apt-get install asciinema MacOS：
+brew install asciinema .4. Asciinema 使用 .4.1. 登陆 登陆逻辑：
+asciinema 的登陆有别于传统的帐号密码，只需要一个邮箱即可实现个人登陆。
+使用：asciinema auth 生成一个URL，后面是一串 UUID，做为唯一码。 复制 URL 浏览器上，输入您的邮件地址，系统会发一封认证 URL。 打开邮件点击 URL，采用 Token JWT 实现的。 命令行上传文件时会携带 UUID 到服务器上验证，从而实现登陆功能。 -&amp;gt; # asciinema auth Open the following URL in a browser to register your API token and assign any recorded asciicasts to your profile: https://asciinema.</description>
+    </item>
+    
+  </channel>
+</rss>

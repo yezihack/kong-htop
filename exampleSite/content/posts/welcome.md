@@ -109,6 +109,16 @@ Supports LaTeX math formulas:
 
 $$E = mc^2$$
 
+#### Video Embeds
+
+YouTube and Bilibili players can appear anywhere in the body:
+
+{{< youtube id="aqz-KE-bpKQ" title="Big Buck Bunny" >}}
+
+{{< bilibili id="av170001" page=1 >}}
+
+Both shortcodes also accept a full video URL instead of a bare ID.
+
 ## 🎨 Customize Theme
 
 ### Change Colors

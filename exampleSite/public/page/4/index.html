@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong-Htop这个</title>
+<meta property="og:title" content=Kong-Htop这个 />
+<meta name="twitter:title" content=Kong-Htop这个 />
+<meta itemprop="name" content=Kong-Htop这个 />
+<meta name="application-name" content=Kong-Htop这个 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta itemprop="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta property="og:description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta name="twitter:description" content="A beautiful blog powered by Kong-Htop theme" />
+
+
+<base href="https://example.com/" />
+<link rel="canonical" href="https://example.com/" itemprop="url" />
+<meta name="url" content="https://example.com/" />
+<meta name="twitter:url" content="https://example.com/" />
+<meta property="og:url" content="https://example.com/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+<link href="https://example.com/index.xml" rel="alternate" type="application/rss+xml" title="Kong-Htop Example" />
+<link href="https://example.com/index.json" rel="alternate" type="application/json" title="Kong-Htop Example" />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta property="og:type" content="website" />
+<meta name="author" content="" />
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Kong-Htop Example",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "0",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="posts">
+    
+    
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/redis-params/">Redis 参数配置详解与优化指南</a>
+    </h1>
+    
+        <time datetime="2025-10-17T16:48:48&#43;0800" class="post-date">
+            October 17, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">2125</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">10 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-redis">
+            <a href="https://example.com/tags/redis">redis</a>
+        </li>
+        
+        <li class="tag-中间件">
+            <a href="https://example.com/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6">中间件</a>
+        </li>
+        
+        <li class="tag-优化">
+            <a href="https://example.com/tags/%E4%BC%98%E5%8C%96">优化</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        概述 Redis 作为高性能的内存数据库，其性能表现很大程度上取决于参数配置的合理性。本文将详细介绍 Redis 的核心参数，并针对不同的部署架构（单机、主从、哨兵、集群）提供优化配置建议。
+一、Redis 核心参数详解 1.1 基础配置参数 bind 说明：指定 Redis 监听的网络接口 默认值：127.0.0.1 建议：生产环境建议绑定内网 IP，避免使用 0.0.0.0 bind 192.168.1.100 port 说明：Redis 监听端口 默认值：6379 建议：可修改为非默认端口以提高安全性 port 6379 protected-mode 说明：保护模式，防止未授权访问 默认值：yes 建议：生产环境必须开启，配合 requirepass 使用 protected-mode yes requirepass 说明：设置访问密码 默认值：无 建议：生产环境必须设置强密码 requirepass YourStrongPassword@2025 timeout 说明：客户端空闲多少秒后关闭连接，0 表示禁用 默认值：0 建议：设置 300 秒，避免僵尸连接 timeout 300 tcp-keepalive 说明：TCP 连接保活时间（秒） 默认值：300 建议：保持默认或设置为 60 tcp-keepalive 60 1.2 内存管理参数 maxmemory 说明：Redis 最大内存使用量 默认值：0（不限制） 建议：设置为物理内存的 60%-70%，留出空间给系统和持久化 maxmemory 4gb maxmemory-policy 说明：内存淘汰策略 可选值： noeviction：不淘汰，写入失败（默认） allkeys-lru：对所有 key 使用 LRU 算法淘汰 volatile-lru：对设置了过期时间的 key 使用 LRU 淘汰 allkeys-random：随机淘汰所有 key volatile-random：随机淘汰有过期时间的 key volatile-ttl：淘汰即将过期的 key allkeys-lfu：对所有 key 使用 LFU 算法淘汰 volatile-lfu：对设置了过期时间的 key 使用 LFU 淘汰 建议：根据业务场景选择，缓存场景推荐 allkeys-lru maxmemory-policy allkeys-lru maxmemory-samples 说明：LRU/LFU 算法采样数量 默认值：5 建议：增加到 10 可提高准确性，但会增加 CPU 开销 maxmemory-samples 10 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/redis-params/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/redis-cluster/">Redis 集群完全指南：从原理到实战</a>
+    </h1>
+    
+        <time datetime="2025-10-17T09:32:51&#43;0800" class="post-date">
+            October 17, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">5698</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">27 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-redis">
+            <a href="https://example.com/tags/redis">redis</a>
+        </li>
+        
+        <li class="tag-中间件">
+            <a href="https://example.com/tags/%E4%B8%AD%E9%97%B4%E4%BB%B6">中间件</a>
+        </li>
+        
+        <li class="tag-集群">
+            <a href="https://example.com/tags/%E9%9B%86%E7%BE%A4">集群</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        目录 为什么需要 Redis 集群 Redis 集群核心概念 集群架构深度解析 搭建第一个 Redis 集群 集群操作命令大全 数据分片与路由 故障检测与自动恢复 集群扩容与缩容 性能优化与最佳实践 常见问题与故障排查 1. 为什么需要 Redis 集群 1.1 单机 Redis 的局限性 问题一：容量瓶颈
+单机 Redis 内存上限：- 理论上限：512GB（受操作系统限制）- 实际生产：通常 32GB-64GB- 问题：业务数据超过单机容量怎么办？ 问题二：性能瓶颈
+单机 QPS 极限：- 读操作：约 10万 QPS- 写操作：约 8万 QPS- 问题：高并发场景无法满足 问题三：可用性问题
+单点故障：- 主机宕机 → 服务完全不可用- 硬件故障 → 数据可能丢失- 维护升级 → 必须停机 1.2 Redis 集群的优势 特性 单机 Redis 主从复制 Redis 集群 数据容量 受限于单机内存 受限于单机内存 ✅ 水平扩展，无限容量 读性能 约 10万 QPS ✅ 可扩展（主从分离） ✅ 线性扩展 写性能 约 8万 QPS 受限于主节点 ✅ 线性扩展 高可用 ❌ 单点故障 ⚠️ 需要 Sentinel ✅ 自动故障转移 数据分片 ❌ 不支持 ❌ 不支持 ✅ 自动分片 2.
+        
+        <div class="read-more-link">
+            <a href="/posts/redis-cluster/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/license/">GitHub 开源协议完全指南：个人项目如何选择合适的许可证</a>
+    </h1>
+    
+        <time datetime="2025-10-11T14:54:16&#43;0800" class="post-date">
+            October 11, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">581</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-github">
+            <a href="https://example.com/tags/github">github</a>
+        </li>
+        
+        <li class="tag-license">
+            <a href="https://example.com/tags/license">license</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 引言 当你在 GitHub 上创建开源项目时，选择合适的开源协议（License）是至关重要的一步。它不仅定义了他人如何使用你的代码，也保护了你作为作者的权益。本文将详细介绍常见的开源协议及其使用场景，帮助你做出明智的选择。
+2. 为什么需要开源协议？ 没有协议的代码在法律上属于&quot;保留所有权利&quot;，这意味着：
+❌ 他人不能合法使用、修改或分发你的代码 ❌ 即使代码公开在 GitHub 上，也不代表可以随意使用 ✅ 添加协议后，明确了使用权限，让你的项目真正&quot;开源&quot; 3. 常见开源协议详解 3.1. MIT License（最宽松、最流行） 特点：
+✅ 极其简单宽松 ✅ 允许商业使用 ✅ 可以修改、分发、私有使用 ✅ 只需保留版权声明和许可声明 限制：
+无担保声明（使用风险自负） 不提供专利授权 适合场景：
+个人项目想要最大化传播 希望被广泛采用，包括商业项目 不想有太多法律限制 知名项目： jQuery, Node.js, React
+3.2. Apache License 2.0（企业友好） 特点：
+✅ 允许商业使用 ✅ 明确的专利授权 ✅ 可以修改、分发 ✅ 必须声明修改内容 限制：
+必须包含 NOTICE 文件 不能使用项目商标 适合场景：
+涉及专利的项目 希望企业采用的项目 需要明确贡献者专利权的场景 知名项目： Android, Apache 系列软件, Kubernetes
+3.3. GNU GPL v3.
+        
+        <div class="read-more-link">
+            <a href="/posts/license/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-exporter/">MySQL 监控与告警</a>
+    </h1>
+    
+        <time datetime="2025-09-22T15:22:04&#43;0800" class="post-date">
+            September 22, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1190</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">6 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-监控">
+            <a href="https://example.com/tags/%E7%9B%91%E6%8E%A7">监控</a>
+        </li>
+        
+        <li class="tag-告警">
+            <a href="https://example.com/tags/%E5%91%8A%E8%AD%A6">告警</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 开启性能模式 2. 部署 mysqld-exporter 2.1. collectors 解读 2.2. 单实例 2.3. 主从实例 3. 告警规则 3.1. MySQL 服务可用性告警 3.2. 主从复制状态告警 3.3. 连接数告警 3.4. InnoDB 缓冲池告警 3.5. 查询性能告警 3.6. 锁等待告警 3.7. 二进制日志告警 3.8. 复制错误告警 4. 部署建议 5. 注意事项 1. 开启性能模式 [mysqld] performance_schema=1 optimizer_search_depth = 0 optimizer_switch = index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on performance_schema 解释：
+1 或 ON：启用（推荐） 0 或 OFF：禁用 optimizer_search_depth 解释：
+控制 MySQL 查询优化器在探索执行计划时的搜索深度 默认值：62（表示“自动”） 设置为 0：表示“自动深度” 设置为 1-62：限制搜索范围 optimizer_switch 解释：
+index_merge=on 启用索引合并优化（总开关） &lsquo;index_merge_union=on&rsquo; 启用 OR 条件下的索引联合（如 WHERE a=1 OR b=2） &lsquo;index_merge_sort_union=on&rsquo; 启用排序后的索引联合（适用于无索引排序的 OR） &lsquo;index_merge_intersection=on&rsquo; 启用 AND 条件下的索引交集（如 WHERE a=1 AND b=2，但 a、b 分属不同索引） 2.
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-exporter/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-binlog-use/">MySQL 开启 Binlog 与误删除后的数据库恢复实战</a>
+    </h1>
+    
+        <time datetime="2025-09-22T10:13:09&#43;0800" class="post-date">
+            September 22, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">235</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-binlog">
+            <a href="https://example.com/tags/binlog">binlog</a>
+        </li>
+        
+        <li class="tag-数据恢复">
+            <a href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D">数据恢复</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        在日常运维工作中，MySQL 的 binlog（二进制日志） 往往是最后一道“后悔药”。 很多新手 DBA 或开发者认为 单实例不需要 binlog，直到哪一天手滑执行了 DROP DATABASE，才发现： ——没有 binlog，数据只能恢复到最近一次全量备份； ——有了 binlog，我们就能基于 时间点恢复（PITR） 把数据救回来。
+这篇文章将从 开启 binlog、误删除恢复演练 到 生产环境最佳实践，带你完整走一遍。
+一、为什么要开启 binlog？ binlog 的作用主要有三点：
+数据恢复：结合全量备份，支持时间点恢复（Point-In-Time Recovery，PITR）。 主从复制：MySQL 主从架构依赖 binlog。 审计与排查：可以追溯数据修改的来源与内容。 不开启 binlog，你的恢复手段就只能依赖全量备份，而全量备份通常是 T+1 或每周一次，数据丢失窗口巨大。
+二、如何开启 binlog 1. 修改 MySQL 配置 在 /etc/my.cnf（或 /etc/mysql/my.cnf）中，[mysqld] 段添加：
+[mysqld] # 开启 binlog log_bin = /var/lib/mysql/mysql-bin # server-id 必须非0（即使单机也要设置） server-id = 1 # binlog 格式：ROW 更安全（记录行级别变化） binlog_format = ROW # binlog 过期清理天数, 5.7 expire_logs_days = 7 # binlog 过期清理天数, 8.
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-binlog-use/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-buffer/">MySQL关键参数优化全面指南：从理论到实践</a>
+    </h1>
+    
+        <time datetime="2025-09-18T11:06:12&#43;0800" class="post-date">
+            September 18, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">647</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        MySQL作为世界上最流行的开源关系型数据库，其性能很大程度上取决于配置参数的合理设置。本文将深入分析MySQL核心配置参数，提供实用的优化公式和不同环境下的配置建议。
+核心参数详解 1. InnoDB Buffer Pool 配置 innodb_buffer_pool_size - 数据缓存池 InnoDB Buffer Pool是MySQL性能的核心，缓存数据页和索引页，直接影响查询性能。
+作用机制：
+缓存热点数据页，减少磁盘I/O 提供MVCC快照读支持 管理脏页刷新策略 配置公式：
+-- 专用MySQL服务器 innodb_buffer_pool_size = 总内存 × 0.75 到 0.8 -- 混合用途服务器 innodb_buffer_pool_size = 总内存 × 0.5 到 0.6 -- 容器化环境 innodb_buffer_pool_size = 容器内存 × 0.6 到 0.7 innodb_buffer_pool_instances - 实例分割 将Buffer Pool分割成多个实例，减少并发竞争。
+配置规则：
+-- 基础公式 instances = min(CPU核心数 / 2, buffer_pool_size_GB) -- 但需满足：buffer_pool_size = chunk_size × instances 的整数倍 -- 默认chunk_size = 128MB 具体建议：
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-buffer/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-troubleshooting-network/">Kubernetes 网络排障手册：从容器网络到服务发现的完整解决方案</a>
+    </h1>
+    
+        <time datetime="2025-09-05T16:03:59&#43;0800" class="post-date">
+            September 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1203</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">6 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-网络排障">
+            <a href="https://example.com/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C">网络排障</a>
+        </li>
+        
+        <li class="tag-故障排查">
+            <a href="https://example.com/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5">故障排查</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        在 Kubernetes 集群的运维过程中，网络问题是最常见也是最复杂的故障类型之一。本文将基于一个真实的生产环境案例，详细介绍如何系统性地排查和解决 K8s 网络问题，涵盖从基础网络连通性到 DNS 解析的完整故障链条。
+案例背景 在一个运行 Kubernetes 1.29 的生产集群中，我们遇到了以下问题：
+宿主机网络正常，可以访问外网 容器内无法访问外网 使用 Flannel 作为 CNI 网络插件 后续发现容器无法 ping 通 CoreDNS Service IP 通过深入排查，我们发现了一个有趣的现象：DNS 配置错误不仅影响域名解析，还会导致整个 Service 网络不可达。
+第一部分：容器外网访问故障排查 1.1 基础网络连通性检查 当容器无法访问外网时，首先需要验证网络的分层连通性：
+# 进入问题 Pod 测试网络 kubectl exec -it &lt;pod-name&gt; -- /bin/sh # 测试容器到节点网络 ping 10.244.0.1 # Pod 网关，通常是节点IP # 测试集群内部网络 nslookup kubernetes.default.svc.cluster.local # 测试外网IP连通性 ping 8.8.8.8 # 测试外网DNS解析 nslookup google.com 诊断要点：
+如果 ping 节点 IP 不通：CNI 网络问题 如果 ping 外网 IP 不通：NAT/路由问题 如果 IP 通但 DNS 不通：DNS 配置问题 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/k8s-troubleshooting-network/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/linux-tools/">Linux 网络工具完全指南</a>
+    </h1>
+    
+        <time datetime="2025-09-05T09:53:28&#43;0800" class="post-date">
+            September 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1399</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-网络工具">
+            <a href="https://example.com/tags/%E7%BD%91%E7%BB%9C%E5%B7%A5%E5%85%B7">网络工具</a>
+        </li>
+        
+        <li class="tag-netstat">
+            <a href="https://example.com/tags/netstat">netstat</a>
+        </li>
+        
+        <li class="tag-ss">
+            <a href="https://example.com/tags/ss">ss</a>
+        </li>
+        
+        <li class="tag-lsof">
+            <a href="https://example.com/tags/lsof">lsof</a>
+        </li>
+        
+        <li class="tag-tcpdump">
+            <a href="https://example.com/tags/tcpdump">tcpdump</a>
+        </li>
+        
+        <li class="tag-网络排障">
+            <a href="https://example.com/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E9%9A%9C">网络排障</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        Linux 系统提供了丰富的网络工具来帮助管理员监控、诊断和排查网络问题。本文将详细介绍常用的网络工具使用方法，并提供实际的故障排查案例。
+概述 网络故障排查是系统管理员的重要技能。掌握以下工具能够帮助快速定位和解决网络问题：
+netstat：显示网络连接、路由表和网络接口信息 ss：现代化的 netstat 替代工具，性能更好 lsof：列出打开的文件和网络连接 tcpdump：网络数据包捕获和分析工具 ping/traceroute：网络连通性测试工具 nmap：网络扫描和端口检测工具 netstat 命令详解 基本语法 netstat [选项] 常用选项 选项 描述 -a 显示所有连接和监听端口 -t 显示 TCP 连接 -u 显示 UDP 连接 -n 以数字形式显示地址和端口 -l 只显示监听状态的端口 -p 显示进程 ID 和名称 -r 显示路由表 -i 显示网络接口统计 -s 显示网络统计信息 实用示例 1. 查看所有网络连接 # 显示所有 TCP 和 UDP 连接 netstat -an # 显示所有 TCP 连接，包含进程信息 netstat -antp # 显示所有 UDP 连接，包含进程信息 netstat -anup 2. 查看监听端口 # 查看所有监听端口 netstat -ln # 查看 TCP 监听端口 netstat -lnt # 查看 UDP 监听端口 netstat -lnu # 查看监听端口及对应进程 netstat -lntp 3.
+        
+        <div class="read-more-link">
+            <a href="/posts/linux-tools/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/systemctl/">Systemd 和 Systemctl 完全指南</a>
+    </h1>
+    
+        <time datetime="2025-09-05T09:51:54&#43;0800" class="post-date">
+            September 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">913</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-systemd">
+            <a href="https://example.com/tags/systemd">systemd</a>
+        </li>
+        
+        <li class="tag-systemctl">
+            <a href="https://example.com/tags/systemctl">systemctl</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-服务管理">
+            <a href="https://example.com/tags/%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86">服务管理</a>
+        </li>
+        
+        <li class="tag-系统管理">
+            <a href="https://example.com/tags/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86">系统管理</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        Systemd 是现代 Linux 系统的核心组件，负责系统初始化和服务管理。本文将全面介绍 Systemd 和 Systemctl 的使用方法，从基础操作到高级配置。
+Systemd 简介 什么是 Systemd Systemd 是 Linux 系统的初始化系统和服务管理器，它替代了传统的 SysV init 系统。主要特点包括：
+并行启动：提高系统启动速度 按需启动：只在需要时启动服务 依赖管理：自动处理服务间的依赖关系 统一管理：提供统一的服务管理接口 日志集成：集成了完整的日志系统 核心概念 Unit（单元）：Systemd 管理的基本对象，包括服务、挂载点、设备等 Service（服务）：最常见的 Unit 类型，用于管理后台进程 Target（目标）：类似于传统的运行级别，定义系统状态 Socket（套接字）：用于进程间通信的 Unit Unit 类型 类型 扩展名 描述 Service .service 系统服务 Target .target 多个 Unit 的组合 Socket .socket 套接字 Mount .mount 挂载点 Timer .timer 定时器 Path .path 路径监控 Systemctl 基础命令 服务控制命令 启动和停止服务 # 启动服务 systemctl start &lt;service_name&gt; systemctl start nginx # 停止服务 systemctl stop &lt;service_name&gt; systemctl stop nginx # 重启服务 systemctl restart &lt;service_name&gt; systemctl restart nginx # 重新加载配置（不重启服务） systemctl reload &lt;service_name&gt; systemctl reload nginx # 重新加载或重启（如果不支持 reload） systemctl reload-or-restart &lt;service_name&gt; 服务状态查询 # 查看服务状态 systemctl status &lt;service_name&gt; systemctl status nginx # 检查服务是否运行 systemctl is-active &lt;service_name&gt; # 检查服务是否启用 systemctl is-enabled &lt;service_name&gt; # 检查服务是否失败 systemctl is-failed &lt;service_name&gt; 开机启动管理 # 设置开机启动 systemctl enable &lt;service_name&gt; systemctl enable nginx # 取消开机启动 systemctl disable &lt;service_name&gt; systemctl disable nginx # 启用并立即启动 systemctl enable --now &lt;service_name&gt; # 禁用并立即停止 systemctl disable --now &lt;service_name&gt; # 屏蔽服务（完全禁用） systemctl mask &lt;service_name&gt; # 取消屏蔽 systemctl unmask &lt;service_name&gt; 系统管理命令 系统状态和信息 # 查看系统状态 systemctl status # 列出所有服务 systemctl list-units --type=service # 列出所有启用的服务 systemctl list-unit-files --type=service --state=enabled # 列出失败的服务 systemctl --failed # 查看启动时间 systemd-analyze # 查看启动时间详情 systemd-analyze blame # 查看启动链 systemd-analyze critical-chain 系统控制 # 重启系统 systemctl reboot # 关闭系统 systemctl poweroff # 挂起系统 systemctl suspend # 休眠系统 systemctl hibernate # 进入救援模式 systemctl rescue # 进入紧急模式 systemctl emergency 配置管理 # 重新加载 systemd 配置 systemctl daemon-reload # 重新执行所有生成器 systemctl daemon-reexec # 清理失效的符号链接 systemctl reset-failed 服务状态详解 服务状态类型 状态 描述 active (running) 服务正在运行 active (exited) 服务已成功执行并退出 active (waiting) 服务正在等待事件 inactive (dead) 服务未运行 activating 服务正在启动 deactivating 服务正在停止 failed 服务启动失败 启用状态类型 状态 描述 enabled 开机启动已启用 disabled 开机启动已禁用 static 服务不能被启用，只能被其他服务依赖 masked 服务被屏蔽，无法启动 indirect 服务被其他启用的服务间接启用 自定义服务配置 服务文件位置 # 系统服务目录（优先级高） /etc/systemd/system/ # 软件包安装的服务目录 /lib/systemd/system/ /usr/lib/systemd/system/ # 用户服务目录 ~/.
+        
+        <div class="read-more-link">
+            <a href="/posts/systemctl/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-replica/">深入理解 MySQL 主从复制：从5.7到8.0的演进与实战优化</a>
+    </h1>
+    
+        <time datetime="2025-09-04T18:59:05&#43;0800" class="post-date">
+            September 4, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">993</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-mysql5.7">
+            <a href="https://example.com/tags/mysql5.7">mysql5.7</a>
+        </li>
+        
+        <li class="tag-mysql8.0">
+            <a href="https://example.com/tags/mysql8.0">mysql8.0</a>
+        </li>
+        
+        <li class="tag-主从复制">
+            <a href="https://example.com/tags/%E4%B8%BB%E4%BB%8E%E5%A4%8D%E5%88%B6">主从复制</a>
+        </li>
+        
+        <li class="tag-GTID">
+            <a href="https://example.com/tags/gtid">GTID</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        一、MySQL 主从复制概述 MySQL 主从复制（Replication）是保障数据库 高可用、读写分离、数据冗余与灾备 的核心机制。 它的本质是：主库记录日志 → 从库拉取日志 → 从库重放日志，最终实现数据同步。
+1.1 应用场景 读写分离：主库写、从库读，缓解单点压力 异地容灾：主库崩溃时，从库快速接管 数据备份：从库承担备份任务，减轻主库负担 数据分析：从库专门用于报表和数据分析 版本升级：通过主从复制实现平滑升级 1.2 MySQL 版本演进对比 特性 MySQL 5.6 MySQL 5.7 MySQL 8.0 GTID 基础支持 完善稳定 增强功能 多线程复制 基于库 基于事务组 基于写集合 Crash Safe 部分支持 完全支持 增强稳定性 在线DDL 有限支持 大幅改进 Instant DDL Clone插件 ❌ ❌ ✅ Redo Log 传统架构 优化改进 重新设计 复制过滤 基础功能 增强功能 更灵活 二、MySQL 5.7 主从复制核心特性 2.1 GTID（全局事务标识符） MySQL 5.7 中 GTID 已经非常成熟稳定，是生产环境的首选：
+GTID 优势：
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-replica/">Read More…</a>
+        </div>
+        
+    </article>
+</div>
+
+
+<hr>
+<div class="footer">
+<nav id="page-nav">
+
+    
+    <a href="/page/3/" rel="prev" class="extend prev">&laquo; Previous</a>
+    
+    
+    
+    <a href="/">1</a>
+    
+    
+    
+    <a href="/page/2/">2</a>
+    
+    
+    
+    <a href="/page/3/">3</a>
+    
+    
+    
+    <span class="page-number current">4</span>
+    
+    
+    
+    <a href="/page/5/">5</a>
+    
+    
+    
+    <a href="/page/6/">6</a>
+    
+    
+    
+    <a href="/page/7/">7</a>
+    
+    
+    
+    <a href="/page/8/">8</a>
+    
+    
+    
+    <a href="/page/9/">9</a>
+    
+    
+    
+    <a href="/page/10/">10</a>
+    
+    
+    
+    <a href="/page/11/">11</a>
+    
+    
+    
+    <a href="/page/12/">12</a>
+    
+    
+    
+    <a href="/page/13/">13</a>
+    
+    
+    
+    <a href="/page/14/">14</a>
+    
+    
+    
+    <a href="/page/15/">15</a>
+    
+    
+    
+    <a href="/page/16/">16</a>
+    
+    
+    
+    <a href="/page/17/">17</a>
+    
+    
+    
+    <a href="/page/18/">18</a>
+    
+    
+    
+    <a href="/page/19/">19</a>
+    
+    
+    
+    <a href="/page/20/">20</a>
+    
+    
+    
+    <a href="/page/21/">21</a>
+    
+    
+    
+    <a href="/page/22/">22</a>
+    
+    
+    
+    <a href="/page/23/">23</a>
+    
+    
+    
+    <a href="/page/24/">24</a>
+    
+    
+
+    
+    <a href="/page/5/" rel="next" class="extend next"> Next &raquo;</a>
+    
+</div>
+
+
+            </main>
+            
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

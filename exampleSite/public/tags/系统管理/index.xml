@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>系统管理 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/</link>
+    <description>Recent content in 系统管理 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 05 Sep 2025 09:51:54 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E7%B3%BB%E7%BB%9F%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Systemd 和 Systemctl 完全指南</title>
+      <link>https://example.com/posts/systemctl/</link>
+      <pubDate>Fri, 05 Sep 2025 09:51:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/systemctl/</guid>
+      <description>Systemd 是现代 Linux 系统的核心组件，负责系统初始化和服务管理。本文将全面介绍 Systemd 和 Systemctl 的使用方法，从基础操作到高级配置。
+Systemd 简介 什么是 Systemd Systemd 是 Linux 系统的初始化系统和服务管理器，它替代了传统的 SysV init 系统。主要特点包括：
+并行启动：提高系统启动速度 按需启动：只在需要时启动服务 依赖管理：自动处理服务间的依赖关系 统一管理：提供统一的服务管理接口 日志集成：集成了完整的日志系统 核心概念 Unit（单元）：Systemd 管理的基本对象，包括服务、挂载点、设备等 Service（服务）：最常见的 Unit 类型，用于管理后台进程 Target（目标）：类似于传统的运行级别，定义系统状态 Socket（套接字）：用于进程间通信的 Unit Unit 类型 类型 扩展名 描述 Service .service 系统服务 Target .target 多个 Unit 的组合 Socket .socket 套接字 Mount .mount 挂载点 Timer .timer 定时器 Path .path 路径监控 Systemctl 基础命令 服务控制命令 启动和停止服务 # 启动服务 systemctl start &amp;lt;service_name&amp;gt; systemctl start nginx # 停止服务 systemctl stop &amp;lt;service_name&amp;gt; systemctl stop nginx # 重启服务 systemctl restart &amp;lt;service_name&amp;gt; systemctl restart nginx # 重新加载配置（不重启服务） systemctl reload &amp;lt;service_name&amp;gt; systemctl reload nginx # 重新加载或重启（如果不支持 reload） systemctl reload-or-restart &amp;lt;service_name&amp;gt; 服务状态查询 # 查看服务状态 systemctl status &amp;lt;service_name&amp;gt; systemctl status nginx # 检查服务是否运行 systemctl is-active &amp;lt;service_name&amp;gt; # 检查服务是否启用 systemctl is-enabled &amp;lt;service_name&amp;gt; # 检查服务是否失败 systemctl is-failed &amp;lt;service_name&amp;gt; 开机启动管理 # 设置开机启动 systemctl enable &amp;lt;service_name&amp;gt; systemctl enable nginx # 取消开机启动 systemctl disable &amp;lt;service_name&amp;gt; systemctl disable nginx # 启用并立即启动 systemctl enable --now &amp;lt;service_name&amp;gt; # 禁用并立即停止 systemctl disable --now &amp;lt;service_name&amp;gt; # 屏蔽服务（完全禁用） systemctl mask &amp;lt;service_name&amp;gt; # 取消屏蔽 systemctl unmask &amp;lt;service_name&amp;gt; 系统管理命令 系统状态和信息 # 查看系统状态 systemctl status # 列出所有服务 systemctl list-units --type=service # 列出所有启用的服务 systemctl list-unit-files --type=service --state=enabled # 列出失败的服务 systemctl --failed # 查看启动时间 systemd-analyze # 查看启动时间详情 systemd-analyze blame # 查看启动链 systemd-analyze critical-chain 系统控制 # 重启系统 systemctl reboot # 关闭系统 systemctl poweroff # 挂起系统 systemctl suspend # 休眠系统 systemctl hibernate # 进入救援模式 systemctl rescue # 进入紧急模式 systemctl emergency 配置管理 # 重新加载 systemd 配置 systemctl daemon-reload # 重新执行所有生成器 systemctl daemon-reexec # 清理失效的符号链接 systemctl reset-failed 服务状态详解 服务状态类型 状态 描述 active (running) 服务正在运行 active (exited) 服务已成功执行并退出 active (waiting) 服务正在等待事件 inactive (dead) 服务未运行 activating 服务正在启动 deactivating 服务正在停止 failed 服务启动失败 启用状态类型 状态 描述 enabled 开机启动已启用 disabled 开机启动已禁用 static 服务不能被启用，只能被其他服务依赖 masked 服务被屏蔽，无法启动 indirect 服务被其他启用的服务间接启用 自定义服务配置 服务文件位置 # 系统服务目录（优先级高） /etc/systemd/system/ # 软件包安装的服务目录 /lib/systemd/system/ /usr/lib/systemd/system/ # 用户服务目录 ~/.</description>
+    </item>
+    
+  </channel>
+</rss>

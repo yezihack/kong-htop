@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>busybox on Kong-Htop Example</title>
+    <link>https://example.com/tags/busybox/</link>
+    <description>Recent content in busybox on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 31 Mar 2022 14:20:11 +0800</lastBuildDate><atom:link href="https://example.com/tags/busybox/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Docker busybox 镜像工具</title>
+      <link>https://example.com/posts/docker-tools/</link>
+      <pubDate>Thu, 31 Mar 2022 14:20:11 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-tools/</guid>
+      <description>.1. busybox .2. progrium/busybox .3. Alpine .3.1. Alpine 替换国内源 .3.2. Dockerfile .3.3. 升级&amp;amp;安装软件 .4. sgfoot/busybox .4.1. 支持常用命令 .4.2. 更加详情的命令列表 busybox 本身集成了300多个常用工具命令. 用于日常开发,维护.也是体积比较小. 但是 busybox 本身不支持 curl,很遗憾,所以有了衍生品.
+.1. busybox 原生的 busybox, 大小718K左右,不及1M大小.
+本身采用 apt-get install 安装工具
+.2. progrium/busybox 官方地址: https://hub.docker.com/r/progrium/busybox
+支持创建自己的镜像,安装,采用 opkg-install 安装软件.
+FROM progrium/busybox RUN opkg-install curl bash git CMD [&amp;#34;/bin/bash&amp;#34;] .3. Alpine .3.1. Alpine 替换国内源 # 查看镜像源 cat /etc/apk/repositories http://dl-cdn.alpinelinux.org/alpine/v3.11/main http://dl-cdn.alpinelinux.org/alpine/v3.11/community # 替换阿里云 sed -i &amp;#39;s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g&amp;#39; /etc/apk/repositories # 替换科技大学 sed -i &amp;#39;s/dl-cdn.</description>
+    </item>
+    
+  </channel>
+</rss>

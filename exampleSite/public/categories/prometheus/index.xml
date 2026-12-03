@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>prometheus on Kong-Htop Example</title>
+    <link>https://example.com/categories/prometheus/</link>
+    <description>Recent content in prometheus on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 25 Jul 2024 13:24:37 +0800</lastBuildDate><atom:link href="https://example.com/categories/prometheus/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Categraf 采集器开发</title>
+      <link>https://example.com/posts/categraf-dev/</link>
+      <pubDate>Thu, 25 Jul 2024 13:24:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/categraf-dev/</guid>
+      <description>1. 目录 1. 目录 2. Categraf 介绍 3. 小试牛刀 3.1. Categraf 下载源码 3.2. 配置 golang 环境 3.3. Categraf 编译 3.4. 运行 categraf 4. 二次开发 4.1. 目录说明 4.2. 插件开发 4.2.1. 配置文件 4.2.2. 代码逻辑 4.2.3. 注册 插件 4.2.4. 编译源码 5. 推送至 prometheus 5.1. 安装 prometheus 5.2. prometheus 配置 systemd 5.3. 启动 prometheus 5.4. categraf 配置 prometheus 5.5. prometheus 查看 categraf 上报的数据 6. 参考 2. Categraf 介绍 Categraf 是一个开源的监控采集 Agent，类似 Telegraf、Grafana-Agent、Datadog-Agent，希望对所有常见监控对象提供高质量的监控数据采集能力，采用了 All-in-one 的设计理念，可以同时支持指标、日志、链路追踪数据的采集</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong-Htop这个</title>
+<meta property="og:title" content=Kong-Htop这个 />
+<meta name="twitter:title" content=Kong-Htop这个 />
+<meta itemprop="name" content=Kong-Htop这个 />
+<meta name="application-name" content=Kong-Htop这个 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta itemprop="description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta property="og:description" content="A beautiful blog powered by Kong-Htop theme" />
+<meta name="twitter:description" content="A beautiful blog powered by Kong-Htop theme" />
+
+
+<base href="https://example.com/" />
+<link rel="canonical" href="https://example.com/" itemprop="url" />
+<meta name="url" content="https://example.com/" />
+<meta name="twitter:url" content="https://example.com/" />
+<meta property="og:url" content="https://example.com/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+<link href="https://example.com/index.xml" rel="alternate" type="application/rss+xml" title="Kong-Htop Example" />
+<link href="https://example.com/index.json" rel="alternate" type="application/json" title="Kong-Htop Example" />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+<meta property="og:type" content="website" />
+<meta name="author" content="" />
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Kong-Htop Example",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "0",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="posts">
+    
+    
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-fix-replica/">MySQL 主从同步修复完整指南</a>
+    </h1>
+    
+        <time datetime="2025-09-04T18:30:05&#43;0800" class="post-date">
+            September 4, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1036</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-主从同步">
+            <a href="https://example.com/tags/%E4%B8%BB%E4%BB%8E%E5%90%8C%E6%AD%A5">主从同步</a>
+        </li>
+        
+        <li class="tag-数据库运维">
+            <a href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%90%E7%BB%B4">数据库运维</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        MySQL 主从同步是保证数据高可用性的重要技术。当主从同步出现问题时，需要通过重新同步来修复。本文将详细介绍修复流程，明确标注每个命令的执行位置。
+环境说明 主库服务器：10.244.1.10（Master） 从库服务器：从库IP（Slave） 数据库：mybook 同步方式：基于 GTID 的主从同步 第一步：主库操作 - 备份数据 1.1 登录主库服务器并执行备份 执行位置：主库服务器（10.244.1.10）
+# 1. SSH 登录主库服务器 ssh root@10.244.1.10 # 2. 执行 mysqldump 备份命令 mysqldump --single-transaction \ --routines \ --triggers \ --master-data=2 \ --set-gtid-purged=ON \ --databases mybook \ -u root -p &gt; /tmp/mybook_backup_$(date +%Y%m%d_%H%M%S).sql # 输入 MySQL root 密码后等待备份完成... 参数说明：
+参数 说明 --single-transaction 保证备份的一致性，适用于 InnoDB 表 --routines 备份存储过程和函数 --triggers 备份触发器 --master-data=2 在备份文件中记录二进制日志位置信息（注释形式） --set-gtid-purged=ON 在备份文件中包含 GTID 信息 --databases mybook 指定要备份的数据库名称 -u root -p 使用 root 用户连接，提示输入密码 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-fix-replica/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mongodb-quick-start/">MongoDB完整学习指南 - 从入门到精通</a>
+    </h1>
+    
+        <time datetime="2025-08-07T10:31:57&#43;0800" class="post-date">
+            August 7, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">5300</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">25 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-MongoDB">
+            <a href="https://example.com/tags/mongodb">MongoDB</a>
+        </li>
+        
+        <li class="tag-NoSQL">
+            <a href="https://example.com/tags/nosql">NoSQL</a>
+        </li>
+        
+        <li class="tag-数据库">
+            <a href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. MongoDB简介 1.1. 什么是MongoDB？ MongoDB是一个基于分布式文件存储的NoSQL数据库，由C++编写，旨在为WEB应用提供可扩展的高性能数据存储解决方案。
+MongoDB的特点：
+面向文档存储（Document-Oriented） 模式自由（Schema-Free） 支持动态查询 支持完全索引 支持复制和故障恢复 使用高效的二进制数据存储，包括大型对象（如视频等） 自动处理负载均衡 支持Python、PHP、Ruby、Java、C、C#、Javascript、Perl及C++语言的驱动程序 1.2. MongoDB vs 关系型数据库 特性 MongoDB 关系型数据库 数据模型 文档模型 关系模型 表结构 灵活的Schema 固定的Schema 查询语言 MongoDB查询语法 SQL 事务支持 支持ACID事务 强ACID事务 扩展方式 水平扩展 主要垂直扩展 存储格式 BSON 行列存储 2. 核心概念 2.1. 基本术语对比 关系型数据库 MongoDB 数据库 数据库(Database) 表(Table) 集合(Collection) 行(Row) 文档(Document) 列(Column) 字段(Field) 索引 索引 表连接 嵌入文档或引用 主键 主键（MongoDB提供了默认的_id字段） 2.2. BSON数据类型 MongoDB使用BSON（Binary JSON）格式存储数据，支持以下数据类型：
+// 基本数据类型示例 { &#34;name&#34;: &#34;张三&#34;, // String &#34;age&#34;: 25, // Number (Int32) &#34;salary&#34;: 8500.
+        
+        <div class="read-more-link">
+            <a href="/posts/mongodb-quick-start/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-innodb-interview/">MySQL Buffer Pool 面试问答</a>
+    </h1>
+    
+        <time datetime="2025-08-06T14:25:34&#43;0800" class="post-date">
+            August 6, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">2026</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">10 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-InnoDB">
+            <a href="https://example.com/tags/innodb">InnoDB</a>
+        </li>
+        
+        <li class="tag-Buffer Pool">
+            <a href="https://example.com/tags/buffer-pool">Buffer Pool</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-面试">
+            <a href="https://example.com/tags/%E9%9D%A2%E8%AF%95">面试</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 第一部分：基础概念 1.1. Q1: 什么是InnoDB Buffer Pool？它的作用是什么？ 回答： Buffer Pool是InnoDB存储引擎在内存中维护的一个缓存区域，主要作用包括：
+数据缓存：缓存从磁盘读取的数据页和索引页 减少磁盘I/O：热数据保持在内存中，避免频繁磁盘访问 提升性能：内存访问速度比磁盘快几个数量级 缓冲写操作：通过脏页机制，批量写入磁盘 面试官点评：✅ 回答全面，涵盖了主要功能点
+1.2. Q2: Buffer Pool的内部结构是怎样的？ 回答： Buffer Pool采用链表和哈希表的混合结构：
+Buffer Pool 结构： ┌─────────────────┐ │ Hash Table │ ← 快速定位页面 ├─────────────────┤ │ LRU List │ ← 页面置换算法 │ ┌─ Young ────┐ │ │ │ (新/热数据) │ │ │ └─────────────┘ │ │ ┌─ Old ─────┐ │ │ │ (旧数据) │ │ │ └─────────────┘ │ ├─────────────────┤ │ Flush List │ ← 脏页管理 ├─────────────────┤ │ Free List │ ← 空闲页面 └─────────────────┘ 关键组件：
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-innodb-interview/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-innodb/">MySQL InnoDB Buffer Pool Size 优化完全指南</a>
+    </h1>
+    
+        <time datetime="2025-08-05T19:08:41&#43;0800" class="post-date">
+            August 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">901</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-MySQL">
+            <a href="https://example.com/tags/mysql">MySQL</a>
+        </li>
+        
+        <li class="tag-InnoDB">
+            <a href="https://example.com/tags/innodb">InnoDB</a>
+        </li>
+        
+        <li class="tag-Buffer Pool">
+            <a href="https://example.com/tags/buffer-pool">Buffer Pool</a>
+        </li>
+        
+        <li class="tag-K8S">
+            <a href="https://example.com/tags/k8s">K8S</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 前言 InnoDB Buffer Pool 是 MySQL 性能优化中最关键的参数之一。设置得当，可以大幅提升数据库性能；设置不当，反而会拖累系统。本文将深入解析如何科学地设置 innodb_buffer_pool_size。
+2. 什么是 Buffer Pool？ Buffer Pool 是 InnoDB 存储引擎在内存中维护的一个缓存区域，用于缓存：
+数据页面：表中的行数据 索引页面：B+树索引结构 插入缓冲：辅助索引的插入操作 锁信息：行锁和表锁信息 3. 核心设置原则 3.1. 基础计算公式 # 通用公式 Buffer Pool Size = (Working Set Size × 1.2~1.5) + Growth Buffer # 详细计算 Working Set Size = 热数据大小 + 热索引大小 Growth Buffer = 预期1-2年的数据增长量 3.2. 系统内存分配规则 # 专用数据库服务器 Buffer Pool = 总内存 × 70%~80% # 混合应用服务器 Buffer Pool = 总内存 × 50%~60% # 容器化环境 Buffer Pool = 容器内存 × 60%~70% 4.
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-innodb/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-connection-memory/">MySQL 一个连接占多少内存？为什么你总是被 OOM Kill？</a>
+    </h1>
+    
+        <time datetime="2025-08-05T17:40:00&#43;0800" class="post-date">
+            August 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">384</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-MySQL">
+            <a href="https://example.com/tags/mysql">MySQL</a>
+        </li>
+        
+        <li class="tag-InnoDB">
+            <a href="https://example.com/tags/innodb">InnoDB</a>
+        </li>
+        
+        <li class="tag-Buffer Pool">
+            <a href="https://example.com/tags/buffer-pool">Buffer Pool</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-面试">
+            <a href="https://example.com/tags/%E9%9D%A2%E8%AF%95">面试</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 你遇到过这样的坑吗？ 某天你打开监控，看见：
+Pod：mysql-prod-xxxx 内存使用率：96.25% 容器资源限制：8Gi innodb_buffer_pool_size：6Gi 你心想：6G + 一点点堆栈，不就够了？怎么可能用掉 96%？ 再一看：
+SHOW PROCESSLIST; -- 200+ 个连接，全部 Sleep 状态，持续几千秒未释放 ✅ Bingo：连接相关的内存拖垮了你的数据库。
+2. MySQL 总内存使用结构图 MySQL 启动后，内存分为两大部分：
+MySQL 总内存 ≈ 全局共享内存（Global memory） + 每连接私有内存（Per-connection memory） 2.1. ️全局共享内存（常驻不变） 参数 功能 说明 innodb_buffer_pool_size 缓存数据页、索引页 5.7 和 8.0 核心参数 innodb_log_buffer_size redo log 写入缓冲 较小，一般 16~64MB key_buffer_size MyISAM 缓冲 只用于 MyISAM，InnoDB 忽略 query_cache_size 查询缓存 8.0 已移除，5.7 建议禁用 table_open_cache 打开表的缓存 每张表 8K~16K 内存不等 2.2. ️每连接私有内存（连接越多越恐怖） 每个连接都会分配一块独立的内存空间，用于执行语句的临时运算。
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-connection-memory/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-binlog/">MySQL持久化参数深度解析与面试指南</a>
+    </h1>
+    
+        <time datetime="2025-08-05T14:23:49&#43;0800" class="post-date">
+            August 5, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">541</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-binlog">
+            <a href="https://example.com/tags/binlog">binlog</a>
+        </li>
+        
+        <li class="tag-innodb">
+            <a href="https://example.com/tags/innodb">innodb</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 核心参数详解 1.1. sync_binlog 参数 1.1.1. 参数含义 sync_binlog 控制MySQL何时将二进制日志从OS缓存同步到磁盘。
+1.1.2. 可选值与含义 sync_binlog = 0：完全依赖操作系统，MySQL不主动同步 sync_binlog = 1：每次事务提交后立即同步到磁盘 sync_binlog = N (N&gt;1)：每N次事务提交后同步一次 1.1.3. 工作机制 事务提交 → 写入binlog buffer → 写入OS cache → sync_binlog控制 → 刷写到磁盘 1.1.4. 配置建议 # 生产环境推荐配置 sync_binlog = 1 # 最高安全级别 # 高并发场景可考虑 sync_binlog = 10 # 平衡性能与安全 # 开发测试环境 sync_binlog = 0 # 最佳性能 1.2. innodb_flush_log_at_trx_commit 参数 1.2.1. 参数含义 控制InnoDB事务日志（redo log）的刷盘策略。
+1.2.2. 可选值详解 0：每秒刷写一次，事务提交时不立即刷盘 1：每次事务提交都立即刷写到磁盘（最安全） 2：每次事务提交写入OS缓存，每秒刷写到磁盘 1.2.3. 工作流程对比 值为0: 事务提交 → redo log buffer → (每秒) → OS cache → 磁盘 值为1: 事务提交 → redo log buffer → OS cache → 立即刷盘 值为2: 事务提交 → redo log buffer → OS cache → (每秒) → 磁盘 1.
+        
+        <div class="read-more-link">
+            <a href="/posts/mysql-binlog/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/networkpolicy/">Kubernetes NetworkPolicy 完全指南：从入门到实战</a>
+    </h1>
+    
+        <time datetime="2025-08-04T17:53:05&#43;0800" class="post-date">
+            August 4, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">893</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-network">
+            <a href="https://example.com/tags/network">network</a>
+        </li>
+        
+        <li class="tag-networkpolicy">
+            <a href="https://example.com/tags/networkpolicy">networkpolicy</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        前言 在 Kubernetes 集群中，默认情况下所有 Pod 之间都可以自由通信。但在生产环境中，我们往往需要对网络流量进行精细化控制，这时就需要用到 NetworkPolicy。本文将从基础概念到实际应用，全面介绍 NetworkPolicy 的使用方法。
+什么是 NetworkPolicy？ NetworkPolicy 是 Kubernetes 的一种资源对象，用于定义 Pod 之间的网络访问规则。它类似于传统网络中的防火墙规则，可以控制：
+入站流量（Ingress）：哪些来源可以访问目标 Pod 出站流量（Egress）：目标 Pod 可以访问哪些目的地 前置条件 在开始之前，确保您的集群满足以下条件：
+1. CNI 插件支持 NetworkPolicy 需要 CNI 插件的支持，常见支持的插件包括：
+Calico（推荐） Cilium Weave Net Antrea ⚠️ 注意：Flannel 默认不支持 NetworkPolicy
+2. 验证支持情况 # 检查当前 CNI 插件 kubectl get pods -n kube-system | grep -E &#34;(calico|cilium|weave|antrea)&#34; # 创建测试策略验证支持 kubectl apply -f - &lt;&lt;EOF apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: test-policy namespace: default spec: podSelector: {} policyTypes: [] EOF # 如果支持，会输出 &#34;networkpolicy/test-policy created&#34; kubectl get networkpolicies -n default NetworkPolicy 基础语法 完整结构示例 apiVersion: networking.
+        
+        <div class="read-more-link">
+            <a href="/posts/networkpolicy/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/cobra/">Cobra 使用说明</a>
+    </h1>
+    
+        <time datetime="2025-07-01T17:54:40&#43;0800" class="post-date">
+            July 1, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">352</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-golang">
+            <a href="https://example.com/tags/golang">golang</a>
+        </li>
+        
+        <li class="tag-cli">
+            <a href="https://example.com/tags/cli">cli</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 介绍 2. 安装 3. 初始化项目 4. 基础用法示例 5. 添加子命令 6. 使用Flags 7. 参数验证 8. 完整示例 9. 使用示例 10. 总结 1. 介绍 Cobra 是一个用于创建强大的现代 CLI 应用程序的库。如果你使用 Go，并且正在寻找一个简单而强大的库来创建 CLI 应用程序，那么你可能会对 Cobra 感兴趣。
+2. 安装 go mod init your-project-name go get -u github.com/spf13/cobra@latest 3. 初始化项目 使用 Cobra CLI 工具快速创建项目结构
+# 安装 cobra-cli go install github.com/spf13/cobra-cli@latest # 初始化项目 cobra-cli init 4. 基础用法示例 创建一个简单的CLI应用：
+package main import ( &#34;fmt&#34; &#34;github.com/spf13/cobra&#34; &#34;os&#34; ) var rootCmd = &amp;cobra.
+        
+        <div class="read-more-link">
+            <a href="/posts/cobra/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-dashboard-helm/">Helm 安装 Kubernetes Dashboard</a>
+    </h1>
+    
+        <time datetime="2025-06-16T17:32:24&#43;0800" class="post-date">
+            June 16, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">295</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-dashboard">
+            <a href="https://example.com/tags/dashboard">dashboard</a>
+        </li>
+        
+        <li class="tag-helm">
+            <a href="https://example.com/tags/helm">helm</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        1. 为什么使用 helm 安装 https://github.com/kubernetes/dashboard/?tab=readme-ov-file#introduction 从版本 7.0.0 开始，我们不再支持基于 Manifest 的安装。现在仅支持基于 Helm 的安装。 由于多容器设置和对 Kong 网关 API 代理的硬依赖，因此无法轻松支持基于 Manifest 的安装。
+2. Helm 安装 本次以 k8s 1.27 版本为例 找到适配的版本，即 Helm Chart 7.5.0, See: https://github.com/kubernetes/dashboard/releases?page=5
+# 添加 helm 仓库 helm repo add kubernetes-dashboard https://kubernetes.github.io/dashboard/ # 更新仓库 helm repo update # 查找 kubernetes-dashboard helm search repo kubernetes-dashboard/kubernetes-dashboard -l # 列出所有版本 helm search repo kubernetes-dashboard/kubernetes-dashboard --version 7.5.0 # 查看指定版本 # 安装(不含 metrics-server、使用事先安装好的 metrics-server) helm upgrade --install kubernetes-dashboard kubernetes-dashboard/kubernetes-dashboard \ --version 7.
+        
+        <div class="read-more-link">
+            <a href="/posts/k8s-dashboard-helm/">Read More…</a>
+        </div>
+        
+    </article>
+    <article class="post">
+        <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/vim/">Vim 编辑器完全指南</a>
+    </h1>
+    
+        <time datetime="2025-02-23T20:10:35&#43;0800" class="post-date">
+            February 23, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">641</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-vim">
+            <a href="https://example.com/tags/vim">vim</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-编辑器">
+            <a href="https://example.com/tags/%E7%BC%96%E8%BE%91%E5%99%A8">编辑器</a>
+        </li>
+        
+        <li class="tag-开发工具">
+            <a href="https://example.com/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+        Vim 是一个功能强大的文本编辑器，被广泛应用于 Linux/Unix 系统中。本文将从基础操作开始，逐步介绍 Vim 的各种功能和使用技巧。
+基础操作 模式切换 Vim 有几种不同的工作模式：
+普通模式（Normal Mode）：默认模式，用于浏览和操作文本 插入模式（Insert Mode）：用于输入文本 可视模式（Visual Mode）：用于选择文本 命令模式（Command Mode）：用于执行命令 模式切换快捷键 i - 在光标前进入插入模式 I - 在行首进入插入模式 a - 在光标后进入插入模式 A - 在行尾进入插入模式 o - 在下一行进入插入模式 O - 在上一行进入插入模式 Esc - 返回普通模式 v - 进入可视模式 V - 进入行可视模式 Ctrl+v - 进入块可视模式 : - 进入命令模式 光标移动 基本移动 h - 左移一个字符 j - 下移一行 k - 上移一行 l - 右移一个字符 w - 移动到下一个单词开头 b - 移动到上一个单词开头 e - 移动到当前单词结尾 快速移动 0 - 移动到行首 ^ - 移动到行首第一个非空字符 $ - 移动到行尾 gg - 移动到文件开头 G - 移动到文件结尾 nG - 移动到第 n 行（如 10G 移动到第10行） Ctrl+f - 向下翻页 Ctrl+b - 向上翻页 Ctrl+d - 向下翻半页 Ctrl+u - 向上翻半页 文本编辑 删除操作 x - 删除光标下的字符 X - 删除光标前的字符 dd - 删除当前行 ndd - 删除 n 行（如 3dd 删除3行） dw - 删除到下一个单词 db - 删除到上一个单词 d$ - 删除到行尾 d0 - 删除到行首 复制和粘贴 yy - 复制当前行 nyy - 复制 n 行 yw - 复制一个单词 y$ - 复制到行尾 p - 在光标后粘贴 P - 在光标前粘贴 撤销和重做 u - 撤销上一次操作 Ctrl+r - 重做被撤销的操作 U - 撤销对当前行的所有修改 查找和替换 查找操作 /pattern - 向下查找 pattern ?
+        
+        <div class="read-more-link">
+            <a href="/posts/vim/">Read More…</a>
+        </div>
+        
+    </article>
+</div>
+
+
+<hr>
+<div class="footer">
+<nav id="page-nav">
+
+    
+    <a href="/page/4/" rel="prev" class="extend prev">&laquo; Previous</a>
+    
+    
+    
+    <a href="/">1</a>
+    
+    
+    
+    <a href="/page/2/">2</a>
+    
+    
+    
+    <a href="/page/3/">3</a>
+    
+    
+    
+    <a href="/page/4/">4</a>
+    
+    
+    
+    <span class="page-number current">5</span>
+    
+    
+    
+    <a href="/page/6/">6</a>
+    
+    
+    
+    <a href="/page/7/">7</a>
+    
+    
+    
+    <a href="/page/8/">8</a>
+    
+    
+    
+    <a href="/page/9/">9</a>
+    
+    
+    
+    <a href="/page/10/">10</a>
+    
+    
+    
+    <a href="/page/11/">11</a>
+    
+    
+    
+    <a href="/page/12/">12</a>
+    
+    
+    
+    <a href="/page/13/">13</a>
+    
+    
+    
+    <a href="/page/14/">14</a>
+    
+    
+    
+    <a href="/page/15/">15</a>
+    
+    
+    
+    <a href="/page/16/">16</a>
+    
+    
+    
+    <a href="/page/17/">17</a>
+    
+    
+    
+    <a href="/page/18/">18</a>
+    
+    
+    
+    <a href="/page/19/">19</a>
+    
+    
+    
+    <a href="/page/20/">20</a>
+    
+    
+    
+    <a href="/page/21/">21</a>
+    
+    
+    
+    <a href="/page/22/">22</a>
+    
+    
+    
+    <a href="/page/23/">23</a>
+    
+    
+    
+    <a href="/page/24/">24</a>
+    
+    
+
+    
+    <a href="/page/6/" rel="next" class="extend next"> Next &raquo;</a>
+    
+</div>
+
+
+            </main>
+            
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

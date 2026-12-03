@@ -1,81 +1,160 @@
+# ==============================================================================
+# Kong-Htop 示例站点配置
+# 复制到你的站点根目录后按需修改。
+# 注意：本文件位于主题的 exampleSite/ 目录内，theme = "../.." 只在这里有效；
+# 放到自己的站点时必须改成 theme = "kong-htop"。
+# ==============================================================================
+
+# 站点根地址，生成绝对链接、canonical、RSS 时使用；正式上线请改成你的域名
 baseURL = 'https://example.com/'
+
+# 站点语言标记，写入 <html lang> 与 feed；中文站点可填 zh-CN
 languageCode = 'en-us'
+
+# 站点标题，用于页面 meta 标题、页脚等（首页标题优先用 params.brand）
 title = "Kong-Htop Example"
+
+# 使用的主题名/路径。此处的 ../.. 仅在 exampleSite/ 目录内指向主题根目录；
+# 复制到你自己的站点时改成 "kong-htop"（主题放在 themes/kong-htop）
 theme = "../.."
+# theme = "kong-htop"
+
+# 列表页每页显示的文章数量
 paginate = 10
+
+# 列表页标题是否自动转为复数（Hugo 行为）；false 保持原样
 pluralizelisttitles = false
 
 [Author]
-name = "Your Name"
+    # 作者名，页脚版权处使用；留空则退回站点 title
+    name = "百里"
 
 [params]
-    title = "Kong-Htop Example"
+    # 首页 meta 标题的备用字段；brand 未设置时也会用到
+    title = "Kong-Htop Blog"
+
+    # 侧边栏品牌名；首页标题与分类页标题也会用到
     brand = "Kong-Htop"
+
+    # 侧边栏品牌图片地址（相对于站点根目录）；留空则只显示文字 brand
     brand_image = "/images/logo.png"
-    og_image = "/images/og-image.png"
+
+    # 社交分享（og:image / twitter:image）默认图片；文章有自己的 image 时优先用文章的
+     og_image = "/images/og-image.png"
+
+    # 结构化数据中的发布者图标字段；当前模板优先取 params.favicon
     publisher_icon = "/images/favicon.png"
+
+    # 浏览器标签页图标；模板默认回退到 /favicon.png
     favicon = "/images/favicon.png"
+
+    # 首页描述，生成 <meta name="description">；文章页使用文章自己的描述
     description = "A beautiful blog powered by Kong-Htop theme"
+
+    # 是否默认启用深色模式（给 <body> 加 dark-theme 类）
     dark_mode = true
+
+    # 参与“最新文章”列表的文章类型（section 名）；菜单中 HasChildren=true 的项从这里取文章
     mainSections = ["posts"]
-    
-    # Busuanzi visitor statistics (disabled by default)
-    # Set to true to enable page view and visitor counting
+
+    # 是否启用不蒜子访问统计；默认 false，开启后会加载统计脚本并显示浏览量
     busuanzi_enable = false
 
+    # 是否在首页显示文章贡献热力图；默认 true
+    heatmap_enable = true
+
+    # 侧边栏菜单（扁平链接，无子列表）
+    #   Name 菜单显示文字
+    #   URL  点击跳转地址
     menu = [
-        {Name = "About", URL = "/about/", HasChildren = false},
-        {Name = "Posts", URL = "/posts/", Pre = "Recent", HasChildren = true, Limit = 5},
-        {Name = "Categories", URL = "/categories/", HasChildren = false},
-        {Name = "Tags", URL = "/tags/", HasChildren = false},
+        {Name = "About", URL = "/about/"},
+        {Name = "Posts", URL = "/posts/"},
+        {Name = "Categories", URL = "/categories/"},
+        {Name = "Tags", URL = "/tags/"},
     ]
 
+    # 侧边栏是否显示 RSS 图标
     rss_icon = true
+
+    # RSS 地址中的分区名；最终地址为 /<rss_section>/index.xml
     rss_section = "posts"
 
-    # Sidebar colors
+    # ---- 侧边栏配色 ----
+    # 侧边栏背景色
     sidebar_bg_color = "#202020"
+    # 侧边栏头像边框色
     sidebar_img_border_color = "#515151"
+    # 侧边栏正文文字色
     sidebar_p_color = "#909090"
+    # 侧边栏一级标题色
     sidebar_h1_color = "#FFF"
+    # 侧边栏链接色
     sidebar_a_color = "#FFF"
+    # 侧边栏社交图标色
     sidebar_socials_color = "#FFF"
+    # 深浅模式切换按钮图标色
     moon_sun_color = "#FFF"
+    # 深浅模式切换按钮背景色
     moon_sun_background_color = "#515151"
 
-    # Light mode
+    # ---- 浅色模式配色 ----
+    # 正文文字色
     text_color = "#222"
+    # 内容区背景色
     content_bg_color = "#FAF9F6"
+    # 文章标题色
     post_title_color = "#303030"
+    # 文章列表文字色
     list_color = "#5a5a5a"
+    # 链接色
     link_color = "#268bd2"
+    # 日期文字色
     date_color = "#515151"
+    # 表格边框色
     table_border_color = "#E5E5E5"
+    # 表格斑马纹背景色
     table_stripe_color = "#F9F9F9"
 
-    # Dark mode
+    # ---- 深色模式配色 ----
+    # 正文文字色（深色模式）
     text_color_dark = "#eee"
+    # 内容区背景色（深色模式）
     content_bg_color_dark = "#121212"
+    # 文章标题色（深色模式）
     post_title_color_dark = "#DBE2E9"
+    # 文章列表文字色（深色模式）
     list_color_dark = "#9d9d9d"
+    # 链接色（深色模式）
     link_color_dark = "#268bd2"
+    # 日期文字色（深色模式）
     date_color_dark = "#9a9a9a"
+    # 表格边框色（深色模式）
     table_border_color_dark = "#515151"
+    # 表格斑马纹背景色（深色模式）
     table_stripe_color_dark = "#202020"
 
 [params.meta]
+    # 预留的 favicon 开关；当前主题模板未读取该字段，实际图标由 params.favicon 控制
     favicon = true
 
 [taxonomies]
+    # 系列分类法，生成 /series/ 页面
     series = 'series'
+    # 标签分类法，生成 /tags/ 页面
     tags = 'tags'
+    # 分类分类法，生成 /categories/ 页面
     categories = 'categories'
 
 [outputs]
+    # 首页输出 HTML、RSS 和 JSON 搜索索引（搜索与随机文章读取 /index.json）
     home = ["HTML", "RSS", "JSON"]
+    # 分区页只输出 HTML
     section = ["HTML"]
+    # 普通文章页只输出 HTML
     page = ["HTML"]
 
 [outputFormats.SearchIndex]
+    # JSON 搜索索引的 MIME 类型
     mediaType = "application/json"
+    # 输出文件名前缀，生成站点根目录下的 index.json
     baseName = "index"

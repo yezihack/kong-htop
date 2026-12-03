@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Llama.cpp 本地部署与工具接入指南</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Llama.cpp&#32;本地部署与工具接入指南 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Llama.cpp&#32;本地部署与工具接入指南 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Llama.cpp&#32;本地部署与工具接入指南 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Llama.cpp&#32;本地部署与工具接入指南 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/llama-cpp/" />
+<link rel="canonical" href="https://example.com/posts/llama-cpp/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/llama-cpp/" />
+<meta name="twitter:url" content="https://example.com/posts/llama-cpp/" />
+<meta property="og:url" content="https://example.com/posts/llama-cpp/" />
+
+
+
+
+
+<meta property="og:updated_time" content=23007-23-10T753:07:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=23007-23-10T753:07:26&#43;0800 />
+<meta property="article:published_time" content=23007-23-10T753:07:26&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Llama.cpp 本地部署与工具接入指南",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-07-23",
+    "description": "",
+    "wordCount": "586",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-07-23",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/llama-cpp/">Llama.cpp 本地部署与工具接入指南</a>
+    </h1>
+    
+        <time datetime="2026-07-23T10:53:07&#43;0800" class="post-date">
+            July 23, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">586</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-ai">
+            <a href="https://example.com/tags/ai">ai</a>
+        </li>
+        
+        <li class="tag-llama.cpp">
+            <a href="https://example.com/tags/llama.cpp">llama.cpp</a>
+        </li>
+        
+        <li class="tag-agent">
+            <a href="https://example.com/tags/agent">agent</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="1-什么是-llamacpp">1. 什么是 llama.cpp</h2>
+<ul>
+<li><a href="https://github.com/ggml-org/llama.cpp" target="_blank">https://github.com/ggml-org/llama.cpp</a></li>
+</ul>
+<p>始于2023年的llama.cpp 是一个用 C/C++ 从零实现的 LLM 推理引擎，最初由 Georgi Gerganov 为了在 MacBook 上跑 LLaMA 而写，现在已经发展成支持几乎所有主流开源模型架构的通用推理框架。核心特点是<strong>零依赖、极致优化、跨平台</strong>——CPU、CUDA、Metal、Vulkan、ROCm 都能跑，甚至能在树莓派上跑。</p>
+<p>核心组件:</p>
+<ol>
+<li>llama.cpp 本体:推理引擎和 C API</li>
+<li>llama-server:内置的 HTTP server,提供 OpenAI 兼容和原生 API</li>
+<li>量化格式 GGUF:自家的模型格式,支持 Q4_K_M、IQ2_M、IQ3_XXS 这些你已经在用的量化方案</li>
+<li>提供丰富的工具：llama / llama-serve / llama-cli / llama-bench 命令行推理和性能测试工具</li>
+</ol>
+<h2 id="2-安装-llamacpp">2. 安装 llama.cpp</h2>
+<h3 id="21-一键安装">2.1. 一键安装</h3>
+<ul>
+<li><a href="https://llama.app/" target="_blank">https://llama.app/</a></li>
+</ul>
+<p>打开命令行，输入：<code>irm https://llama.app/install.ps1 | iex</code></p>
+<p>打开命令行方式：Win+ R，输入：powershell 或 wt</p>
+<h3 id="22-手动安装">2.2. 手动安装</h3>
+<p>打开：<a href="https://github.com/ggml-org/llama.cpp/releases" target="_blank">https://github.com/ggml-org/llama.cpp/releases</a> 下载最新的推理工具</p>
+<p>我的显卡是：NVIDIA 4060Ti 16GB</p>
+<ol>
+<li>首先查看显卡的CUDA版本，我的显卡是CUDA 12.2</li>
+</ol>
+<p>使用命令：<code>nvidia-smi</code> 查看显卡信息</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260703160945.png" alt="20260703160945"></p>
+<ol>
+<li>我的操作系统是：Windows  64位</li>
+</ol>
+<ul>
+<li>下载：<a href="https://github.com/ggml-org/llama.cpp/releases/download/b10082/llama-b10082-bin-win-cuda-12.4-x64.zip" target="_blank">https://github.com/ggml-org/llama.cpp/releases/download/b10082/llama-b10082-bin-win-cuda-12.4-x64.zip</a></li>
+<li>加速库：<a href="https://github.com/ggml-org/llama.cpp/releases/download/b10082/cudart-llama-bin-win-cuda-12.4-x64.zip" target="_blank">https://github.com/ggml-org/llama.cpp/releases/download/b10082/cudart-llama-bin-win-cuda-12.4-x64.zip</a></li>
+</ul>
+<ol>
+<li><code>llama-b10082-bin-win-cuda-12.4-x64.zip</code> 解压后加入环境变量中</li>
+<li><code>cudart-llama-bin-win-cuda-12.4-x64.zip</code> 解压后放在 <code>llama-b10082-bin-win-cuda-12.4-x64.zip</code> 解压后的目录中</li>
+</ol>
+<p>建议：存储在 <code>D:\llama</code> 目录中</p>
+<p>linux &amp; mac 方法：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>vim ~/.bashrc
+</span></span><span style="display:flex;"><span>export PATH<span style="color:#f92672">=</span>$PATH:/path/to/llama-b10082-bin-linux-cuda-12.4-x64
+</span></span></code></pre></div><p>window 方法：</p>
+<ol>
+<li>win+r 打开运行窗口</li>
+<li>输入：<code>systempropertiesadvanced</code> 打开系统属性</li>
+<li>点击环境变量</li>
+<li>选择系统变量中的 Path 变量，点击编辑</li>
+<li>新建，把解压后的路径添加进去</li>
+</ol>
+<h2 id="3-下载模型">3. 下载模型</h2>
+<p>部署一个目前最火并且只有9B大小的模型：Qwythos-9B-Claude-Mythos-5-1M-GGUF，它是由第三方团队 Empero AI 基于 Qwen3.5-9B 底座做的全参数微调模型，用超过5亿 token 的 Claude Mythos / Claude Fable 对话轨迹＋自研工具 rethink 生成的思维链数据训练而成，官方支持1M上下文（YaRN扩展）、原生 function calling 和多模态（沿用 Qwen3.5-9B 的视觉塔）</p>
+<p>提供两个平台下载方式：</p>
+<ol>
+<li><a href="https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF" target="_blank">https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF</a></li>
+<li><a href="https://modelscope.cn/models/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF" target="_blank">https://modelscope.cn/models/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF</a></li>
+</ol>
+<p>在线下载：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 国内加速</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># linux &amp; mac</span>
+</span></span><span style="display:flex;"><span>export HF_ENDPOINT<span style="color:#f92672">=</span>https://hf-mirror.com
+</span></span><span style="display:flex;"><span>mkdir -p /data/llama
+</span></span><span style="display:flex;"><span>export LLAMA_CACHE <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/data/llama&#34;</span>
+</span></span><span style="display:flex;"><span>llama serve -hf empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># windows</span>
+</span></span><span style="display:flex;"><span>$env:HF_ENDPOINT <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;https://hf-mirror.com&#34;</span>
+</span></span><span style="display:flex;"><span>$env:LLAMA_CACHE <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;D:\llama\models_cache&#34;</span>
+</span></span><span style="display:flex;"><span>llama serve -hf empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M
+</span></span><span style="display:flex;"><span><span style="color:#75715e">## 以上会下载在`C盘用户名\.cache\huggingface\hub\models--empero-ai--Qwythos-9B-Claude-Mythos-5-1M-GGUF`目录下</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">## 由于模型文件很大、占用C盘空间、建议采用设置环境变量方式指定下载目录</span>
+</span></span></code></pre></div><p>手动下载：</p>
+<ol>
+<li><a href="https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF/resolve/main/Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf?download=true" target="_blank">https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF/resolve/main/Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf?download=true</a></li>
+<li><a href="https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF/resolve/main/mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf?download=true" target="_blank">https://huggingface.co/empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF/resolve/main/mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf?download=true</a></li>
+</ol>
+<p>模型保存目录为：<code>D:\llama\models</code></p>
+<p>如何选择模型大小：</p>
+<blockquote>
+<p>显存需求 = 模型文件大小 + KV Cache/上下文占用 + 系统预留(1-2GB)
+换算公式：显卡显存 ≥ 模型文件大小 × 1.2~1.3</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>模型体积</th>
+<th>加上4-8K上下文预留</th>
+<th>建议最低显存</th>
+<th>对应显卡举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q4_K_M</td>
+<td>5.6-5.9GB</td>
+<td>+1.5GB左右</td>
+<td><strong>8GB</strong></td>
+<td>RTX 3060 12GB / 4060 8GB</td>
+</tr>
+<tr>
+<td>Q5_K_M</td>
+<td>6.5-6.7GB</td>
+<td>+1.5GB左右</td>
+<td><strong>10GB</strong></td>
+<td>RTX 3080 10GB / 4060 Ti 16GB</td>
+</tr>
+<tr>
+<td>Q6_K</td>
+<td>7.4-7.6GB</td>
+<td>+2GB左右</td>
+<td><strong>10-12GB</strong></td>
+<td>RTX 3060 12GB / 4070 12GB</td>
+</tr>
+<tr>
+<td>Q8_0</td>
+<td>9.5-9.8GB</td>
+<td>+2-3GB左右</td>
+<td><strong>12-16GB</strong></td>
+<td>RTX 4060 Ti 16GB / 4070 Ti Super 16GB</td>
+</tr>
+<tr>
+<td>BF16(全精度)</td>
+<td>17.9-18.4GB</td>
+<td>+3-4GB左右</td>
+<td><strong>20GB+</strong></td>
+<td>RTX 4090 24GB / A5000 24GB(单卡装不进普通消费卡)</td>
+</tr>
+</tbody>
+</table>
+<p>MTP 与 普通的区别：</p>
+<ul>
+<li>普通模型：支持单token预测，上下文长度有限，推理速度较快，显存占用较低。</li>
+<li>MTP模型：支持多token预测，可以支持更长的上下文长度，但推理速度会变慢，显存占用会变高。（必须 llama.cpp 支持才行，运行时额外新增参数：<code>--spec-type draft-mtp</code>）</li>
+</ul>
+<h2 id="4-压力测试">4. 压力测试</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>llama-bench -m Qwythos-9B-Claude-Mythos-5-1M-MTP-Q4_K_M.gguf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 或</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>$env:LLAMA_CACHE <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;D:\llama\models_cache&#34;</span>
+</span></span><span style="display:flex;"><span>llama-bench -hf empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M
+</span></span></code></pre></div><p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260707163242.png" alt="20260707163242"></p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>model</td>
+<td>模型名称，这里是 9B 量化 Q4_K_M</td>
+</tr>
+<tr>
+<td>size</td>
+<td>模型加载占用显存 / 内存：5.23GiB</td>
+</tr>
+<tr>
+<td>params</td>
+<td>模型参数量：89.5 亿参数（9B）</td>
+</tr>
+<tr>
+<td>backend</td>
+<td>计算后端 CUDA = 显卡跑，CPU = 纯 CPU</td>
+</tr>
+<tr>
+<td>ngl</td>
+<td>GPU 分层层数，-1 = 全部层丢显卡（全卡加速）</td>
+</tr>
+<tr>
+<td>test</td>
+<td>两种测试项目：<!-- raw HTML omitted -->pp512：Prefill 预填充，输入 512token<!-- raw HTML omitted -->tg128：Token Generate 生成，输出 128token</td>
+</tr>
+<tr>
+<td>t/s</td>
+<td>token per second，每秒处理 token 数，± 后面是波动误差</td>
+</tr>
+</tbody>
+</table>
+<p>怎么判断性能好坏（参考标准）：</p>
+<ol>
+<li>＜20 t/s：很慢，大概率 CPU 跑 / 显存不足分层不够</li>
+<li>30～50 t/s：中端游戏卡正常区间（你的 46 属于优秀）</li>
+<li>＞60 t/s：高端卡（4090/5090）</li>
+</ol>
+<h2 id="5-推理">5. 推理</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 使用在线方式</span>
+</span></span><span style="display:flex;"><span>$env:LLAMA_CACHE <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;D:\llama\models_cache&#34;</span>
+</span></span><span style="display:flex;"><span>llama-server -hf empero-ai/Qwythos-9B-Claude-Mythos-5-1M-GGUF:Q4_K_M --alias claude-mythos-5-1m --port <span style="color:#ae81ff">8080</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># linux &amp; mac 手动下载文件、指定文件启动模型</span>
+</span></span><span style="display:flex;"><span>llama-server <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --alias claude-mythos-5-1m <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -m Qwythos-9B-Claude-Mythos-5-1M-Q4_K_M.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --mmproj mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  -c <span style="color:#ae81ff">32768</span> --port <span style="color:#ae81ff">8080</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># windows 手动下载文件、指定文件启动模型</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># win+R 输入`powershell`打开powershell窗口</span>
+</span></span><span style="display:flex;"><span>llama-server <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --alias claude-mythos-5-1m <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -m Qwythos-9B-Claude-Mythos-5-1M-Q4_K_M.gguf <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --mmproj mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -c <span style="color:#ae81ff">32768</span> --host 127.0.0.1 --port <span style="color:#ae81ff">8080</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 更复杂的配置</span>
+</span></span><span style="display:flex;"><span>llama-server <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -m Qwythos-9B-Claude-Mythos-5-1M-Q4_K_M.gguf <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --mmproj mmproj-Qwythos-9B-Claude-Mythos-5-1M-F16.gguf <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --alias claude-mythos-5-1m <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -fa on -ngl <span style="color:#ae81ff">999</span> --jinja --cont-batching <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --temp 0.6 --top-p 0.95 --top-k <span style="color:#ae81ff">20</span> <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  --cache-type-k q8_0 --cache-type-v q8_0 <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -b <span style="color:#ae81ff">2048</span> -ub <span style="color:#ae81ff">512</span> <span style="color:#e6db74">`</span>
+</span></span><span style="display:flex;"><span>  -c <span style="color:#ae81ff">32768</span> --host 127.0.0.1 --port <span style="color:#ae81ff">8080</span>
+</span></span></code></pre></div><p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260707100605.png" alt="20260707100605">
+<img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260707101622.png" alt="20260707101622"></p>
+<p>参数说明：</p>
+<ul>
+<li><code>--alias</code> 给当前运行模型自定义别名,方便接入 viber coding 工具</li>
+<li><code>-c</code>：上下文长度
+<ul>
+<li>显卡4GB显存：16384</li>
+<li>显卡8GB显存：32768</li>
+<li>显卡16GB显存：65536</li>
+<li>显卡32GB显存：131072</li>
+<li>显卡64GB显存：262144</li>
+<li>显卡128GB显存：524288</li>
+</ul>
+</li>
+<li><code>-m</code>：主 LLM 文本模型 GGUF 文件路径</li>
+<li><code>--mmproj</code>：多模态投影编码器文件，图文模型必加</li>
+<li><code>-fa</code>：开启 Flash Attention 2 加速，大幅降低长上下文显存占用、提升生成速度，32k 上下文强烈推荐开启；老显卡不支持可设 off</li>
+<li><code>-ngl</code>：把模型所有层全部扔到显卡跑，最大化 GPU 加速；显存不足可下调（如 35、80）</li>
+<li><code>-jinja</code>：强制使用模型内置 Jinja 对话模板，替代硬编码 prompt 格式</li>
+<li><code>-cont-batching</code>：连续批处理，同时处理多条用户请求，不用排队串行生成，多客户端并发请求吞吐量大幅提升，本地多开聊天界面必备</li>
+<li><code>--temp</code>：生成文本的随机性，0.1~1.0，值越大生成文本越随机，越有创造性</li>
+<li><code>--top-p</code>：0.1~1.0，核采样：累积概率 95% 的候选词参与采样，过滤极低概率词汇，提升生成质量</li>
+<li><code>--top-k</code>：0~100, 每次只取概率最高前 20 个 token 参与生成，限制候选池大小</li>
+<li><code>--cache-type-k</code>：键缓存类型，q8_0：8 位量化，显存占用小，但生成速度略慢；q4_0：4 位量化，显存占用更小，生成速度更快,KV Cache 是上下文缓存，存储历史对话，长上下文显存大户</li>
+<li><code>--cache-type-v</code>：值缓存类型，q8_0：8 位量化，显存占用小，但生成速度略慢；q4_0：4 位量化，显存占用更小，生成速度更快</li>
+<li><code>-b</code>: 单次前向推理最大 token 批次量，显存不足可下调（如 512）</li>
+<li><code>-ub</code>: 细分大 batch，平衡显卡显存波动，数值越小显存峰值越低，并发更稳</li>
+<li><code>--api-key</code>：API 密钥</li>
+<li><code>--port</code> ：端口</li>
+</ul>
+<h2 id="6-工具选择">6. 工具选择</h2>
+<ul>
+<li><a href="https://openrouter.ai/apps" target="_blank">https://openrouter.ai/apps</a></li>
+</ul>
+<h2 id="7-安装-nodejs">7. 安装 nodejs</h2>
+<ul>
+<li>安装 npm: <a href="https://nodejs.org/en/download" target="_blank">https://nodejs.org/en/download</a> 建议下带<code>LTS</code>版本</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 验证版本</span>
+</span></span><span style="display:flex;"><span>node -v
+</span></span><span style="display:flex;"><span>npm -v
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置加速源</span>
+</span></span><span style="display:flex;"><span>npm config set registry https://registry.npmmirror.com
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 验证是否生效</span>
+</span></span><span style="display:flex;"><span>npm config get registry
+</span></span></code></pre></div><h2 id="8-接入-pi">8. 接入 Pi</h2>
+<blockquote>
+<p>也是 llama.app 官方推荐的接入方式 <a href="https://llama.app/" target="_blank">https://llama.app/</a></p>
+</blockquote>
+<ul>
+<li>官网 <a href="https://pi.dev/" target="_blank">https://pi.dev/</a></li>
+</ul>
+<p>安装 pi 工具：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+</span></span></code></pre></div><ul>
+<li>使用 PI</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># llama 自动发现插件</span>
+</span></span><span style="display:flex;"><span>pi install git:github.com/huggingface/pi-llama
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 进入Viber Coding状态</span>
+</span></span><span style="display:flex;"><span>pi
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看当前模型</span>
+</span></span><span style="display:flex;"><span>/model
+</span></span></code></pre></div><ul>
+<li>注意这条命令 <code>pi install git:github.com/huggingface/pi-llama</code> 需要本机安装 git，没有则先安装 git <a href="https://git-scm.com/install/windows" target="_blank">https://git-scm.com/install/windows</a></li>
+</ul>
+<h2 id="9-claude-code">9. Claude Code</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 安装 claude code cli</span>
+</span></span><span style="display:flex;"><span>npm install -g @anthropic-ai/claude-code
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 安装路由工具</span>
+</span></span><span style="display:flex;"><span>npm install -g @musistudio/claude-code-router
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 进入UI, 接入  Agent 配置</span>
+</span></span><span style="display:flex;"><span>ccr start
+</span></span><span style="display:flex;"><span>ccr ui
+</span></span></code></pre></div><p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260715191710.png" alt="20260715191710"></p>
+<h2 id="10-接入-cherry-studio">10. 接入 Cherry Studio</h2>
+<ul>
+<li>下载 <a href="https://cherryai.com.cn/" target="_blank">https://cherryai.com.cn/</a></li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260707102017.png" alt="20260707102017"></p>
+<h2 id="11-接入-vscode">11. 接入 Vscode</h2>
+<ul>
+<li>下载：<a href="https://code.visualstudio.com/download" target="_blank">https://code.visualstudio.com/download</a></li>
+<li>先登陆 vscode，然后再添加自定义模型</li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20260707135544.png" alt="20260707135544"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/claude-mem-guide/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Claude-Mem：AI代理的持久化内存系统
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/optimizing-c-drive-guide/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    优化 C 盘：从爆红警告到绿色健康
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-什么是-llamacpp">1. 什么是 llama.cpp</a></li>
+    <li><a href="#2-安装-llamacpp">2. 安装 llama.cpp</a>
+      <ul>
+        <li><a href="#21-一键安装">2.1. 一键安装</a></li>
+        <li><a href="#22-手动安装">2.2. 手动安装</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-下载模型">3. 下载模型</a></li>
+    <li><a href="#4-压力测试">4. 压力测试</a></li>
+    <li><a href="#5-推理">5. 推理</a></li>
+    <li><a href="#6-工具选择">6. 工具选择</a></li>
+    <li><a href="#7-安装-nodejs">7. 安装 nodejs</a></li>
+    <li><a href="#8-接入-pi">8. 接入 Pi</a></li>
+    <li><a href="#9-claude-code">9. Claude Code</a></li>
+    <li><a href="#10-接入-cherry-studio">10. 接入 Cherry Studio</a></li>
+    <li><a href="#11-接入-vscode">11. 接入 Vscode</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

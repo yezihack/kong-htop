@@ -20,6 +20,8 @@
 - ⚡ **High Performance** - GPU-accelerated animations, optimized CSS
 - 📖 **KaTeX Support** - Beautiful math formulas
 - 💬 **Code Enhancements** - One-click copy, line numbers
+- 🎬 **Video Embeds** - Embed YouTube and Bilibili videos anywhere in a post
+- 🔘 **Floating Menu** - Always-available quick navigation and back-to-top button
 
 ## 🚀 Quick Start
 
@@ -95,6 +97,37 @@ categories: ["category"]
 
 Your content here...
 ```
+
+### Insert a video (3 easy steps)
+
+A player can go anywhere in the article — between paragraphs, in a list, or inside a tab.
+
+1. Copy the full video URL from your browser's address bar.
+2. In the article's `.md` file, write one line where the video should appear:
+
+   ```markdown
+   {{< youtube "https://www.youtube.com/watch?v=aqz-KE-bpKQ" >}}
+   ```
+
+   For Bilibili, just change `youtube` to `bilibili`:
+
+   ```markdown
+   {{< bilibili "https://www.bilibili.com/video/BV1xx411c7mD" >}}
+   ```
+
+3. Save the file, run `hugo server`, and the player appears on the page.
+
+Already know the video ID? Skip the URL entirely (no quotes needed):
+
+```markdown
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
+```
+
+Common mistakes:
+- A full URL must be wrapped in double quotes. Writing `{{< youtube https://... >}}` without quotes breaks the build.
+- When using `start` or `page`, pass the video as `id="..."` — Hugo does not allow mixing positional and named parameters.
+- `b23.tv` short links are not supported. Open the short link first and copy the expanded URL.
 
 ## 🎨 Customization
 
@@ -206,6 +239,20 @@ func main() {
 }
 ```
 ````
+
+### Video Embeds
+
+See **Insert a video** in the Writing Posts section above for the 3-step walkthrough. Quick reference:
+
+| Goal | Write in the article |
+| --- | --- |
+| YouTube video | `{{< youtube "full video URL" >}}` |
+| Bilibili video | `{{< bilibili "full video URL" >}}` |
+| Use a bare ID | `{{< youtube aqz-KE-bpKQ >}}` / `{{< bilibili av170001 >}}` |
+| Start at 30 seconds | `{{< youtube id="VIDEO_ID" start=30 >}}` |
+| Bilibili part 2 | `{{< bilibili id="VIDEO_ID" page=2 >}}` |
+
+Optional parameters: `title` (player title), `start` (YouTube seconds), `page` (Bilibili part). With named parameters, pass the video as `id=` or `url=` — never mix positional and named parameters.
 
 ## 🚢 Deployment
 

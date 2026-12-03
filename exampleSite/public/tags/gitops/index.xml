@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>gitops on Kong-Htop Example</title>
+    <link>https://example.com/tags/gitops/</link>
+    <description>Recent content in gitops on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 25 Dec 2025 15:30:38 +0800</lastBuildDate><atom:link href="https://example.com/tags/gitops/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kaniko 完全指南：在 Kubernetes 中构建容器镜像</title>
+      <link>https://example.com/posts/lkaniko/</link>
+      <pubDate>Thu, 25 Dec 2025 15:30:38 +0800</pubDate>
+      
+      <guid>https://example.com/posts/lkaniko/</guid>
+      <description>引言 在容器化时代，构建 Docker 镜像是开发流程中不可或缺的一环。传统上，我们依赖 Docker daemon 来构建镜像，但在 Kubernetes 集群或容器环境中，运行 Docker daemon 会带来安全隐患和权限问题。这就是 Kaniko 诞生的背景——一个无需 Docker daemon 就能在容器内构建镜像的革命性工具。
+什么是 Kaniko？ Kaniko 是 Google 开发的开源工具，它能够在容器或 Kubernetes Pod 中从 Dockerfile 构建容器镜像，而无需依赖 Docker daemon。Kaniko 以普通用户权限运行，不需要特权访问，这使它成为 CI/CD 流水线中构建镜像的理想选择。
+核心特性 无需 Docker daemon：完全在用户空间执行，避免了 Docker-in-Docker 的复杂性 安全性：不需要特权容器，降低安全风险 Kubernetes 原生：专为 Kubernetes 环境设计 多种缓存策略：支持层缓存以加速构建 多镜像仓库支持：可推送到 Docker Hub、GCR、ECR、Harbor 等 Kaniko vs Docker 特性 Docker Kaniko 需要 daemon 是 否 特权模式 通常需要 不需要 运行环境 主机或特权容器 普通容器 Kubernetes 集成 需要额外配置 原生支持 安全性 中等 高 快速入门 工作原理 Kaniko 的工作流程可以分为以下步骤：</description>
+    </item>
+    
+    <item>
+      <title>Jenkins Pipeline 完全入门指南：从零到精通</title>
+      <link>https://example.com/posts/jenkins-pipeline/</link>
+      <pubDate>Wed, 24 Dec 2025 19:29:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/jenkins-pipeline/</guid>
+      <description>用声明式和脚本式 Pipeline 打造强大的 CI/CD 流水线
+目录 Pipeline 基础概念 两种语法对比 声明式 Pipeline 详解 脚本式 Pipeline 详解 实战案例集合 常用语法速查 最佳实践 Pipeline 基础概念 什么是 Jenkins Pipeline？ Pipeline 是 Jenkins 2.0 引入的一套插件，将 CI/CD 流程定义为代码（Pipeline as Code），存储在 Jenkinsfile 中。
+核心优势:
+✅ 版本控制: Jenkinsfile 随代码一起管理 ✅ 可复用: 共享库机制 ✅ 可视化: Blue Ocean 界面 ✅ 容错性: 自动重试和错误处理 ✅ 并行执行: 加速构建过程 Pipeline 的核心组件 Pipeline (流水线)│├── Stage (阶段): 逻辑分组，如 &amp;#34;构建&amp;#34;、&amp;#34;测试&amp;#34;、&amp;#34;部署&amp;#34;│ ││ └── Step (步骤): 具体的执行命令│├── Agent (执行器): 定义在哪里运行│└── Post (后置操作): 构建后的清理、通知等 两种语法对比 1.</description>
+    </item>
+    
+    <item>
+      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
+      <link>https://example.com/posts/argo-start/</link>
+      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
+      
+      <guid>https://example.com/posts/argo-start/</guid>
+      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
+目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
+家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
+    </item>
+    
+    <item>
+      <title>Harbor 安装（TLS）</title>
+      <link>https://example.com/posts/harbor-install/</link>
+      <pubDate>Sat, 01 Jan 2022 23:00:33 +0800</pubDate>
+      
+      <guid>https://example.com/posts/harbor-install/</guid>
+      <description>.1. 前提准备 .2. 安装 Docker 和 Docker-Compose .3. 离线安装之非安全模式 .3.1. 下载安装软件 .3.2. 编辑配置文件 .3.3. 运行安装脚本 .3.4. 查看验证 .3.5. 登陆 Harbor 管理页面 .3.6. Docker 配置 .3.7. Docker 登陆 harbor .3.8. 测试上传镜像 .4. 生成自签名 .4.1. 生成证书颁发机构证书 .4.2. 生成服务器证书 .5. 离线安装之安全模式 .5.1. 下载安装软件 .5.2. 向 Harbor 提供证书 .5.3. 编辑配置文件 .5.4. 运行安装脚本 .5.5. Docker 客户端使用证书 .5.6. Docker 登陆测试 .6. 参考 .7. 关于作者 .1. 前提准备 harbor 2.4.1 版本 基于 CentOS 7 假设我们的 IP 是：192.168.100.8 自定义域名: harbor.</description>
+    </item>
+    
+  </channel>
+</rss>

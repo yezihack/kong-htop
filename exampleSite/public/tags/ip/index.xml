@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ip on Kong-Htop Example</title>
+    <link>https://example.com/tags/ip/</link>
+    <description>Recent content in ip on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 25 Nov 2025 11:02:27 +0800</lastBuildDate><atom:link href="https://example.com/tags/ip/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux ip 命令完全指南</title>
+      <link>https://example.com/posts/linux-ip/</link>
+      <pubDate>Tue, 25 Nov 2025 11:02:27 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ip/</guid>
+      <description>目录 简介 基础语法 命令分类详解 日常运维操作 故障排查实战 最佳实践 简介 ip 命令是 Linux 系统中用于网络配置和管理的现代化工具,属于 iproute2 工具包。它是传统 ifconfig、route、arp 等命令的替代品,功能更强大、更灵活。
+为什么使用 ip 命令? 功能全面: 统一管理网络接口、路由、隧道、策略路由等 输出清晰: 结构化的输出格式,便于脚本解析 持续维护: 活跃开发,支持最新的内核特性 性能更好: 直接与内核 netlink 接口通信 基础语法 ip [ OPTIONS ] OBJECT { COMMAND | help } 常用选项 (OPTIONS) -4 或 -6: 指定 IPv4 或 IPv6 -s: 显示统计信息 (statistics) -d: 显示详细信息 (details) -c: 彩色输出 -br: 简洁输出 (brief) -j: JSON 格式输出 -p: 美化输出 (pretty print) 对象类型 (OBJECT) 对象 简写 说明 link l 网络设备 (网卡) address addr/a IP 地址 route r 路由表 neighbor neigh/n ARP 或 NDISC 缓存 rule ru 路由策略 tunnel t IP 隧道 maddress maddr 组播地址 netns netns 网络命名空间 命令分类详解 1.</description>
+    </item>
+    
+  </channel>
+</rss>

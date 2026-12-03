@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>小米音响 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E5%B0%8F%E7%B1%B3%E9%9F%B3%E5%93%8D/</link>
+    <description>Recent content in 小米音响 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2026 15:24:01 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E5%B0%8F%E7%B1%B3%E9%9F%B3%E5%93%8D/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</title>
+      <link>https://example.com/posts/dlna-casting-to-xiaomi-speaker/</link>
+      <pubDate>Fri, 20 Nov 2026 15:24:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/dlna-casting-to-xiaomi-speaker/</guid>
+      <description>本文记录一个桌面应用音乐模块接入 DLNA 的完整过程：从协议认知、架构设计，到 Go 侧 SSDP / SOAP 实现、局域网音频转发改造、Wails 绑定与 Vue 前端接入，以及一路踩过的坑。
+最终效果：在播放器条点一下投屏按钮，自动发现家里的小爱音箱，一键推送当前曲目；播放、暂停、音量、进度都从桌面遥控；切歌自动跟过去，本地音频自动暂停，不会两边同时出声。
+一、先搞清楚：DLNA 到底是怎么&amp;quot;投&amp;quot;的 很多人第一次做投屏会直觉地以为&amp;quot;我的程序把音频流推给音箱&amp;quot;。DLNA 里恰好相反：
+音箱主动来拉一个 URL，你的程序只负责发控制指令。
+这一条认知是整个实现的分水岭。它决定了两件事：
+你必须给音箱一个它能访问到的网络地址，而不是程序自己能访问的 127.0.0.1； 你不需要实现推流和转码，只需要一个能返回音频字节的 HTTP 端点。 涉及的三个角色：
+角色 协议中的名字 本文中的对应 控制点 Control Point 桌面客户端（Vue 前端 + Go 后端） 渲染设备 MediaRenderer 小爱音箱 待播放内容 Media URL 本机音频转发端点 /stream/{trackID} 两个关键服务：
+AVTransport：负责&amp;quot;播什么&amp;quot;和播放状态——推送地址、播放/暂停/停止、跳转进度、读状态； RenderingControl：负责渲染参数——主要是音量。 动手前要确认的前提 小爱音箱 App 中打开「DLNA 音乐播放」开关（小米 AI 音箱、小爱音箱、Pro、Art、HD 等型号支持）； 音箱和电脑在同一局域网，路由器没开 AP 隔离； Windows 防火墙允许该应用通过（SSDP 响应的 UDP 入站 + 音频端点的 TCP 入站），首次运行会弹窗，别手滑点&amp;quot;取消&amp;quot;。 二、整体架构：控制链路与音频链路分离 flowchart LR subgraph 桌面客户端 UI[&amp;#34;Vue 播放器条 / Pinia store&amp;#34;] GW[&amp;#34;Wails 绑定层&amp;#34;] DLNA[&amp;#34;DLNA 控制器&amp;lt;br/&amp;gt;SSDP 发现 + SOAP 遥控&amp;#34;] PROXY[&amp;#34;本地音频转发服务 :随机端口&amp;lt;br/&amp;gt;监听所有网卡&amp;#34;] end SPEAKER[&amp;#34;小爱音箱&amp;lt;br/&amp;gt;MediaRenderer&amp;#34;] UI --&amp;gt;|&amp;#34;Wails binding&amp;#34;| GW GW --&amp;gt; DLNA DLNA --&amp;gt;|&amp;#34;SOAP / HTTP&amp;lt;br/&amp;gt;SetAVTransportURI, Play.</description>
+    </item>
+    
+  </channel>
+</rss>

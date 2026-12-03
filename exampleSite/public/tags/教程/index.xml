@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>教程 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%95%99%E7%A8%8B/</link>
+    <description>Recent content in 教程 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 16 Dec 2022 18:14:20 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>云运维笔记(9) Kubernetes Pod 调度策略</title>
+      <link>https://example.com/posts/k8s-dispatch/</link>
+      <pubDate>Fri, 16 Dec 2022 18:14:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dispatch/</guid>
+      <description>1.1. 四大调度方式 1.1.1. 自动调试 1.1.2. 定向调度 1.1.2.1. NodeName 1.1.2.2. NodeSelector 1.1.3. 亲和性调度 1.1.3.1. NodeAffinity 1.1.3.2. PodAffinity 1.1.3.3. PodAntiAffinity 1.1.4. 污点（容忍）调度 1.1.4.1. 污点 1.1.4.2. 容忍 1.2. 参考 关于作者 1.1. 四大调度方式 自动调度：运行在哪个节点上完全由Scheduler经过一系列的算法计算得出 定向调度：NodeName、NodeSelector 亲和性调度：NodeAffinity、PodAffinity、PodAntiAffinity 污点（容忍）调度：Taints、Toleration 1.1.1. 自动调试 完全交由 kube-scheduler 来决定 pod 调度到哪里，不受人为控制。
+1.1.2. 定向调度 1.1.2.1. NodeName NodeName用于强制约束将Pod调度到指定的Name的Node节点上。这种方式，其实是直接跳过Scheduler的调度逻辑，直接将Pod调度到指定名称的节点。
+使用实例：
+apiVersion: v1 kind: Pod metadata: name: pod-nodename namespace: dev spec: nodeName: kube-11 # 指定调度到node1节点上 containers: - name: nginx image: nginx:1.17.1 tip: 这种调度不够灵活，必须指定某 node 节点，若 node 异常会导致调度失败。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(8) Kubeadm 内网补丁版本升级，从v1.16.0至v1.16.15</title>
+      <link>https://example.com/posts/kubeadm-upgrade-v1.16/</link>
+      <pubDate>Fri, 09 Dec 2022 16:26:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-upgrade-v1.16/</guid>
+      <description>.1. 为什么升级 漏洞问题 使用新功能 .2. 特殊性 内网环境，没有外网。 多 master 集群。 外置 Etcd。 .3. 版本 kubeadm升级前版本：v1.16.0 kubeadm升级后版本：v1.16.15 .4. 升级前的检查 .4.1. 查看当前版本 kubeadm version kubeadm version: &amp;amp;version.Info{Major:&amp;#34;1&amp;#34;, Minor:&amp;#34;16&amp;#34;, GitVersion:&amp;#34;v1.16.0&amp;#34;, GitCommit:&amp;#34;72c30166b2105cd7d3350f2c28a219e6abcd79eb&amp;#34;, GitTreeState:&amp;#34;clean&amp;#34;, BuildDate:&amp;#34;2020-01-18T23:29:13Z&amp;#34;, GoVersion:&amp;#34;go1.13.5&amp;#34;, Compiler:&amp;#34;gc&amp;#34;, Platform:&amp;#34;linux/amd64&amp;#34;} .4.2. 离线下载 kubectl,kubeadm,kubelet 下载 # 必须本机没有安装以下软件 version=&amp;#34;1.16.15&amp;#34; yumdownloader --resolve --destdir=/opt/local-packages/ kubelet-${version} kubeadm-${version} kubectl-${version} .4.3. 制作共享 YUM 源 使用工具：saber
+假定本机IP：192.168.10.10
+# 安装 Createrepo yum install createrepo -y createrepo /opt/local-packages/ # 如果存在 repodata 则使用更新 createrepo --update /opt/local-packages/ # 共享文件 saber fs /opt/local-packages/ .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(5) Kubernetes GPU 支持与驱动安装</title>
+      <link>https://example.com/posts/k8s-gpu/</link>
+      <pubDate>Wed, 23 Nov 2022 08:42:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-gpu/</guid>
+      <description>1. 安装 GPU 驱动 1.1. 查看 GPU 硬件 1.2. 检查自带 GPU 驱动 1.3. .1.3. 官方下载 GPU 驱动 1.4. 卸载驱动 1.5. 安装 GPU 驱动 1.6. 安装失败 1.6.1. ERROR: An NVIDIA kernel module &amp;rsquo;nvidia-uvm&amp;rsquo; appears to already be loaded in your kernel 1.6.2. ERROR: Unable to find the kernel source tree for the currently running kernel 1.7. 重装内核：方法一 1.8. 重装内核：方法二 1.9. 设置默认内核 1.10. 再次安装 GPU 驱动包 1.10.1. 先卸载之前的驱动 1.10.2. 安装 .run 文件 1.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</title>
+      <link>https://example.com/posts/kubeadm-install-v1.20/</link>
+      <pubDate>Mon, 14 Nov 2022 18:27:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.20/</guid>
+      <description>.1. 回顾 .2. 安装前的准备 .2.1. 安装要求 .2.2. 集群规划 .2.3. 版本选择 .2.4. 基本设置 .3. Kubernetes 设置的参数 .3.1. br_netfilter 模块 .3.2. 桥接的IPv4流量传递到iptables的链 .3.3. 加载 IPVS .4. Docker 部署 .4.1. 设置 Docker 镜像源 .4.2. 列出 Docker 所有的版本 .4.3. 安装 docker .4.4. 设置 daemon.json .4.4.1. 设置CPU .4.4.2. 支持GPU .4.5. 启动 docker .5. 设置 firewall 防火墙规则 .5.1. k8s master需要开启以下端口 .5.2. k8s node需要开启以下端口 .5.3. 打开 NAT 转发功能 .5.4. calico 需要开启以下端口 .5.5. NFS 防火墙规则设置 .5.6. 其它端口 .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(3) k8s 安装 dashboard 配置 ingress</title>
+      <link>https://example.com/posts/k8s-dashboard-ingress/</link>
+      <pubDate>Tue, 08 Nov 2022 16:47:30 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dashboard-ingress/</guid>
+      <description>1. 回顾 之前写过一篇 kuberntes-dashboard 的文章，介绍如何使用 nodeport 方式部署与访问。
+参考：第十一章 Kubernetes Dashboard
+本次介绍使用 ingress 域名方式访问 dashboard。
+采用 tls 方式配置 ingress-nginx 访问 dashboard。 2. 下载对应的版本 访问 github 仓库：https://github.com/kubernetes/dashboard/
+如何安装合适自己 kuberntes 版本的 Dashboard 的呢？官方发布 release 时，每个版本都有测试，当前版本支持哪些范围的 kubernetes 版本。还特意列出不完全兼容的版本信息。
+在 https://github.com/kubernetes/dashboard/releases 找到&amp;quot;Compatibility&amp;quot;能找到完合兼容的版本信息，如图：
+本次安装使用的 kubernetes 版本为：1.20
+找到适合的 dashboard 版本：https://github.com/kubernetes/dashboard/releases/tag/v20
+# 下载 YAML wget -O dashboard.yaml https://raw.githubusercontent.com/kubernetes/dashboard/v20/aio/deploy/recommended.yaml # YAML 里含有的镜像： kubernetesui/dashboard:v20 kubernetesui/metrics-scraper:v17 3. 生成自签名的证书 如果是公网证书则跳过
+使用自签名证书，去掉 dashboard.yaml 生成证书。 # 创建目录 mkdir certs # 进入目录，准备生成证书 cd certs # req 生成证书签名请求 # -newkey 生成新的私钥文件 # -keyout 生成新的私钥文件 # -out 生成的CS文件 # -days 证书有效期，3650天，即10年 # -subj 生成CSR证书的参数 openssl req -newkey rsa:2048 -nodes -keyout dash.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) Docker Daemon 配置</title>
+      <link>https://example.com/posts/docker-daemon/</link>
+      <pubDate>Sat, 15 Oct 2022 13:37:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-daemon/</guid>
+      <description>.1. 参数说明 .1.1. daemon.json 文件位置 .1.2. graph 数据存储 .1.3. storage-driver 存储驱动 .1.4. registry-mirrors 镜像注册 .1.5. insecure-registries 无权限注册 .1.6. exec-opts .1.7. live-restore 实时还原 .1.8. log-driver 日志驱动 .1.9. log-opts 日志参数 .1.10. default-runtime 运行时 .1.11. runtimes 运行时参数设置 .2. daemon.json 配置参考 .2.1. CPU 机器使用 daemon.json .2.2. GPU 机器使用 daemon.json .3. 关于作者 云原生中 docker 有着重要的地位，我们有必要学习下 Docker 几个重要的启动参数，也适合生产。
+.1. 参数说明 .1.1. daemon.json 文件位置 JSON 文件形式默认存储位置: /etc/docker/daemon.json。 dockerd 通过 --config-file 参数指定配置文件位置。 .1.2. graph 数据存储 19.x 版本后官方建议使用：data-root 替代</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(2) Kubeadm etcd 堆叠式安装 k8s 1.16</title>
+      <link>https://example.com/posts/kubeadm-install-v1.16/</link>
+      <pubDate>Thu, 04 Aug 2022 10:40:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.16/</guid>
+      <description>1. .1. Kubeadm 高可用集群 2. .2. 安装前的准备 2.1. .2.1. 安装要求 2.2. .2.2. 集群规划 2.3. .2.3. 版本选择 2.4. .2.4. 设置IP 2.5. .2.5. 设置 HOSTNAME 2.6. .2.6. 添加阿里源 2.7. .2.7. 安装基础软件 2.8. .2.8. 关闭防火墙 2.9. .2.9. 关闭 selinux 2.10. .2.10. 关闭 swap 2.11. .2.11. 添加 HOST 2.12. .2.12. 时间同步 2.12.1. .2.12.1. chrony 安装 2.12.2. .2.12.2. 修改为中国时区 2.12.3. .2.12.3. 修改配置 2.12.4. .2.12.4. 同步时间 2.12.5. .2.12.5. 加入防火墙 3. .3. Kubernetes 设置的参数 3.1. .3.1. br_netfilter 模块 3.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(1) CentOS7 安装</title>
+      <link>https://example.com/posts/centos-install/</link>
+      <pubDate>Wed, 03 Aug 2022 16:54:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/centos-install/</guid>
+      <description>1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
+CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
+2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
+新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&amp;gt; 编辑 -&amp;gt; 虚拟网络编辑器：</description>
+    </item>
+    
+    <item>
+      <title>Prometheus: Grafana 监控 Node Exporter 主机</title>
+      <link>https://example.com/posts/node-exporter/</link>
+      <pubDate>Fri, 24 Sep 2021 17:05:06 +0800</pubDate>
+      
+      <guid>https://example.com/posts/node-exporter/</guid>
+      <description>node_exporter 安装 监控远程 linux 服务器CPU、内存、磁盘、I/O等信息
+下载慢，请查看软件下载列表
+https://prometheus.io/download/
+cd /usr/local/srcwget https://github.com/prometheus/node_exporter/releases/download/v1.0.1/node_exporter-1.0.1.linux-amd64.tar.gztar -zxvf node_exporter-1.0.1.linux-amd64.tar.gz -C /usr/local/cd /usr/local/mv node_exporter-1.0.1.linux-amd64 node_exportercd node_exporter 运行 先创建 systemd 服务
+cat &amp;gt; /usr/lib/systemd/system/node_exporter.service &amp;lt;&amp;lt; EOF[Unit]Description=node_exporterDocumentation=https://prometheus.io/After=network.target[Service]Type=simpleUser=rootExecStart=/usr/local/node_exporter/node_exporterKillMode=processRestart=on-failureRestartSec=10s[Install]WantedBy=multi-user.targetEOF 刷新 systemd &amp;amp;&amp;amp; 运行 &amp;amp;&amp;amp; 查看
+systemctl daemon-reload # 刷新 systemd 配置systemctl enable node_exporter # 加入开机启动systemctl start node_exporter # 启动服务 systemctl status node_exporter # 查看详情 预览 http://192.</description>
+    </item>
+    
+    <item>
+      <title>Prometheus: 安装</title>
+      <link>https://example.com/posts/prometheus-install/</link>
+      <pubDate>Fri, 24 Sep 2021 17:04:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/prometheus-install/</guid>
+      <description>.1. 安装 .1.1. 下载 .1.2. 运行 .1.3. 预览 .1.4. nginx 反向代理 .2. Docker 安装 .3. 关于作者 .1. 安装 .1.1. 下载 prometheus提供二进制,直接解压即可用.由 go 编写
+官网下载: https://prometheus.io/download/
+Centos 64x 选择下载 *linux-amd64.tar.gz
+wget -c https://github.com/prometheus/prometheus/releases/download/v2.18.1/prometheus-2.18.1.darwin-amd64.tar.gz tar -xvf prometheus-2.18.1.darwin-amd64.tar.gz -C /usr/local/ .1.2. 运行 创建 systemd 服务
+--config.file 配置文件 --storage.tsdb.retention 数据保留多少天 --query.max-concurrency 最大并发数 --storage.tsdb.path 数据存储位置 --web.max-connections 最大连接数 cat &amp;gt; /usr/lib/systemd/system/prometheus.service &amp;lt;&amp;lt; EOF [Unit] Description=Prometheus Documentation=https://prometheus.io/ After=network.target [Service] Type=simple ExecStart=/usr/local/prometheus/prometheus \\ --config.file=/usr/local/prometheus/prometheus.yml \\ --web.read-timeout=5m \\ --web.</description>
+    </item>
+    
+    <item>
+      <title>Docker 安装 php 环境</title>
+      <link>https://example.com/posts/docker-php/</link>
+      <pubDate>Tue, 06 Apr 2021 11:38:33 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-php/</guid>
+      <description>php 环境需要与 nginx 配合安装，共享 nginx 解析的目录(www)
+基本参数 -d 后台启动 --name 定义一个别名 -v 挂载目录 --link 链接其它 docker 容器名称 安装 php 即安装 php-fpm 环境
+docker search php
+docker run --name dev-phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
+docker run --name dev-nginx-php -p 8080:80 -d -v /d/local/nginx/www:/usr/share/nginx/html:ro -v /d/local/nginx/conf.d:/etc/nginx/conf.d:ro --link dev-phpfpm:php nginx /d/local/nginx/www , /d/local/nginx/conf.d是宿主机的目录，可以自定义。 /usr/share/nginx/html, /etc/nginx/conf.d 是 nginx 里的固定目录，不能更改。 --link dev-phpfpm:php 是链接上面的 php 容器，dev-phpfpm是别名，php 是php容器 修改nginx配置文件 /d/local/nginx/conf.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) 安装 Redis</title>
+      <link>https://example.com/posts/docker-redis/</link>
+      <pubDate>Tue, 23 Mar 2021 11:49:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-redis/</guid>
+      <description>下载镜像 docker search redis docker pull redis # 下载最新的 redis 安装脚本 #!/bin/bash ################ # DOCKER 创建 Redis 实例 # ################ name=$1 # Docker 名称 home=$2 # 安装目录 port=6379 # 端口号 host=&amp;#34;0.0.0.0&amp;#34; # 绑定HOST password=&amp;#34;123456&amp;#34; # 密码 # docker 名称必须输入 if test -z $name; then echo &amp;#34;docker name is null&amp;#34; exit 0 fi # 未设置安装目录则默认 /data/docker if test -z $home;then home=/data/docker/ fi # redis 存储目录 redis_home=&amp;#34;${home}redis/&amp;#34; # 持久化存储目录 append_home=&amp;#34;${redis_home}data/&amp;#34; # 配置存储目录 conf_home=&amp;#34;${redis_home}conf/&amp;#34; # 配置文件名 conf_filename=&amp;#34;${conf_home}redis.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-设计原则与思想总结(二十)</title>
+      <link>https://example.com/posts/gof-think-summary/</link>
+      <pubDate>Fri, 26 Feb 2021 21:12:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-think-summary/</guid>
+      <description>编写高质量代码 代码质量评判标准 面向对象 设计原则 规范与重构 以上脑图来自极客时间
+关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>设计模式-重构-15条编程规范(十九)</title>
+      <link>https://example.com/posts/gof-refactor-4/</link>
+      <pubDate>Mon, 22 Feb 2021 19:48:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-refactor-4/</guid>
+      <description>为什么要编程规范 构建一个大型项目，往往是很多人一起参与，堆砌的代码行数都是成千上万行。如何保证代码的健壮性？编程规范必不可少。
+命名 命名能力体现了一个程序员的基本编程素养。
+让你的名字承载更多的信息，把信息装到名字里。
+命名的关键是能准确达意，对于不同作用域的命名，我们可以适当地选择不同的长度。 利用上下文简化命名。 命名要可读，可搜索。如 get, select, set等等。 用具体的名字代替抽象的名字。 检测服务是否可以监听某个给定的TCP/IP端口。 ServerCanStart() 换成 CanListenOnPort() tip: 可以到 github 上找一些相关的项目，看看别人是如何命名的。
+注释 命名很重要，注释跟命名同等重要。注释就是对代码的有力解释。
+注释的内容主要包括三个方面：做什么(what)，为什么(why)，怎么做(how)。
+为什么要写注释呢？
+注释比代码承载的信息更多。 注释起到总结性作用，文档的作用。通过注释大概了解代码的实现思路，阅读起来更加容易。 一些总结性注释能让代码结构更清晰。 对于类和函数一定要写注释，尽量写全面，详细。对于函数内部，可以少写一些。
+代码行数 函数的行数最好不要超过一屏幕。大约在50~80行。
+写长函数时，需要拆分主干逻辑和次要逻辑。抽取公共且独立的处理逻辑。
+一行代码 一行代码最好不要超过IDE显示的宽度。大约在80~100个字符。
+如果超出行数导致换行会影响代码的整洁，不利用阅读。
+空行分割单元块 对于那些影响逻辑的长函数，无法拆分的长函数，为了让逻辑更加清晰，可以使用空行来分割各个代码块。
+代码缩进 Go 语言，使用 gofmt 或 goimports 自动缩进。
+目前有使用两格缩进和四格缩进。主要看你使用的语言业内，主流如何使用。
+如 php 用四格缩进，JAVA 用两格缩进。
+大括号是否另起一行 Go 语言强制使用与函数名同一行。
+目前有使用与函数名同一行或单独占一行。
+主要看你使用的语言业内，主流如何使用。
+如 php 喜欢使用单独占一行。JAVA 喜欢使用与函数名同一行。
+排列顺序 Go 语言，使用 gofmt 或 goimports 自动排序。
+依赖类，按照字母序从小到大排列。 在类中，成员变量排在函数前面。 在函数中，成员排在最上面。 作用域从大到小排列。public &amp;gt; protected &amp;gt; private。 把代码分割成更小的单元块 为什么要分割更小的单元块：</description>
+    </item>
+    
+    <item>
+      <title>设计模式-重构-解耦(十八)</title>
+      <link>https://example.com/posts/gof-refactor-3/</link>
+      <pubDate>Sat, 20 Feb 2021 21:22:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-refactor-3/</guid>
+      <description>解耦为何如此重要 解耦是保证代码的松耦合，高内聚。防止代码质量腐化到不可救药地步的有效手段。
+代码”高内聚，松耦合“也就意味着，代码结构清晰，分层和模块化合理，依赖关系简单，模块或类之间的耦合小，代码质量自然就高。
+代码是否需要解耦 判断代码是否符合”高内聚，松耦合”，可以从如下方法判断。
+看修改代码会不会牵一发而动全身。 把模块与模块之间，类与类之间的依赖关系画出来。根据依赖关系图的复杂性判断是否需要解耦重构。 如何给代码解耦 1.封装与抽象 封装和抽象可以有效地隐藏实现的复杂性，隔离实现的易变性，给依赖的模块提供稳定且易用的抽象接口。
+2.中间层 引入中间层能简化模块或类之间的依赖关系。
+我们在进行重构的时候，引入中间层可以起到过渡的作用，能够让开发和重构同步进行，不互相干扰。
+分四个阶段完成接口的修改：
+引入一个中间层，包裹老的接口，提供新的接口定义。 新开发的代码依赖中间层提供的新接口。 将依赖老接口的代码改为调用新接口。 确保所有代码都调用新接口之后，删除掉老的接口。 3.模块化 模块化是构建复杂系统常用的手段。
+将大而复杂的系统拆分成各个独立的模块，让不同人负责不同的模块。
+每个模块之间耦合很小，每个小团队聚集于一个独立的高内聚模块来开发。
+最终像搭积木一样将各个模块组装起来，构建成一个超级复杂的系统。
+4.设计思想和原则 单一职责原则 基于接口而非实现编程 依赖注入 多用组合少用继承 迪米特法则 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>设计模式-重构-单元测试(十七)</title>
+      <link>https://example.com/posts/gof-refactor-2/</link>
+      <pubDate>Fri, 19 Feb 2021 21:06:22 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-refactor-2/</guid>
+      <description>什么是单元测试 单元测试是代码层面的测试，由研发自己来编写，用于测试“自己”编写的代码逻辑的正确性。
+单元测试主要测试范围：
+类 函数 单元测试有别于集成测试。
+集成测试主要测试范围：
+模块 系统 功能块 tip: 单元测试是粒度小的测试。考验程序员思维的缜密程度。
+为什么要写单元测试 单元测试能有效地帮你发现代码中的BUG 写代码的最高境界就是 bug free 的状态。 避免低级 bug 的出现。 保证每一行代码运行良好，逻辑正确。 写单元测试能帮你发现代码设计上的问题 如果我很难为其编写单元测试，或者单元测试写起来很吃力，那往往就意味着代码设计得不够合理。 如没有使用依赖注入，大量使用静态函数，全局变量，代码调试耦合等情况。 单元测试是对集成测试的有力补充 集成测试无法覆盖得很全面，复杂系统往往很多模块。需要单元测试加持。 如果我们能保证每个类，每个函数能按照我们的预期来执行，底层bug少了。组装起来的整个系统，bug也相应减少。 写单元测试的过程本身就是代码重构的过程 单元测试实际上就是落地执行持续重构的一个有效途径。 编写单元测试就相当于对代码的一次自我Code Review。 阅读单元测试能帮助你快速熟悉代码 单元测试用例就是用户用例，反映了代码的功能和如何使用。 单元测试是TDD可落地执行的改进方案 单元测试正好是对TDD测试驱动开发的一种改进方案。 如何编写单元测试 每个语言都有不同的写法。如 Golang 只需要以下划线加 test 命名，函数以 Test 开头就是单元测试。
+func TestFunc(t *testing.T) { // todo } 还可以使用第三方提供的单元测试框架。如 GoConvey 。
+写单元测试真的是件很耗时的事情。单元测试代码量一般是被测代码本身的1~2倍 单元测试不会在生产上运行，而且每个类的测试代码比较独立，基本不互相依赖。 单元测试覆盖率做到 60 ~ 70% 之间算合格。GoConvey 也有提供覆盖率的报告。 单元测试不依赖被测试函数的具体实现逻辑，它只关心被测函数实现了什么功能。 tip: 对于函数写不写单元测试，工程师要有足够的主人翁意识(ownership)。 也是拉开与其它人差距的“杀手锏“。
+测试不友好的代码 代码中包含未决行为逻辑 滥用可变全局变量 滥用静态方法 使用复杂的继承关系 高度耦合的代码 关于我 我的博客：https://yezihack.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-重构(十六)</title>
+      <link>https://example.com/posts/gof-refactor-1/</link>
+      <pubDate>Thu, 18 Feb 2021 19:48:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-refactor-1/</guid>
+      <description>纲要 3W1H
+why 为什么重构 what 重构什么 when 什么时候重构 how 如何重构 重构的定义 软件设计大师 Martin Fowler 这样定义重构：
+“重构是一种对软件内部结构的改善，目的是在不改变软件的可见行为的情况下，使其更易理解，修改成本更低。”
+重构的目的：为什么要重构 (why) 首先，重构是时刻保证代码质量的一个极其有效的手段，不至于让代码腐化到无可救药的地步。
+其次，优秀的代码或架构不是一开始就能完全设计好的。是一个迭代，不断演进的过程。
+最后，重构是避免过度设计的有效手段。
+tip: 初级工程师在维护代码，高级工程师在设计代码，资深工程师在重构代码。
+重构的对象：到底重构什么(what) 根据重构的规模，我们可以笼统地分为大规模高层次重构(大重构)和小规模低层次重构(小重构)。
+大重构：
+重构的范围 系统 模块 代码结构 类与类之间的关系 重构手段 分层 模块化 解耦 抽象可复用组件 重构工具 设计思想 设计原则 设计模式 小重构：
+重构范围 类 函数 变量 重构手段 规范命名 规范注释 消除超大类或函数 提取重复代码 tip:我们重构的对象是软件重个生命周期。
+重构的时机：什么时候重构(when) 重构可以是一刀切，也可以分阶段。我们提倡的策略是持续重构。
+把重构作为我们开发的一部分，见到不符合编码规范，不好的设计，超长函数都可以随时重构一下。成为一种开发习惯，对项目对自己都会很有好处。
+tip: 持续重构意识很重要
+重构的方法：又该如何重构(how) 对于大重构难度比较大，需要有组织，有计划地进行，分阶段地小步快跑，时刻让代码处于一个可运行的状态。
+对于小重构难度相对小，因为影响范围小，改动耗时短，所以只要你愿意并且有时间，随时随地都可以重构。
+tip: 不管大还是小重构，都要保证代码可运行，逻辑正确的状态。
+关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>设计模式-通用系统开发(十五)</title>
+      <link>https://example.com/posts/gof-common-dev/</link>
+      <pubDate>Wed, 10 Feb 2021 17:37:59 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-common-dev/</guid>
+      <description> 针对非业务通用框架开发，需要做到尽量通用，适合百变的场景，做到良好的扩展。
+需求分析 功能性需求分析 满足使用者的需求，尽量通用。 借助设计产品线框图工具来罗列需求点。 把最终的数据显示样式画出来，一目了然。 非功能性需求分析 一个通用系统，需要做好良好的兼容性。
+易用性
+框架是否易集成，易插拔，跟业务代码是否松耦合，提供的接口是否够灵活。 性能
+当集成到业务系统的框架里，不会影响业务性能。 做到低延时，内存消耗低。 扩展性
+做到不修改框架源码进行扩展。 做到给框架开发插件一样扩展。 容错性
+非常重要，不能因为框架本身异常导致接口请求错误。
+对外暴露的接口抛出的所有运行时，非运行时异常都要进行捕获处理。
+通用性
+能够灵活应用到各种场景中。 多思考一下，除了当前需求场景，还适合其它哪些场景中。 框架设计 借鉴TDD（测试驱动开发）和 Prototype (最小原型)的思想
+先聚集一个简单的应用场景。 设计实现一个简单的原型。 尽管功能不完善，但它能够看得见，摸得着，比较具体，不抽象，能够很有效地帮助自己缕清更复杂的设计思路，是迭代设计的基础。 在原型系统的代码实现中，我们可以把所有代码都塞到一个类中，暂时不用考虑任何代码质量，线程安全，性能，扩展性等等问题，怎么简单怎么来就行。 最小原型的代码实现虽然简陋，但它帮我们将思路理顺很多。 我们现在就基于它做最终的框架设计。 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>设计模式-业务系统开发(十四)</title>
+      <link>https://example.com/posts/gof-business-dev/</link>
+      <pubDate>Wed, 10 Feb 2021 15:13:23 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-business-dev/</guid>
+      <description>纲要 完整的系统流程包括：
+前期的需求沟通分析 中期的代码设计实现 后期的系统上线维护 需求分析 做为技术人员不仅仅是等着产品设计文档，线框图，照着实现就可以。应该参与到产品设计中。具有产品思维，前期应该去市场上调研，参考，借鉴已成熟的产品。充分了解自己公司的产品后，然后再将其糅合到自己的产品中，并做适当的微创新。
+调研产品 充分了解自家产品 微创新 tip: 技术人也要有一些产品思维
+系统设计 合理地将功能划分到不同模块 合理地划分代码可以实现代码的高内聚，低耦合，类与类之间的交互简单清晰，代码整体结构一目了然。
+设计模块与模块之间的交互关系
+同步接口调用 适合上下层之间的关系 异步接口调用 适合同级间的关系 设计模块的接口，数据库，业务模型
+代码实现 前提 数据库和接口设计非常重要，一旦设计好并投入使用之后，这两部门都不能轻易改动。
+改动数据库表结构，需要涉及数据的迁移和适配。 改动接口，需要推动接口的使用都作相应的代码修改。 一定要多花点心思和时间，切不可过于随意。
+业务逻辑代码侧重内部实现，不涉及外部依赖的接口，也不包括持久化的数据，所以对改动的容忍性更大。
+MVC Controller 层负责接口暴露 Repository 层负责数据读写 Service 层负责核心业务逻辑 两种开发模式
+充血 DDD 开发模式 贫血 OOP 开发模式 为什么使用MVC开发 分层能起到代码复用的作用 同一个 Repository 可能会被多个 Service 来调用。 同一个 Service 可能会被多个 Controller 调用。 分层能起到隔离变化的作用 Repository 层封装了对数据库访问的操作，提供了抽象的数据访问接口。 基于接口而非实现编程的设计思想，Service 层使用 Repository 层提供的接口，并不关心底层依赖是哪种具体的数据库。 如果需要替换不同的数据库，只需要修改 Repository 层，Service 层的代码完全不需要修改。 三层的稳定程序也不同。越底层越应该稳定。 分层能起到隔离关注点的作用 Repository 层只关注数据的读写。 Service 层只关注业务逻辑，不关注数据的来源。 Controller 层只关注与外界打交道，数据校验，封装，格式转换，并不关心业务逻辑。 三层之间的关注点不同，分层之后，职责分明，更加符合单一职责原则，代码的内聚性更好。 分层能提高代码可测试性 使用依赖注入方式，采用 mock 数据替代真实数据。 分层能应对系统的复杂性 水平方向基于业务来做拆分，就是模块化。 垂直方向基于流程来做拆分，就是分层。 tip: 对于工作不满意，应该我花点时间在技术上;对于当前工作很满意则多花时间在业务上。</description>
+    </item>
+    
+    <item>
+      <title>设计模式-KISS,YAGNI,DRY,LOD 原则(十三)</title>
+      <link>https://example.com/posts/gof-principle-other/</link>
+      <pubDate>Mon, 08 Feb 2021 12:21:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-principle-other/</guid>
+      <description>纲要 KISS原则 Keep It Simple and Stupid
+尽量保持简单
+代码行数越少就越“简单”吗？
+答案是否定的，实现逻辑需要简单，易维护，不过度优化
+代码逻辑复杂就违背 Kiss 原则吗？
+​	答案也是否定的，需要考虑逻辑复杂度，实现难度，可代码的可读性。
+总结
+不要使用很另类的技术实现代码 不要重复造轮子，善于使用已有的工具类库 不要过度优化 一句话：KISS原则讲”如何做“的问题（尽量保持简单）
+tip: 在开发中不要过度设计，越是能用简单的方法解决复杂的问题，越能体现一个人的能力。
+YAGNI原则 You Ain&amp;rsquo;t Gonna Need It
+你不会需要它
+核心思想：不要做过度设计。
+一句话：YAGNI原则讲”要不要做“的问题（当前不需要的就不要做）
+DRY原则 Don&amp;rsquo;t Repeat Yourself
+不要重复自己，即不要写重复的代码。
+三种典型的代码重复情况：
+实现逻辑重复 实现逻辑重复，但功能语义不重复的代码，并不违反DRY原则。 功能语义重复 实现逻辑不重复，但功能语义重复的代码，也算是违反DRY原则。 代码执行重复 重复执行相同的代码也是违反DRY原则。 代码复用性 三个不同的概念：
+代码复用性(Code Reusability) 表示一段代码可被复用的特性或能力 代码复用(Code Resue) 尽量复用已经存在的代码 DRY原则(Don&amp;rsquo;t Repeat Yourself) 不要写重复的代码 复用和可复用性关注角度不同
+“可复用性”是从代码开发者的角度出发的。
+“复用”是从代码使用者的角度出发的。
+实际上目的是一样的，都是为了减少代码量，提高代码可读性，可维护性。
+提高复用性方法 减少代码耦合 高度耦合的代码，往往是牵一发而动全身。 尽量减少代码耦合，提高代码的复用性。 满足单一职责原则 模块，类，函数尽量职责单一。 越细粒度的代码，代码的通用性会越好，越容易被复用。 模块化 类， 函数要尽量将独立的功能封装成模块。 独立的模块像一块一块积木，更加容易复用，可以直接拿来搭建更加复杂的系统。 业务与非业务逻辑分离 越是跟业务无关的代码越是容易复用。 越是针对特定业务的代码越难复用。 为了复用跟业务无关的代码，将业务与非业务逻辑代码分离，抽取成一些通用的框架，类库，组件等 通用代码下沉 从分层的角度来看，越底层的代码越通用，会被越多模块调用，越应该设计得足够可复用。 避免交叉调用导致关系混乱 只允许上层代码调用下层代码及同层代码之间调用。 杜绝下层代码调用上层代码。 通用的代码尽量下沉到更下层。 继承，多态，抽象，封装 利用继承：可以将公共的代码抽取到父类，子类复用父类的属性和方法。 利用多态：动态地替换一段代码的部分逻辑，让这段代码可复用。 利用抽象：越抽象，越不依赖具体实现，越容易复用。 利用封装：代码封装模块，隐藏可变的细节，暴露不变的接口，就越容易复用。 应用模板等设计模式 使用设计模式，提高代码复用性。 其它 泛型编程，也是提高代码复用性。 复用意识非常重要，时常要多去思考一下，这部分代码是否可以抽取出来，作为一个独立的模块，类或函数供多处使用。 设计每个模块，类，函数的时候，要像设计一个外部API一样，去思考它的复用性。 LOD原则 Low of Demeter</description>
+    </item>
+    
+    <item>
+      <title>设计模式-控制反转IOC.Go实例(十二)</title>
+      <link>https://example.com/posts/gof-ioc-code/</link>
+      <pubDate>Mon, 08 Feb 2021 11:23:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-ioc-code/</guid>
+      <description>控制反转(IOC) Inversion Of Control
+“控制”是指对程序执行流程的控制
+”反转“ 指没有使用框架之前，程序员自己控制整个程序的执行。在使用框架之后，整个程序的执行流程可以通过框架来控制。流程的控制权从程序员”反转“到了框架。
+tip: 控制反转是指对程序执行流程的控制权交给框架完成。
+Go代码实现 package main import ( &amp;#34;fmt&amp;#34; &amp;#34;sync&amp;#34; &amp;#34;time&amp;#34; ) // 控制反转 ioc // 定义一个发送接口 type Sender interface { Send() // 发送函数 } // 定义一个发送 app 结构体，实现控制反转操作 type SendIoc struct { list chan Sender // 使用 chan 的发送接口 } var ( // 定义一个全局的 Ioc 对象，保证全局唯一 __sendApp *SendIoc __sendAppOnce sync.Once ) func NewSendIoc() *SendIoc { __sendAppOnce.Do(func() { __sendApp = &amp;amp;SendIoc{ list: make(chan Sender, 10), } go __sendApp.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-依赖注入DI.Go实例(十一)</title>
+      <link>https://example.com/posts/gof-di-code/</link>
+      <pubDate>Mon, 08 Feb 2021 11:22:56 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-di-code/</guid>
+      <description>依赖注入(DI) Dependency Injection
+不通过 new() 的方式在类内部创建依赖类对象，而是将依赖的类对象在外部创建好之后，通过构造函数，函数参数等方式传递（或注入）给类使用。
+tip: 基于接口而非实现编程
+Go代码实现 package main import &amp;#34;fmt&amp;#34; // DI 依赖注入:Dependency Injection // 定义一个发送接口类 type ManagerSender interface { // 发送类 Send(phone, message string) } // 定义短信发送结构体，实现 ManagerSender 接口 type SmsSender struct { } func (s *SmsSender) Send(phone, message string) { fmt.Printf(&amp;#34;正在使用短信发送消息，手机号:%s,消息内容:%s\n&amp;#34;, phone, message) } // 定义站内发送结构体，实现 ManagerSender 接口 type InboxSender struct { } func (s *InboxSender) Send(phone, message string) { fmt.Printf(&amp;#34;正在使用站内发送消息，手机号:%s,消息内容:%s\n&amp;#34;, phone, message) } // ----------------- 实现注入的代码 -------------------- // 定义一个发消息结构体 type Notification struct { ms ManagerSender } // 将接口赋值给 Notification func NewNotification(m ManagerSender) *Notification { return &amp;amp;Notification{ms: m} } // 实现发消息，使用接口的对象 Send func (n *Notification) SendMessage(phone, message string) { n.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(六) 安装 PHPMyAdmin</title>
+      <link>https://example.com/posts/docker-phpmyadmin/</link>
+      <pubDate>Wed, 03 Feb 2021 14:47:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-phpmyadmin/</guid>
+      <description>开发项目涉及到 MySQL时就需要MySQL管理工具, phpmyadmin 是一款网页功能强大的免费软件。
+安装 MySQL 命令方式：
+docker run -itd --name dev_mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 mysql docker-compose.yml 方式：
+version: &amp;#39;3&amp;#39; services: mysql: image: &amp;#34;mysql&amp;#34; restart: always container_name: &amp;#34;mysqld&amp;#34; environment: MYSQL_ROOT_PASSWORD: &amp;#34;123456&amp;#34; ports: - &amp;#34;3306:3306&amp;#34; 安装 phpmyadmin 管理 MySQL 的软件
+修改 MySQL 配置 docker exec -it &amp;lt;dockerID&amp;gt; /bin/bash # 进入容器 mysql -u root -p # 进入 mysql # 将root账号（可替换成其他）的host修改为% update mysql.user set host = &amp;#39;%&amp;#39; where user = &amp;#39;root&amp;#39;; # 查看修改结果 select host, user from user; # 刷新加密方式 flush privileges; 安装 phpmyadmin 命令行方式：</description>
+    </item>
+    
+    <item>
+      <title>设计模式-SOLID五大原则(十)</title>
+      <link>https://example.com/posts/gof-solid/</link>
+      <pubDate>Mon, 25 Jan 2021 21:03:38 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-solid/</guid>
+      <description>[TOC]
+SOLID原则包括单一职责，开闭原则，里氏替换原则，接口隔离原则，依赖倒置原则。
+单一职责原则(SRP) SRP: Single Responsibility Principle
+A class or module should have a single reponsilibility.一个类或者模块只负责完成一个职责(或者功能)
+一个类只负责完成一个职责或功能, 也就是说, 不要设计大而全的类, 要设计粒度小, 功能单一的类.
+换个角度来讲就是. 一个类包含了两个或两个以上业务不相干的功能, 我们就说它的职责不够单一, 应该将它拆分成多个功能更加单一, 粒度更细的类.
+如何判断类是否单一 类中的代码行数,函数或者属性过多. 类依赖的其它类过多, 或者依赖类的其它类过多, 不符合高内聚, 低耦合的设计思想. 私有方法过多 比较难给类起一个合适的名字 类中大量的方法都是集中操作类中的某几个属性. 如何设计单一类 技巧: 持续重构. 没有一尘不变的设计
+单一职责原则通过避免设计大而全的类, 避免将不相关的功能耦合在一起, 来提高类的内聚性. 同时类职责单一, 类依赖和被依赖的其它类也会变少, 减少了代码的耦合性, 以此来实现代码的高内聚, 低耦合.
+但是, 如果拆分得过细, 实际上会适得其反, 反倒会降低内聚性, 也会影响代码的可维护性.
+开闭原则(OCP) OCP: Open Closed Priciple
+Software entities (modules, classes, functions, etc.) should be open for extension, but closed for modification.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-充血模式(九)</title>
+      <link>https://example.com/posts/gof-ddd/</link>
+      <pubDate>Thu, 14 Jan 2021 14:37:12 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-ddd/</guid>
+      <description> 充血模式即领域驱动设计(Domain Driven Design, 简称 DDD)
+贫血模式 在之前我们写一篇关于贫血模式的文章, 点击查看.
+贫血模式是目前主流的一种开发模式, 基于MVC结构的开发模式.
+MVC三层架构中
+M 表示 Model 即数据层 V 表示 View 即展示层 C 表示 Controller 即逻辑层 做为后端开发MVC有所调整
+1. Model 层 负责数据访问2. Service层 负责业务逻辑3. Controller层 负责暴露接口</description>
+    </item>
+    
+    <item>
+      <title>设计模式-接口组合(八)</title>
+      <link>https://example.com/posts/gof-interface-combination/</link>
+      <pubDate>Mon, 11 Jan 2021 20:23:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-interface-combination/</guid>
+      <description> 有一种非常经典的设计原则: 组合优于继承, 多用组合少用继承
+为什么少用继承 继承是面向对象的四大特性之一, 表示类之间的 is-a 关系. 支持多态特性, 可以解决代码复用问题.
+如果继承层次过深, 过复杂, 会影响到代码的可维护性, 可读性.
+如上面, 继承带来的后果就是代码变得复杂, 因为层次过深, 继承关系过于复杂, 影响到代码的可读性与可维护性.
+组合的优势 可以利用组合(composition), 接口(interface), 委托(delegation) 三个技术手段解决继承的问题.(如上面的问题)
+利用接口实现多态特性
+利用组合和委托实现代码复用问题
+通过组合, 接口, 委托三个技术手段完全可以替换掉继承.
+Tip: 在项目中不用或少用继承关系, 特别是一些复杂的继承关系 .
+什么时候使用继承还是组合 一个技术的出现, 一定是有他的用武之地, 并非一无是处.
+当类之间的继承结构稳定, 继承层次比较浅(最多有两层继承关系), 我们可以大胆使用继承.
+当类之间的继承结构不稳定, 复杂, 继承层次又深,我们尽量考虑使用组合来替代继承
+哪些设计模式使用了继承?
+装饰者模式(decorator pattern) 策略模式(strategy pattern) 组合模式(composite pattern) 哪些设计模式使用了组合?
+模板模式(template pattern) </description>
+    </item>
+    
+    <item>
+      <title>设计模式-接口编程(七)</title>
+      <link>https://example.com/posts/gof-program-to-interface/</link>
+      <pubDate>Mon, 11 Jan 2021 11:38:43 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-program-to-interface/</guid>
+      <description>何为&amp;quot;接口&amp;quot;编程 基于接口而非实现编程.
+英文: Program to an interface, not an implementation
+这条原则是一条比较抽象,泛化的设计思想.
+接口的本质: 接口就是一组协议或者约定, 是功能提供者给使用者的一个&amp;quot;功能列表&amp;quot;
+接口编程 这条原则能非常有效地提高代码质量.
+接口编程是将接口与实现相分离, 封装不稳定的实现, 暴露稳定的接口.
+上游系统面向接口而非实现编程, 不依赖不稳定的实现细节. 当实现发生变化的时候, 上游系统基于上不需要做改动, 以些来降低耦合性,提高扩展性.
+在软件开发中, 最大的挑战之一就是需求的不断变化, 这也是考验代码设计的好坏的一个标准.
+越抽象, 越顶层,越脱离具体某一实现的设计, 越能提高代码的灵活性, 越能应对未来的需求变化.
+好的代码设计, 不仅能应对当下的需求, 而且在将来需求发生变化的时候,仍然能够在不破坏原有代码设计性况下奶灵活应对.
+而抽象就是提高代码扩展性, 灵活性, 可维护性最有效的手段之一
+接口编程要点 函数的命名不能暴露任何实现细节 封装具体的实现细节 为实现类定义抽象接口. Tip: 做开发的时候, 一定要有抽象意识, 封装意识, 接口意识. 在定义接口的时候, 不要暴露任何实现细节.
+接口的定义只表明做什么, 而不是怎么做.
+什么时候使用接口 任何事物都有两面, 一味使用接口编程会导致不必要的开发负担.具体要搞清楚我们为了解决什么问题.
+如果业务场景中, 某个功能只有一种实现方式, 未来也不可能被其它实现方式替换,则我们没必要设计接口.也没必须基于接口编程.直接使用类即可.
+如果业务场景中, 某个功能可能被两种以上, 不</description>
+    </item>
+    
+    <item>
+      <title>设计模式-贫血模式(六)</title>
+      <link>https://example.com/posts/gof-mvc/</link>
+      <pubDate>Fri, 08 Jan 2021 14:02:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-mvc/</guid>
+      <description>贫血开发模式 传统的MVC结构分为: Model 层, Controller 层, View层.
+而做为前后端分离的MVC变为后端被分为: Controller, Service, Model 层.
+Controller 层负责暴露接口给前端调用. Service 层负责核心业务逻辑 Model 层负责数据读写 以上为典型的面向过程的编程风格.也称为分血模式的开发模式
+这也是我们现在非常常用的一个 Web项目的开发模式.
+Tip: 与之相对是充血开发模式即DDD, 也称领域驱动设计
+面向过程VS面向对象 面向过程编程风格是一种符合我们人脑思维方式. 如同在生活中, 你去完成一个任务:
+先做什么 后做什么 最后完成整个任务 面向对象编程风格是一种自底向上的思维方式, 它不是先去按照执行流程来分解任务:
+先将任务翻译成一个一个小的模块(也就是类) 然后设计类之间的交互 最后按照流程将类组装起来 完成整个任务 面向过程与面向对象是互相协作完成整个项目的
+面向过程编程是面向对象编程的基础 面向对象编程离不开基础的面向过程编程. 如一个方法的实现逻辑即是一个面向过程的逻辑. Tip: 我们编程最终的目的是写出易维护, 易读, 易复用, 易扩展的高质量代码.
+面向对象编程常见的坑 面向对象的封装特性的本质就是通过设置访问权限隐藏代码
+随意设置 Public 权限
+解决方法: 慎重使用 Public , 使用之前询问自己 为什么要开放 开放会带来哪些后果. 滥用全局变量和全局方法
+从分配内存空间: 全局变量, 静态局部变量, 静态全局变量都在静态存储区分配空间, 而局部变量在栈分配空间. 从作用域来看: 破坏边界, 不利后续调试等. 常用的面向过程场景 编写Shell 脚本. 数据处理 算法为主, 数据为辅.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-封装,抽象,继承,多态的作用(五)</title>
+      <link>https://example.com/posts/gof-oop/</link>
+      <pubDate>Thu, 07 Jan 2021 19:40:53 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-oop/</guid>
+      <description>封装, 抽象, 继承, 多态 是面向对象编程语言的四大特性. 而它们又分别承担什么职责呢. 实际编程中起什么作用呢.
+封装 (Encapsulation) 封装也称信息隐藏或者数据访问保护. 通过对变量, 函数或类进行设置访问权限.控制它们的对外访问限制.从而保护它们不被随便修改.
+作用 封装如同一把智能锁
+隐藏信息 保护数据 提高易用性 防止恶意修改 抽象 (Abstraction) 抽象是指如何隐藏方法的具体实现, 让调用者只关心方法提供了哪些功能, 并不需要知道这些功能是如何实现的.
+抽象并不需要非得依靠接口类或抽象类这些特殊语法机制来支持. 如类的方法是通过编程语言中的&amp;quot;函数&amp;quot;这一语法机制来实现的, 通过函数包裹具体的实现逻辑, 这本身就是一种抽象. 调用者在使用函数时,只需要了解函数命名, 注释或者文档, 不需要研究函数内部具体实现. 直接就可以使用.
+作用 抽象无处不在
+简化复杂逻辑 隐藏具体实现 Tip: 抽象是一个非常通用的设计思想, 并不单单用在面向对象编程中, 也可以用来指导架构设计等
+继承 (Inheritance) 继承是用来表示类之间的is-a关系.
+继承分两种模式:
+单继承 一个子类只继承一个父类 多继承 一个子类可以继承多个父类 作用 继承并非一剂良药, 请勿过度使用. 更加推荐&amp;quot;多用组全少用继承&amp;quot;的思想.
+代码复用 多态 (Polymorphism) 多态是指子类可以替换父类.
+实现多态特性
+继承+方法重写 接口类语法 duck-typing 只有一些动态语言才支持, 如python, javascript 作用 多态会72变
+提高扩展性 提高复用性 Tip: 多态也是很多设计模式,设计原则,编程技巧的代码实现基础, 如策略模式, 基于接口而非实现编程, 依赖倒置原则, 里式替换原则, 利用多态去掉冗长的if-else语句等等.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-学习地图(四)</title>
+      <link>https://example.com/posts/gof-map/</link>
+      <pubDate>Mon, 04 Jan 2021 19:35:56 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-map/</guid>
+      <description>学习之前先罗列一下学习框架地图. 方便今后的学习.
+三种编程范式 面向过程
+面向对象(最主流)
+函数式编程(如go语言)
+面向对象7大知识点 面向对象的四大特性: 封装, 抽象, 继承, 多态 面向对象编程与面向过程编程的区别和联系 面向对象分析, 面向对象设计, 面向对象编程 接口与抽象的区别以及各自的应用场景 基于接口而非实现编程的设计思想 多用组合少用继承的设计思想 面向过程的贫血模型和面向对象的充血模型. 设计原则 SRP 单一职责原则 OCP 开闭原则 LSP 里式替换原则 ISP 接口隔离原则 DIP 依赖倒置原则 其它原则 DRY 原则 Don&amp;rsquo;t repeat yourself 不要重复自己 出现两次或多次的重复代码就需要提取出来 KISS 原则 Keep It Simple, Stupid 保持简单, 愚蠢 KISS原则使代码简单、清晰、易于理解 编程语言是为人类所理解的 保证你的方法尽量很小； 每个方法都不应该超过40-50行代码 每个方法应该只解决一个小问题，而不是实现很复杂的功能 YAGNI 原则 You aren&amp;rsquo;t gonna need it 你不会需要它 这是&amp;ldquo;极限编程&amp;rdquo;提倡的原则，指的是你自以为有用的功能，实际上都是用不到的。 LOD 原则 迪米特法则（Law of Demeter）又叫作最少知识原则 不和陌生人说话 迪米特法则的初衷在于降低类之间的耦合 门面模式（Facade）和中介模式（Mediator），都是迪米特法则应用的例子 设计模式 经典设计模式有23种.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-如何评价代码质量好坏?(三)</title>
+      <link>https://example.com/posts/gof-check-code/</link>
+      <pubDate>Tue, 29 Dec 2020 20:56:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-check-code/</guid>
+      <description>评价常用词汇 描述代码质量所有常用词汇
+最常用的评价标准 评价属于主观, 主观的准确度与工程师自身经验有极大的关系. 接下来我们从以下几个维度评价代码, 也是更为常见的维度.
+其中可维护性, 可读性, 可扩展性最重要的三个评价标准
+1. 可维护性 (maintainability) 易维护的代码是指在不破坏原有的代码设计, 不引入新的Bug的情况下, 能够快速地修改或者添加代码.
+不易维护的代码是指修改或者添加代码需要冒着极大的引入新Bug的风险,并且需要花费大量很长的时间才能完成
+2. 可读性 (readability) 软件设计大师 Martin Fowler 金句: &amp;ldquo;Any fool can write code that a computer can understand. Good programmers write code that humans can understand.&amp;rdquo;
+任何傻瓜都会编写计算机能理解的代码, 好的程序员能够编写人能够理的代码
+代码的可读性是评价代码质量最重要的指标之一
+我们编写代码的时候, 时刻要考虑到代码是否易读, 易理解.
+除此之外, 代码的可读性在非常大程度上影响代码的可维护性.
+以下为评介一段代码的可读性的几个维护
+编码是否规范 命名是否达意 注释是否详尽 函数是否长短合适 模块划分是否清晰 是否符合高内聚合低耦合 Tip: Code review 是一个很好的测验代码的可读性手段.
+3. 可扩展性 (extensibility) 可扩展性也是一个评价代码质量非常重要的标准
+它表示我们的代码应对未来需求变化的能力.
+易扩展是指在不修改或少量修改原有的代码情况下, 通过扩展方式添加新的功能代码.
+不易扩展是指添加一个功能而大动干戈, 改动大量的原始代码.</description>
+    </item>
+    
+    <item>
+      <title>鲁班工具之 Markdown 生成目录(一)</title>
+      <link>https://example.com/posts/toc/</link>
+      <pubDate>Thu, 24 Dec 2020 17:06:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/toc/</guid>
+      <description> 命令行对 markdown 生成目录结构, 主要解决 markdown 不自动生成目录的困扰. 即[TOC]不支持.
+工具源码 https://github.com/ekalinin/github-markdown-toc.go
+下载安装 $ wget https://github.com/ekalinin/github-markdown-toc.go/releases/download/1.1.0/gh-md-toc.linux.amd64.tgz $ tar xzvf gh-md-toc.linux.amd64.tgz gh-md-toc $ ./gh-md-toc --version 1.1.0 mac
+brew install github-markdown-toc 使用方式 gh-md-toc README.md * [音乐开关，true/false](#音乐开关truefalse) * [只支持163的音乐，在生成外链播放器获取ID](#只支持163的音乐在生成外链播放器获取id) * [是否自动播放 1是，0否](#是否自动播放-1是0否) * [weight: 1](#weight-1) * [description: &amp;#34;&amp;#34;](#description-) * [镜像介绍](#镜像介绍) * [获取镜像](#获取镜像) * [查看镜像](#查看镜像) * [查找镜像](#查找镜像) * [删除镜像](#删除镜像) * [清理镜像](#清理镜像) * [创建镜像](#创建镜像) * [基本已有镜像](#基本已有镜像) * [基于Dockefile创建](#基于dockefile创建) * [导入与导出镜像](#导入与导出镜像) * [导出镜像](#导出镜像) * [导入镜像](#导入镜像) * [上传镜像](#上传镜像) </description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(五) 镜像管理</title>
+      <link>https://example.com/posts/docker-image/</link>
+      <pubDate>Thu, 17 Dec 2020 13:12:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-image/</guid>
+      <description>镜像是 Docker 三大核心概念中最重要的 Docker 三大核心:
+镜像 容器 仓库 1. 镜像介绍 Docker 运行容器前需要本地存在对应的镜像, 如果镜像不存在, Docker 会尝试远程仓库里拉取. 默认为 Docker Hub 仓库.用户也可以自定义镜像仓库.
+1.1. 获取镜像 docker pull ubuntu:18.04
+如果不指定TAG标签, 则拉取 latest标签, 如上面使用tag: 18.04 镜像文件一般由若干层(layer)组成, 每一层由唯一的ID标记 : 63ca9dsd732a1 (实际完整ID包括 256比特, 64个十六进制字符组成) 当不同镜像包括相同的层, 本地仅存储一份内容. 减少存储空间. 以上ubuntu:18.04 相当于 docker pull registry.hub.docker.com/ubuntu:18.04. 默认注册服务器为 Docker Hub. 有时需要代理服务来加速Docker镜像获取过程. 可能在docker 服务启时配置中增加--registry-mirror=proxy_URL, 如国内: https://registry.docker-cn.com 1.2. 查看镜像 列出本地镜像
+docker images
+-&amp;gt; # docker images REPOSITORY TAG IMAGE ID CREATED SIZE mysql latest ab2f358b8612 5 days ago 545MB redis 5.</description>
+    </item>
+    
+    <item>
+      <title>Prometheus: Grafana 监控 Ngnix </title>
+      <link>https://example.com/posts/ngnix-exporter/</link>
+      <pubDate>Fri, 06 Nov 2020 17:41:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/ngnix-exporter/</guid>
+      <description>.1. 概述 .2. 安装 nginx-module-vts 模块 .2.1. 下载 nginx-module-vts 模块文件 .2.2. 重新编译 nginx .2.3. 配置 server 信息 .3. 安装 nginx-vts-exporter .3.1. 下载软件 .3.2. 解压&amp;amp;安装 .3.3. 制作 systemctl .3.4. 管理 nginx-exporter .3.5. 查看 metrics .4. 添加到 prometheus 数据源 .5. MySQL Over 图表安装 .1. 概述 Prometheus 监控 nginx 需要用到两个模块
+nginx-module-vts 主要用于收集 nginx 各项指标.能提供 json 数据 nginx-vts-exporter 向 prometheus 提供可以识别的数据结构 .2. 安装 nginx-module-vts 模块 需要对 nginx 进行重新编译, 对于正在运行的 nginx 需要热启动, 谨慎操作.
+.2.1. 下载 nginx-module-vts 模块文件 cd /usr/local/src git clone https://github.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(四) 容器管理</title>
+      <link>https://example.com/posts/docker-container/</link>
+      <pubDate>Thu, 05 Nov 2020 15:28:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-container/</guid>
+      <description>.1. 容器管理 .1.1. 容器运行 .1.2. 查看容器 .1.3. 查看容器日志 .1.4. 容器删除 .1.5. 查看容器系统资源信息 .1.6. 容器内部命令 .1.7. 复制文件相互 .2. 导入导出容器 .2.1. 导出容器 .2.2. 导入容器 .3. 重启启动 .3.1. 系统开机启动 .3.2. 容器开机启动 .4. 多容器管理 .4.1. Docker Compose .4.2. docker-compose 安装 .4.2.1. 启动/停止 .4.2.2. 操作指定文件yml的容器 .5. 参考 Docker 倡导的理念是: “一个容器一个进程”
+容器是镜像运行的一个实例
+它们的区别是镜像是一个静态只读文件, 而容器是一个运行时可写的文件层.
+.1. 容器管理 dockerID 是由128位组成, 前16位保证唯一. docker ps --no-trunc
+.1.1. 容器运行 基本命令: docker run
+例docker run --name db --env MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mariadb</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(三) 基础知识</title>
+      <link>https://example.com/posts/docker-base/</link>
+      <pubDate>Wed, 04 Nov 2020 15:20:11 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-base/</guid>
+      <description>.1. Docker 三大基础组件 .2. Docker 指令 Docker 三大基础组件 三个重要的概念
+仓库(Repository) 镜像(Image) 容器(Container) 实例命令:　docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
+先在本机查找有没有 mariadb 镜像, 如果没有,就到 docker 的仓库查找 mariadb 镜像, 然后下载到本机 基本 mariadb 镜像创建容器 db, 提供 mysql 服务 然后通过 docker ps 查看正在运行的容器. Docker 指令 基本命令格式如下: docker + command(如run, ps) + 一系列参数(args...) 如: docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
+命令帮助 docker command --help
+如: docker run --help
+命令分四大类 系统资源设置和全局信息获取: docker info, docker system df Docker 仓库查询, 下载操作:docker search, docker pull Docker 镜像查询,创建,删除操作: docker images, docker build, docker rmi Docker 容器查询,创建,开启,停止,删除,详情操作:docker ps, docker run, docker start, docker stop, docker rm, docker inspect Docker 调试: docker logs(日志), docker stats(运行状态) 其它: 删除所有停止运行的容器 docker rm $(docker ps -a -q) (危险操作)</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) 命令</title>
+      <link>https://example.com/posts/docker-command/</link>
+      <pubDate>Tue, 03 Nov 2020 19:49:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-command/</guid>
+      <description>前面教程介绍过 docker 是 c/s 模式, 通过 client 命令 与 server 端进行交互, docker 有着强大的命令系统, 我们需要系统学习下.
+基础的命令 查看版本 docker version
+查看 docker 信息 会显示多少镜像,容器, 运行中,暂停中, 停止的容器数量, cpu, memory, system等信息
+docker info
+容器操作 下载仓库 docker pull centos
+运行容器 docker run -it centos /bin/bash
+docker run -it
+-i 交互式操作 -t 终端 centos 镜像 /bin/bash 交互使用/bin/bash模式 查看容器 docker ps 查看正在运行的容器
+docker ps -a 查看所有容器,包括运行中,停止和暂停的容器
+启动指定ID的容器 docker start ID 支持3位数操作.
+停止容器 docker stop ID
+暂停容器 docker pause ID</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-gRPC-流实例(八)</title>
+      <link>https://example.com/posts/tutorial-grpc-stream-simple/</link>
+      <pubDate>Wed, 21 Oct 2020 14:20:48 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-grpc-stream-simple/</guid>
+      <description>你将会学到
+一个完整的gRPC流实例，包括单向流与双向流的操作 如何实现gRPC流服务端代码 如何实现gRPC流客户端代码 准备 新建一个文件夹 go-grpc-simple-stream 在go-grpc-simple文件夹下建立三个目录: client, proto,server 使用 go mod 管理代码 在 go-grpc-simple-stream 目录下执行 go mod init go-grpc-simple-stream 编写 proto 文件 在 go-grpc-simple-stream/proto 目录下新建 hello.proto 文件
+syntax = &amp;#34;proto3&amp;#34;; package hello; service HelloService { // 定义一个服务端推送客户的单向流 rpc ServerToClient(StreamRequest) returns (stream StreamResponse){}; //　定义一个客户端推送服务端的单向流 rpc ClientToServer(stream StreamRequest) returns (StreamResponse){}; // 定义一个服务端与客户端的双向流 rpc AllStream(stream StreamRequest) returns (stream StreamResponse){}; } // stream 请求结构 message StreamRequest { string data = 1; } // stream 响应结构 message StreamResponse { string data = 1; } 生成 pb go 代码 在 go-grpc-simple-stream/proto 目录下新建 gen.</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-gRPC-简单实例(七)</title>
+      <link>https://example.com/posts/tutorial-grpc-simple/</link>
+      <pubDate>Wed, 21 Oct 2020 14:20:39 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-grpc-simple/</guid>
+      <description>你将会学到
+一个完整的gRPC实例 如何实现gRPC服务端代码 如何实现gRPC客户端代码 准备 新建一个文件夹 go-grpc-simple 在go-grpc-simple文件夹下建立三个目录: client, proto,server 使用 go mod 管理代码 在 go-grpc-simple 目录下执行 go mod init grpc-simple 编写 proto 文件 在 go-grpc-simple/proto 目录下新建 hello.proto 文件
+// 选择 proto3 语法 syntax = &amp;#34;proto3&amp;#34;; // 定义一个包名 package hello; // 定义一个 service 服务，相当于 GO 接口定义 service HelloService { // 以 rpc 开头，定义未实现的方法名称。 必须要有一个请求 message 和响应 message // rpc, returns 都是关键字 rpc Hello(StringRequest) returns (StringResponse){}; } // message 相当于一个结构体，里面定义字段属性， 先类型后变量名，然后序列号。 // protoful 编码是通过成员的唯一编号来绑定对应的数据。 // 定义一个请求结构体 message StringRequest { string value = 1; } // 定义一个响应结构体 message StringResponse { string result = 1; } 生成 pb go 代码 在 go-grpc-simple/proto 目录下新建 gen.</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-gRPC-Protobuf(六)</title>
+      <link>https://example.com/posts/tutorial-grpc-protobuf/</link>
+      <pubDate>Wed, 21 Oct 2020 14:20:32 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-grpc-protobuf/</guid>
+      <description>Protobuf 是 Protobuf Buffers 的简称，它是 Google 公司开发的一种数据描述语言，并于2008年开源。
+可用作为设计安全的跨语言 RPC 接口的基础工具。
+目前 Protobuf 已经发展到第3版本，即 syntax = &amp;quot;proto3&amp;quot;; 你将会学到
+如何编写 protobuf 文件 如何通过protoc工具生成 go 代码 编写 protobuf 文件 先定义语法版本 再定义package 定义一个 service 定义一组 request，response 的 message 创建 hello.proto 文件
+第一行结尾需要写上分号; service 相当于定义接口， rpc 定义未实现的接口方法 message 相当于定义一个结构体，里面定义字段属性， 先类型后变量名，然后序列号。 每一行数据类型后需要写一个编号，从1开始，因为编码是通过成员的唯一编号来绑定对应的数据。 推荐使用请求message后加上Request关键字, 如StringRequest 推荐使用响应message后加上Response关键字，如StringResponse // 选择 proto3 语法 syntax = &amp;#34;proto3&amp;#34;; // 定义一个包名为 hello package hello; // 定义一个 service 服务名为 HelloService，相当于 GO 接口定义 service HelloService { // 以 rpc 开头，定义未实现的方法名称。 必须要有一个请求 message 和响应 message // rpc, returns 都是关键字 rpc Hello(StringRequest) returns (StringResponse){}; } // message 相当于一个结构体，里面定义字段属性， 先类型后变量名，然后序列号。 // protoful 编码是通过成员的唯一编号来绑定对应的数据。 // 定义一个请求结构体 message StringRequest { string value = 1; } // 定义一个响应结构体 message StringResponse { string result = 1; } 标量类型 以下只列出常用的类型对应关系。更多参考最下面的链接</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-gRPC-简介(五)</title>
+      <link>https://example.com/posts/tutorial-grpc-base/</link>
+      <pubDate>Wed, 21 Oct 2020 14:18:34 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-grpc-base/</guid>
+      <description>什么是gRPC RPC 是远程过程调用 (Remote Procedure Call)的缩写。在 RPC 中，客户端应用程序可以直接调用不同机器上的服务器应用程序上的方法，就像它是本地对象一样，使您可以更轻松地创建分布式应用程序和服务。
+gRPC 是 Google 开源的基于 Protobuf 和 Http2.0 协议的通信框架，底层由netty提供。
+是一款语言中立、平台中立、开源的远程过程调用(RPC)系统。
+特点 基于HTTP/2协议实现，实现多路复用，双向流等特点。 基于 Protobuf 协议，支持多种语言。 参考 gRPC 官方文档中文版
+推荐学习 gRPC入门 简介 gRPC入门 Protobuf gRPC入门 搭建完整gRPC gRPC入门 实现双向流 </description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(二) 安装</title>
+      <link>https://example.com/posts/docker-install/</link>
+      <pubDate>Thu, 15 Oct 2020 17:12:16 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-install/</guid>
+      <description>适合于 CentOS 系统
+docker 一键安装 curl -sSL https://cdn.jsdelivr.net/gh/yezihack/assets/sh/docker-install.sh |sudo sh #!/bin/bash ################ # CentOS 一键安装 # From: sgfoot.com ################# # 卸载旧版本 sudo yum remove docker \ docker-client \ docker-client-latest \ docker-common \ docker-latest \ docker-latest-logrotate \ docker-logrotate \ docker-engine # 设置仓库 sudo yum install -y yum-utils \ device-mapper-persistent-data \ lvm2 # 使用阿里源地址 sudo yum-config-manager \ --add-repo \ http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo # 安装 Docker Engine sudo yum install docker-ce docker-ce-cli containerd.io -y # 启动 systemctl start docker # 测试一下 sudo docker run hello-world echo &amp;#34;安装完毕&amp;#34; docker-compose 安装 docker-compose 是负责 docker 编排使用的</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(一) 原理</title>
+      <link>https://example.com/posts/docker-theory/</link>
+      <pubDate>Wed, 14 Oct 2020 18:11:18 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-theory/</guid>
+      <description>
+什么是docker Docker 是 dotCloud 公司开源的一款产品，2013年开源(基于golang开发)。
+Docker 英文意思是“搬运工&amp;quot;, 是一种容器化技术，将您的运行软件封到一个沙盒里，随意搬运的应用容器引擎。
+容器技术是所有云应用的基石，也把互联网升到到下一代。足以说明 docker 的强大之处。
+Google 自2004年开始使用容器技术，对Docker的贡献之大，开源了Cgroup和Imctfy项目，还开源了容器管理系统 Kubernetes.
+向开源致敬！
+Docker 架构 采用 c/s 模式体系架构， Docker 客户端与 Docker Daemon 守护进程通信。
+Docker Daemon: 是Docker服务端的守护进程， 用来监听 Docker API 的请求和管理 Docker 对象，比如镜像、容器、网络和 Volume。 Docker Client: docker client 是我们和 Docker 进行交互的最主要的方式方法 Docker Registry：用来存储 Docker 镜像的仓库 Images：镜像，镜像是一个只读模板 Containers：容器，容器是一个镜像的可运行的实例,容器可以拥有自己的 root 文件系统、自己的网络配置、自己的进程空间，甚至自己的用户 ID 空间 底层技术支持：Namespaces（做隔离）、CGroups（做资源限制）、UnionFS（镜像和容器的分层） Docker 核心技术 Docker 的基础是 Linux 容器(LXC) 等技术
+三大底层技术实现 Docker 的关键技术
+Namespaces 解决了进程，网络及文件系统的隔离 命名空间（namespaces）是 Linux 为我们提供的用于分离进程树、网络接口、挂载点以及进程间通信等资源的方法 CGroups 解决了CPU,内存等资源隔离 Namespaces 并不能够为我们提供物理资源上的隔离。比如CPU，内存等。这样会导致多个Docker抢占物理资源。 Control Groups（简称 CGroups）就是能够隔离宿主机器上的物理资源，例如 CPU、内存、磁盘 I/O 和网络带宽。 UnionFS 解决了镜像隔离 Union File System，联合文件系统 将多个不同位置的目录联合挂载到同一个目录，将相同的部分合并 </description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-基本语法(四)</title>
+      <link>https://example.com/posts/tutorial-golang-base/</link>
+      <pubDate>Tue, 29 Sep 2020 17:29:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-golang-base/</guid>
+      <description>本篇主要介绍，基本数据类型、控制语句和数据结构及函数、方法、接口等知识。为后面学习打下基础，有个基本的认识。也为您将来进阶做准备。
+基础语法 之前我们在Go 实践教程-工具及运行(三)写过一个“hello world”程序，讲解了三个概念：package,import,main
+注释 写代码时必不可少需要写一些代码注释，方便以后回过头来看程序。Go里面提供两种方法注释
+// 单行注释 （注意 //之后需要一个空格，之于为什么，go doc 方便自动生成文档抓取注释） /* 多行注释，在这里面都属于被注释的内容 */ 标识符 标识符用来命名变量，类型等程序实体。允许由大小写字母(a-z|A-Z)和数据(0~9)及下划线(_)组成，但第一个字符必须由字母和下划线组成
+a := 10 // ok _a := 22 // ok case := &amp;#34;abc&amp;#34;// 无效变量 error 9a := 10 // 无效变量 error 变量命名 Go 语言的变量命名比较独特，如果你熟悉其它语言你会不习惯的。
+先变量名 后跟类型名称
+全局变量
+必须有 var 关键字
+import main var num int func main() { } // 优雅的方法,适合多个变量， 也适用于import 里 var ( num int age int name string ) // 等价于 var num int var age int var name string 函数内的局部变量</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-工具及运行(三)</title>
+      <link>https://example.com/posts/tutorial-golang-runing/</link>
+      <pubDate>Wed, 16 Sep 2020 16:45:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-golang-runing/</guid>
+      <description>经过前面二篇 Go 简介,Go 环境配置 学习，大家对 Golang 有个大概的了解了， 环境也配置好了，就差上手写代码啦，今天主要介绍 Golang 的开发工具与工具链，如何写出第一个 &amp;ldquo;Hello World&amp;rdquo;
+Goland 开发工具 编写 Golang ，首选 Goland 开发工具，当然 Goland 是收费的(可试用30天)。国内也有破解教程。自行 Google，在此也会介绍一种快捷的方式
+下载 Goland
+https://www.jetbrains.com/go/
+安装
+官方提供：Window, Mac, Linux 三个平台的安装包。
+安装过程下一步，下一步即可，在此不赘述。
+激活
+可能会遇到用一段时间就失效啦，你只需要再次来到这个网站下载激活码，重新激活一次即可。
+http://idea.medeming.com/jetbrains/
+设置 Go Modules
+File -&amp;gt; Settings -&amp;gt; Go -&amp;gt; Go Modules
+![image-20200916200143415](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20200916200144.png?imageslim)将 `GOPROXY=https://goproxy.cn,direct` 填写到 Environment 处。用于 Go GET 加速下载依赖包。![image-20200916170456456](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20200916170457.png?imageslim)第一个 Go 程序 新建项目
+File -&amp;gt; New -&amp;gt; Project
+新建 Go 文件
+右击 awesomeProject -&amp;gt; New -&amp;gt; Go -&amp;gt; 选择&amp;quot;Simple Application&amp;quot;</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-安装及环境配置(二)</title>
+      <link>https://example.com/posts/tutorial-golang-install/</link>
+      <pubDate>Fri, 11 Sep 2020 18:10:11 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-golang-install/</guid>
+      <description>本教程基于 Go1.11版本展开， 也就是官方提供 Go Module 功能。
+安装 Golang 国内推荐下载点 Go 语言中文网 ，默认大家使用 CPU Amd 64 架构
+最新版本：go1.15.2
+Window https://studygolang.com/dl/golang/go1.15.2.windows-amd64.msi
+傻瓜式一键安装即可。安装目录推荐 c:\\Go
+Linux cd /usr/local/src/ wget https://studygolang.com/dl/golang/go1.15.2.linux-amd64.tar.gz tar -zxvf go1.15.2.linux-amd64.tar.gz -C /usr/local/ MacOS https://studygolang.com/dl/golang/go1.15.2.darwin-amd64.pkg
+cd /usr/local/src/ wget https://studygolang.com/dl/golang/go1.15.2.darwin-amd64.tar.gz tar -zxvf go1.15.2.darwin-amd64.tar.gz -C /usr/local/ 设置 Goproxy 国内加速代理，用于加速下载 github 或 google 上的包
+window设置方法
+临时生效设置方法 # 启用 Go Modules 功能 $env:GO111MODULE=&amp;#34;on&amp;#34; # 配置 GOPROXY 环境变量 $env:GOPROXY=&amp;#34;https://goproxy.io,direct&amp;#34; 永久生效设置方法 计算机 图标上鼠标右击 选择 属性 选择左侧 高级系统设置 GO111MODULE=&amp;quot;on&amp;quot; GOPROXY=&amp;quot;https://goproxy.</description>
+    </item>
+    
+    <item>
+      <title>Go 实践教程-简介(一)</title>
+      <link>https://example.com/posts/tutorial-golang-info/</link>
+      <pubDate>Fri, 11 Sep 2020 18:10:03 +0800</pubDate>
+      
+      <guid>https://example.com/posts/tutorial-golang-info/</guid>
+      <description>为什么写这个教程 Golang在中国发展非常不错，国内关于 Golang 的书籍也挺多，网上的 Golang 教程也不在少数。为什么我还要重复造这个轮子呢？我自学 Golang 也是看网上各种教程，学至今日，我回头看过来。刚开始学习时会写个 &amp;ldquo;Hello World&amp;rdquo;，懂 Golang 语法，然后实际项目应用上感觉还是从零开始一样，刚开始无法自己去独立构建一个项目，只能采用模仿公司前辈写的项目再加领导指点一下，在写项目其间也遇到各种坑，如指针，Chan，切片等问题。而网上的教程大多数都是一种教科书式的，基本模式是：学习理论 -&amp;gt; 实践 -&amp;gt; 入坑 -&amp;gt; 理论 -&amp;gt; 实践 。 完成一个完整的闭环，你算是从理论入门到实践入门再到理论与实践结合入门。
+这个教程的初衷就是让你一次：实践入门，至于基本理论原理涉及篇幅太大，不过其间也会略提一些。我也会推荐一些非常棒的教程供大家学习。
+本入门系列只带你实践入门，教你写出日常工程代码
+历史 Go 语言起源于 2007 年，并在 2009 年正式发布 Go 是一门非常年轻的语言，它“兼具 Python 的简洁，C/C++ 的性能与安全” Go 被誉为“21世纪的 C 语言&amp;quot; 创始人 Rob Pike Go语言项目总负责人，贝尔实验室 Unix 团队成员 Ken Thompson 贝尔实验室 Unix 团队成员，C语言、Unix 和 Plan 9 的创始人之一 Robert Griesemer 就职于 Google，参与开发 Java HotSpot 虚拟机，对语言设计有深入的认识，并负责 Chrome 浏览器和 Node.js 使用的 Google V8 JavaScript 引擎的代码生成部分。 特点&amp;amp;优势 语言层面支持并发编程 跨平台编译 特性少，语法简单，易于上手 静态类型语言 丰富的标准库和丰富的工具链 可直接编译成机器码，不依赖其他库 内嵌C支持 支持GC 支持反射 匿名函数和闭包 用途 网络编程 系统编程 并发编程 分布式编程 知名项目 Kubernetes Etcd Prometheus Grafana Docker Hugo Influxdb 推荐教程 Go入门指南 Go 语言设计与实现 &amp;mdash; 底层实现原理一一讲透 Go 语言101&amp;mdash;也是讲底层实现的不可多得的教程 Go 语言学习资料与社区索引 </description>
+    </item>
+    
+    <item>
+      <title>Prometheus:  Grafana 监控 MySQL</title>
+      <link>https://example.com/posts/mysqld_exporter/</link>
+      <pubDate>Wed, 02 Sep 2020 11:02:44 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysqld_exporter/</guid>
+      <description>mysqld_exporter 安装 下载慢，请查看软件下载列表
+https://prometheus.io/download/
+cd /usr/local/src/ wget https://github.com/prometheus/mysqld_exporter/releases/download/v0.12.1/mysqld_exporter-0.12.1.darwin-amd64.tar.gz tar -zxvf mysqld_exporter-0.12.1.darwin-amd64.tar.gz -C /usr/local/ mv /usr/local/mysqld_exporter-0.12.1.darwin-amd64 /usr/local/mysqld_exporter 创建 .my.cnf 文件
+host 主机地址 user mysql名称 password mysql密码 cat &amp;gt; /usr/local/mysqld_exporter/.my.cnf &amp;lt;&amp;lt; EOF [client] host=127.0.0.1 user=root password=root EOF 创建 systemd 服务
+cat &amp;gt; /lib/systemd/system/mysqld_exporter.service &amp;lt;&amp;lt; EOF [Unit] Description=mysqld_exporter Documentation=https://prometheus.io/ After=network.target [Service] Type=simple User=root ExecStart=/usr/local/mysqld_exporter/mysqld_exporter --config.my-cnf=/usr/local/mysqld_exporter/.my.cnf KillMode=process Restart=on-failure RestartSec=10s [Install] WantedBy=multi-user.target EOF 启动 systemctl daemon-reload systemctl start mysqld_exporter systemctl status mysqld_exporter 验证 metrics
+显示有数据则表示已经采集到数据啦。</description>
+    </item>
+    
+    <item>
+      <title>Prometheus: Grafana 入门</title>
+      <link>https://example.com/posts/grafana/</link>
+      <pubDate>Mon, 31 Aug 2020 20:29:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/grafana/</guid>
+      <description>.1. 简介 Grafana是一个开源的度量分析和可视化工具，可以通过将采集的数据分 析，查询，然后进行可视化的展示,并能实现报警
+官网：https://grafana.com/ .2. 源码安装 官方最新版本下载：https://grafana.com/grafana/download
+# 下载 cd /usr/local/src wget https://dl.grafana.com/oss/release/grafana-7.1.5.linux-amd64.tar.gz wget https://dl.grafana.com/oss/release/grafana-9.0.0.linux-amd64.tar.gz # 解压 tar -zxvf /grafana-7.1.5.linux-amd64.tar.gz -C /usr/local # 重命名文件夹 grafana mv /usr/local/grafana-7.1.5.linux-amd64 /usr/local/grafana .3. RPM 方式安装 wget https://dl.grafana.com/enterprise/release/grafana-enterprise-9.0.0-1.x86_64.rpm sudo yum install grafana-enterprise-9.0.0-1.x86_64.rpm sudo systemctl daemon-reload sudo systemctl start grafana-server sudo systemctl status grafana-server sudo systemctl enable grafana-server 创建 systemd 服务
+-homepath grafana的工作目录。 cat &amp;gt; /lib/systemd/system/grafana.service &amp;lt;&amp;lt; EOF [Unit] Description=Grafana Documentation=https://grafana.com/ After=network.target [Service] Type=notify ExecStart=/usr/local/grafana/bin/grafana-server -homepath /usr/local/grafana/ Restart=on-failure RestartSec=42s [Install] WantedBy=multi-user.</description>
+    </item>
+    
+    <item>
+      <title>Prometheus: 入门</title>
+      <link>https://example.com/posts/prometheus/</link>
+      <pubDate>Mon, 31 Aug 2020 10:59:18 +0800</pubDate>
+      
+      <guid>https://example.com/posts/prometheus/</guid>
+      <description>基于 CentOS 7 amd64 系统
+Prometheus 多维数据模型（有metric名称和键值对确定的时间序列） 灵活的查询语言 不依赖分布式存储 通过pull方式采集时间序列，通过http协议传输 支持通过中介网关的push时间序列的方式 监控数据通过服务或者静态配置来发现 支持图表和dashboard等多种方式 组件： Prometheus 主程序，主要是负责存储、抓取、聚合、查询方面。 Alertmanager 程序，主要是负责实现报警功能。 Pushgateway 程序，主要是实现接收由Client push过来的指标数据，在指定的时间间隔，由主程序来抓取。 node_exporter 监控远程 linux 服务器CPU、内存、磁盘、I/O等信息 生态架构图 普罗米修斯的体系结构及其一些生态系统组件
+https://prometheus.io/docs/introduction/overview/
+工作流程
+Prometheus 服务器定期从配置好的 jobs 或者 exporters 中获取度量数据；或者接收来自推送网关发送过来的 度量数据。 Prometheus 服务器在本地存储收集到的度量数据，并对这些数据进行聚合； 运行已定义好的 alert.rules，记录新的时间序列或者向告警管理器推送警报。 告警管理器根据配置文件，对接收到的警报进行处理，并通过email等途径发出告警。 Grafana等图形工具获取到监控数据，并以图形化的方式进行展示。 Client Library 提供度量的四种类型 Counter 类型： 计数器。 是一个累计的指标，代表一个单调递增的计数器，它的值只会增加或在重启时重置为零。 一般用于记录访问数，错误数，任务数等 Gauge 类型：计量器。 是代表一个数值类型的指标，它的值可以增或减 如CPU的负载，协程数，并发请求量，内存使用量等 Histogram 柱状图 是一种累积直方图，在一段时间范围内对数据进行采样，并将其计入可配置的存储桶（bucket）中。 histogram并不会保存数据采样点值，每个bucket只有记录样本数的counter,即histogram存储是区间的样本数据统计值。 如请求持续时间或响应大小等。 Summary 摘要 是对百分数进行统计的。 即在一段时间内（默认10分钟）的每个采样点进行统计，并形成分位图 （如：正态分布一样，统计低于60分不及格的同学比例，统计低于80分的同学比例，统计低于95分的同学比例） 参考 文档下载 官方文档 非官方中文文档 CentOS7.5 Prometheus2.</description>
+    </item>
+    
+    <item>
+      <title>设计模式-七大原则(二)</title>
+      <link>https://example.com/posts/gof-seven-principle/</link>
+      <pubDate>Wed, 19 Aug 2020 13:00:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof-seven-principle/</guid>
+      <description>用最少的语言记住更多的东西
+本文提纲 设计模式的目的 高内聚，低耦合
+可重用性 可扩展性 可阅读性 可靠性 1. 单一职责原则(SRP) 单一职责原则提出了一个编写程序的标准，用”职责“或”变化原因“来衡量接口或类设计得是否优良。
+Single Responsibility Principle
+一个类(方法)只描述一件事, 应该有且仅有一个原因引起的变更。
+There should never be more than one reason for a class to change（一个类的变化不应该有一个以上的原因引起）
+单一职责原则好处
+类的复杂性降低，实现什么职责都有清晰明确的定义 可读性提高，复杂性降低，那当然可读性提高了。 可维护性提高，可读性提高，那当然更容易维护了。 变更引起的风险降低。变更是必不可少的，如果接口单一职责做得好，一个接口修改只对相应的实现类有影响，对其它接口无影响，这对系统的扩展性，维护性都有非常大的帮助。 2. 开闭原则(OCP) Open Closed Principle
+3W原则： What 是什么，Why为什么，How怎么做。
+对修改关闭，对扩展开放
+3. 接口隔离原则(ISP) Interface Segregation Principle
+定义单一接口，不要建立臃肿庞大的接口。
+客户端不应该依赖它不需要的接口 类间的依赖关系应该建立在最小接口上 接口隔离原则拆分接口时，首先必须满足单一职责原则
+接口要高内聚 少使用public方法，接口对外承诺越少，对系统开发越有利，变更的风险也就越少，同时也有利于降低成本。 定制服务 就是单独为一个个体提供优良的服务。 只提供访问者需要的方法。 接口设计 是有限度的 接口的设计粒度越小，系统越灵活 一个接口只服务于一个子模块或业务逻辑。 接口隔离原则与单一职责原则的区别
+接口隔离原则要求接口中的方法尽量少，专门的接口。
+单一职责原则注重的是职责，是业务逻辑上的划分。
+4. 里氏替换原则(LSP) Liskov Substitution Principle</description>
+    </item>
+    
+    <item>
+      <title>设计模式-简介(一)</title>
+      <link>https://example.com/posts/gof/</link>
+      <pubDate>Wed, 19 Aug 2020 11:39:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/gof/</guid>
+      <description>什么是设计模式 设计模式 (Design pattern) 代表了最佳实践 通常被有经验的面向对象的软件开发人员所采用。设计模式是软件开发人员在软件开发过程中面临的一般问题的解决方案。这些解决方案是众多软件开发人员经过相当长的一段时间的试验和错误总结出来的。 使用设计模式是为了重用代码，让代码更容易被他人理解，保证代码可靠性。 设计模式是软件工程的基石，如同大厦的一块块砖石一样。 项目中合理使用设计模式可以完美解决很多问题，每种设计模式都描述了我们周围不断重复发生的问题，以及该问题核心解决方案。 什么是GOF 在 1994 年，由 Erich Gamma、Richard Helm、Ralph Johnson 和 John Vlissides 四人合著出版了一本名为 Design Patterns - Elements of Reusable Object-Oriented Software（中文译名：设计模式 - 可复用的面向对象软件元素） 的书 四位作者合称 GOF（四人帮，全拼 Gang of Four） 他们所提出的设计模式主要是基于以下的面向对象设计原则。 对接口编程而不是对实现编程 优先使用对象组合而不是继承 设计模式的类型 根据设计模式的参考书 Design Patterns - Elements of Reusable Object-Oriented Software（中文译名：设计模式 - 可复用的面向对象软件元素） 中所提到的，总共有 23 种设计模式。这些模式可以分为三大类：创建型模式（Creational Patterns）、结构型模式（Structural Patterns）、行为型模式（Behavioral Patterns）</description>
+    </item>
+    
+  </channel>
+</rss>

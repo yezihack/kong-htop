@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>hugo on Kong-Htop Example</title>
+    <link>https://example.com/tags/hugo/</link>
+    <description>Recent content in hugo on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/hugo/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bienvenido al tema Kong-Htop</title>
+      <link>https://example.com/posts/welcome-es/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-es/</guid>
+      <description>👋 Bienvenido ¡Bienvenido al tema Kong-Htop! Este es un tema Hugo moderno y elegante con estilo de diseño glassmorfismo.
+✨ Características del Tema Este tema ofrece muchas características poderosas:
+🎨 Diseño Glassmorfismo Moderno - Estilo de diseño UI con efecto de vidrio 🌓 Soporte Completo de Modo Oscuro - Detección automática de preferencias del tema del sistema 📱 Diseño Responsivo - Soporte perfecto para escritorio, tableta y dispositivos móviles 🏷️ Nube de Etiquetas Moderna - Tamaño de fuente dinámico y animaciones al pasar el ratón 📝 Línea de Tiempo de Artículos - Vista de lista compacta agrupada por año 🔍 Función de Búsqueda Local - Búsqueda local de texto completo basada en JSON 📚 Tabla de Contenidos de Artículos - Navegación de barra lateral generada automáticamente ⚡ Alto Rendimiento - Animaciones aceleradas por GPU y CSS optimizado 🚀 Inicio Rápido 1.</description>
+    </item>
+    
+    <item>
+      <title>Bienvenue sur le thème Kong-Htop</title>
+      <link>https://example.com/posts/welcome-fr/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-fr/</guid>
+      <description>👋 Bienvenue Bienvenue sur le thème Kong-Htop ! Il s&amp;rsquo;agit d&amp;rsquo;un thème Hugo moderne et élégant avec un style de design glassmorphisme.
+✨ Fonctionnalités du thème Ce thème offre de nombreuses fonctionnalités puissantes :
+🎨 Design Glassmorphisme Moderne - Style de conception UI avec effet de verre 🌓 Support Complet du Mode Sombre - Détection automatique des préférences du thème système 📱 Design Réactif - Support parfait pour ordinateur de bureau, tablette et appareils mobiles 🏷️ Nuage de Tags Moderne - Taille de police dynamique et animations au survol 📝 Chronologie des Articles - Vue de liste compacte groupée par année 🔍 Fonction de Recherche Locale - Recherche locale en texte intégral basée sur JSON 📚 Table des Matières des Articles - Navigation dans la barre latérale générée automatiquement ⚡ Haute Performance - Animations accélérées par GPU et CSS optimisé 🚀 Démarrage Rapide 1.</description>
+    </item>
+    
+    <item>
+      <title>Kong-Htop 테마에 오신 것을 환영합니다</title>
+      <link>https://example.com/posts/welcome-ko/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-ko/</guid>
+      <description>👋 환영합니다 Kong-Htop 테마에 오신 것을 환영합니다! 글래스모피즘 디자인 스타일을 특징으로 하는 현대적이고 우아한 Hugo 테마입니다.
+✨ 테마 기능 이 테마는 많은 강력한 기능을 제공합니다:
+🎨 현대적인 글래스모피즘 디자인 - 유리질감 UI 디자인 스타일 🌓 완전한 다크 모드 지원 - 자동 시스템 테마 환경설정 감지 📱 반응형 디자인 - 데스크톱, 태블릿 및 모바일 기기 완벽 지원 🏷️ 현대적인 태그 클라우드 - 동적 글꼴 크기 및 호버 애니메이션 📝 게시물 타임라인 - 연도별로 그룹화된 컴팩트한 목록 보기 🔍 로컬 검색 기능 - JSON 기반 전체 텍스트 로컬 검색 📚 게시물 목차 - 자동 생성되는 사이드바 내비게이션 ⚡ 고성능 - GPU 가속 애니메이션 및 최적화된 CSS 🚀 빠른 시작 1.</description>
+    </item>
+    
+    <item>
+      <title>Kong-Htop テーマへようこそ</title>
+      <link>https://example.com/posts/welcome-ja/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-ja/</guid>
+      <description>👋 ようこそ Kong-Htop テーマへようこそ！これはグラスモーフィズムデザインスタイルを採用したモダンでエレガントな Hugo テーマです。
+✨ テーマの特徴 このテーマは多くの強力な機能を提供します：
+🎨 モダンなグラスモーフィズムデザイン - ガラス質感の UI デザインスタイル 🌓 完全なダークモード対応 - システムテーマ設定の自動検出 📱 レスポンシブデザイン - デスクトップ、タブレット、モバイルデバイスに完全対応 🏷️ モダンなタグクラウド - 動的なフォントサイズとホバーアニメーション 📝 記事タイムライン - 年度別にグループ化されたコンパクトなリスト表示 🔍 ローカル検索機能 - JSON ベースのフルテキストローカル検索 📚 記事の目次 - 自動生成されるサイドバーナビゲーション ⚡ 高性能 - GPU アクセラレーションされたアニメーションと最適化された CSS 🚀 クイックスタート 1. テーマのインストール git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop 2. サイトの設定 サンプル設定をコピー：
+cp themes/kong-htop/exampleSite/hugo.toml ./ 3. 記事の作成 hugo new posts/my-post.md 4. ローカルプレビュー hugo server http://localhost:1313 にアクセスして結果を確認してください。</description>
+    </item>
+    
+    <item>
+      <title>Welcome to Kong-Htop Theme</title>
+      <link>https://example.com/posts/welcome/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome/</guid>
+      <description>👋 Welcome Welcome to Kong-Htop theme! This is a modern and elegant Hugo theme featuring glassmorphism design style.
+✨ Theme Features This theme provides many powerful features:
+🎨 Modern Glassmorphism Design - Glassmorphism UI design style 🌓 Complete Dark Mode Support - Automatic system theme preference detection 📱 Responsive Design - Perfect support for desktop, tablet and mobile devices 🏷️ Modern Tag Cloud - Dynamic font size and hover animations 📝 Article Timeline - Compact list view grouped by year 🔍 Local Search Function - Full-text local search based on JSON 📚 Article Table of Contents - Auto-generated sidebar navigation ⚡ High Performance - GPU-accelerated animations and optimized CSS 🚀 Quick Start 1.</description>
+    </item>
+    
+    <item>
+      <title>Willkommen beim Kong-Htop Theme</title>
+      <link>https://example.com/posts/welcome-de/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-de/</guid>
+      <description>👋 Willkommen Willkommen beim Kong-Htop Theme! Dies ist ein modernes und elegantes Hugo-Theme mit Glassmorphismus-Designstil.
+✨ Theme-Funktionen Dieses Theme bietet viele leistungsstarke Funktionen:
+🎨 Modernes Glassmorphismus-Design - UI-Designstil mit Glaseffekt 🌓 Vollständige Unterstützung für Dark Mode - Automatische Erkennung der Systemthemen-Präferenz 📱 Responsives Design - Perfekte Unterstützung für Desktop, Tablet und Mobilgeräte 🏷️ Moderne Tag Cloud - Dynamische Schriftgröße und Hover-Animationen 📝 Artikel-Zeitleiste - Kompakte Listenansicht nach Jahren gruppiert 🔍 Lokale Suchfunktion - Volltext-Lokalsuche basierend auf JSON 📚 Artikel-Inhaltsverzeichnis - Automatisch generierte Seitenleisten-Navigation ⚡ Hohe Leistung - GPU-beschleunigte Animationen und optimiertes CSS 🚀 Schnellstart 1.</description>
+    </item>
+    
+    <item>
+      <title>欢迎使用 Kong-Htop 主题</title>
+      <link>https://example.com/posts/welcome-zh/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-zh/</guid>
+      <description>👋 欢迎 欢迎使用 Kong-Htop 主题！这是一个现代优雅的 Hugo 主题，采用毛玻璃设计风格。
+✨ 主题特性 本主题提供了许多强大的功能：
+🎨 现代毛玻璃设计 - 玻璃态拟物化 UI 设计风格 🌓 完整的暗色模式支持 - 自动检测系统主题偏好 📱 响应式设计 - 完美支持桌面、平板和移动设备 🏷️ 现代标签云 - 动态字体大小和悬停动画 📝 文章时间线 - 按年份分组的紧凑列表视图 🔍 本地搜索功能 - 基于 JSON 的全文本地搜索 📚 文章目录 - 自动生成的侧边栏导航 ⚡ 高性能 - GPU 加速动画和优化的 CSS 🚀 快速开始 1. 安装主题 git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop 2. 配置站点 复制示例配置：
+cp themes/kong-htop/exampleSite/hugo.toml ./ 3. 创建文章 hugo new posts/my-post.md 4. 本地预览 hugo server 访问 http://localhost:1313 查看结果。</description>
+    </item>
+    
+  </channel>
+</rss>

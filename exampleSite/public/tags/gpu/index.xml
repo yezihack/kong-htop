@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>gpu on Kong-Htop Example</title>
+    <link>https://example.com/tags/gpu/</link>
+    <description>Recent content in gpu on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 23 Nov 2022 08:42:25 +0800</lastBuildDate><atom:link href="https://example.com/tags/gpu/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>云运维笔记(5) Kubernetes GPU 支持与驱动安装</title>
+      <link>https://example.com/posts/k8s-gpu/</link>
+      <pubDate>Wed, 23 Nov 2022 08:42:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-gpu/</guid>
+      <description>1. 安装 GPU 驱动 1.1. 查看 GPU 硬件 1.2. 检查自带 GPU 驱动 1.3. .1.3. 官方下载 GPU 驱动 1.4. 卸载驱动 1.5. 安装 GPU 驱动 1.6. 安装失败 1.6.1. ERROR: An NVIDIA kernel module &amp;rsquo;nvidia-uvm&amp;rsquo; appears to already be loaded in your kernel 1.6.2. ERROR: Unable to find the kernel source tree for the currently running kernel 1.7. 重装内核：方法一 1.8. 重装内核：方法二 1.9. 设置默认内核 1.10. 再次安装 GPU 驱动包 1.10.1. 先卸载之前的驱动 1.10.2. 安装 .run 文件 1.</description>
+    </item>
+    
+  </channel>
+</rss>

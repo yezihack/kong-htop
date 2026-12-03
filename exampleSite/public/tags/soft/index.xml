@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SOFT on Kong-Htop Example</title>
+    <link>https://example.com/tags/soft/</link>
+    <description>Recent content in SOFT on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 14 Jan 2022 13:40:23 +0800</lastBuildDate><atom:link href="https://example.com/tags/soft/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>优质软件 SOFT</title>
+      <link>https://example.com/posts/soft-awesome/</link>
+      <pubDate>Fri, 14 Jan 2022 13:40:23 +0800</pubDate>
+      
+      <guid>https://example.com/posts/soft-awesome/</guid>
+      <description> 优质软件，一枝独秀，供提参考。
+开发软件 官网 使用参考 平台 描述 Tabby 介绍 macOS(M1),Linux,Windows SSH客户端 PicGo 文档 macOS(M1),Linux,Windows 图床工具 日常软件 官网 使用参考 平台 描述 Free Download Manager 特色 MacOS(M1),Linux,Windows,Android 下载工具 LANDrop 介绍 IOS,MacOS,Windows,Linux,Android 局域网传输工具 关于作者 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+  </channel>
+</rss>

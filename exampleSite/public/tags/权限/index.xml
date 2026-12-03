@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>权限 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%9D%83%E9%99%90/</link>
+    <description>Recent content in 权限 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 21 Jul 2020 19:57:25 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%9D%83%E9%99%90/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>nginx 添加权限验证</title>
+      <link>https://example.com/posts/htpasswd/</link>
+      <pubDate>Tue, 21 Jul 2020 19:57:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/htpasswd/</guid>
+      <description>.1. 安装 httpd-tools .2. 创建密码目录 .3. 生成新的用户名和密码 .4. 查看用户名 .5. 应用到nginx配置上 .6. 报错无扩展(http_auth_basic_module) .6.1. 编译 http_auth_basic_module 扩展 安全永久是第一位
+.1. 安装 httpd-tools yum install -y httpd-tools .2. 创建密码目录 mkdir -p /etc/nginx/ .3. 生成新的用户名和密码 可以创建多个用户和密码.
+# admin 是你的帐号 # password 是你的密码 htpasswd -bc /etc/nginx/htpasswd.users admin password # 添加 root 帐号和密码 htpasswd -bc /etc/nginx/htpasswd.users root password .4. 查看用户名 cat /etc/nginx/htpasswd.users # admin:$apr1$9c2/hWtI$0CSGPb8xGTxbZ4CLOx2N3. # root:$apr1$9c2/fsadfasf1213xGTxbZ4fas12311. .5. 应用到nginx配置上 添加以下二行代码在 server节点上
+auth_basic &amp;#34;Restricted Access&amp;#34;; # 验证 auth_basic_user_file /etc/nginx/htpasswd.</description>
+    </item>
+    
+  </channel>
+</rss>

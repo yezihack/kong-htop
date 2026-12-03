@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tips on Kong-Htop Example</title>
+    <link>https://example.com/tags/tips/</link>
+    <description>Recent content in tips on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 05 Apr 2026 19:43:04 +0800</lastBuildDate><atom:link href="https://example.com/tags/tips/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Life50 - 50个更好生活的建议</title>
+      <link>https://example.com/posts/life50/</link>
+      <pubDate>Sun, 05 Apr 2026 19:43:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/life50/</guid>
+      <description>50 Tips For A Better Life 50个更好生活的建议 | Ideopunk
+Happiness（幸福） You don’t have to love your job. Jobs are a way to make money. Many people live fine lives in okay jobs by using the money they make on things they care about.
+你不必热爱你的工作。工作是一种赚钱的方式。许多人通过用赚来的钱做自己关心的事情，在还算不错的工作中过得很好。
+Sturgeon’s law states that 90% of everything is crap. If you dislike poetry, or fine art, or anything, it’s possible you’ve only ever seen the crap. Go looking!</description>
+    </item>
+    
+  </channel>
+</rss>

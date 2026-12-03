@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Categories · C 引力星图</title>
+<!--
+  ASSUMPTIONS / REASONING
+  - 叙事角色：分类页做成「可探索的场」，不是清单
+  - 距离 1m；温度：沉浸、技术诗意（Field.io 运动诗学）
+  - 交互：拖拽旋转 / 悬停节点放大 + 连线高亮 / 点击聚焦居中 + 文章预览面板
+  - 反 slop：无紫渐变；点状场 + 细线，单一蓝；真实数据
+  - 字体：Fira Sans display + PT Sans body
+-->
+<style>
+@font-face{font-family:'Fira Sans';src:url('../../static/fonts/fira-sans-v16-latin-regular.woff2') format('woff2');font-weight:400}
+@font-face{font-family:'Fira Sans';src:url('../../static/fonts/fira-sans-v16-latin-300.woff2') format('woff2');font-weight:300}
+@font-face{font-family:'PT Sans';src:url('../../static/fonts/pt-sans-v17-latin-regular.woff2') format('woff2');font-weight:400}
+:root{--ink:#e8e6e1;--muted:#6e6d69;--bg:#0d0d0d;--accent:#268bd2;--line:rgba(38,139,210,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'PT Sans',sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:100vw;height:100vh;cursor:grab}
+.stage:active{cursor:grabbing}
+.header{position:absolute;left:46px;top:38px;z-index:5}
+.header .eyebrow{font-size:10px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+.header h1{font-family:'Fira Sans',sans-serif;font-weight:300;font-size:38px;margin:0 0 4px}
+.header .meta{font-size:11px;color:var(--muted);margin:0}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.nodes{position:absolute;inset:0;pointer-events:none}
+.node{position:absolute;pointer-events:auto;cursor:pointer;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px rgba(38,139,210,.35),0 0 14px rgba(38,139,210,.22);transform:translate(-50%,-50%);transition:box-shadow .3s ease,filter .3s ease;display:flex;align-items:center;justify-content:center}
+.node:hover{box-shadow:0 0 0 2px #7dc0f0,0 0 26px rgba(38,139,210,.55);filter:brightness(1.2);z-index:3!important}
+.node span{position:absolute;top:calc(100% + 6px);font-family:'PT Sans',sans-serif;font-size:10px;color:var(--muted);white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
+.node:hover span{opacity:1}
+.panel{position:absolute;right:0;top:0;bottom:0;width:360px;background:rgba(16,16,16,.94);border-left:1px solid #202020;padding:44px 32px;transform:translateX(100%);transition:transform .55s cubic-bezier(.22,1,.36,1);z-index:8;backdrop-filter:blur(12px)}
+.panel.on{transform:none}
+.panel .x{position:absolute;right:22px;top:22px;font-size:11px;color:var(--muted);cursor:pointer;letter-spacing:.12em}
+.panel .x:hover{color:var(--accent)}
+.panel .nm{font-family:'Fira Sans',sans-serif;font-weight:300;font-size:32px;margin:0 0 6px}
+.panel .ct{font-size:11px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin:0 0 28px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:13px 0;border-bottom:1px solid #1c1c1c;font-size:12px;line-height:1.45;color:var(--ink)}
+.panel li .d{display:block;font-size:10px;color:#555;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.hint{position:absolute;left:46px;bottom:32px;font-size:10px;color:#4d4c49;letter-spacing:.08em;z-index:5}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="header"><p class="eyebrow">Field / Categories</p><h1>Constellation</h1><p class="meta" id="meta">—</p></div>
+  <canvas id="cv"></canvas><div class="nodes" id="nodes"></div>
+  <p class="hint">拖拽旋转 · 悬停连线 · 点击节点看文章</p>
+  <aside class="panel" id="panel"><span class="x" id="x">关闭 ×</span><h2 class="nm" id="pnm"></h2><p class="ct" id="pct"></p><ul id="pit"></ul></aside>
+</div>
+<script>
+const CATS=[
+  {
+    "name": "kubernetes",
+    "count": 21,
+    "items": [
+      {
+        "title": "Kubernetes 网络深度解析：从入门到实战",
+        "date": "2025-11-03",
+        "permalink": "http://localhost:1313/posts/k8s-net/"
+      },
+      {
+        "title": "OpenYurt 完整使用手册 - 从入门到实践",
+        "date": "2025-10-29",
+        "permalink": "http://localhost:1313/posts/k8s-openyurt/"
+      },
+      {
+        "title": "Kubernetes 集群 DNS 解析与网络问题排查完整指南",
+        "date": "2025-10-28",
+        "permalink": "http://localhost:1313/posts/k8s-dns-diagnosis/"
+      }
+    ]
+  },
+  {
+    "name": "设计模式",
+    "count": 20,
+    "items": [
+      {
+        "title": "设计模式-设计原则与思想总结(二十)",
+        "date": "2021-02-26",
+        "permalink": "http://localhost:1313/posts/gof-think-summary/"
+      },
+      {
+        "title": "设计模式-重构-15条编程规范(十九)",
+        "date": "2021-02-22",
+        "permalink": "http://localhost:1313/posts/gof-refactor-4/"
+      },
+      {
+        "title": "设计模式-重构-解耦(十八)",
+        "date": "2021-02-20",
+        "permalink": "http://localhost:1313/posts/gof-refactor-3/"
+      }
+    ]
+  },
+  {
+    "name": "linux",
+    "count": 19,
+    "items": [
+      {
+        "title": "Rocky Linux 完全指南：从入门到实践",
+        "date": "2025-12-22",
+        "permalink": "http://localhost:1313/posts/rocky-linux/"
+      },
+      {
+        "title": "深入理解 Linux conntrack：原理、用途、调优与生产实践",
+        "date": "2025-11-26",
+        "permalink": "http://localhost:1313/posts/linux-conntrack/"
+      },
+      {
+        "title": "Linux ip 命令完全指南",
+        "date": "2025-11-25",
+        "permalink": "http://localhost:1313/posts/linux-ip/"
+      }
+    ]
+  },
+  {
+    "name": "golang",
+    "count": 17,
+    "items": [
+      {
+        "title": "从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱",
+        "date": "2026-11-20",
+        "permalink": "http://localhost:1313/posts/dlna-casting-to-xiaomi-speaker/"
+      },
+      {
+        "title": "深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库",
+        "date": "2026-10-13",
+        "permalink": "http://localhost:1313/posts/golang-lru/"
+      },
+      {
+        "title": "Cobra 使用说明",
+        "date": "2025-07-01",
+        "permalink": "http://localhost:1313/posts/cobra/"
+      }
+    ]
+  },
+  {
+    "name": "工具",
+    "count": 16,
+    "items": [
+      {
+        "title": "Claude-Mem：AI代理的持久化内存系统",
+        "date": "2026-05-19",
+        "permalink": "http://localhost:1313/posts/claude-mem-guide/"
+      },
+      {
+        "title": "Vim 编辑器完全指南",
+        "date": "2025-02-23",
+        "permalink": "http://localhost:1313/posts/vim/"
+      },
+      {
+        "title": "Linux Ccze 彩色化日志文件输出的工具",
+        "date": "2024-01-21",
+        "permalink": "http://localhost:1313/posts/linux-ccze/"
+      }
+    ]
+  },
+  {
+    "name": "mysql",
+    "count": 15,
+    "items": [
+      {
+        "title": "MySQL InnoDB 紧急修复指南",
+        "date": "2025-12-04",
+        "permalink": "http://localhost:1313/posts/mysql-recovery/"
+      },
+      {
+        "title": "MySQL 监控与告警",
+        "date": "2025-09-22",
+        "permalink": "http://localhost:1313/posts/mysql-exporter/"
+      },
+      {
+        "title": "MySQL 开启 Binlog 与误删除后的数据库恢复实战",
+        "date": "2025-09-22",
+        "permalink": "http://localhost:1313/posts/mysql-binlog-use/"
+      }
+    ]
+  },
+  {
+    "name": "docker",
+    "count": 14,
+    "items": [
+      {
+        "title": "Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）",
+        "date": "2025-11-28",
+        "permalink": "http://localhost:1313/posts/docker-buildx/"
+      },
+      {
+        "title": "Docker Daemon 配置代理完整指南",
+        "date": "2025-11-28",
+        "permalink": "http://localhost:1313/posts/docker-proxy/"
+      },
+      {
+        "title": "Docker笔记(七) Docker Daemon 配置",
+        "date": "2022-10-15",
+        "permalink": "http://localhost:1313/posts/docker-daemon/"
+      }
+    ]
+  },
+  {
+    "name": "云运维笔记",
+    "count": 14,
+    "items": [
+      {
+        "title": "Istio 限流实现",
+        "date": "2023-06-12",
+        "permalink": "http://localhost:1313/posts/istio-ratelimit/"
+      },
+      {
+        "title": "Istio 安装",
+        "date": "2023-06-12",
+        "permalink": "http://localhost:1313/posts/istio-install/"
+      },
+      {
+        "title": "云运维笔记(10) Etcd V3.2 集群二进制搭建",
+        "date": "2023-05-16",
+        "permalink": "http://localhost:1313/posts/etcd-v3.2/"
+      }
+    ]
+  },
+  {
+    "name": "k8s",
+    "count": 12,
+    "items": [
+      {
+        "title": "Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践",
+        "date": "2026-10-14",
+        "permalink": "http://localhost:1313/posts/grafana-loki-complete-guide/"
+      },
+      {
+        "title": "深入理解 Kubernetes Operator Pattern",
+        "date": "2025-12-30",
+        "permalink": "http://localhost:1313/posts/kubebuilder-pattern/"
+      },
+      {
+        "title": "Kubebuilder 入门教程:从零构建 Kubernetes Operator",
+        "date": "2025-12-30",
+        "permalink": "http://localhost:1313/posts/kubebuilder-start/"
+      }
+    ]
+  },
+  {
+    "name": "elasticsearch",
+    "count": 10,
+    "items": [
+      {
+        "title": "Helm 部署 elasticsearch 集群",
+        "date": "2024-07-03",
+        "permalink": "http://localhost:1313/posts/es-helm-install/"
+      },
+      {
+        "title": "Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)",
+        "date": "2020-09-15",
+        "permalink": "http://localhost:1313/posts/es-install-docker/"
+      },
+      {
+        "title": "elasticsearch 分词器",
+        "date": "2020-07-23",
+        "permalink": "http://localhost:1313/posts/es-analyzer/"
+      }
+    ]
+  },
+  {
+    "name": "Go教程",
+    "count": 8,
+    "items": [
+      {
+        "title": "Go 实践教程-gRPC-流实例(八)",
+        "date": "2020-10-21",
+        "permalink": "http://localhost:1313/posts/tutorial-grpc-stream-simple/"
+      },
+      {
+        "title": "Go 实践教程-gRPC-简单实例(七)",
+        "date": "2020-10-21",
+        "permalink": "http://localhost:1313/posts/tutorial-grpc-simple/"
+      },
+      {
+        "title": "Go 实践教程-gRPC-Protobuf(六)",
+        "date": "2020-10-21",
+        "permalink": "http://localhost:1313/posts/tutorial-grpc-protobuf/"
+      }
+    ]
+  },
+  {
+    "name": "数据库",
+    "count": 6,
+    "items": [
+      {
+        "title": "MySQL 开启 Binlog 与误删除后的数据库恢复实战",
+        "date": "2025-09-22",
+        "permalink": "http://localhost:1313/posts/mysql-binlog-use/"
+      },
+      {
+        "title": "MySQL 主从同步修复完整指南",
+        "date": "2025-09-04",
+        "permalink": "http://localhost:1313/posts/mysql-fix-replica/"
+      },
+      {
+        "title": "MongoDB完整学习指南 - 从入门到精通",
+        "date": "2025-08-07",
+        "permalink": "http://localhost:1313/posts/mongodb-quick-start/"
+      }
+    ]
+  },
+  {
+    "name": "监控",
+    "count": 6,
+    "items": [
+      {
+        "title": "Prometheus: Grafana 监控 Node Exporter 主机",
+        "date": "2021-09-24",
+        "permalink": "http://localhost:1313/posts/node-exporter/"
+      },
+      {
+        "title": "Prometheus: 安装",
+        "date": "2021-09-24",
+        "permalink": "http://localhost:1313/posts/prometheus-install/"
+      },
+      {
+        "title": "Prometheus: Grafana 监控 Ngnix ",
+        "date": "2020-11-06",
+        "permalink": "http://localhost:1313/posts/ngnix-exporter/"
+      }
+    ]
+  },
+  {
+    "name": "分享",
+    "count": 5,
+    "items": [
+      {
+        "title": "优质软件 SOFT",
+        "date": "2022-01-14",
+        "permalink": "http://localhost:1313/posts/soft-awesome/"
+      },
+      {
+        "title": "书籍 BOOK",
+        "date": "2020-10-19",
+        "permalink": "http://localhost:1313/posts/book/"
+      },
+      {
+        "title": "Go Package优秀的包",
+        "date": "2020-05-13",
+        "permalink": "http://localhost:1313/posts/go-package/"
+      }
+    ]
+  },
+  {
+    "name": "nginx",
+    "count": 4,
+    "items": [
+      {
+        "title": "Certbot 入门使用",
+        "date": "2026-05-12",
+        "permalink": "http://localhost:1313/posts/certbot/"
+      },
+      {
+        "title": "Nginx 源码安装",
+        "date": "2023-03-03",
+        "permalink": "http://localhost:1313/posts/nginx-install/"
+      },
+      {
+        "title": "Nginx 搭建静态服务器",
+        "date": "2020-11-11",
+        "permalink": "http://localhost:1313/posts/nginx-static/"
+      }
+    ]
+  },
+  {
+    "name": "云原生",
+    "count": 4,
+    "items": [
+      {
+        "title": "Helm 常用命令",
+        "date": "2023-11-29",
+        "permalink": "http://localhost:1313/posts/helm-command/"
+      },
+      {
+        "title": "Helm Chart 模板",
+        "date": "2023-11-29",
+        "permalink": "http://localhost:1313/posts/helm-template/"
+      },
+      {
+        "title": "Helm 入门学习",
+        "date": "2023-11-29",
+        "permalink": "http://localhost:1313/posts/helm-tutorial/"
+      }
+    ]
+  },
+  {
+    "name": "",
+    "count": 4,
+    "items": [
+      {
+        "title": "如何搭建博客",
+        "date": "2021-10-21",
+        "permalink": "http://localhost:1313/posts/how-blog/"
+      },
+      {
+        "title": "Url Values Opimize",
+        "date": "2020-07-01",
+        "permalink": "http://localhost:1313/posts/optimize-url-values/"
+      },
+      {
+        "title": "Optimize Http Response Body",
+        "date": "2020-06-30",
+        "permalink": "http://localhost:1313/posts/optimize-http-response-body/"
+      }
+    ]
+  },
+  {
+    "name": "ai",
+    "count": 3,
+    "items": [
+      {
+        "title": "Taste Skill 上手指南：让 AI 写出不像 AI 写的前端",
+        "date": "2026-10-14",
+        "permalink": "http://localhost:1313/posts/taste-skill/"
+      },
+      {
+        "title": "Llama.cpp 本地部署与工具接入指南",
+        "date": "2026-07-23",
+        "permalink": "http://localhost:1313/posts/llama-cpp/"
+      },
+      {
+        "title": "从零打造私人AI知识库：Ollama + AnythingLLM 完全指南",
+        "date": "2026-01-22",
+        "permalink": "http://localhost:1313/posts/anythingllm/"
+      }
+    ]
+  },
+  {
+    "name": "算法",
+    "count": 3,
+    "items": [
+      {
+        "title": "FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度",
+        "date": "2026-04-27",
+        "permalink": "http://localhost:1313/posts/fsrs-algorithm/"
+      },
+      {
+        "title": "算法第6天:跳水板",
+        "date": "2020-04-14",
+        "permalink": "http://localhost:1313/posts/algo-6-day/"
+      },
+      {
+        "title": "算法第5天:最大子序和",
+        "date": "2020-02-24",
+        "permalink": "http://localhost:1313/posts/algo-5-day/"
+      }
+    ]
+  },
+  {
+    "name": "网络",
+    "count": 3,
+    "items": [
+      {
+        "title": "Kubernetes 网络排障手册：从容器网络到服务发现的完整解决方案",
+        "date": "2025-09-05",
+        "permalink": "http://localhost:1313/posts/k8s-troubleshooting-network/"
+      },
+      {
+        "title": "Linux 网络工具完全指南",
+        "date": "2025-09-05",
+        "permalink": "http://localhost:1313/posts/linux-tools/"
+      },
+      {
+        "title": "Linux DNS 略解",
+        "date": "2022-04-25",
+        "permalink": "http://localhost:1313/posts/dns/"
+      }
+    ]
+  },
+  {
+    "name": "性能优化",
+    "count": 3,
+    "items": [
+      {
+        "title": "MySQL Buffer Pool 面试问答",
+        "date": "2025-08-06",
+        "permalink": "http://localhost:1313/posts/mysql-innodb-interview/"
+      },
+      {
+        "title": "MySQL InnoDB Buffer Pool Size 优化完全指南",
+        "date": "2025-08-05",
+        "permalink": "http://localhost:1313/posts/mysql-innodb/"
+      },
+      {
+        "title": "MySQL 一个连接占多少内存？为什么你总是被 OOM Kill？",
+        "date": "2025-08-05",
+        "permalink": "http://localhost:1313/posts/mysql-connection-memory/"
+      }
+    ]
+  },
+  {
+    "name": "Tutorial",
+    "count": 3,
+    "items": [
+      {
+        "title": "Bienvenido al tema Kong-Htop",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-es/"
+      },
+      {
+        "title": "Welcome to Kong-Htop Theme",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome/"
+      },
+      {
+        "title": "Willkommen beim Kong-Htop Theme",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-de/"
+      }
+    ]
+  },
+  {
+    "name": "git",
+    "count": 3,
+    "items": [
+      {
+        "title": "Git Ignore 常用文件",
+        "date": "2022-01-14",
+        "permalink": "http://localhost:1313/posts/gitignore/"
+      },
+      {
+        "title": "Git 简明命令",
+        "date": "2020-11-20",
+        "permalink": "http://localhost:1313/posts/git/"
+      },
+      {
+        "title": "Git Tag 常用命令",
+        "date": "2020-10-30",
+        "permalink": "http://localhost:1313/posts/git-tag/"
+      }
+    ]
+  },
+  {
+    "name": "读书笔记",
+    "count": 3,
+    "items": [
+      {
+        "title": "小狗钱钱",
+        "date": "2021-02-13",
+        "permalink": "http://localhost:1313/posts/puppy-money/"
+      },
+      {
+        "title": "如何阅读一本书(二)",
+        "date": "2021-01-28",
+        "permalink": "http://localhost:1313/posts/how-to-read-a-book-2/"
+      },
+      {
+        "title": "如何阅读一本书(一)",
+        "date": "2021-01-27",
+        "permalink": "http://localhost:1313/posts/how-to-read-a-book/"
+      }
+    ]
+  },
+  {
+    "name": "脚本",
+    "count": 3,
+    "items": [
+      {
+        "title": "Docker Enter 进入容器脚本",
+        "date": "2020-11-06",
+        "permalink": "http://localhost:1313/posts/sh-docker-enter/"
+      },
+      {
+        "title": "mysqld_export 一键安装",
+        "date": "2020-10-22",
+        "permalink": "http://localhost:1313/posts/onekey-mysqld-exporter/"
+      },
+      {
+        "title": "node_export 一键安装",
+        "date": "2020-10-15",
+        "permalink": "http://localhost:1313/posts/onekey-node_export/"
+      }
+    ]
+  },
+  {
+    "name": "tools",
+    "count": 2,
+    "items": [
+      {
+        "title": "Vercel - 现代化的 AI 云部署平台完全指南",
+        "date": "2026-04-02",
+        "permalink": "http://localhost:1313/posts/vercel/"
+      },
+      {
+        "title": "FreeTube - 私密安全的 YouTube 客户端完全指南",
+        "date": "2026-02-06",
+        "permalink": "http://localhost:1313/posts/freetube/"
+      }
+    ]
+  },
+  {
+    "name": "中间件",
+    "count": 2,
+    "items": [
+      {
+        "title": "Redis 参数配置详解与优化指南",
+        "date": "2025-10-17",
+        "permalink": "http://localhost:1313/posts/redis-params/"
+      },
+      {
+        "title": "Redis 集群完全指南：从原理到实战",
+        "date": "2025-10-17",
+        "permalink": "http://localhost:1313/posts/redis-cluster/"
+      }
+    ]
+  },
+  {
+    "name": "GO库",
+    "count": 2,
+    "items": [
+      {
+        "title": "Go 优雅追踪堆栈错误包",
+        "date": "2021-01-21",
+        "permalink": "http://localhost:1313/posts/go-library-error/"
+      },
+      {
+        "title": "Go命令行下星号代替输入内容",
+        "date": "2020-04-17",
+        "permalink": "http://localhost:1313/posts/gopass/"
+      }
+    ]
+  },
+  {
+    "name": "工程师",
+    "count": 2,
+    "items": [
+      {
+        "title": "工程师-定律(三)",
+        "date": "2021-01-12",
+        "permalink": "http://localhost:1313/posts/engineer-law/"
+      },
+      {
+        "title": "工程师-阅读(二)",
+        "date": "2021-01-12",
+        "permalink": "http://localhost:1313/posts/engineer-read/"
+      }
+    ]
+  },
+  {
+    "name": "filebeat",
+    "count": 2,
+    "items": [
+      {
+        "title": "Filebeat 学习(一) 原理&安装",
+        "date": "2020-07-26",
+        "permalink": "http://localhost:1313/posts/filebeat-info/"
+      },
+      {
+        "title": "Filebeat 学习(二) 配置",
+        "date": "2020-07-25",
+        "permalink": "http://localhost:1313/posts/filebeat-config/"
+      }
+    ]
+  },
+  {
+    "name": "redis",
+    "count": 2,
+    "items": [
+      {
+        "title": "Redis 配置",
+        "date": "2020-07-14",
+        "permalink": "http://localhost:1313/posts/redis-config/"
+      },
+      {
+        "title": "Redis 性能分析",
+        "date": "2020-06-30",
+        "permalink": "http://localhost:1313/posts/optimize-redis/"
+      }
+    ]
+  },
+  {
+    "name": "pprof",
+    "count": 2,
+    "items": [
+      {
+        "title": "pprof火焰图分析利器之压测",
+        "date": "2020-06-09",
+        "permalink": "http://localhost:1313/posts/benchmark/"
+      },
+      {
+        "title": "pprof火焰图性能分析利器之入门",
+        "date": "2020-06-05",
+        "permalink": "http://localhost:1313/posts/pprof/"
+      }
+    ]
+  },
+  {
+    "name": "skills",
+    "count": 1,
+    "items": [
+      {
+        "title": "我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署",
+        "date": "2026-10-13",
+        "permalink": "http://localhost:1313/posts/skill-marketingskills/"
+      }
+    ]
+  },
+  {
+    "name": "技术教程",
+    "count": 1,
+    "items": [
+      {
+        "title": "优化 C 盘：从爆红警告到绿色健康",
+        "date": "2026-09-05",
+        "permalink": "http://localhost:1313/posts/optimizing-c-drive-guide/"
+      }
+    ]
+  },
+  {
+    "name": "AI",
+    "count": 1,
+    "items": [
+      {
+        "title": "Claude-Mem：AI代理的持久化内存系统",
+        "date": "2026-05-19",
+        "permalink": "http://localhost:1313/posts/claude-mem-guide/"
+      }
+    ]
+  },
+  {
+    "name": "Claude",
+    "count": 1,
+    "items": [
+      {
+        "title": "Claude-Mem：AI代理的持久化内存系统",
+        "date": "2026-05-19",
+        "permalink": "http://localhost:1313/posts/claude-mem-guide/"
+      }
+    ]
+  },
+  {
+    "name": "Life",
+    "count": 1,
+    "items": [
+      {
+        "title": "Life50 - 50个更好生活的建议",
+        "date": "2026-04-05",
+        "permalink": "http://localhost:1313/posts/life50/"
+      }
+    ]
+  },
+  {
+    "name": "Personal Development",
+    "count": 1,
+    "items": [
+      {
+        "title": "Life50 - 50个更好生活的建议",
+        "date": "2026-04-05",
+        "permalink": "http://localhost:1313/posts/life50/"
+      }
+    ]
+  },
+  {
+    "name": "开发工具",
+    "count": 1,
+    "items": [
+      {
+        "title": "Claude Code 完整入门手册：安装、配置与实战指南",
+        "date": "2026-04-03",
+        "permalink": "http://localhost:1313/posts/claude-code-guide/"
+      }
+    ]
+  },
+  {
+    "name": "AI编程",
+    "count": 1,
+    "items": [
+      {
+        "title": "Claude Code 完整入门手册：安装、配置与实战指南",
+        "date": "2026-04-03",
+        "permalink": "http://localhost:1313/posts/claude-code-guide/"
+      }
+    ]
+  },
+  {
+    "name": "devops",
+    "count": 1,
+    "items": [
+      {
+        "title": "Vercel - 现代化的 AI 云部署平台完全指南",
+        "date": "2026-04-02",
+        "permalink": "http://localhost:1313/posts/vercel/"
+      }
+    ]
+  },
+  {
+    "name": "视频文稿",
+    "count": 1,
+    "items": [
+      {
+        "title": "从零打造私人AI知识库：Ollama + AnythingLLM 完全指南",
+        "date": "2026-01-22",
+        "permalink": "http://localhost:1313/posts/anythingllm/"
+      }
+    ]
+  },
+  {
+    "name": "github",
+    "count": 1,
+    "items": [
+      {
+        "title": "GitHub 开源协议完全指南：个人项目如何选择合适的许可证",
+        "date": "2025-10-11",
+        "permalink": "http://localhost:1313/posts/license/"
+      }
+    ]
+  },
+  {
+    "name": "系统管理",
+    "count": 1,
+    "items": [
+      {
+        "title": "Systemd 和 Systemctl 完全指南",
+        "date": "2025-09-05",
+        "permalink": "http://localhost:1313/posts/systemctl/"
+      }
+    ]
+  },
+  {
+    "name": "NoSQL",
+    "count": 1,
+    "items": [
+      {
+        "title": "MongoDB完整学习指南 - 从入门到精通",
+        "date": "2025-08-07",
+        "permalink": "http://localhost:1313/posts/mongodb-quick-start/"
+      }
+    ]
+  },
+  {
+    "name": "network",
+    "count": 1,
+    "items": [
+      {
+        "title": "Kubernetes NetworkPolicy 完全指南：从入门到实战",
+        "date": "2025-08-04",
+        "permalink": "http://localhost:1313/posts/networkpolicy/"
+      }
+    ]
+  },
+  {
+    "name": "networkpolicy",
+    "count": 1,
+    "items": [
+      {
+        "title": "Kubernetes NetworkPolicy 完全指南：从入门到实战",
+        "date": "2025-08-04",
+        "permalink": "http://localhost:1313/posts/networkpolicy/"
+      }
+    ]
+  },
+  {
+    "name": "虚拟机",
+    "count": 1,
+    "items": [
+      {
+        "title": "Vmware Linux 虚拟机初始化",
+        "date": "2024-07-26",
+        "permalink": "http://localhost:1313/posts/virtual-machine-init/"
+      }
+    ]
+  },
+  {
+    "name": "prometheus",
+    "count": 1,
+    "items": [
+      {
+        "title": "Categraf 采集器开发",
+        "date": "2024-07-25",
+        "permalink": "http://localhost:1313/posts/categraf-dev/"
+      }
+    ]
+  },
+  {
+    "name": "Tutoriel",
+    "count": 1,
+    "items": [
+      {
+        "title": "Bienvenue sur le thème Kong-Htop",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-fr/"
+      }
+    ]
+  },
+  {
+    "name": "튜토리얼",
+    "count": 1,
+    "items": [
+      {
+        "title": "Kong-Htop 테마에 오신 것을 환영합니다",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-ko/"
+      }
+    ]
+  },
+  {
+    "name": "チュートリアル",
+    "count": 1,
+    "items": [
+      {
+        "title": "Kong-Htop テーマへようこそ",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-ja/"
+      }
+    ]
+  },
+  {
+    "name": "教程",
+    "count": 1,
+    "items": [
+      {
+        "title": "欢迎使用 Kong-Htop 主题",
+        "date": "2024-01-15",
+        "permalink": "http://localhost:1313/posts/welcome-zh/"
+      }
+    ]
+  },
+  {
+    "name": "Go库",
+    "count": 1,
+    "items": [
+      {
+        "title": "Awesome Go",
+        "date": "2021-09-28",
+        "permalink": "http://localhost:1313/posts/awesome-go/"
+      }
+    ]
+  },
+  {
+    "name": "心理学",
+    "count": 1,
+    "items": [
+      {
+        "title": "孩子是如何认识世界的?",
+        "date": "2021-01-13",
+        "permalink": "http://localhost:1313/posts/kids-piaget/"
+      }
+    ]
+  },
+  {
+    "name": "鲁班工具",
+    "count": 1,
+    "items": [
+      {
+        "title": "鲁班工具之 Markdown 生成目录(一)",
+        "date": "2020-12-24",
+        "permalink": "http://localhost:1313/posts/toc/"
+      }
+    ]
+  },
+  {
+    "name": "计算机",
+    "count": 1,
+    "items": [
+      {
+        "title": "Computer Systems 深入理解计算机",
+        "date": "2020-09-02",
+        "permalink": "http://localhost:1313/posts/computer-systems/"
+      }
+    ]
+  },
+  {
+    "name": "debug",
+    "count": 1,
+    "items": [
+      {
+        "title": "Debug 调试",
+        "date": "2020-09-01",
+        "permalink": "http://localhost:1313/posts/debug/"
+      }
+    ]
+  },
+  {
+    "name": "python",
+    "count": 1,
+    "items": [
+      {
+        "title": "Python Window10 安装",
+        "date": "2020-07-27",
+        "permalink": "http://localhost:1313/posts/python-window-install/"
+      }
+    ]
+  },
+  {
+    "name": "tcp/ip",
+    "count": 1,
+    "items": [
+      {
+        "title": "Tcp/Ip",
+        "date": "2020-07-08",
+        "permalink": "http://localhost:1313/posts/tcp-ip/"
+      }
+    ]
+  },
+  {
+    "name": "zerolog",
+    "count": 1,
+    "items": [
+      {
+        "title": "zerolog 占大量内存剖析",
+        "date": "2020-07-01",
+        "permalink": "http://localhost:1313/posts/optimize-zerolog/"
+      }
+    ]
+  },
+  {
+    "name": "shell",
+    "count": 1,
+    "items": [
+      {
+        "title": "Shell运算符",
+        "date": "2020-06-04",
+        "permalink": "http://localhost:1313/posts/shell/"
+      }
+    ]
+  }
+].slice(0,42);
+const max=CATS[0].count,min=CATS[CATS.length-1].count;
+document.getElementById('meta').textContent=CATS.length+' categories · 239 articles';
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),ctx=cv.getContext('2d'),nodesEl=document.getElementById('nodes');
+let W=innerWidth,H=innerHeight,cx=W/2-80,cy=H/2,R=Math.min(W,H)*.36;
+function resize(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H;cx=W/2-80;cy=H/2;R=Math.min(W,H)*.36;layout()}
+addEventListener('resize',resize);
+const N=CATS.map((c,i)=>{const t=(c.count-min)/(max-min||1);return{c,r:5+Math.pow(t,.7)*15,phi:Math.acos(1-2*(i+.5)/CATS.length),theta:Math.PI*(1+Math.sqrt(5))*i,x:0,y:0,z:0,sx:0,sy:0,sc:0}});
+let rotY=0,rotX=-.25,drag=false,lastX=0,lastY=0,hover=null;
+function layout(){
+  N.forEach(n=>{
+    const p=n.phi+0, t=n.theta+rotY;
+    n.x=Math.sin(p)*Math.cos(t); n.y=Math.cos(p); n.z=Math.sin(p)*Math.sin(t);
+    const rx=n.y*Math.cos(rotX)-n.z*Math.sin(rotX), rz=n.y*Math.sin(rotX)+n.z*Math.cos(rotX);
+    n.y=rx;n.z=rz;
+    const k=900/(900+n.z*220);
+    n.sx=cx+n.x*R*k; n.sy=cy+n.y*R*k; n.sc=k;
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  N.forEach((n,i)=>{if(i%3!==0)return;const m=N[(i+7)%N.length];ctx.beginPath();ctx.moveTo(n.sx,n.sy);ctx.lineTo(m.sx,m.sy);ctx.strokeStyle=(hover===n||hover===m)?'rgba(38,139,210,.42)':'rgba(38,139,210,.07)';ctx.lineWidth=(hover===n||hover===m)?1:0.6;ctx.stroke()});
+  requestAnimationFrame(draw);
+}
+N.forEach(n=>{
+  const el=document.createElement('div');el.className='node';el.style.width=el.style.height=(n.r*2)+'px';el.innerHTML='<span>'+n.c.name+'</span>';
+  el.addEventListener('mouseenter',()=>{hover=n});el.addEventListener('mouseleave',()=>{if(hover===n)hover=null});
+  el.addEventListener('click',e=>{e.stopPropagation();show(n.c)});
+  n.el=el;nodesEl.appendChild(el);
+});
+function frame(){layout();N.forEach(n=>{n.el.style.left=n.sx+'px';n.el.style.top=n.sy+'px';n.el.style.transform='translate(-50%,-50%) scale('+n.sc.toFixed(2)+')';n.el.style.zIndex=Math.round(100+n.z*50)});requestAnimationFrame(frame)}
+stage.addEventListener('mousedown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY});
+addEventListener('mouseup',()=>drag=false);
+addEventListener('mousemove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.006;rotX=Math.max(-1.1,Math.min(1.1,rotX+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY});
+function show(c){document.getElementById('pnm').textContent=c.name;document.getElementById('pct').textContent=c.count+' articles';document.getElementById('pit').innerHTML=c.items.map(i=>`<li><span class="d">${i.date||''}</span>${i.title||''}</li>`).join('');document.getElementById('panel').classList.add('on')}
+document.getElementById('x').addEventListener('click',()=>document.getElementById('panel').classList.remove('on'));
+resize();draw();frame();
+</script>
+</body>
+</html>

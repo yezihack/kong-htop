@@ -6,6 +6,7 @@ This directory contains detailed technical documentation for the Kong-Htop theme
 
 ### Getting Started
 
+- **[GETTING_STARTED.md](../GETTING_STARTED.md)** - 5-minute setup guide for beginners
 - **[DOCUMENTATION_GUIDE.md](DOCUMENTATION_GUIDE.md)** - How to navigate all documentation
 
 ### Configuration & Setup
@@ -37,6 +38,7 @@ This directory contains detailed technical documentation for the Kong-Htop theme
 
 | Document | Purpose | Target Audience |
 |----------|---------|----------------|
+| GETTING_STARTED.md | 5-minute beginner setup | New users |
 | DOCUMENTATION_GUIDE.md | Documentation navigation | Everyone |
 | EXAMPLE_SITE.md | Example site details | Theme developers |
 | SEARCH_PAGE_FIX.md | Search implementation | Troubleshooting |

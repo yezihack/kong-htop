@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>shell on Kong-Htop Example</title>
+    <link>https://example.com/categories/shell/</link>
+    <description>Recent content in shell on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Jun 2020 11:03:14 +0800</lastBuildDate><atom:link href="https://example.com/categories/shell/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Shell运算符</title>
+      <link>https://example.com/posts/shell/</link>
+      <pubDate>Thu, 04 Jun 2020 11:03:14 +0800</pubDate>
+      
+      <guid>https://example.com/posts/shell/</guid>
+      <description>运算符 算术运算符 八种运算符号 +, -, *, /, %, =, ==, !=采用此表达式: `expr $a + $b` 计算加法, 其它类似数字判断相等: [ $a == $b ] 数字判断不相等: [ $a != $b ] 乘号比较特殊: val=`expr $a \* $b` 需要加\才能运算不使用expr, 可以使用$((表达式))代替例: a=10b=20val=`expr $a + $b`echo &amp;#34;a + b : $val&amp;#34; 关系运算符 关系运算符只支持数字, 不支持字符串,除非字符串是数字
+六种运算符号-eq 判断左边等于右边-ne 判断左边不相等右边-gt 判断左边大于右边-lt 判断左边小于右边-ge 判断左边大于等于右边-le 判断左边小于等于右边例: a=10b=20if [ $a -eq $b ]; thenecho &amp;#34;a与b相等&amp;#34;elseecho &amp;#34;a与b不相等&amp;#34;fi 布尔运算符 共三种符号: !</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>工程师 on Kong-Htop Example</title>
+    <link>https://example.com/categories/%E5%B7%A5%E7%A8%8B%E5%B8%88/</link>
+    <description>Recent content in 工程师 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 12 Jan 2021 09:42:28 +0800</lastBuildDate><atom:link href="https://example.com/categories/%E5%B7%A5%E7%A8%8B%E5%B8%88/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>工程师-定律(三)</title>
+      <link>https://example.com/posts/engineer-law/</link>
+      <pubDate>Tue, 12 Jan 2021 09:42:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/engineer-law/</guid>
+      <description>朴实定律 程序应该熟悉的常用定律法则
+二八定律 二八定律是指在任何一组东西中, 最重要的只占其中一小部分, 约20%. 其余80%尽管是多数, 却是次要的.
+如世界上的财富分配也属于二八定律, 20%人的撑握着世界80%的财富.
+工程定律 海恩法则 是德国飞机涡轮机的发明者德国人帕布斯.海恩提出的一个在航空界关于飞行安全的法则.
+海恩法则: 指任务不安全事故都是可以预防的.
+海恩法则强调两点:
+一是事故的发生是量的积累的结果 二是再好的技术, 再完美的规章, 在实际操作层面, 也无法取代人自身的素质和责任心. Tip: 软件行业也是如些, 生产上的程序出现故障, 也符合海恩法则.
+墨菲定律 事情往往会向你所想到的不好的方向发展.只要有这个可能性.
+比如你衣袋里有两把钥匙, 一把是房间的, 一把是车的, 如果你现在想拿车钥匙, 会发生什么呢?是的, 你往往是拿错了房间钥匙.
+Tip: 如果做某项工作有多种方法, 而其中一种方法将导致事故, 那么一定有人会按这种方法去做.
+康威定律 设计系统的架构受制于产生这些设计的组织的沟通结构
+&amp;mdash; M.Conway
+即系统设计本质上反映了企业的组织机构.
+系统各个模块间的接口也反映了企业各个部门之间的信息流动和合作方式.
+Tip: 系统设计的结构必定反映其团队的组织结构
+管理定律 SMART 原则 Smart 原则是目标管理中的一种方法.
+由五个字母组成
+S (Specific) 明确性: 指目标必须是明确的, 具体的.不能笼统. M (Measurable) 可衡量: 目标可以量化, 有计划的, 数据支撑. A (Achievable) 可达成: 付出努力的情况下可以实现你的目标, 避免设立过高或过低的目标. R (Relevant) 相关性: 指目标与那些还有关联, 需要配合, 辅助你完成目标.</description>
+    </item>
+    
+    <item>
+      <title>工程师-阅读(二)</title>
+      <link>https://example.com/posts/engineer-read/</link>
+      <pubDate>Tue, 12 Jan 2021 09:40:24 +0800</pubDate>
+      
+      <guid>https://example.com/posts/engineer-read/</guid>
+      <description>技术书籍 推荐参考: &amp;laquo;豆瓣编程图书TOP10&amp;raquo;
+程序员修炼之道(第2版) 豆瓣分:9.0
+原英文名&amp;laquo;The Pragmatic Programmer&amp;raquo; 直译为: 务实的程序员, 即靠谱的程序员.
+这是一本如同航海的指南般的书, 被一代代开发者奉为圭臬.
+已经出版20年啦, 当之无愧的&amp;quot;道&amp;quot;, 可惜在国内出现各种修炼之道相关的书籍, 内容干货少之又少, 实在汗颜.
+深入理解计算机系统(第2版) 豆瓣分: 9.7
+原英文名Computer Systems: A programmer&amp;rsquo;s Perpective
+工程师人人必读之书, 没有之一.
+本书最大的优点是从程序员的视角详细阐述计算机系统的本质概念.
+主要包括: 1. 信息的表示和处理 2. 程序的机器级表示 3. 处理器体系结构 4. 优化程序性能 5. 存储器层次结构 6. 链接 7. 异常控制流 8. 虚拟存储器 9. 系统级I/O 10. 网络编程 11. 并发编程
+Tip: 书比较厚, 读之前做好心理准备, 打硬仗.
+代码大全(第2版) 豆瓣分: 9.3
+原英文名称&amp;laquo;Code Complete&amp;raquo; 完成代码, 是一种教你如何一步一步完成开发.
+这本书覆盖了软件全过程, 从需求分析, 系统架构,设计到具体编码规范, 编码技巧, 整个项目的生命周期. 是一部软件构建的百科全书.
+重构:改善即有代码的设计(第2版) 豆瓣分:9.</description>
+    </item>
+    
+  </channel>
+</rss>

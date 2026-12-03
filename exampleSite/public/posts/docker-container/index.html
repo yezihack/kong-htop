@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Docker笔记(四) 容器管理</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Docker笔记(四)&#32;容器管理 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Docker笔记(四)&#32;容器管理 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Docker笔记(四)&#32;容器管理 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Docker笔记(四)&#32;容器管理 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/docker-container/" />
+<link rel="canonical" href="https://example.com/posts/docker-container/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/docker-container/" />
+<meta name="twitter:url" content="https://example.com/posts/docker-container/" />
+<meta property="og:url" content="https://example.com/posts/docker-container/" />
+
+
+
+
+
+<meta property="og:updated_time" content=5011-05-03T1128:01:20&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=5011-05-03T1128:01:20&#43;0800 />
+<meta property="article:published_time" content=5011-05-03T1128:01:20&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Docker笔记(四) 容器管理",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2020-11-05",
+    "description": "",
+    "wordCount": "473",
+    "mainEntityOfPage": "True",
+    "dateModified": "2020-11-05",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/docker-container/">Docker笔记(四) 容器管理</a>
+    </h1>
+    
+        <time datetime="2020-11-05T15:28:01&#43;0800" class="post-date">
+            November 5, 2020
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">473</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-docker">
+            <a href="https://example.com/tags/docker">docker</a>
+        </li>
+        
+        <li class="tag-docker教程">
+            <a href="https://example.com/tags/docker%E6%95%99%E7%A8%8B">docker教程</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%E5%AE%B9%E5%99%A8%E7%AE%A1%E7%90%86">.1. 容器管理</a>
+<ul>
+<li><a href="#11-%E5%AE%B9%E5%99%A8%E8%BF%90%E8%A1%8C">.1.1. 容器运行</a></li>
+<li><a href="#12-%E6%9F%A5%E7%9C%8B%E5%AE%B9%E5%99%A8">.1.2. 查看容器</a></li>
+<li><a href="#13-%E6%9F%A5%E7%9C%8B%E5%AE%B9%E5%99%A8%E6%97%A5%E5%BF%97">.1.3. 查看容器日志</a></li>
+<li><a href="#14-%E5%AE%B9%E5%99%A8%E5%88%A0%E9%99%A4">.1.4. 容器删除</a></li>
+<li><a href="#15-%E6%9F%A5%E7%9C%8B%E5%AE%B9%E5%99%A8%E7%B3%BB%E7%BB%9F%E8%B5%84%E6%BA%90%E4%BF%A1%E6%81%AF">.1.5. 查看容器系统资源信息</a></li>
+<li><a href="#16-%E5%AE%B9%E5%99%A8%E5%86%85%E9%83%A8%E5%91%BD%E4%BB%A4">.1.6. 容器内部命令</a></li>
+<li><a href="#17-%E5%A4%8D%E5%88%B6%E6%96%87%E4%BB%B6%E7%9B%B8%E4%BA%92">.1.7. 复制文件相互</a></li>
+</ul>
+</li>
+<li><a href="#2-%E5%AF%BC%E5%85%A5%E5%AF%BC%E5%87%BA%E5%AE%B9%E5%99%A8">.2. 导入导出容器</a>
+<ul>
+<li><a href="#21-%E5%AF%BC%E5%87%BA%E5%AE%B9%E5%99%A8">.2.1. 导出容器</a></li>
+<li><a href="#22-%E5%AF%BC%E5%85%A5%E5%AE%B9%E5%99%A8">.2.2. 导入容器</a></li>
+</ul>
+</li>
+<li><a href="#3-%E9%87%8D%E5%90%AF%E5%90%AF%E5%8A%A8">.3. 重启启动</a>
+<ul>
+<li><a href="#31-%E7%B3%BB%E7%BB%9F%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8">.3.1. 系统开机启动</a></li>
+<li><a href="#32-%E5%AE%B9%E5%99%A8%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8">.3.2. 容器开机启动</a></li>
+</ul>
+</li>
+<li><a href="#4-%E5%A4%9A%E5%AE%B9%E5%99%A8%E7%AE%A1%E7%90%86">.4. 多容器管理</a>
+<ul>
+<li><a href="#41-docker-compose">.4.1. Docker Compose</a></li>
+<li><a href="#42-docker-compose-%E5%AE%89%E8%A3%85">.4.2. docker-compose 安装</a>
+<ul>
+<li><a href="#421-%E5%90%AF%E5%8A%A8%E5%81%9C%E6%AD%A2">.4.2.1. 启动/停止</a></li>
+<li><a href="#422-%E6%93%8D%E4%BD%9C%E6%8C%87%E5%AE%9A%E6%96%87%E4%BB%B6yml%E7%9A%84%E5%AE%B9%E5%99%A8">.4.2.2. 操作指定文件yml的容器</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#5-%E5%8F%82%E8%80%83">.5. 参考</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<blockquote>
+<p>Docker 倡导的理念是: “一个容器一个进程”</p>
+<p>容器是镜像运行的一个实例</p>
+<p>它们的区别是镜像是一个静态只读文件, 而容器是一个运行时可写的文件层.</p>
+</blockquote>
+<h2 id="1-容器管理">.1. 容器管理</h2>
+<blockquote>
+<p>dockerID 是由128位组成, 前16位保证唯一. <code>docker ps --no-trunc</code></p>
+</blockquote>
+<h3 id="11-容器运行">.1.1. 容器运行</h3>
+<p>基本命令: <code>docker run</code></p>
+<p>例<code>docker run --name db --env MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mariadb</code></p>
+<p><strong>常见参数</strong></p>
+<blockquote>
+<p>man docker 查看更多命令</p>
+<p>man docker-run</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d</code></td>
+<td>是否在后台运行, 默认为否</td>
+</tr>
+<tr>
+<td><code>--name</code></td>
+<td>指定容器别名</td>
+</tr>
+<tr>
+<td><code>-v</code></td>
+<td>挂载主机上的文件到容器内</td>
+</tr>
+<tr>
+<td><code>-e</code></td>
+<td>指定容器内的环境变量</td>
+</tr>
+<tr>
+<td><code>-t</code></td>
+<td>Docker 分配一个伪终端</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>让容器的标准输入保持打开</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>允许用户进行容器内的交互模式.</p>
+<p><code>docker run -it ubuntu:18.04 /bin/bash</code></p>
+<h3 id="12-查看容器">.1.2. 查看容器</h3>
+<p>基本命令: <code>docker ps</code></p>
+<ol>
+<li>查看所有的容器: <code>docker ps -a</code></li>
+<li>查看已经停止的容器: <code>docker ps -a</code></li>
+</ol>
+<h3 id="13-查看容器日志">.1.3. 查看容器日志</h3>
+<ol>
+<li>查看日志: <code>docker logs ID</code></li>
+<li>动态查看日志: <code>docker logs -f ID</code></li>
+</ol>
+<h3 id="14-容器删除">.1.4. 容器删除</h3>
+<ol>
+<li>删除容器: <code>docker rm ID</code></li>
+<li>强制删除容器: <code>docker rm -f ID</code></li>
+</ol>
+<h3 id="15-查看容器系统资源信息">.1.5. 查看容器系统资源信息</h3>
+<ol>
+<li><code>docker stats ID</code></li>
+<li><code>docker top ID</code></li>
+</ol>
+<h3 id="16-容器内部命令">.1.6. 容器内部命令</h3>
+<blockquote>
+<p>一个容器一个进程</p>
+</blockquote>
+<p><code>docker exec + 容器名 + 容器内部执行命令</code></p>
+<ol>
+<li>执行内部命令: <code>docker exec 5ad ps aux</code> (5ad是ID的前三位)</li>
+<li>进入容器内:<code>docker exec -it 5ad /bin/bash</code></li>
+</ol>
+<h3 id="17-复制文件相互">.1.7. 复制文件(相互)</h3>
+<blockquote>
+<p>docker ps 查看容器, 假设容器ID: 7709d56792f9</p>
+</blockquote>
+<p>从宿主机 复制到 容器里</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker cp  /home/sgfoot.txt 7709d56792f9:/home/
+</span></span></code></pre></div><p>从容器里 复制到 宿主机</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker cp  7709d56792f9:/home/sgfoot.txt /home/sgfoot.txt 
+</span></span></code></pre></div><h2 id="2-导入导出容器">.2. 导入导出容器</h2>
+<blockquote>
+<p>docker ps 查看容器信息</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>CONTAINER ID   IMAGE                        COMMAND                  CREATED       STATUS      PORTS                               NAMES
+</span></span><span style="display:flex;"><span>08a1edd9e89e   redis:5.0.0                  <span style="color:#e6db74">&#34;docker-entrypoint.s…&#34;</span>   <span style="color:#ae81ff">12</span> days ago   Up <span style="color:#ae81ff">5</span> days   0.0.0.0:6379-&gt;6379/tcp              dev_redis
+</span></span></code></pre></div><h3 id="21-导出容器">.2.1. 导出容器</h3>
+<p>方式一: 先提交容器保存为镜像</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#保存容器</span>
+</span></span><span style="display:flex;"><span>docker commit -a <span style="color:#e6db74">&#34;sgfoot&#34;</span> -m <span style="color:#e6db74">&#34;this is test&#34;</span> 08a1edd9e89e test_redis:v1
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#导出镜像</span>
+</span></span><span style="display:flex;"><span>docker save -o test_redis.tar test_redis:v1
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#或者</span>
+</span></span><span style="display:flex;"><span>docker save test_redis:v1 &gt; test_redis_1.tar
+</span></span></code></pre></div><p>方式二: 直接使用<code>docker export</code> 保证容器</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker export -o test_redis_v1.tar 08a1edd9e89e
+</span></span></code></pre></div><h3 id="22-导入容器">.2.2. 导入容器</h3>
+<blockquote>
+<p>载入docker 打包文件只能是镜像, 使用docker run 运行镜像才能成为容器</p>
+</blockquote>
+<blockquote>
+<p>如果需要跨操作系统, 请使用 <code>-i</code> 方式</p>
+</blockquote>
+<p>以下方式不能对载入的镜像重命名</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker load -i test_redis_v1.tar
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#或者</span>
+</span></span><span style="display:flex;"><span>docker load &lt; test_redis_v1.tar
+</span></span></code></pre></div><p>以下方式可以对载入的镜像重命名</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker import test_redis_v1.tar sgfoot/redis:v1
+</span></span></code></pre></div><p>运行容器</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker run -it -d --name dev_redis -p 6379:6379 -v $PWD/data:/data sgfoot/redis:v1 --requirepass <span style="color:#e6db74">&#34;123456&#34;</span>
+</span></span></code></pre></div><h2 id="3-重启启动">.3. 重启启动</h2>
+<h3 id="31-系统开机启动">.3.1. 系统开机启动</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl enable docker
+</span></span></code></pre></div><h3 id="32-容器开机启动">.3.2. 容器开机启动</h3>
+<p>查看当前容器重启状态？</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>docker inspect &lt;容器ID&gt; |grep -A <span style="color:#ae81ff">3</span> RestartPolicy
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#e6db74">&#34;RestartPolicy&#34;</span>: <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;Name&#34;</span>: <span style="color:#e6db74">&#34;always&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;MaximumRetryCount&#34;</span>: <span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>,
+</span></span></code></pre></div><p>RestartPolicy.Name 共四种状态</p>
+<ol>
+<li>no，默认策略，在容器退出时不重启容器</li>
+<li>on-failure，在容器非正常退出时（退出状态非0），才会重启容器</li>
+<li>on-failure:3，在容器非正常退出时重启容器，最多重启3次</li>
+<li>always，在容器退出时总是重启容器</li>
+<li>unless-stopped，在容器退出时总是重启容器，但是不考虑在Docker守护进程启动时就已经停止了的容器</li>
+</ol>
+<p>运行时加入以下参数即可</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker run -itd --restart<span style="color:#f92672">=</span>always --name dev_mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD<span style="color:#f92672">=</span><span style="color:#ae81ff">123456</span> mysql 
+</span></span></code></pre></div><p>已经运行的程序更新参数</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker update --restart<span style="color:#f92672">=</span>always &lt;容器ID&gt;
+</span></span></code></pre></div><h2 id="4-多容器管理">.4. 多容器管理</h2>
+<blockquote>
+<p>Docker 倡导的理念是: &ldquo;一个容器一个进程&rdquo;, 如果一个服务由多个进程组成, 就需要创建
+多个容器组成一个系统, 相互分工和配合来对外提供完整的服务.</p>
+</blockquote>
+<p>通过 <code>--link container</code> 命令互联容器.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker run --name mdb --env MYSQL_ROOT_PASSWORD<span style="color:#f92672">=</span>qweqwe -d mariadb 
+</span></span><span style="display:flex;"><span>docker run --name my_wordpress --link mdb:mysql -p 8080:80 -d wordpress
+</span></span></code></pre></div><h3 id="41-docker-compose">.4.1. Docker Compose</h3>
+<blockquote>
+<p>Docker 提供一个容器编排工具. Docker Compose. 它允许用户在一个模板(YAML格式)中定义一组相关联的应用容器, 这组容器会根据配置模板中的<code>--link</code>等参数, 对启动的优先级自动排序,简单执行一条<code>docker-compose up</code>, 就可以把同一个服务中的多个容器依次创建和启动.</p>
+</blockquote>
+<h3 id="42-docker-compose-安装">.4.2. docker-compose 安装</h3>
+<blockquote>
+<p>通过修改<code>1.25.0</code>版本号,使用最新版本</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>curl -L https://github.com/docker/compose/releases/download/1.25.0/docker-compose-<span style="color:#e6db74">`</span>uname -s<span style="color:#e6db74">`</span>-<span style="color:#e6db74">`</span>uname -m<span style="color:#e6db74">`</span> -o /usr/local/bin/docker-compose
+</span></span><span style="display:flex;"><span>chmod +x /usr/local/bin/docker-compose
+</span></span><span style="display:flex;"><span>docker-compose -h
+</span></span></code></pre></div><p><strong>安装 wordpress 案例</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>mkdir ~/docker-wordpress/
+</span></span><span style="display:flex;"><span>cd ~/docker-wordpress
+</span></span><span style="display:flex;"><span>touch docker-compose.yml
+</span></span></code></pre></div><p>docker-compose.yml 文件</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yml" data-lang="yml"><span style="display:flex;"><span><span style="color:#f92672">wordpress</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">image</span>: <span style="color:#ae81ff">wordpress</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">links</span>:
+</span></span><span style="display:flex;"><span>                - <span style="color:#ae81ff">mydb:mysql</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">ports</span>:
+</span></span><span style="display:flex;"><span>                - <span style="color:#ae81ff">8080</span>:<span style="color:#ae81ff">80</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">mydb</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">image</span>: <span style="color:#ae81ff">mariadb</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">environment</span>:
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">MYSQL_ROOT_PASSWORD</span>: <span style="color:#ae81ff">qweqwe</span>
+</span></span></code></pre></div><ol>
+<li><code>wordpress, mydb</code> 是节点名称</li>
+<li><code>links</code> 是互联哪个节点.支持多个</li>
+<li><code>image</code> 指定镜像</li>
+<li><code>ports</code> 与宿主机映射端口.(8080是宿主机的, 80是docker里的.)</li>
+<li><code>environment</code> 设置环境变量</li>
+</ol>
+<h4 id="421-启动停止">.4.2.1. 启动/停止</h4>
+<blockquote>
+<p>必须在 docker-compose.yml 文件的当前目录下.</p>
+</blockquote>
+<ol>
+<li><code>docker-compose up</code> 非后台运行</li>
+<li><code>docker-compose up -d</code> 后台运行</li>
+<li><code>docker-compose stop</code> 停止</li>
+<li><code>docker-compose start</code> 启动</li>
+<li><code>docker-compose -f a.yml up</code> 指定<code>a.yml</code>文件启动(默认为 docker-compose.yml)</li>
+</ol>
+<h4 id="422-操作指定文件yml的容器">.4.2.2. 操作指定文件(yml)的容器</h4>
+<ol>
+<li>状态 <code>docker-compose -f ~/docker-wordpress/a.yml ps</code></li>
+<li>停止 <code>docker-compose -f ~/docker-wordpress/a.yml stop</code></li>
+<li>启动 <code>docker-compose -f ~/docker-wordpress/a.yml start</code></li>
+</ol>
+<h2 id="5-参考">.5. 参考</h2>
+<ol>
+<li><a href="https://docs.docker.com/config/containers/start-containers-automatically/" target="_blank">https://docs.docker.com/config/containers/start-containers-automatically/</a></li>
+</ol>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/docker-base/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Docker笔记(三) 基础知识
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/sh-docker-enter/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Docker Enter 进入容器脚本
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-容器管理">.1. 容器管理</a>
+      <ul>
+        <li><a href="#11-容器运行">.1.1. 容器运行</a></li>
+        <li><a href="#12-查看容器">.1.2. 查看容器</a></li>
+        <li><a href="#13-查看容器日志">.1.3. 查看容器日志</a></li>
+        <li><a href="#14-容器删除">.1.4. 容器删除</a></li>
+        <li><a href="#15-查看容器系统资源信息">.1.5. 查看容器系统资源信息</a></li>
+        <li><a href="#16-容器内部命令">.1.6. 容器内部命令</a></li>
+        <li><a href="#17-复制文件相互">.1.7. 复制文件(相互)</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-导入导出容器">.2. 导入导出容器</a>
+      <ul>
+        <li><a href="#21-导出容器">.2.1. 导出容器</a></li>
+        <li><a href="#22-导入容器">.2.2. 导入容器</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-重启启动">.3. 重启启动</a>
+      <ul>
+        <li><a href="#31-系统开机启动">.3.1. 系统开机启动</a></li>
+        <li><a href="#32-容器开机启动">.3.2. 容器开机启动</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-多容器管理">.4. 多容器管理</a>
+      <ul>
+        <li><a href="#41-docker-compose">.4.1. Docker Compose</a></li>
+        <li><a href="#42-docker-compose-安装">.4.2. docker-compose 安装</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-参考">.5. 参考</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

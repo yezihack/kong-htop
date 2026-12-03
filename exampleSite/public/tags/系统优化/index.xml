@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>系统优化 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/</link>
+    <description>Recent content in 系统优化 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Sep 2026 20:13:46 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>优化 C 盘：从爆红警告到绿色健康</title>
+      <link>https://example.com/posts/optimizing-c-drive-guide/</link>
+      <pubDate>Sat, 05 Sep 2026 20:13:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/optimizing-c-drive-guide/</guid>
+      <description>1. 优化 C 盘：从&amp;quot;爆红警告&amp;quot;到&amp;quot;绿色健康&amp;quot; 把 C 盘从红色警告清到绿色健康，思路其实很简单：先诊断空间去哪了，把常用文件夹搬出去、精简 AppData、处理系统级大文件，再重点清理缓存和临时文件，最后开启存储感知让系统以后自动清理。
+用到的软件：
+SpaceSniffer：磁盘空间可视化分析 — https://github.com/redtrillix/SpaceSniffer WindowsClear：AppData 清理工具 — https://github.com/tanaer/WindowsClear WindowsCleaner：系统缓存 / 临时文件清理工具 — https://github.com/darkmatter2048/WindowsCleaner 2. 诊断：先看清空间去哪了 优化的第一步不是上手就删，而是先搞清楚 C 盘的空间到底被什么占用了。
+用 SpaceSniffer（https://github.com/redtrillix/SpaceSniffer）扫描 C 盘，一张可视化的图就能直观看到哪些文件夹、哪些文件占用最大，后面所有的清理动作都基于这张图来做，避免盲删。
+3. 转移常用文件夹（新手友好，见效最快） 把系统自带的用户文件夹搬出 C 盘，操作简单、风险低，是最适合新手的一步：
+桌面 文档 下载 图片 / 视频 / 音乐 做法：在 D 盘（或其他非系统盘）新建一个文件夹（例如 D:\windata），把上述文件夹逐一迁移过去。
+注意：浏览器的下载路径需要单独在浏览器设置里改一下，系统文件夹迁移并不会自动同步浏览器的默认下载位置。
+4. 优化 AppData 目录（头号空间杀手） AppData 位于 C:/Users/用户名/AppData，是吃光 C 盘空间的头号元凶。它其实分成三个子目录，各自角色不同，清理前最好先分清楚。
+推荐工具：WindowsClear（https://github.com/tanaer/WindowsClear），可以辅助分析和清理 AppData 目录。
+4.1. AppData 三兄弟 文件夹 是否漫游 体积 重要性 建议 Roaming 随账户漫游 ★☆☆ 通常较小 ★★★ 高 不轻易删 Local 仅留本机 ★★★ 最大 ★★☆ 中 分类清理 LocalLow 仅留本机，低权限沙盒 ★☆☆ 一般最小 ★★☆ 中 忽略 Roaming：设计初衷是&amp;quot;人到哪，配置到哪&amp;quot;，在域环境或多设备漫游账户下会跟着账户同步。存的是设置类、轻量类数据：浏览器书签/扩展配置、微信·QQ 部分数据、Office 自定义模板、各类程序的 ini/json 配置。体积不大，但删除容易丢设置，要谨慎。 Local：不参与漫游，只留在当前电脑，是空间占用的重灾区——浏览器缓存、IDE 索引缓存（VSCode/JetBrains）、Windows/Office 更新缓存、云盘客户端缓存、游戏资源包全堆在这。问题在于它混杂了&amp;quot;能删的缓存&amp;quot;和&amp;quot;不能删的数据&amp;quot;（有些程序把数据库、存档也放在这里），不能一刀切清空。 LocalLow：专供&amp;quot;低完整性级别&amp;quot;的沙盒进程使用。最典型的是 Unity 引擎游戏，默认存档路径几乎都在这里；此外还有浏览器受保护模式数据。体积一般不大，但可能藏着重要的游戏存档，删除前务必确认。 4.</description>
+    </item>
+    
+  </channel>
+</rss>

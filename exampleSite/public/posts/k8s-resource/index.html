@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - 第三章 Kubernetes 资源管理</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;第三章&#32;Kubernetes&#32;资源管理 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;第三章&#32;Kubernetes&#32;资源管理 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;第三章&#32;Kubernetes&#32;资源管理 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;第三章&#32;Kubernetes&#32;资源管理 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/k8s-resource/" />
+<link rel="canonical" href="https://example.com/posts/k8s-resource/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/k8s-resource/" />
+<meta name="twitter:url" content="https://example.com/posts/k8s-resource/" />
+<meta property="og:url" content="https://example.com/posts/k8s-resource/" />
+
+
+
+
+
+<meta property="og:updated_time" content=28010-28-04T1019:54:21&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=28010-28-04T1019:54:21&#43;0800 />
+<meta property="article:published_time" content=28010-28-04T1019:54:21&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "第三章 Kubernetes 资源管理",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2021-10-28",
+    "description": "",
+    "wordCount": "478",
+    "mainEntityOfPage": "True",
+    "dateModified": "2021-10-28",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-resource/">第三章 Kubernetes 资源管理</a>
+    </h1>
+    
+        <time datetime="2021-10-28T16:19:54&#43;0800" class="post-date">
+            October 28, 2021
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">478</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">3 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <blockquote>
+<p>本章节主要介绍yaml语法和kubernetes的资源管理方式</p>
+</blockquote>
+<h2 id="资源管理介绍">资源管理介绍</h2>
+<p>在kubernetes中，所有的内容都抽象为资源，用户需要通过操作资源来管理kubernetes。</p>
+<blockquote>
+<p>kubernetes的本质上就是一个集群系统，用户可以在集群中部署各种服务，所谓的部署服务，其实就是在kubernetes集群中运行一个个的容器，并将指定的程序跑在容器中。</p>
+<p>kubernetes的最小管理单元是pod而不是容器，所以只能将容器放在<code>Pod</code>中，而kubernetes一般也不会直接管理Pod，而是通过<code>Pod控制器</code>来管理Pod的。</p>
+<p>Pod可以提供服务之后，就要考虑如何访问Pod中服务，kubernetes提供了<code>Service</code>资源实现这个功能。</p>
+<p>当然，如果Pod中程序的数据需要持久化，kubernetes还提供了各种<code>存储</code>系统。</p>
+</blockquote>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/image-20200406225334627.png?imageslim" alt=""></p>
+<blockquote>
+<p>学习kubernetes的核心，就是学习如何对集群上的<code>Pod、Pod控制器、Service、存储</code>等各种资源进行操作</p>
+</blockquote>
+<h2 id="yaml语言介绍">YAML语言介绍</h2>
+<p>YAML是一个类似 XML、JSON 的标记性语言。它强调以<strong>数据</strong>为中心，并不是以标识语言为重点。因而YAML本身的定义比较简单，号称&quot;一种人性化的数据格式语言&quot;。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-xml" data-lang="xml"><span style="display:flex;"><span><span style="color:#f92672">&lt;heima&gt;</span>
+</span></span><span style="display:flex;"><span>	<span style="color:#f92672">&lt;age&gt;</span>15<span style="color:#f92672">&lt;/age&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;address&gt;</span>Beijing<span style="color:#f92672">&lt;/address&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/heima&gt;</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">heima</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">age</span>: <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">address</span>: <span style="color:#ae81ff">Beijing</span>
+</span></span></code></pre></div><p>YAML的语法比较简单，主要有下面几个：</p>
+<ul>
+<li>大小写敏感</li>
+<li>使用缩进表示层级关系</li>
+<li>缩进不允许使用tab，只允许空格( 低版本限制 )</li>
+<li>缩进的空格数不重要，只要相同层级的元素左对齐即可</li>
+<li>&lsquo;#&lsquo;表示注释</li>
+</ul>
+<p>YAML支持以下几种数据类型：</p>
+<ul>
+<li>纯量：单个的、不可再分的值</li>
+<li>对象：键值对的集合，又称为映射（mapping）/ 哈希（hash） / 字典（dictionary）</li>
+<li>数组：一组按次序排列的值，又称为序列（sequence） / 列表（list）</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 纯量, 就是指的一个简单的值，字符串、布尔值、整数、浮点数、Null、时间、日期</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1 布尔类型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c1</span>: <span style="color:#66d9ef">true</span> <span style="color:#ae81ff">(或者True)</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2 整型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c2</span>: <span style="color:#ae81ff">234</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3 浮点型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c3</span>: <span style="color:#ae81ff">3.14</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4 null类型 </span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c4</span>: <span style="color:#ae81ff">~ </span> <span style="color:#75715e"># 使用~表示null</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 5 日期类型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c5</span>: <span style="color:#e6db74">2018-02-17</span>    <span style="color:#75715e"># 日期必须使用ISO 8601格式，即yyyy-MM-dd</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 6 时间类型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c6</span>: <span style="color:#e6db74">2018-02-17T15:02:31</span><span style="color:#ae81ff">+08</span>:<span style="color:#ae81ff">00</span>  <span style="color:#75715e"># 时间使用ISO 8601格式，时间和日期之间使用T连接，最后使用+代表时区</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 7 字符串类型</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c7</span>: <span style="color:#ae81ff">heima    </span> <span style="color:#75715e"># 简单写法，直接写值 , 如果字符串中间有特殊字符，必须使用双引号或者单引号包裹 </span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">c8</span>: <span style="color:#ae81ff">line1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">line2    </span> <span style="color:#75715e"># 字符串过多的情况可以拆成多行，每一行会被转化成一个空格</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 对象</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 形式一(推荐):</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">heima</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">age</span>: <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">address</span>: <span style="color:#ae81ff">Beijing</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 形式二(了解):</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">heima</span>: {<span style="color:#f92672">age: 15,address</span>: <span style="color:#ae81ff">Beijing}</span>
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># 数组</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 形式一(推荐):</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">address</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">顺义</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">昌平	</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 形式二(了解):</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">address</span>: [<span style="color:#ae81ff">顺义,昌平]</span>
+</span></span></code></pre></div><blockquote>
+<p>小提示：</p>
+<p>1  书写yaml切记<code>:</code> 后面要加一个空格</p>
+<p>2  如果需要将多段yaml配置放在一个文件中，中间要使用<code>---</code>分隔</p>
+<p>3 下面是一个yaml转json的网站，可以通过它验证yaml是否书写正确</p>
+</blockquote>
+<p><a href="https://www.json2yaml.com/convert-yaml-to-json" target="_blank">YAML转JSON</a></p>
+<h2 id="资源管理方式">资源管理方式</h2>
+<ul>
+<li>
+<p>命令式对象管理：直接使用命令去操作kubernetes资源</p>
+<p><code>kubectl run nginx-pod --image=nginx:1.17.1 --port=80</code></p>
+</li>
+<li>
+<p>命令式对象配置：通过命令配置和配置文件去操作kubernetes资源</p>
+<p><code>kubectl create/patch -f nginx-pod.yaml</code></p>
+</li>
+<li>
+<p>声明式对象配置：通过apply命令和配置文件去操作kubernetes资源</p>
+<p><code>kubectl apply -f nginx-pod.yaml</code></p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>操作对象</th>
+<th>适用环境</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>命令式对象管理</td>
+<td>对象</td>
+<td>测试</td>
+<td>简单</td>
+<td>只能操作活动对象，无法审计、跟踪</td>
+</tr>
+<tr>
+<td>命令式对象配置</td>
+<td>文件</td>
+<td>开发</td>
+<td>可以审计、跟踪</td>
+<td>项目大时，配置文件多，操作麻烦</td>
+</tr>
+<tr>
+<td>声明式对象配置</td>
+<td>目录</td>
+<td>开发</td>
+<td>支持目录操作</td>
+<td>意外情况下难以调试</td>
+</tr>
+</tbody>
+</table>
+<h3 id="命令式对象管理">命令式对象管理</h3>
+<p><strong>kubectl命令</strong></p>
+<p>kubectl是kubernetes集群的命令行工具，通过它能够对集群本身进行管理，并能够在集群上进行容器化应用的安装部署。kubectl命令的语法如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-md" data-lang="md"><span style="display:flex;"><span>kubectl [command] [type] [name] [flags]
+</span></span></code></pre></div><p><strong>comand</strong>：指定要对资源执行的操作，例如create、get、delete</p>
+<p><strong>type</strong>：指定资源类型，比如deployment、pod、service</p>
+<p><strong>name</strong>：指定资源的名称，名称大小写敏感</p>
+<p><strong>flags</strong>：指定额外的可选参数</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 查看所有pod</span>
+</span></span><span style="display:flex;"><span>kubectl get pod 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看某个pod</span>
+</span></span><span style="display:flex;"><span>kubectl get pod pod_name
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看某个pod,以yaml格式展示结果</span>
+</span></span><span style="display:flex;"><span>kubectl get pod pod_name -o yaml
+</span></span></code></pre></div><p><strong>资源类型</strong></p>
+<p>kubernetes中所有的内容都抽象为资源，可以通过下面的命令进行查看:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>kubectl api-resources
+</span></span></code></pre></div><p>经常使用的资源有下面这些：</p>
+<!-- raw HTML omitted -->
+<p><strong>操作</strong></p>
+<p>kubernetes允许对资源进行多种操作，可以通过&ndash;help查看详细的操作命令</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>kubectl --help
+</span></span></code></pre></div><p>经常使用的操作有下面这些：</p>
+<!-- raw HTML omitted -->
+<p>下面以一个namespace / pod的创建和删除简单演示下命令的使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 创建一个namespace</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create namespace dev</span>
+</span></span><span style="display:flex;"><span>namespace/dev created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 获取namespace</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get ns</span>
+</span></span><span style="display:flex;"><span>NAME              STATUS   AGE
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">default</span>           Active   21h
+</span></span><span style="display:flex;"><span>dev               Active   21s
+</span></span><span style="display:flex;"><span>kube-node-lease   Active   21h
+</span></span><span style="display:flex;"><span>kube-public       Active   21h
+</span></span><span style="display:flex;"><span>kube-system       Active   21h
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在此namespace下创建并运行一个nginx的Pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl run pod --image=nginx -n dev</span>
+</span></span><span style="display:flex;"><span>kubectl run --generator=deployment/apps.v1 is DEPRECATED and will be removed <span style="color:#66d9ef">in</span> a future version. Use kubectl run --generator=run-pod/v1 or kubectl create instead.
+</span></span><span style="display:flex;"><span>deployment.apps/pod created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看新创建的pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl get pod -n dev</span>
+</span></span><span style="display:flex;"><span>NAME                   READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod-864f9875b9-pcw7x   <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          21s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除指定的pod</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete pod pod-864f9875b9-pcw7x</span>
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;pod-864f9875b9-pcw7x&#34;</span> deleted
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除指定的namespace</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete ns dev</span>
+</span></span><span style="display:flex;"><span>namespace <span style="color:#e6db74">&#34;dev&#34;</span> deleted
+</span></span></code></pre></div><h3 id="命令式对象配置">命令式对象配置</h3>
+<p>命令式对象配置就是使用命令配合配置文件一起来操作kubernetes资源。</p>
+<p>1） 创建一个nginxpod.yaml，内容如下：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Namespace</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">v1</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">Pod</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginxpod</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">namespace</span>: <span style="color:#ae81ff">dev</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">spec</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">containers</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">nginx-containers</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">nginx:1.17.1</span>
+</span></span></code></pre></div><p>2）执行create命令，创建资源：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl create -f nginxpod.yaml</span>
+</span></span><span style="display:flex;"><span>namespace/dev created
+</span></span><span style="display:flex;"><span>pod/nginxpod created
+</span></span></code></pre></div><p>此时发现创建了两个资源对象，分别是namespace和pod</p>
+<p>3）执行get命令，查看资源：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e">#  kubectl get -f nginxpod.yaml</span>
+</span></span><span style="display:flex;"><span>NAME            STATUS   AGE
+</span></span><span style="display:flex;"><span>namespace/dev   Active   18s
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>NAME            READY   STATUS    RESTARTS   AGE
+</span></span><span style="display:flex;"><span>pod/nginxpod    <span style="color:#ae81ff">1</span>/<span style="color:#ae81ff">1</span>     Running   <span style="color:#ae81ff">0</span>          17s
+</span></span></code></pre></div><p>这样就显示了两个资源对象的信息</p>
+<p>4）执行delete命令，删除资源：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e"># kubectl delete -f nginxpod.yaml</span>
+</span></span><span style="display:flex;"><span>namespace <span style="color:#e6db74">&#34;dev&#34;</span> deleted
+</span></span><span style="display:flex;"><span>pod <span style="color:#e6db74">&#34;nginxpod&#34;</span> deleted
+</span></span></code></pre></div><p>此时发现两个资源对象被删除了</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-md" data-lang="md"><span style="display:flex;"><span>总结:
+</span></span><span style="display:flex;"><span>	命令式对象配置的方式操作资源，可以简单的认为：命令  +  yaml配置文件（里面是命令需要的各种参数）
+</span></span></code></pre></div><h3 id="声明式对象配置">声明式对象配置</h3>
+<p>声明式对象配置跟命令式对象配置很相似，但是它只有一个命令apply。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span><span style="color:#75715e"># 首先执行一次kubectl apply -f yaml文件，发现创建了资源</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e">#  kubectl apply -f nginxpod.yaml</span>
+</span></span><span style="display:flex;"><span>namespace/dev created
+</span></span><span style="display:flex;"><span>pod/nginxpod created
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 再次执行一次kubectl apply -f yaml文件，发现说资源没有变动</span>
+</span></span><span style="display:flex;"><span>[root@master ~]<span style="color:#75715e">#  kubectl apply -f nginxpod.yaml</span>
+</span></span><span style="display:flex;"><span>namespace/dev unchanged
+</span></span><span style="display:flex;"><span>pod/nginxpod unchanged
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-md" data-lang="md"><span style="display:flex;"><span>总结:
+</span></span><span style="display:flex;"><span>    其实声明式对象配置就是使用apply描述一个资源最终的状态（在yaml中定义状态）
+</span></span><span style="display:flex;"><span>	使用apply操作资源：
+</span></span><span style="display:flex;"><span>        如果资源不存在，就创建，相当于 kubectl create
+</span></span><span style="display:flex;"><span>		如果资源已存在，就更新，相当于 kubectl patch
+</span></span></code></pre></div><blockquote>
+<p>扩展：kubectl可以在node节点上运行吗 ?</p>
+</blockquote>
+<pre><code>kubectl的运行是需要进行配置的，它的配置文件是\$HOME/.kube，如果想要在node节点运行此命令，需要将master上的.kube文件复制到node节点上，即在master节点上执行下面操作：
+</code></pre>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-powershell" data-lang="powershell"><span style="display:flex;"><span>scp  -r  HOME/.kube   node1<span style="color:#960050;background-color:#1e0010">:</span> HOME/
+</span></span></code></pre></div><blockquote>
+<p>使用推荐:  三种方式应该怎么用 ?</p>
+</blockquote>
+<p>创建/更新资源      使用声明式对象配置 kubectl apply -f  XXX.yaml</p>
+<p>删除资源              使用命令式对象配置 kubectl delete -f  XXX.yaml</p>
+<p>查询资源              使用命令式对象管理 kubectl get(describe) 资源名称</p>
+<h2 id="参考">参考</h2>
+<ol>
+<li>以上笔记来自于黑马视频课程整理.</li>
+<li>视频入口：<a href="https://www.bilibili.com/video/BV1cK4y1L7Am" target="_blank">https://www.bilibili.com/video/BV1cK4y1L7Am</a></li>
+</ol>
+<h2 id="关于作者">关于作者</h2>
+<p>我的博客：https://yezihack.github.io</p>
+<p>欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~
+<img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20210122112114.png?imageslim" alt="空树之空"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-install/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    第二章 Kubernetes 安装
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/k8s-operation/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    第四章 Kubernetes 实战操作
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#资源管理介绍">资源管理介绍</a></li>
+    <li><a href="#yaml语言介绍">YAML语言介绍</a></li>
+    <li><a href="#资源管理方式">资源管理方式</a>
+      <ul>
+        <li><a href="#命令式对象管理">命令式对象管理</a></li>
+        <li><a href="#命令式对象配置">命令式对象配置</a></li>
+        <li><a href="#声明式对象配置">声明式对象配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#参考">参考</a></li>
+    <li><a href="#关于作者">关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

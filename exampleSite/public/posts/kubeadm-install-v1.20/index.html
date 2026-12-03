@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - 云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(4)&#32;Kubeadm&#32;etcd&#32;堆叠式安装&#32;k8s&#32;1.20 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(4)&#32;Kubeadm&#32;etcd&#32;堆叠式安装&#32;k8s&#32;1.20 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(4)&#32;Kubeadm&#32;etcd&#32;堆叠式安装&#32;k8s&#32;1.20 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(4)&#32;Kubeadm&#32;etcd&#32;堆叠式安装&#32;k8s&#32;1.20 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/kubeadm-install-v1.20/" />
+<link rel="canonical" href="https://example.com/posts/kubeadm-install-v1.20/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/kubeadm-install-v1.20/" />
+<meta name="twitter:url" content="https://example.com/posts/kubeadm-install-v1.20/" />
+<meta property="og:url" content="https://example.com/posts/kubeadm-install-v1.20/" />
+
+
+
+
+
+<meta property="og:updated_time" content=14011-14-06T1127:51:22&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=14011-14-06T1127:51:22&#43;0800 />
+<meta property="article:published_time" content=14011-14-06T1127:51:22&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2022-11-14",
+    "description": "",
+    "wordCount": "1642",
+    "mainEntityOfPage": "True",
+    "dateModified": "2022-11-14",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/kubeadm-install-v1.20/">云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</a>
+    </h1>
+    
+        <time datetime="2022-11-14T18:27:51&#43;0800" class="post-date">
+            November 14, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1642</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">8 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-教程">
+            <a href="https://example.com/tags/%E6%95%99%E7%A8%8B">教程</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+        <li class="tag-kubeadm">
+            <a href="https://example.com/tags/kubeadm">kubeadm</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%e5%9b%9e%e9%a1%be">.1. 回顾</a></li>
+<li><a href="#2-%e5%ae%89%e8%a3%85%e5%89%8d%e7%9a%84%e5%87%86%e5%a4%87">.2. 安装前的准备</a>
+<ul>
+<li><a href="#21-%e5%ae%89%e8%a3%85%e8%a6%81%e6%b1%82">.2.1. 安装要求</a></li>
+<li><a href="#22-%e9%9b%86%e7%be%a4%e8%a7%84%e5%88%92">.2.2. 集群规划</a></li>
+<li><a href="#23-%e7%89%88%e6%9c%ac%e9%80%89%e6%8b%a9">.2.3. 版本选择</a></li>
+<li><a href="#24-%e5%9f%ba%e6%9c%ac%e8%ae%be%e7%bd%ae">.2.4. 基本设置</a></li>
+</ul>
+</li>
+<li><a href="#3-kubernetes-%e8%ae%be%e7%bd%ae%e7%9a%84%e5%8f%82%e6%95%b0">.3. Kubernetes 设置的参数</a>
+<ul>
+<li><a href="#31-br_netfilter-%e6%a8%a1%e5%9d%97">.3.1. br_netfilter 模块</a></li>
+<li><a href="#32-%e6%a1%a5%e6%8e%a5%e7%9a%84ipv4%e6%b5%81%e9%87%8f%e4%bc%a0%e9%80%92%e5%88%b0iptables%e7%9a%84%e9%93%be">.3.2. 桥接的IPv4流量传递到iptables的链</a></li>
+<li><a href="#33-%e5%8a%a0%e8%bd%bd-ipvs">.3.3. 加载 IPVS</a></li>
+</ul>
+</li>
+<li><a href="#4-docker-%e9%83%a8%e7%bd%b2">.4. Docker 部署</a>
+<ul>
+<li><a href="#41-%e8%ae%be%e7%bd%ae-docker-%e9%95%9c%e5%83%8f%e6%ba%90">.4.1. 设置 Docker 镜像源</a></li>
+<li><a href="#42-%e5%88%97%e5%87%ba-docker-%e6%89%80%e6%9c%89%e7%9a%84%e7%89%88%e6%9c%ac">.4.2. 列出 Docker 所有的版本</a></li>
+<li><a href="#43-%e5%ae%89%e8%a3%85-docker">.4.3. 安装 docker</a></li>
+<li><a href="#44-%e8%ae%be%e7%bd%ae-daemonjson">.4.4. 设置 daemon.json</a>
+<ul>
+<li><a href="#441-%e8%ae%be%e7%bd%aecpu">.4.4.1. 设置CPU</a></li>
+<li><a href="#442-%e6%94%af%e6%8c%81gpu">.4.4.2. 支持GPU</a></li>
+</ul>
+</li>
+<li><a href="#45-%e5%90%af%e5%8a%a8-docker">.4.5. 启动 docker</a></li>
+</ul>
+</li>
+<li><a href="#5-%e8%ae%be%e7%bd%ae-firewall-%e9%98%b2%e7%81%ab%e5%a2%99%e8%a7%84%e5%88%99">.5. 设置 firewall 防火墙规则</a>
+<ul>
+<li><a href="#51-k8s-master%e9%9c%80%e8%a6%81%e5%bc%80%e5%90%af%e4%bb%a5%e4%b8%8b%e7%ab%af%e5%8f%a3">.5.1. k8s master需要开启以下端口</a></li>
+<li><a href="#52-k8s-node%e9%9c%80%e8%a6%81%e5%bc%80%e5%90%af%e4%bb%a5%e4%b8%8b%e7%ab%af%e5%8f%a3">.5.2. k8s node需要开启以下端口</a></li>
+<li><a href="#53-%e6%89%93%e5%bc%80-nat-%e8%bd%ac%e5%8f%91%e5%8a%9f%e8%83%bd">.5.3. 打开 NAT 转发功能</a></li>
+<li><a href="#54-calico-%e9%9c%80%e8%a6%81%e5%bc%80%e5%90%af%e4%bb%a5%e4%b8%8b%e7%ab%af%e5%8f%a3">.5.4. calico 需要开启以下端口</a></li>
+<li><a href="#55-nfs-%e9%98%b2%e7%81%ab%e5%a2%99%e8%a7%84%e5%88%99%e8%ae%be%e7%bd%ae">.5.5. NFS 防火墙规则设置</a></li>
+<li><a href="#56-%e5%85%b6%e5%ae%83%e7%ab%af%e5%8f%a3">.5.6. 其它端口</a></li>
+</ul>
+</li>
+<li><a href="#6-kubernetes-%e9%83%a8%e7%bd%b2">.6. Kubernetes 部署</a>
+<ul>
+<li><a href="#61-%e8%ae%be%e7%bd%ae-kubernetes-%e9%95%9c%e5%83%8f%e6%ba%90">.6.1. 设置 kubernetes 镜像源</a></li>
+<li><a href="#62-%e5%ae%89%e8%a3%85-kubeadmkubeletkubectl">.6.2. 安装 kubeadm,kubelet,kubectl</a></li>
+<li><a href="#63-%e5%88%9d%e4%bd%bf%e5%8c%96%e9%9b%86%e7%be%a4">.6.3. 初使化集群</a></li>
+</ul>
+</li>
+<li><a href="#7-%e5%ae%89%e8%a3%85-calico">.7. 安装 Calico</a>
+<ul>
+<li><a href="#71-%e4%b8%8b%e8%bd%bd-yaml">.7.1. 下载 YAML</a></li>
+<li><a href="#72-%e4%bf%ae%e6%94%b9-yaml">.7.2. 修改 YAML</a></li>
+<li><a href="#73-%e5%ae%89%e8%a3%85-calico">.7.3. 安装 calico</a></li>
+<li><a href="#74-%e5%8d%b8%e8%bd%bd-calico">.7.4. 卸载 Calico</a></li>
+</ul>
+</li>
+<li><a href="#8-gpu">.8. GPU</a>
+<ul>
+<li><a href="#81-%e5%89%8d%e6%8f%90">.8.1. 前提</a></li>
+<li><a href="#82-%e5%9c%a8-gpu-node-%e8%8a%82%e7%82%b9%e4%b8%8a%e5%ae%89%e8%a3%85-nvidia-container-toolkit">.8.2. 在 GPU node 节点上安装 nvidia-container-toolkit</a></li>
+<li><a href="#83-k8s-device-plugin">.8.3. k8s-device-plugin</a></li>
+</ul>
+</li>
+<li><a href="#9-%e5%8f%82%e8%80%83">.9. 参考</a></li>
+<li><a href="#10-%e5%85%b3%e4%ba%8e%e4%bd%9c%e8%80%85">.10. 关于作者</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="1-回顾">.1. 回顾</h2>
+<p>之前写过一篇 <a href="https://yezihack.github.io/kubeadm-install-v1.16.html" target="_blank">Kubeadm etcd 堆叠式安装 k8s 1.16</a>。</p>
+<p>本次安装版本：1.20.15(1.20最后一个发布版本)，与之前有以下不同点：</p>
+<ol>
+<li>采用 calico 作为容器内的网络插件。</li>
+<li>开启 firewalld，设置允许 k8s 访问规则。</li>
+<li>K8S 支持 GPU。</li>
+</ol>
+<h2 id="2-安装前的准备">.2. 安装前的准备</h2>
+<h3 id="21-安装要求">.2.1. 安装要求</h3>
+<p>在开始安装 kubernetes 集群机器之前需要满足以下几上条件：</p>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>名称</th>
+<th>参考值</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>系统</td>
+<td>Linux</td>
+<td>uname -s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>内存</td>
+<td>&gt;= 2 GB</td>
+<td>free -hm</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CPU</td>
+<td>&gt;= 2 核</td>
+<td>cat /proc/cpuinfo |grep &ldquo;processor&rdquo;|wc -l</td>
+</tr>
+<tr>
+<td>4</td>
+<td>硬盘</td>
+<td>&gt;= 20 GB</td>
+<td>df -h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>交换分区</td>
+<td>必须禁用</td>
+<td>swapoff / vim /etc/fstab</td>
+</tr>
+<tr>
+<td>6</td>
+<td>网络</td>
+<td>集群中所有机器之间网络互通</td>
+<td>ping</td>
+</tr>
+<tr>
+<td>7</td>
+<td>主机名</td>
+<td>集群中所有机器不重复</td>
+<td>hostname</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MAC地址</td>
+<td>集群中所有机器不重复</td>
+<td>cat /sys/class/net/ens33/address</td>
+</tr>
+<tr>
+<td>9</td>
+<td>product_uuid</td>
+<td>集群中所有机器不重复</td>
+<td>cat /sys/class/dmi/id/product_uuid</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-集群规划">.2.2. 集群规划</h3>
+<ul>
+<li>master 表示 Kubernetes 控制面板节点</li>
+<li>etcd01~etcd03 表示 etcd 集群节点</li>
+<li>node 表示 Kubernetes 工作节点</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>IP</th>
+<th>HOSTNAME</th>
+<th>角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>192.168.9.10</td>
+<td>kube-10</td>
+<td>master01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>192.168.9.11</td>
+<td>kube-11</td>
+<td>master02</td>
+</tr>
+<tr>
+<td>3</td>
+<td>192.168.9.12</td>
+<td>kube-12</td>
+<td>master03</td>
+</tr>
+<tr>
+<td>4</td>
+<td>192.168.9.13</td>
+<td>kube-13</td>
+<td>node</td>
+</tr>
+<tr>
+<td>5</td>
+<td>192.168.9.14</td>
+<td>kube-14</td>
+<td>node</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-版本选择">.2.3. 版本选择</h3>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>软件名称</th>
+<th>版本号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>kubeadm</td>
+<td>1.20.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>kubectl</td>
+<td>1.20.15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>kubelet</td>
+<td>1.20.15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>docker</td>
+<td>20.10.18</td>
+</tr>
+<tr>
+<td>5</td>
+<td>calico</td>
+<td>3.20</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-基本设置">.2.4. 基本设置</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 1. 关闭 selinux</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;s/enforcing/disabled/&#39;</span> /etc/selinux/config <span style="color:#75715e"># 永久</span>
+</span></span><span style="display:flex;"><span>setenforce <span style="color:#ae81ff">0</span> <span style="color:#75715e"># 临时</span>
+</span></span><span style="display:flex;"><span>getenforce <span style="color:#75715e"># 查看</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 关闭 swap</span>
+</span></span><span style="display:flex;"><span>swapoff -a <span style="color:#75715e"># 临时 </span>
+</span></span><span style="display:flex;"><span>sed -ri <span style="color:#e6db74">&#39;s/.*swap.*/#&amp;/&#39;</span> /etc/fstab <span style="color:#75715e"># 永久</span>
+</span></span><span style="display:flex;"><span>swapon -v <span style="color:#75715e"># 检查</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 查看时间区域</span>
+</span></span><span style="display:flex;"><span>timedatectl
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">## 3.1 设置成中国时区</span>
+</span></span><span style="display:flex;"><span>timedatectl set-timezone Asia/Shanghai
+</span></span><span style="display:flex;"><span><span style="color:#75715e">## 3.2  设置完时区后，强制同步下系统时钟：</span>
+</span></span><span style="display:flex;"><span>chronyc -a makestep
+</span></span></code></pre></div><h2 id="3-kubernetes-设置的参数">.3. Kubernetes 设置的参数</h2>
+<h3 id="31-br_netfilter-模块">.3.1. br_netfilter 模块</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF | sudo tee /etc/modules-load.d/k8s.conf
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">br_netfilter
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="32-桥接的ipv4流量传递到iptables的链">.3.2. 桥接的IPv4流量传递到iptables的链</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/sysctl.d/k8s.conf <span style="color:#e6db74">&lt;&lt; EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">net.ipv4.ip_forward = 1 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">net.bridge.bridge-nf-call-ip6tables = 1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">net.bridge.bridge-nf-call-iptables = 1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 生效</span>
+</span></span><span style="display:flex;"><span>sysctl --system
+</span></span></code></pre></div><h3 id="33-加载-ipvs">.3.3. 加载 IPVS</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat <span style="color:#e6db74">&lt;&lt;EOF | sudo tee /etc/sysconfig/modules/ipvs.modules
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ipvs_modules=&#34;ip_vs ip_vs_rr ip_vs_wrr ip_vs_sh nf_conntrack&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">for kernel_module in \${ipvs_modules}; do
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  /sbin/modinfo -F filename \${kernel_module} &gt; /dev/null 2&gt;&amp;1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  if [ \$? -eq 0 ]; then
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    /sbin/modprobe \${kernel_module}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  fi
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">done
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置权限</span>
+</span></span><span style="display:flex;"><span>chmod <span style="color:#ae81ff">755</span> /etc/sysconfig/modules/ipvs.modules
+</span></span><span style="display:flex;"><span>sh /etc/sysconfig/modules/ipvs.modules
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 验证</span>
+</span></span><span style="display:flex;"><span>lsmod | grep ip_vs 
+</span></span></code></pre></div><h2 id="4-docker-部署">.4. Docker 部署</h2>
+<h3 id="41-设置-docker-镜像源">.4.1. 设置 Docker 镜像源</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 下载 docker 官方源</span>
+</span></span><span style="display:flex;"><span>wget -O /etc/yum.repos.d/docker-ce.repo https://download.docker.com/linux/centos/docker-ce.repo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 替换成清华大学镜像源</span>
+</span></span><span style="display:flex;"><span>sudo sed -i <span style="color:#e6db74">&#39;s+download.docker.com+mirrors.tuna.tsinghua.edu.cn/docker-ce+&#39;</span> /etc/yum.repos.d/docker-ce.repo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 快速建立缓存</span>
+</span></span><span style="display:flex;"><span>yum makecache fast
+</span></span></code></pre></div><h3 id="42-列出-docker-所有的版本">.4.2. 列出 Docker 所有的版本</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>yum search docker-ce --showduplicates|sort -r
+</span></span></code></pre></div><h3 id="43-安装-docker">.4.3. 安装 docker</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>yum -y install docker-ce-19.03.5 docker-ce-cli-19.03.5 containerd.io-19.03.5
+</span></span></code></pre></div><h3 id="44-设置-daemonjson">.4.4. 设置 daemon.json</h3>
+<h4 id="441-设置cpu">.4.4.1. 设置CPU</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 创建目录</span>
+</span></span><span style="display:flex;"><span>mkdir -p /etc/docker
+</span></span><span style="display:flex;"><span>mkdir -p /data/docker.data
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建文件</span>
+</span></span><span style="display:flex;"><span>touch /etc/docker/daemon.json
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置 daemon.json</span>
+</span></span><span style="display:flex;"><span>cat &gt; /etc/docker/daemon.json <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">{
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;data-root&#34;: &#34;/data/docker.data&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;storage-driver&#34;: &#34;overlay2&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;log-driver&#34;: &#34;json-file&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;log-opts&#34;: {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      &#34;max-size&#34;: &#34;100m&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      &#34;max-file&#34;: &#34;10&#34; 
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  },
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;bip&#34;: &#34;172.9.10.1/24&#34;,
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;exec-opts&#34;: [&#34;native.cgroupdriver=systemd&#34;],
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  &#34;live-restore&#34;: true
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">}
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h4 id="442-支持gpu">.4.4.2. 支持GPU</h4>
+<p>详细可参考：<a href="https://yezihack.github.io/posts/docker-daemon" target="_blank">https://yezihack.github.io/posts/docker-daemon</a></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;data-root&#34;</span>: <span style="color:#e6db74">&#34;/data/docker.data&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;storage-driver&#34;</span>: <span style="color:#e6db74">&#34;overlay2&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;log-driver&#34;</span>: <span style="color:#e6db74">&#34;json-file&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;log-opts&#34;</span>: {
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;max-size&#34;</span>: <span style="color:#e6db74">&#34;100m&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&#34;max-file&#34;</span>: <span style="color:#e6db74">&#34;10&#34;</span> 
+</span></span><span style="display:flex;"><span>  },
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;bip&#34;</span>: <span style="color:#e6db74">&#34;172.9.10.1/24&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;exec-opts&#34;</span>: [<span style="color:#e6db74">&#34;native.cgroupdriver=systemd&#34;</span>],
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;live-restore&#34;</span>: <span style="color:#66d9ef">true</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;default-runtime&#34;</span>: <span style="color:#e6db74">&#34;nvidia&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;runtimes&#34;</span>:  {
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;nvidia&#34;</span>: {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;path&#34;</span>: <span style="color:#e6db74">&#34;nvidia-container-runtime&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;runtimeArgs&#34;</span>: []
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>参数说明：</p>
+<ul>
+<li>data-root 数据存储目录</li>
+<li>storage-driver 存储驱动</li>
+<li>log-driver 采用 json 格式</li>
+<li>log-opts 设置docker日志切割
+<ul>
+<li>max-size 日志大小</li>
+<li>max-file 最大文件日志数量</li>
+</ul>
+</li>
+<li>bip docker 的IP段设置</li>
+<li>exec-opts 运行时执行的选项</li>
+<li>live-restore 在 dockerd 停止时保证已启动的 Running 容器持续运行，并在 daemon 进程启动后重新接管</li>
+</ul>
+<h3 id="45-启动-docker">.4.5. 启动 docker</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl start docker
+</span></span></code></pre></div><h2 id="5-设置-firewall-防火墙规则">.5. 设置 firewall 防火墙规则</h2>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/kubeadm-install-v1.20-20221115111238" alt="kubeadm-install-v1"></p>
+<p>特殊的端口说明：</p>
+<ul>
+<li>8472/udp为flannel的通信端口</li>
+<li>443/tcp 为Kubernetes server端口</li>
+</ul>
+<h3 id="51-k8s-master需要开启以下端口">.5.1. k8s master需要开启以下端口</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>6443/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>2379-2380/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10250/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10251/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10252/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10255/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>8472/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>443/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>53/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>53/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>9153/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --add-masquerade --permanent
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># only if you want NodePorts exposed on control plane IP as well</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30000-32767/tcp
+</span></span><span style="display:flex;"><span>systemctl restart firewalld
+</span></span></code></pre></div><h3 id="52-k8s-node需要开启以下端口">.5.2. k8s node需要开启以下端口</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10250/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>10255/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>8472/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>443/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30000-32767/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30000-32767/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>53/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>53/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>9153/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --add-masquerade --permanent
+</span></span><span style="display:flex;"><span>systemctl restart firewalld　
+</span></span></code></pre></div><h3 id="53-打开-nat-转发功能">.5.3. 打开 NAT 转发功能</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 检查是否允许 NAT 转发</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --query-masquerade
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 关闭 NAT 转发</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --remove-masquerade
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 打开 NAT 转发</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --add-masquerade --permanent
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重启再查看</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --reload
+</span></span></code></pre></div><h3 id="54-calico-需要开启以下端口">.5.4. calico 需要开启以下端口</h3>
+<blockquote>
+<p>安装 calico 之后再操作</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置 zone 名称</span>
+</span></span><span style="display:flex;"><span>name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;calico&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 获取 calico 的网卡名称</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> i in <span style="color:#66d9ef">$(</span>ip a | grep cali | awk -F<span style="color:#e6db74">&#34;:&#34;</span> <span style="color:#e6db74">&#39;{print $2}&#39;</span> | awk -F<span style="color:#e6db74">&#34;@&#34;</span> <span style="color:#e6db74">&#39;{print $1}&#39;</span><span style="color:#66d9ef">)</span> 
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">do</span> 
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;网卡名称：</span>$i<span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>    sudo firewall-cmd --permanent --new-zone<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>name<span style="color:#e6db74">}</span>
+</span></span><span style="display:flex;"><span>    sudo firewall-cmd --permanent --zone<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>name<span style="color:#e6db74">}</span> --set-target<span style="color:#f92672">=</span>ACCEPT
+</span></span><span style="display:flex;"><span>    sudo firewall-cmd --permanent --zone<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>name<span style="color:#e6db74">}</span> --add-interface<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>i<span style="color:#e6db74">}</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重启 firewalld</span>
+</span></span><span style="display:flex;"><span>sudo firewall-cmd --reload
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 zone</span>
+</span></span><span style="display:flex;"><span>firewall-cmd --list-all-zone|grep -A <span style="color:#ae81ff">15</span> <span style="color:#e6db74">${</span>name<span style="color:#e6db74">}</span>
+</span></span></code></pre></div><h3 id="55-nfs-防火墙规则设置">.5.5. NFS 防火墙规则设置</h3>
+<blockquote>
+<p>如果安装 nfs 参考：</p>
+</blockquote>
+<p>生产上想要利用NFS实现共享，
+由于生产规则防火墙仅开放了22端口，此时我们需要开启NFS服务端口</p>
+<p>但是NFS启动时会随机启动多个端口并向RPC注册.</p>
+<p>为了设置安全组以及防火墙规则，此时就需要设置NFS固定端口。</p>
+<p>NFS服务需要开启 mountd,nfs,nlockmgr,portmapper,rquotad这5个服务.</p>
+<p>其中nfs、portmapper的端口是固定的.</p>
+<p>另外三个服务的端口是随机分配的.</p>
+<p>所以需要给mountd,nlockmgr,rquotad设置固定的端口。</p>
+<p><strong>给mountd、rquotad设置端口：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>编写/etc/sysconfig/nfs文件设置端口
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim /etc/sysconfig/nfs
+</span></span><span style="display:flex;"><span>RQUOTAD_PORT<span style="color:#f92672">=</span><span style="color:#ae81ff">30001</span>
+</span></span><span style="display:flex;"><span>LOCKD_TCPPORT<span style="color:#f92672">=</span><span style="color:#ae81ff">30002</span>
+</span></span><span style="display:flex;"><span>LOCKD_UDPPORT<span style="color:#f92672">=</span><span style="color:#ae81ff">30002</span>
+</span></span><span style="display:flex;"><span>MOUNTD_PORT<span style="color:#f92672">=</span><span style="color:#ae81ff">30003</span>
+</span></span><span style="display:flex;"><span>STATD_PORT<span style="color:#f92672">=</span><span style="color:#ae81ff">30004</span>
+</span></span></code></pre></div><p><strong>重启rpc、nfs的配置与服务：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl restart rpcbind.service
+</span></span><span style="display:flex;"><span>systemctl restart nfs.service
+</span></span></code></pre></div><p>在/etc/modprobe.d/lockd.conf中添加以下设置：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>options lockd nlm_tcpport<span style="color:#f92672">=</span><span style="color:#ae81ff">30002</span>
+</span></span><span style="display:flex;"><span>options lockd nlm_udpport<span style="color:#f92672">=</span><span style="color:#ae81ff">30002</span>
+</span></span></code></pre></div><p><strong>重新加载NFS配置和服务：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl restart nfs-config
+</span></span><span style="display:flex;"><span>systemctl restart nfs-idmap
+</span></span><span style="display:flex;"><span>systemctl restart nfs-lock
+</span></span><span style="display:flex;"><span>systemctl restart nfs-server
+</span></span></code></pre></div><p><strong>查看修改后的NFS端口使用情况：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>rpcinfo -p
+</span></span><span style="display:flex;"><span>   program vers proto   port  service
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">4</span>   tcp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">3</span>   tcp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">2</span>   tcp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">4</span>   udp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">3</span>   udp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100000</span>    <span style="color:#ae81ff">2</span>   udp    <span style="color:#ae81ff">111</span>  portmapper
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100024</span>    <span style="color:#ae81ff">1</span>   udp  <span style="color:#ae81ff">30004</span>  status
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100024</span>    <span style="color:#ae81ff">1</span>   tcp  <span style="color:#ae81ff">30004</span>  status
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">1</span>   udp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">1</span>   tcp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">2</span>   udp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">2</span>   tcp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">3</span>   udp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100005</span>    <span style="color:#ae81ff">3</span>   tcp  <span style="color:#ae81ff">30003</span>  mountd
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100003</span>    <span style="color:#ae81ff">3</span>   tcp   <span style="color:#ae81ff">2049</span>  nfs
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100003</span>    <span style="color:#ae81ff">4</span>   tcp   <span style="color:#ae81ff">2049</span>  nfs
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100227</span>    <span style="color:#ae81ff">3</span>   tcp   <span style="color:#ae81ff">2049</span>  nfs_acl
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100003</span>    <span style="color:#ae81ff">3</span>   udp   <span style="color:#ae81ff">2049</span>  nfs
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100003</span>    <span style="color:#ae81ff">4</span>   udp   <span style="color:#ae81ff">2049</span>  nfs
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100227</span>    <span style="color:#ae81ff">3</span>   udp   <span style="color:#ae81ff">2049</span>  nfs_acl
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">1</span>   udp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">3</span>   udp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">4</span>   udp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">1</span>   tcp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">3</span>   tcp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span><span style="display:flex;"><span>    <span style="color:#ae81ff">100021</span>    <span style="color:#ae81ff">4</span>   tcp  <span style="color:#ae81ff">30002</span>  nlockmgr
+</span></span></code></pre></div><p><strong>编写防火墙规则(firewalld)，开放NFS端口访问：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>2049/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>2049/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>111/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>111/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30001/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30001/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30002/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30002/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30003/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30003/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30004/tcp
+</span></span><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>30004/udp
+</span></span><span style="display:flex;"><span>firewall-cmd --reload
+</span></span></code></pre></div><p><strong>查看 firewall：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>firewall-cmd --permanent --list-all
+</span></span></code></pre></div><h3 id="56-其它端口">.5.6. 其它端口</h3>
+<p>如果你使用了istio还有把istio-pilot的端口加到防火墙里：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>firewall-cmd --permanent --add-port<span style="color:#f92672">=</span>15010-15014/tcp
+</span></span></code></pre></div><h2 id="6-kubernetes-部署">.6. Kubernetes 部署</h2>
+<h3 id="61-设置-kubernetes-镜像源">.6.1. 设置 kubernetes 镜像源</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/yum.repos.d/kubernetes.repo <span style="color:#e6db74">&lt;&lt; EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[kubernetes]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">name=Kubernetes
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">enabled=1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">gpgcheck=0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">repo_gpgcheck=0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="62-安装-kubeadmkubeletkubectl">.6.2. 安装 kubeadm,kubelet,kubectl</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 搜索所有的版本</span>
+</span></span><span style="display:flex;"><span>yum search kubeadm --showduplicates|sort -r
+</span></span><span style="display:flex;"><span>yum search kubelet --showduplicates|sort -r
+</span></span><span style="display:flex;"><span>yum search kubectl --showduplicates|sort -r
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 或指定版本</span>
+</span></span><span style="display:flex;"><span>yum install -y kubelet-1.20.15 kubeadm-1.20.15 kubectl-1.20.15
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 开机启动</span>
+</span></span><span style="display:flex;"><span>systemctl enable kubelet
+</span></span></code></pre></div><h3 id="63-初使化集群">.6.3. 初使化集群</h3>
+<p>初使化为两种方式，一种是直接命令式，一种是配置文件式。</p>
+<p>命令式初使化：</p>
+<ul>
+<li>apiserver-advertise-address 控制面板地址</li>
+<li>image-repository 镜像源地址，默认 k8s.gcr.io，使用：<code>kubeadm config images list</code> 查看所需镜像版本。</li>
+<li>service-cidr Service 网络IP段设置</li>
+<li>pod-network-cidr Pod IP段设置，后续要安装 calico，使用 <code>192.168.0.0/16</code> 网段</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 在 master01 节点上操作</span>
+</span></span><span style="display:flex;"><span>kubeadm init <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--apiserver-advertise-address<span style="color:#f92672">=</span>192.168.9.10 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--image-repository registry.aliyuncs.com/google_containers <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--kubernetes-version v1.20.15 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--service-cidr<span style="color:#f92672">=</span>10.96.0.0/12 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--pod-network-cidr<span style="color:#f92672">=</span>192.168.0.0/16 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>--upload-certs
+</span></span></code></pre></div><p>配置文件式初使化：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 生成配置</span>
+</span></span><span style="display:flex;"><span>kubeadm config print init-defaults  &gt; kubeadm-config.yaml 
+</span></span></code></pre></div><ul>
+<li>修改 kubeadm-config.yaml</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">kubeadm.k8s.io/v1beta2</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">bootstrapTokens</span>:
+</span></span><span style="display:flex;"><span>- <span style="color:#f92672">groups</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">system:bootstrappers:kubeadm:default-node-token</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">token</span>: <span style="color:#ae81ff">abcdef.0123456789abcdef</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">ttl</span>: <span style="color:#ae81ff">24h0m0s</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">usages</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">signing</span>
+</span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">authentication</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">InitConfiguration</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">localAPIEndpoint</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">advertiseAddress</span>: <span style="color:#ae81ff">192.168.9.10</span> <span style="color:#75715e"># 主控制面板的地址</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">bindPort</span>: <span style="color:#ae81ff">6443</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">nodeRegistration</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">criSocket</span>: <span style="color:#ae81ff">/var/run/dockershim.sock</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">name</span>: <span style="color:#ae81ff">kube-10</span> <span style="color:#75715e"># 主控制面板名称</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">taints</span>:
+</span></span><span style="display:flex;"><span>  - <span style="color:#f92672">effect</span>: <span style="color:#ae81ff">NoSchedule</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">key</span>: <span style="color:#ae81ff">node-role.kubernetes.io/master</span>
+</span></span><span style="display:flex;"><span>---
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiServer</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">timeoutForControlPlane</span>: <span style="color:#ae81ff">4m0s</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">kubeadm.k8s.io/v1beta2</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">certificatesDir</span>: <span style="color:#ae81ff">/etc/kubernetes/pki</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">clusterName</span>: <span style="color:#ae81ff">kubernetes</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">controllerManager</span>: {}
+</span></span><span style="display:flex;"><span><span style="color:#f92672">dns</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">type</span>: <span style="color:#ae81ff">CoreDNS</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">etcd</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">local</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">dataDir</span>: <span style="color:#ae81ff">/var/lib/etcd</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">imageRepository</span>: <span style="color:#ae81ff">registry.aliyuncs.com/google_containers</span> <span style="color:#75715e"># 换成国内源</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ClusterConfiguration</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">kubernetesVersion</span>: <span style="color:#ae81ff">v1.20.15</span> <span style="color:#75715e"># 版本号</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">networking</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">dnsDomain</span>: <span style="color:#ae81ff">cluster.local</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">serviceSubnet</span>: <span style="color:#ae81ff">10.96.0.0</span><span style="color:#ae81ff">/12</span> <span style="color:#75715e"># 指定 Service 网络</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">podSubnet</span>: <span style="color:#ae81ff">192.168.0.0</span><span style="color:#ae81ff">/16</span> <span style="color:#75715e"># 指定 pod 网络，与 docker bip 相对应</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">scheduler</span>: {}
+</span></span></code></pre></div><ul>
+<li>dry-run模式验证语法</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubeadm init --config kubeadm-config.yaml --dry-run
+</span></span></code></pre></div><ul>
+<li>预先拉取镜像</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubeadm config images pull --config kubeadm-config.yaml
+</span></span></code></pre></div><ul>
+<li>初始化集群</li>
+</ul>
+<blockquote>
+<p>&ndash;upload-certs 将证书保存到 kube-system 名称空间下名为 extension-apiserver-authentication 的 configmap 中，这样其他控制平面加入的话只要加上 &ndash;control-plane &ndash;certificate-key 并带上相应的key就可以拿到证书并下载到本地。</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 初使化</span>
+</span></span><span style="display:flex;"><span>kubeadm init --config kubeadm-config.yaml --upload-certs
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 或使用命令</span>
+</span></span><span style="display:flex;"><span>sudo kubeadm init <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --apiserver-advertise-address 192.168.9.10 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --image-repository registry.aliyuncs.com/google_containers <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --kubernetes-version<span style="color:#f92672">=</span>v1.20.15 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --service-cidr<span style="color:#f92672">=</span>10.96.0.0/12 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --pod-network-cidr<span style="color:#f92672">=</span>192.168.0.0/16 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span> --upload-certs
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 拷贝 kubeconfig 文件到 HOME 目录</span>
+</span></span><span style="display:flex;"><span>mkdir -p $HOME/.kube
+</span></span><span style="display:flex;"><span>sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+</span></span><span style="display:flex;"><span>sudo chown <span style="color:#66d9ef">$(</span>id -u<span style="color:#66d9ef">)</span>:<span style="color:#66d9ef">$(</span>id -g<span style="color:#66d9ef">)</span> $HOME/.kube/config
+</span></span></code></pre></div><h2 id="7-安装-calico">.7. 安装 Calico</h2>
+<ul>
+<li>选择 calico 3.20 版本</li>
+</ul>
+<p>打开官网: <a href="https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/requirements" target="_blank">https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/requirements</a></p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/kubeadm-install-v1.20-20221115121232" alt="kubeadm-install-v1"></p>
+<p>打开本地自定义集群说明：<a href="https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/self-managed-onprem/onpremises" target="_blank">https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/self-managed-onprem/onpremises</a></p>
+<h3 id="71-下载-yaml">.7.1. 下载 YAML</h3>
+<p>还区分你的集群大小，如果集群节点小于50个，则使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>curl https://docs.projectcalico.org/archive/v3.20/manifests/calico.yaml -O
+</span></span></code></pre></div><p>如果集群节点大于50个，则使用：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>curl https://docs.projectcalico.org/archive/v3.20/manifests/calico-typha.yaml -o calico.yaml
+</span></span></code></pre></div><h3 id="72-修改-yaml">.7.2. 修改 YAML</h3>
+<ul>
+<li>大约在 <code>calico.yaml</code>的4026行附近。</li>
+<li>将注释掉的 <code>CALICO_IPV4POOL_CIDR</code> 去掉。</li>
+<li><code>value</code> 值填写你安装 k8s 时设置的 <code>--pod-network-cidr</code>，默认值：<code>192.168.0.0/16</code></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span>            <span style="color:#75715e"># The default IPv4 pool to create on startup if none exists. Pod IPs will be</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># chosen from this range. Changing this value after installation will have</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># no effect. This should fall within `--cluster-cidr`.</span>
+</span></span><span style="display:flex;"><span>            - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">CALICO_IPV4POOL_CIDR</span>
+</span></span><span style="display:flex;"><span>               <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;192.168.0.0/16&#34;</span>
+</span></span><span style="display:flex;"><span>            <span style="color:#75715e"># Disable file logging so `kubectl logs` works.</span>
+</span></span><span style="display:flex;"><span>            - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">CALICO_DISABLE_FILE_LOGGING</span>
+</span></span><span style="display:flex;"><span>              <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;true&#34;</span>
+</span></span></code></pre></div><h3 id="73-安装-calico">.7.3. 安装 calico</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>k apply -f calico.yaml
+</span></span></code></pre></div><p>安装失败：Error querying BIRD: unable to connect to BIRDv4 socket: dial unix /var/run/calico/bird.ctl: connect: connection refused</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>  Warning  Unhealthy  13m <span style="color:#f92672">(</span>x5 over 14m<span style="color:#f92672">)</span>     kubelet            Readiness probe failed: calico/node is not ready: BIRD is not ready: Error querying BIRD: unable to connect to BIRDv4 socket: dial unix /var/run/calico/bird.ctl: connect: connection refused
+</span></span><span style="display:flex;"><span>  Warning  Unhealthy  10m <span style="color:#f92672">(</span>x15 over 14m<span style="color:#f92672">)</span>    kubelet            Liveness probe failed: calico/node is not ready: bird/confd is not live: Service bird is not running. Output <span style="color:#e6db74">&lt;&lt; down: /etc/service/enabled/bird: 1s, normally up, want up &gt;&gt;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  Warning  Unhealthy  5m56s (x8 over 13m)   kubelet            Liveness probe failed: calico/node is not ready: bird/confd is not live: Service bird is not running. Output &lt;&lt; down</span>: /etc/service/enabled/bird: 0s, normally up, want up &gt;&gt;
+</span></span><span style="display:flex;"><span>  Warning  BackOff    47s <span style="color:#f92672">(</span>x28 over 8m16s<span style="color:#f92672">)</span>  kubelet            Back-off restarting failed container
+</span></span></code></pre></div><p>原因：没有找到网卡</p>
+<p>解决：</p>
+<ul>
+<li>编辑 calico.yaml</li>
+<li>搜索：<code>CALICO_IPV4POOL_IPIP</code> 附近添加一个环境变量，填写自己的的网卡名称。注：ifconfig</li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/kubeadm-install-v1.20-20221115143701" alt="kubeadm-install-v1"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span> <span style="color:#75715e"># Auto-detect the BGP IP address.</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">IP_AUTODETECTION_METHOD</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;interface=eth0&#34;</span>  <span style="color:#75715e"># ens 根据实际网卡开头配置</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">IP</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;autodetect&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Enable IPIP</span>
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">CALICO_IPV4POOL_IPIP</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;Always&#34;</span>
+</span></span></code></pre></div><h3 id="74-卸载-calico">.7.4. 卸载 Calico</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 删除应用</span>
+</span></span><span style="display:flex;"><span>k delete -f calico.yaml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除每台机器的 cali* 网卡</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 移除Calico配置文件</span>
+</span></span><span style="display:flex;"><span>ls /etc/cni/net.d/
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#看看是否存在Calico相关的文件和目录，如：10-calico.conflist， calico-kubeconfig， calico-tls，如果有将其移除。</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>calico<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>ip a | grep cali | awk -F<span style="color:#e6db74">&#34;:&#34;</span> <span style="color:#e6db74">&#39;{print $2}&#39;</span> | awk -F<span style="color:#e6db74">&#34;@&#34;</span> <span style="color:#e6db74">&#39;{print $1}&#39;</span><span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>ifconfig <span style="color:#e6db74">${</span>calico<span style="color:#e6db74">}</span> down
+</span></span><span style="display:flex;"><span>ip link delete <span style="color:#e6db74">${</span>calico<span style="color:#e6db74">}</span>
+</span></span></code></pre></div><h2 id="8-gpu">.8. GPU</h2>
+<h3 id="81-前提">.8.1. 前提</h3>
+<ul>
+<li>NVIDIA drivers ~= 384.81</li>
+<li>nvidia-docker &gt;= 2.0 || nvidia-container-toolkit &gt;= 1.7.0</li>
+<li>nvidia-container-runtime configured as the default low-level runtime</li>
+<li>Kubernetes version &gt;= 1.10</li>
+</ul>
+<h3 id="82-在-gpu-node-节点上安装-nvidia-container-toolkit">.8.2. 在 GPU node 节点上安装 nvidia-container-toolkit</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>distribution<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>. /etc/os-release;echo $ID$VERSION_ID<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>curl -s -L https://nvidia.github.io/nvidia-container-runtime/$distribution/nvidia-container-runtime.repo | sudo tee /etc/yum.repos.d/nvidia-container-runtime.repo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>sudo yum install -y nvidia-container-toolkit
+</span></span><span style="display:flex;"><span>yum -y install nvidia-container-runtime
+</span></span></code></pre></div><h3 id="83-k8s-device-plugin">.8.3. k8s-device-plugin</h3>
+<blockquote>
+<p>让 kubernetes 能识别 GPU 硬件</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.12.3/nvidia-device-plugin.yml
+</span></span></code></pre></div><p>验证 GPU:</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/kubeadm-install-v1.20-20221116184618" alt="kubeadm-install-v1"></p>
+<h2 id="9-参考">.9. 参考</h2>
+<ol>
+<li>关于K8S端口的官方说明：<a href="https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/" target="_blank">https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/</a></li>
+<li>calico 支持的 kubernetes 版本 <a href="https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/requirements" target="_blank">https://projectcalico.docs.tigera.io/archive/v3.20/getting-started/kubernetes/requirements</a></li>
+<li>Linux NFS配置固定端口并设置防火墙规则 <a href="https://blog.csdn.net/baoyuhang0/article/details/108631551" target="_blank">https://blog.csdn.net/baoyuhang0/article/details/108631551</a></li>
+<li>Kubernetes cluster with firewall enabled on CentOS(calico) not working  <a href="https://stackoverflow.com/questions/67701010/kubernetes-cluster-with-firewall-enabled-on-centoscalico-not-working" target="_blank">https://stackoverflow.com/questions/67701010/kubernetes-cluster-with-firewall-enabled-on-centoscalico-not-working</a></li>
+<li><a href="https://github.com/NVIDIA/k8s-device-plugin" target="_blank">https://github.com/NVIDIA/k8s-device-plugin</a></li>
+</ol>
+<h2 id="10-关于作者">.10. 关于作者</h2>
+<p>我的博客：<a href="https://yezihack.github.io" target="_blank">https://yezihack.github.io</a></p>
+<p>欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20210122112114.png?imageslim" alt="空树之空"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-dashboard-ingress/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    云运维笔记(3) k8s 安装 dashboard 配置 ingress
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/k8s-gpu/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    云运维笔记(5) Kubernetes GPU 支持与驱动安装
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-回顾">.1. 回顾</a></li>
+    <li><a href="#2-安装前的准备">.2. 安装前的准备</a>
+      <ul>
+        <li><a href="#21-安装要求">.2.1. 安装要求</a></li>
+        <li><a href="#22-集群规划">.2.2. 集群规划</a></li>
+        <li><a href="#23-版本选择">.2.3. 版本选择</a></li>
+        <li><a href="#24-基本设置">.2.4. 基本设置</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-kubernetes-设置的参数">.3. Kubernetes 设置的参数</a>
+      <ul>
+        <li><a href="#31-br_netfilter-模块">.3.1. br_netfilter 模块</a></li>
+        <li><a href="#32-桥接的ipv4流量传递到iptables的链">.3.2. 桥接的IPv4流量传递到iptables的链</a></li>
+        <li><a href="#33-加载-ipvs">.3.3. 加载 IPVS</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-docker-部署">.4. Docker 部署</a>
+      <ul>
+        <li><a href="#41-设置-docker-镜像源">.4.1. 设置 Docker 镜像源</a></li>
+        <li><a href="#42-列出-docker-所有的版本">.4.2. 列出 Docker 所有的版本</a></li>
+        <li><a href="#43-安装-docker">.4.3. 安装 docker</a></li>
+        <li><a href="#44-设置-daemonjson">.4.4. 设置 daemon.json</a></li>
+        <li><a href="#45-启动-docker">.4.5. 启动 docker</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-设置-firewall-防火墙规则">.5. 设置 firewall 防火墙规则</a>
+      <ul>
+        <li><a href="#51-k8s-master需要开启以下端口">.5.1. k8s master需要开启以下端口</a></li>
+        <li><a href="#52-k8s-node需要开启以下端口">.5.2. k8s node需要开启以下端口</a></li>
+        <li><a href="#53-打开-nat-转发功能">.5.3. 打开 NAT 转发功能</a></li>
+        <li><a href="#54-calico-需要开启以下端口">.5.4. calico 需要开启以下端口</a></li>
+        <li><a href="#55-nfs-防火墙规则设置">.5.5. NFS 防火墙规则设置</a></li>
+        <li><a href="#56-其它端口">.5.6. 其它端口</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-kubernetes-部署">.6. Kubernetes 部署</a>
+      <ul>
+        <li><a href="#61-设置-kubernetes-镜像源">.6.1. 设置 kubernetes 镜像源</a></li>
+        <li><a href="#62-安装-kubeadmkubeletkubectl">.6.2. 安装 kubeadm,kubelet,kubectl</a></li>
+        <li><a href="#63-初使化集群">.6.3. 初使化集群</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-安装-calico">.7. 安装 Calico</a>
+      <ul>
+        <li><a href="#71-下载-yaml">.7.1. 下载 YAML</a></li>
+        <li><a href="#72-修改-yaml">.7.2. 修改 YAML</a></li>
+        <li><a href="#73-安装-calico">.7.3. 安装 calico</a></li>
+        <li><a href="#74-卸载-calico">.7.4. 卸载 Calico</a></li>
+      </ul>
+    </li>
+    <li><a href="#8-gpu">.8. GPU</a>
+      <ul>
+        <li><a href="#81-前提">.8.1. 前提</a></li>
+        <li><a href="#82-在-gpu-node-节点上安装-nvidia-container-toolkit">.8.2. 在 GPU node 节点上安装 nvidia-container-toolkit</a></li>
+        <li><a href="#83-k8s-device-plugin">.8.3. k8s-device-plugin</a></li>
+      </ul>
+    </li>
+    <li><a href="#9-参考">.9. 参考</a></li>
+    <li><a href="#10-关于作者">.10. 关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

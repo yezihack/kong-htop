@@ -16,7 +16,7 @@ if (currentTheme == "dark") {
     sun.style.display = 'none';
 }
 
-btn.addEventListener("click", function () {
+function applyTheme() {
     document.body.classList.toggle("dark-theme");
     let hasComments = document.getElementById("remark42");
     let theme = "light";
@@ -36,4 +36,15 @@ btn.addEventListener("click", function () {
         }
     }
     localStorage.setItem("theme", theme);
+}
+
+btn.addEventListener("click", function () {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!document.startViewTransition || prefersReducedMotion) {
+        applyTheme();
+        return;
+    }
+
+    document.startViewTransition(applyTheme);
 });

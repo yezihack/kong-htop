@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>数据恢复 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/</link>
+    <description>Recent content in 数据恢复 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Sep 2025 10:13:09 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 开启 Binlog 与误删除后的数据库恢复实战</title>
+      <link>https://example.com/posts/mysql-binlog-use/</link>
+      <pubDate>Mon, 22 Sep 2025 10:13:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog-use/</guid>
+      <description>在日常运维工作中，MySQL 的 binlog（二进制日志） 往往是最后一道“后悔药”。 很多新手 DBA 或开发者认为 单实例不需要 binlog，直到哪一天手滑执行了 DROP DATABASE，才发现： ——没有 binlog，数据只能恢复到最近一次全量备份； ——有了 binlog，我们就能基于 时间点恢复（PITR） 把数据救回来。
+这篇文章将从 开启 binlog、误删除恢复演练 到 生产环境最佳实践，带你完整走一遍。
+一、为什么要开启 binlog？ binlog 的作用主要有三点：
+数据恢复：结合全量备份，支持时间点恢复（Point-In-Time Recovery，PITR）。 主从复制：MySQL 主从架构依赖 binlog。 审计与排查：可以追溯数据修改的来源与内容。 不开启 binlog，你的恢复手段就只能依赖全量备份，而全量备份通常是 T+1 或每周一次，数据丢失窗口巨大。
+二、如何开启 binlog 1. 修改 MySQL 配置 在 /etc/my.cnf（或 /etc/mysql/my.cnf）中，[mysqld] 段添加：
+[mysqld] # 开启 binlog log_bin = /var/lib/mysql/mysql-bin # server-id 必须非0（即使单机也要设置） server-id = 1 # binlog 格式：ROW 更安全（记录行级别变化） binlog_format = ROW # binlog 过期清理天数, 5.7 expire_logs_days = 7 # binlog 过期清理天数, 8.</description>
+    </item>
+    
+  </channel>
+</rss>

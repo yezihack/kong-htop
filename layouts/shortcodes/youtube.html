@@ -1,0 +1,52 @@
+<!-- Embed a YouTube video anywhere in the Markdown body -->
+{{- $raw := .Get 0 -}}
+{{- if not $raw -}}{{- $raw = .Get "id" -}}{{- end -}}
+{{- if not $raw -}}{{- $raw = .Get "url" -}}{{- end -}}
+{{- if not $raw -}}
+  {{- warnf "youtube shortcode: missing video ID or URL in %s" .Page.RelPermalink -}}
+  <div class="video-embed video-embed--error" role="alert">
+    <p><strong>Video embed error:</strong> no YouTube video ID or URL was supplied.</p>
+    <p>Pass an 11-character ID, a watch URL, a youtu.be URL, or an embed URL.</p>
+  </div>
+{{- else -}}
+  {{- $clean := trim (printf "%v" $raw) " \t\r\n" -}}
+  {{- $id := "" -}}
+  {{- if findRE `^[\w-]{11}$` $clean -}}
+    {{- $id = $clean -}}
+  {{- else -}}
+    {{- $matches := findRESubmatch `(?i)(?:youtube\.com/watch\?(?:[^#]*&)?v=|youtu\.be/|youtube\.com/embed/)([\w-]{11})` $clean -}}
+    {{- if $matches -}}
+      {{- $id = index (index $matches 0) 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $id -}}
+    {{- warnf "youtube shortcode: unsupported video reference %q in %s" $clean .Page.RelPermalink -}}
+    <div class="video-embed video-embed--error" role="alert">
+      <p><strong>Video embed error:</strong> could not read a YouTube video ID from <code>{{ $clean }}</code>.</p>
+      <p>Supported: 11-character ID, <code>youtube.com/watch?v=</code>, <code>youtu.be/</code>, <code>youtube.com/embed/</code>.</p>
+    </div>
+  {{- else -}}
+    {{- $start := "" -}}
+    {{- $startParam := .Get "start" -}}
+    {{- if $startParam -}}
+      {{- $start = printf "%d" (int (printf "%v" $startParam)) -}}
+    {{- else -}}
+      {{- $times := findRESubmatch `[?&](?:t|start)=(\d+)` $clean -}}
+      {{- if $times -}}
+        {{- $start = index (index $times 0) 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $title := .Get "title" -}}
+    {{- if not $title -}}
+      {{- $title = printf "YouTube video %s" $id -}}
+    {{- end -}}
+    <div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}{{ if and $start (gt (int $start) 0) }}?start={{ $start }}{{ end }}"
+              title="{{ $title }}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"></iframe>
+    </div>
+  {{- end -}}
+{{- end -}}

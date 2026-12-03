@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>镜像 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E9%95%9C%E5%83%8F/</link>
+    <description>Recent content in 镜像 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 17 Jul 2020 19:39:54 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E9%95%9C%E5%83%8F/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>国内各类镜像(LST)</title>
+      <link>https://example.com/posts/mirror/</link>
+      <pubDate>Fri, 17 Jul 2020 19:39:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mirror/</guid>
+      <description> 为什么使用镜像,因为你在一个特色的国度, 所以你需要镜像为你加速,为你的开发加油.
+github 镜像 GitClone README github镜像 直接搜索你要的库,请勿注册 码云github加速 软件镜像库 下载国外的软件,如 elasticsearch, docker, k8s 很慢, 就可以直接在这下载, 时时更新的.
+华为开源镜像站 </description>
+    </item>
+    
+  </channel>
+</rss>

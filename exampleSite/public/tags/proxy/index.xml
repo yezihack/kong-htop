@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>proxy on Kong-Htop Example</title>
+    <link>https://example.com/tags/proxy/</link>
+    <description>Recent content in proxy on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 28 Nov 2025 19:29:51 +0800</lastBuildDate><atom:link href="https://example.com/tags/proxy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Docker Daemon 配置代理完整指南</title>
+      <link>https://example.com/posts/docker-proxy/</link>
+      <pubDate>Fri, 28 Nov 2025 19:29:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-proxy/</guid>
+      <description>1. 问题背景 当 Docker daemon 需要访问外网资源（如 Docker Hub）时，但本地只能通过代理访问，直接运行 docker login 或 docker pull 会出现连接超时错误。这是因为设置在 shell 中的代理环境变量对 Docker daemon 服务无效。
+Error response from daemon: Get &amp;#34;https://registry-1.docker.io/v2/&amp;#34;: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers) 2. 解决方案 2.1. 第一步：创建 Docker daemon 配置目录 sudo mkdir -p /etc/systemd/system/docker.service.d 2.2. 第二步：编辑代理配置文件 sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf 在文件中添加以下内容：
+[Service] Environment=&amp;#34;HTTP_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;HTTPS_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;NO_PROXY=localhost,127.0.0.1&amp;#34; 参数说明：
+HTTP_PROXY - HTTP 连接代理地址 HTTPS_PROXY - HTTPS 连接代理地址 NO_PROXY - 不经过代理的地址列表（本地地址无需代理） 2.</description>
+    </item>
+    
+  </channel>
+</rss>

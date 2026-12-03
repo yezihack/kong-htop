@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kong Htop · 归档页重设计 Demo</title>
+<!--
+  Junior Designer pass · 假设与依据（给 manager 的汇报）
+
+  1. 目标：不是改色，是重建「归档页」的信息结构。截图里内容只占左侧 1/3，
+     右侧大片空白、年份只是折叠条、侧栏像按钮堆。Demo 把阅读区拉满，
+     年份成为排版主体，文章行变成可扫读的索引。
+  2. 品牌资产：使用仓库真实的 logo（exampleSite/static/images/logo.png），
+     从 logo 提取 #FFCE63 作为唯一强调色；字体沿用主题的 Abril Fatface + Fira Sans。
+     没有编造封面图——文章数据本来就没有图片字段。
+  3. 数据：30 篇真实文章（标题/日期/标签/分类/首段摘要）直接从 exampleSite/content/posts 提取。
+     站点总数在真实站点是 239 篇，Demo 只展示有代表性的 30 篇。
+  4. 明暗：dark = 暖黑纸面；light = 微暖白纸面。同一套 token，不用反色硬切。
+  5. PC / 手机：两套布局共用组件；桌面是「固定侧栏 + 宽阅读区」，手机是「顶栏 + 抽屉 + 单列」。
+     Tweak 里的「手机」可以在桌面浏览器里模拟 414px 设备。
+  6. 三种版式是探索维度：年表（保守）/ 展厅（杂志感）/ 索引（键盘优先，激进）。
+     默认「年表」就是我认为可以直接进入实现阶段的方案。
+
+  待确认：侧栏导航是否真的需要 4 项、是否需要文章封面字段、中文标题是否也需要 Abril 视觉效果。
+-->
+<link rel="stylesheet" href="assets/demo-assets.css">
+<link rel="stylesheet" href="assets/demo.css">
+<!-- Pinned locally: React 18.3.1 / ReactDOM 18.3.1 / Babel standalone 7.29.0 (same files as the pinned CDN URLs). -->
+<script src="assets/vendor/react.development.js"></script>
+<script src="assets/vendor/react-dom.development.js"></script>
+<script src="assets/vendor/babel.min.js"></script>
+<script src="assets/demo-data.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useMemo, useCallback } = React;
+
+const ALL_POSTS = (window.DEMO_POSTS || []).filter(p => p && p.title && p.date);
+const YEARS = Array.from(new Set(ALL_POSTS.map(p => p.year))).sort().reverse();
+const NAV = [
+  { label: 'About', href: '#about' },
+  { label: 'Posts', href: '#posts', active: true },
+  { label: 'Categories', href: '#categories' },
+  { label: 'Tags', href: '#tags' }
+];
+const VIEW_OPTIONS = [['chronicle', '年表'], ['gallery', '展厅'], ['index', '索引']];
+const DEFAULT_TWEAKS = /*EDITMODE-BEGIN*/{
+  theme: 'dark', view: 'chronicle', density: 'comfortable', device: 'desktop', accent: '#FFCE63'
+}/*EDITMODE-END*/;
+
+function loadTweaks() {
+  try {
+    return { ...DEFAULT_TWEAKS, ...JSON.parse(localStorage.getItem('kong-htop-tweaks') || '{}') };
+  } catch (e) {
+    return DEFAULT_TWEAKS;
+  }
+}
+
+function Marked({ text, query }) {
+  if (!query || !text) return text || '';
+  const lower = text.toLowerCase();
+  const needle = query.toLowerCase();
+  if (!needle || lower.indexOf(needle) === -1) return text;
+  const parts = [];
+  let from = 0;
+  let at = lower.indexOf(needle, from);
+  while (at !== -1) {
+    if (at > from) parts.push(text.slice(from, at));
+    parts.push(<mark key={at}>{text.slice(at, at + needle.length)}</mark>);
+    from = at + needle.length;
+    at = lower.indexOf(needle, from);
+  }
+  parts.push(text.slice(from));
+  return <>{parts}</>;
+}
+
+function Seg({ value, options, onChange, label }) {
+  return (
+    <div className="seg" role="group" aria-label={label}>
+      {options.map(o => (
+        <button type="button" key={o.value} className={value === o.value ? 'is-on' : ''}
+          aria-pressed={value === o.value} onClick={() => onChange(o.value)}>{o.label}</button>
+      ))}
+    </div>
+  );
+}
+
+function TweaksPanel({ tweaks, update }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="tweaks-host">
+      {open ? (
+        <div className="tweaks-card">
+          <div className="tweaks-head">
+            <strong>调参 · TWEAKS</strong>
+            <button type="button" onClick={() => setOpen(false)} aria-label="收起">×</button>
+          </div>
+          <div className="tweak-row"><span>版式</span>
+            <Seg label="版式" value={tweaks.view} options={VIEW_OPTIONS.map(([v, l]) => ({ value: v, label: l }))}
+              onChange={v => update({ view: v })} />
+          </div>
+          <div className="tweak-row"><span>主题</span>
+            <Seg label="主题" value={tweaks.theme} options={[{ value: 'dark', label: '深色' }, { value: 'light', label: '浅色' }]}
+              onChange={v => update({ theme: v })} />
+          </div>
+          <div className="tweak-row"><span>密度</span>
+            <Seg label="密度" value={tweaks.density} options={[{ value: 'comfortable', label: '舒适' }, { value: 'compact', label: '紧凑' }]}
+              onChange={v => update({ density: v })} />
+          </div>
+          <div className="tweak-row"><span>预览设备</span>
+            <Seg label="预览设备" value={tweaks.device} options={[{ value: 'desktop', label: '桌面' }, { value: 'mobile', label: '手机' }]}
+              onChange={v => update({ device: v })} />
+          </div>
+          <div className="tweak-row"><span>强调色 · 取自 logo</span>
+            <div className="tweak-color">
+              <input type="color" value={tweaks.accent} onChange={e => update({ accent: e.target.value })} aria-label="强调色" />
+              <code>{tweaks.accent.toUpperCase()}</code>
+            </div>
+          </div>
+          <button type="button" className="reset-btn" onClick={() => update({ ...DEFAULT_TWEAKS })}>恢复推荐方案</button>
+        </div>
+      ) : (
+        <button type="button" className="tweaks-toggle" onClick={() => setOpen(true)}>调参 / TWEAKS</button>
+      )}
+    </div>
+  );
+}
+
+function Brand({ compact }) {
+  return (
+    <div className="brand">
+      <span className="brand-mark" aria-hidden="true" />
+      <span className="brand-word" style={compact ? { fontSize: 20, lineHeight: .82 } : null}>Kong<br />Htop</span>
+    </div>
+  );
+}
+
+function Sidebar({ onSearch, onRandom, theme, onTheme, onDevice }) {
+  return (
+    <aside className="sidebar">
+      <Brand />
+      <p className="brand-note">A beautiful blog<br />powered by Kong-Htop theme</p>
+      <div className="side-actions">
+        <button type="button" className="side-action" onClick={onSearch}>Search Articles <span className="key">⌘ K</span></button>
+        <button type="button" className="side-action" onClick={onRandom}>Random Article <span className="key">↗</span></button>
+      </div>
+      <div className="side-label">Navigation</div>
+      <nav className="side-nav" aria-label="主导航">
+        {NAV.map((n, i) => (
+          <a key={n.label} href={n.href} className={n.active ? 'is-active' : ''}>
+            <span className="nav-num">0{i + 1}</span><span>{n.label}</span>
+          </a>
+        ))}
+      </nav>
+      <div className="side-foot">
+        <div className="foot-rule" />
+        <div>Built with Hugo · 30 篇真实文章</div>
+        <div style={{ marginTop: 10, display: 'flex', gap: 8 }}>
+          <button type="button" className="icon-btn" onClick={onTheme}>{theme === 'dark' ? '浅色' : '深色'}</button>
+          <button type="button" className="icon-btn" onClick={onDevice}>手机预览</button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function Hero({ count, total }) {
+  return (
+    <header className="hero">
+      <div>
+        <div className="eyebrow">Archive / 文章归档</div>
+        <h1>Posts<span className="hero-dot">.</span></h1>
+      </div>
+      <div className="hero-stat">
+        <div className="hero-count">{String(count).padStart(2, '0')}<span> / {total} 篇</span></div>
+        <div className="hero-range">2020 — 2026 · 数据取自仓库真实文章</div>
+      </div>
+    </header>
+  );
+}
+
+function Toolbar({ query, setQuery, tag, setTag, tags, view, setView }) {
+  return (
+    <div className="toolbar">
+      <label className="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input className="js-search" value={query} onChange={e => setQuery(e.target.value)}
+          placeholder="搜索标题、标签、分类…" aria-label="搜索文章" />
+        <kbd>⌘ K</kbd>
+      </label>
+      <div className="chip-row" aria-label="标签筛选">
+        {tags.map(t => (
+          <button type="button" key={t} className={'chip' + (tag === t ? ' is-on' : '')}
+            aria-pressed={tag === t} onClick={() => setTag(tag === t ? '' : t)}>{t}</button>
+        ))}
+      </div>
+      <div className="view-switch" role="group" aria-label="版式">
+        {VIEW_OPTIONS.map(([v, l]) => (
+          <button type="button" key={v} className={view === v ? 'is-on' : ''}
+            aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PostRow({ post, index, query, isCursor, onOpen }) {
+  const tags = (post.tags || []).filter(Boolean).slice(0, 3);
+  return (
+    <button type="button" className={'post-row' + (isCursor ? ' is-cursor' : '')} onClick={() => onOpen(post)}>
+      <span className="post-index">{String(index + 1).padStart(2, '0')}</span>
+      <span className="post-date">{post.month}.{post.day}</span>
+      <span className="post-title"><Marked text={post.title} query={query} /></span>
+      <span className="post-tags">{tags.map(t => <span className="tag" key={t}>{t}</span>)}</span>
+      <span className="post-arrow" aria-hidden="true">↗</span>
+    </button>
+  );
+}
+
+function YearBlock({ year, items, open, onToggle, query, cursor, onOpen, globalIndex }) {
+  return (
+    <section className="year-block">
+      <button type="button" className="year-head" aria-expanded={open} onClick={onToggle}>
+        <span className="year-num">{year}</span>
+        <span className="year-line" aria-hidden="true" />
+        <span className="year-count">{items.length} POSTS</span>
+        <span className="year-chev" aria-hidden="true">{open ? '−' : '+'}</span>
+      </button>
+      {open && (
+        <div className="year-body">
+          {items.map((p, i) => (
+            <PostRow key={p.id} post={p} index={i} query={query}
+              isCursor={globalIndex(p) === cursor} onOpen={onOpen} />
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function YearRail({ years, onJump }) {
+  return (
+    <aside className="year-rail" aria-label="年份快速跳转">
+      <div className="rail-label">JUMP TO YEAR</div>
+      {years.map(y => <button type="button" key={y} onClick={() => onJump(y)}>{y}</button>)}
+      <div className="index-hint"><kbd>J</kbd> <kbd>K</kbd> 移动<br /><kbd>Enter</kbd> 预览文章</div>
+    </aside>
+  );
+}
+
+function PostCard({ post, query, onOpen }) {
+  const tags = (post.tags || []).filter(Boolean).slice(0, 2);
+  return (
+    <button type="button" className="post-card" onClick={() => onOpen(post)}>
+      <div className="card-top"><span>{post.date}</span><span>{post.category || '未分类'}</span></div>
+      <h3 className="card-title"><Marked text={post.title} query={query} /></h3>
+      <p className="card-excerpt">{post.excerpt}</p>
+      <div className="card-foot">
+        <span className="post-tags">{tags.map(t => <span className="tag" key={t}>{t}</span>)}</span>
+        <span className="card-arrow" aria-hidden="true">↗</span>
+      </div>
+    </button>
+  );
+}
+
+function Gallery({ feature, groups, query, onOpen }) {
+  return (
+    <div className="gallery">
+      {feature && (
+        <article className="gallery-feature">
+          <div className="feature-copy">
+            <div className="eyebrow">Latest / 最新文章</div>
+            <h2><Marked text={feature.title} query={query} /></h2>
+            <p>{feature.excerpt}</p>
+            <div className="feature-tags">
+              {(feature.tags || []).filter(Boolean).slice(0, 4).map(t => <span className="tag" key={t}>{t}</span>)}
+            </div>
+            <button type="button" className="reader-random" onClick={() => onOpen(feature)}>阅读预览 ↗</button>
+          </div>
+          <div className="feature-type" aria-hidden="true"><span>{feature.year}</span></div>
+        </article>
+      )}
+      {groups.map(g => (
+        <section className="gallery-group" key={g.year}>
+          <div className="gallery-year">{g.year} · {g.posts.length} 篇</div>
+          <div className="card-grid">
+            {g.posts.map(p => <PostCard key={p.id} post={p} query={query} onOpen={onOpen} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function ReaderDrawer({ post, onClose, onRandom }) {
+  if (!post) return null;
+  return (
+    <div className="backdrop" onClick={onClose}>
+      <aside className="reader" onClick={e => e.stopPropagation()} aria-label="文章预览">
+        <button type="button" className="reader-close" onClick={onClose} aria-label="关闭预览">×</button>
+        <div className="eyebrow">Post preview · 真实文章数据</div>
+        <h2>{post.title}</h2>
+        <div className="reader-meta">
+          <span>{post.date}</span><span>·</span><span>{post.category || '未分类'}</span>
+          {(post.tags || []).filter(Boolean).map(t => <span className="tag" key={t}>{t}</span>)}
+        </div>
+        <p className="reader-excerpt">{post.excerpt || '该文章没有 description 字段；实现阶段摘要来自 Hugo 的 .Summary。'}</p>
+        <div className="reader-path">{post.url}</div>
+        <p className="reader-note">Demo 说明：标题、日期、标签、摘要均来自仓库里的真实 Markdown。实现阶段会接入 .Pages / .Summary / .RelPermalink。</p>
+        <button type="button" className="reader-random" onClick={onRandom}>随机换一篇 →</button>
+      </aside>
+    </div>
+  );
+}
+
+function App() {
+  const [tweaks, setTweaks] = useState(loadTweaks);
+  const update = useCallback(patch => {
+    setTweaks(prev => {
+      const next = { ...prev, ...patch };
+      try { localStorage.setItem('kong-htop-tweaks', JSON.stringify(next)); } catch (e) {}
+      return next;
+    });
+  }, []);
+  const [narrow, setNarrow] = useState(() => window.innerWidth < 780);
+  useEffect(() => {
+    const onResize = () => setNarrow(window.innerWidth < 780);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  const isMobile = narrow || tweaks.device === 'mobile';
+  const framed = tweaks.device === 'mobile' && !narrow;
+
+  const [query, setQuery] = useState('');
+  const [tag, setTag] = useState('');
+  const [selected, setSelected] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => new Set(YEARS.slice(1)));
+  const [cursor, setCursor] = useState(-1);
+
+  const topTags = useMemo(() => {
+    const counts = {};
+    ALL_POSTS.forEach(p => (p.tags || []).filter(Boolean).forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+    return Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 8);
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return ALL_POSTS.filter(p => {
+      const okQuery = !q || [p.title, p.category, ...(p.tags || [])].join(' ').toLowerCase().includes(q);
+      const okTag = !tag || (p.tags || []).includes(tag) || p.category === tag;
+      return okQuery && okTag;
+    });
+  }, [query, tag]);
+
+  const groups = useMemo(
+    () => YEARS.map(y => ({ year: y, posts: filtered.filter(p => p.year === y) })).filter(g => g.posts.length),
+    [filtered]
+  );
+  const filtering = Boolean(query.trim() || tag);
+  const globalIndex = p => filtered.indexOf(p);
+  const openYear = y => filtering || !collapsed.has(y);
+  const toggleYear = y => setCollapsed(prev => {
+    const next = new Set(prev);
+    if (next.has(y)) next.delete(y); else next.add(y);
+    return next;
+  });
+
+  const randomPost = () => {
+    if (!filtered.length) return;
+    setSelected(filtered[Math.floor(Math.random() * filtered.length)]);
+  };
+  const focusSearch = () => {
+    const el = document.querySelector('.js-search');
+    if (el) el.focus(); else setMenuOpen(true);
+  };
+  const toggleTheme = () => {
+    const next = tweaks.theme === 'dark' ? 'light' : 'dark';
+    if (document.startViewTransition) {
+      try { document.startViewTransition(() => update({ theme: next })); return; } catch (e) {}
+    }
+    update({ theme: next });
+  };
+
+  useEffect(() => {
+    const onKey = e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); focusSearch(); return;
+      }
+      if (e.key === 'Escape') {
+        if (selected) setSelected(null);
+        else if (menuOpen) setMenuOpen(false);
+        else if (query) setQuery('');
+        return;
+      }
+      const typing = ['INPUT', 'TEXTAREA'].includes((document.activeElement || {}).tagName);
+      if (tweaks.view === 'index' && !selected && !typing) {
+        if (e.key === 'j' || e.key === 'ArrowDown') {
+          e.preventDefault(); setCursor(c => Math.min(filtered.length - 1, c + 1));
+        } else if ((e.key === 'k' && !e.metaKey && !e.ctrlKey) || e.key === 'ArrowUp') {
+          e.preventDefault(); setCursor(c => Math.max(0, c - 1));
+        } else if (e.key === 'Enter' && cursor >= 0 && filtered[cursor]) {
+          e.preventDefault(); setSelected(filtered[cursor]);
+        }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selected, menuOpen, query, cursor, filtered, tweaks.view]);
+
+  const toolbar = (
+    <Toolbar query={query} setQuery={setQuery} tag={tag} setTag={setTag} tags={topTags}
+      view={tweaks.view} setView={v => update({ view: v })} />
+  );
+
+  let content;
+  if (!filtered.length) {
+    content = (
+      <div className="empty">
+        <span className="empty-mark" />
+        <div>没有找到匹配的文章</div>
+        <button type="button" onClick={() => { setQuery(''); setTag(''); }}>清除筛选</button>
+      </div>
+    );
+  } else if (tweaks.view === 'gallery') {
+    const feature = filtered[0];
+    const galleryGroups = groups
+      .map(g => ({ ...g, posts: g.posts.filter(p => p.id !== feature.id) }))
+      .filter(g => g.posts.length);
+    content = <Gallery feature={feature} groups={galleryGroups} query={query} onOpen={setSelected} />;
+  } else {
+    const yearBlocks = groups.map(g => (
+      <YearBlock key={g.year} year={g.year} items={g.posts} open={openYear(g.year)}
+        onToggle={() => toggleYear(g.year)} query={query} cursor={cursor}
+        onOpen={setSelected} globalIndex={globalIndex} />
+    ));
+    content = tweaks.view === 'index' ? (
+      <div className="index-layout">
+        <div className="index-main">{yearBlocks}</div>
+        <YearRail years={groups.map(g => g.year)} onJump={y => setCollapsed(prev => {
+          const next = new Set(prev); next.delete(y); return next;
+        })} />
+      </div>
+    ) : yearBlocks;
+  }
+
+  const shell = (
+    <div className={'app-shell' + (isMobile ? ' is-mobile' : '')}
+      data-theme={tweaks.theme} data-density={tweaks.density} style={{ '--accent': tweaks.accent }}>
+      {isMobile ? (
+        <React.Fragment>
+          <header className="mobile-top">
+            <Brand compact />
+            <div className="top-actions">
+              <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="切换主题">{tweaks.theme === 'dark' ? '浅色' : '深色'}</button>
+              <button type="button" className="icon-btn" onClick={() => setMenuOpen(v => !v)} aria-label="打开菜单" aria-expanded={menuOpen}>菜单</button>
+            </div>
+          </header>
+          <div className="mobile-scroll">
+            <Hero count={filtered.length} total={ALL_POSTS.length} />
+            {toolbar}
+            <div className="mobile-content">{content}</div>
+          </div>
+          {menuOpen && (
+            <nav className="drawer-nav" aria-label="移动导航">
+              {NAV.map(n => <a key={n.label} href={n.href} onClick={() => setMenuOpen(false)}>{n.label}<span>↗</span></a>)}
+              <button type="button" className="side-action" style={{ marginTop: 24 }} onClick={randomPost}>Random Article <span className="key">↗</span></button>
+              <div className="drawer-note">按 ⌘ / Ctrl + K 可直接聚焦搜索。</div>
+            </nav>
+          )}
+        </React.Fragment>
+      ) : (
+        <React.Fragment>
+          <Sidebar onSearch={focusSearch} onRandom={randomPost} theme={tweaks.theme}
+            onTheme={toggleTheme} onDevice={() => update({ device: 'mobile' })} />
+          <main className="main">
+            <div className="topbar">
+              <div className="eyebrow">Kong Htop / Archive</div>
+              <div className="top-actions">
+                <button type="button" className="icon-btn" onClick={toggleTheme}>{tweaks.theme === 'dark' ? '浅色' : '深色'}</button>
+              </div>
+            </div>
+            <Hero count={filtered.length} total={ALL_POSTS.length} />
+            {toolbar}
+            {content}
+          </main>
+        </React.Fragment>
+      )}
+      <ReaderDrawer post={selected} onClose={() => setSelected(null)} onRandom={randomPost} />
+    </div>
+  );
+
+  return (
+    <div className={'stage' + (framed ? ' is-mobile-stage' : '')}>
+      {framed ? <div className="device">{shell}</div> : shell}
+      <TweaksPanel tweaks={tweaks} update={update} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

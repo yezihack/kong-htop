@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>k8s-operator on Kong-Htop Example</title>
+    <link>https://example.com/tags/k8s-operator/</link>
+    <description>Recent content in k8s-operator on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 30 Dec 2025 10:15:29 +0800</lastBuildDate><atom:link href="https://example.com/tags/k8s-operator/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>深入理解 Kubernetes Operator Pattern</title>
+      <link>https://example.com/posts/kubebuilder-pattern/</link>
+      <pubDate>Tue, 30 Dec 2025 10:15:29 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubebuilder-pattern/</guid>
+      <description>目录 什么是 Operator Pattern 为什么需要 Operator 核心原理 实战案例 企业级应用 最佳实践 什么是 Operator Pattern Operator Pattern 是 Kubernetes 的一种扩展模式,它将人类运维经验编码成软件,让应用能够自我管理。
+形象比喻 想象你雇了一个专业的数据库管理员(DBA):
+传统方式 (人工运维):
+你: &amp;#34;帮我部署一个 MySQL 主从集群&amp;#34;DBA: 手动创建 3 个虚拟机DBA: 手动安装 MySQLDBA: 手动配置主从复制DBA: 手动设置监控和备份你: &amp;#34;主库挂了!&amp;#34;DBA: 凌晨 3 点爬起来手动切换 Operator 方式 (自动化运维):
+apiVersion: mysql.example.com/v1 kind: MySQLCluster metadata: name: my-database spec: replicas: 3 version: &amp;#34;8.0&amp;#34; backup: schedule: &amp;#34;0 2 * * *&amp;#34; Operator 自动完成:
+✅ 部署 MySQL 集群 ✅ 配置主从复制 ✅ 监控健康状态 ✅ 自动故障转移 ✅ 定时备份 ✅ 版本升级 官方定义 Operator 是打包、部署和管理 Kubernetes 应用的一种方法,它利用自定义资源(CRD)来管理应用及其组件。</description>
+    </item>
+    
+    <item>
+      <title>Kubebuilder 入门教程:从零构建 Kubernetes Operator</title>
+      <link>https://example.com/posts/kubebuilder-start/</link>
+      <pubDate>Tue, 30 Dec 2025 10:05:42 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubebuilder-start/</guid>
+      <description>什么是 Kubebuilder? Kubebuilder 是一个用于构建 Kubernetes API 和 Operator 的框架,由 Kubernetes 官方维护。它能帮助你快速开发自定义资源(CRD)和控制器,让你像管理 Pod、Service 一样管理自己的业务资源。
+为什么需要 Operator? 假设你要在 Kubernetes 上部署一个 Redis 集群:
+传统方式:手动创建多个 Pod、Service、ConfigMap,手动处理主从切换 Operator 方式:定义一个 RedisCluster 资源,Operator 自动完成一切 环境准备 前置条件 # 1. 安装 Go (1.20+) go version # 2. 安装 Docker docker version # 3. 安装 kubectl kubectl version --client # 4. 安装 kind (本地 k8s 集群) go install sigs.k8s.io/kind@latest # 5. 安装 Kubebuilder curl -L -o kubebuilder https://go.kubebuilder.io/dl/latest/$(go env GOOS)/$(go env GOARCH) chmod +x kubebuilder &amp;amp;&amp;amp; mv kubebuilder /usr/local/bin/ 创建本地 K8s 集群 # 创建 kind 集群 kind create cluster --name kubebuilder-demo # 验证 kubectl cluster-info 实战项目:构建一个博客应用 Operator 我们将创建一个 Blog Operator,用户只需定义博客的配置,Operator 自动创建 Deployment、Service 和 Ingress。</description>
+    </item>
+    
+  </channel>
+</rss>

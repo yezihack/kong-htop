@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>linux on Kong-Htop Example</title>
+    <link>https://example.com/tags/linux/</link>
+    <description>Recent content in linux on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 24 Dec 2025 14:47:58 +0800</lastBuildDate><atom:link href="https://example.com/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
+      <link>https://example.com/posts/argo-start/</link>
+      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
+      
+      <guid>https://example.com/posts/argo-start/</guid>
+      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
+目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
+家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
+    </item>
+    
+    <item>
+      <title>Rocky Linux 完全指南：从入门到实践</title>
+      <link>https://example.com/posts/rocky-linux/</link>
+      <pubDate>Mon, 22 Dec 2025 10:30:17 +0800</pubDate>
+      
+      <guid>https://example.com/posts/rocky-linux/</guid>
+      <description>1. 目录 什么是 Rocky Linux Rocky Linux 与 CentOS 的关系 版本选择指南 镜像类型详解 安装教程 初始配置与使用 实用场景 总结与建议 2. 什么是 Rocky Linux Rocky Linux 是一个企业级 Linux 发行版，由 CentOS 原创始人 Gregory Kurtzer 于 2020 年创建。它的诞生源于 Red Hat 宣布停止传统 CentOS 开发并转向 CentOS Stream 的决定。
+2.1. 核心特点 完全开源免费
+100% 开源，无商业限制 社区驱动，不受单一公司控制 可用于生产环境，无需付费 企业级稳定性
+与 Red Hat Enterprise Linux (RHEL) 完全二进制兼容 为 RHEL 编译的软件可直接在 Rocky Linux 上运行 长期支持周期（10+ 年） 生产就绪
+经过严格测试和验证 适合关键业务应用 广泛的企业级应用支持 2.2. 应用场景 Rocky Linux 适用于：</description>
+    </item>
+    
+    <item>
+      <title>Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</title>
+      <link>https://example.com/posts/docker-buildx/</link>
+      <pubDate>Fri, 28 Nov 2025 19:51:27 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-buildx/</guid>
+      <description>容器世界日新月异，而镜像构建也在不断进化。从 Classic Builder 到 BuildKit，再到 Buildx，Docker 的构建体系已经彻底迈入现代时代。 Buildx v0.30.1 是当前官方最新稳定版，它为镜像构建带来了跨平台、加速、缓存、并行等“现代构建能力”。
+本文将从 安装、启用、验证 到多平台构建 全面梳理 Buildx 的最佳实践。
+🌟 1. 什么是 Docker Buildx？ Docker Buildx 是 Docker 官方基于 BuildKit 的新一代构建工具。相比传统 docker build，它拥有：
+✅ 多平台构建（AMD64 / ARM64 / ARMv7 / PPC64） ✅ 完整的 BuildKit 支持 ✅ 构建缓存（local/registry/inline） ✅ 分布式构建驱动（container / kubernetes） ✅ 并行构建与更快速度 ✅ 导出 OCI 镜像格式 ✅ CI/CD 完整支持 一句话： buildx 是以后构建 Docker 镜像的唯一正确方式。
+目前最新版本为 v0.30.1（2025）。
+🌟 2. 检查你的 Docker 是否已内置 buildx Docker Desktop（Windows/macOS）自带 Buildx，你可以先试：</description>
+    </item>
+    
+    <item>
+      <title>深入理解 Linux conntrack：原理、用途、调优与生产实践</title>
+      <link>https://example.com/posts/linux-conntrack/</link>
+      <pubDate>Wed, 26 Nov 2025 19:53:07 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-conntrack/</guid>
+      <description>一、什么是 conntrack？ conntrack（全称 Connection Tracking，连接跟踪）是 Linux 内核 Netfilter 框架中的一个核心子系统，用于跟踪和记录主机上所有网络连接的状态信息。
+它不是用户态程序，而是内核模块（nf_conntrack），为有状态防火墙、NAT（网络地址转换）、负载均衡等高级网络功能提供基础支持。
+简单来说：
+conntrack 让 Linux 能“记住”每一个网络连接，而不仅仅处理孤立的数据包。
+二、conntrack 能做什么？有什么用？ ✅ 核心能力 功能 说明 有状态包过滤 允许 iptables 基于连接状态（如 ESTABLISHED, NEW）做策略，例如：“只放行已建立连接的返回流量”。 NAT 支持 实现 SNAT（源地址转换）和 DNAT（目标地址转换）的关键。没有 conntrack，NAT 无法知道如何将返回包正确转发回原始客户端。 连接状态管理 跟踪 TCP/UDP/ICMP 等协议的连接生命周期，自动清理超时连接。 安全防护 拦截不符合连接状态的异常包（如伪造的 RST 包）。 🌐 典型应用场景 Docker / Kubernetes 网络：容器端口映射（-p 8080:8080）依赖 DNAT + conntrack。 云服务器 NAT 网关：私有网络访问公网需 SNAT。 Web 服务器防火墙：仅允许 80/443 入站，但放行所有出站响应。 透明代理、LVS 负载均衡：依赖连接状态做流量调度。 三、如何安装和使用 conntrack 工具？ 虽然 conntrack 内核模块默认随系统加载，但用户态工具需单独安装。
+🔧 安装（以主流 Linux 发行版为例） # Ubuntu / Debian sudo apt install conntrack # CentOS / Rocky / AlmaLinux sudo yum install conntrack-tools # 或 sudo dnf install conntrack-tools 🛠️ 常用命令 命令 作用 conntrack -L 列出当前所有被跟踪的连接 conntrack -E 实时监控连接事件（新建、更新、销毁） conntrack -S 显示各 CPU 的 conntrack 统计信息 conntrack -C 显示当前 conntrack 表中的连接总数 conntrack -D -s 192.</description>
+    </item>
+    
+    <item>
+      <title>Linux ip 命令完全指南</title>
+      <link>https://example.com/posts/linux-ip/</link>
+      <pubDate>Tue, 25 Nov 2025 11:02:27 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ip/</guid>
+      <description>目录 简介 基础语法 命令分类详解 日常运维操作 故障排查实战 最佳实践 简介 ip 命令是 Linux 系统中用于网络配置和管理的现代化工具,属于 iproute2 工具包。它是传统 ifconfig、route、arp 等命令的替代品,功能更强大、更灵活。
+为什么使用 ip 命令? 功能全面: 统一管理网络接口、路由、隧道、策略路由等 输出清晰: 结构化的输出格式,便于脚本解析 持续维护: 活跃开发,支持最新的内核特性 性能更好: 直接与内核 netlink 接口通信 基础语法 ip [ OPTIONS ] OBJECT { COMMAND | help } 常用选项 (OPTIONS) -4 或 -6: 指定 IPv4 或 IPv6 -s: 显示统计信息 (statistics) -d: 显示详细信息 (details) -c: 彩色输出 -br: 简洁输出 (brief) -j: JSON 格式输出 -p: 美化输出 (pretty print) 对象类型 (OBJECT) 对象 简写 说明 link l 网络设备 (网卡) address addr/a IP 地址 route r 路由表 neighbor neigh/n ARP 或 NDISC 缓存 rule ru 路由策略 tunnel t IP 隧道 maddress maddr 组播地址 netns netns 网络命名空间 命令分类详解 1.</description>
+    </item>
+    
+    <item>
+      <title>Linux 网络工具完全指南</title>
+      <link>https://example.com/posts/linux-tools/</link>
+      <pubDate>Fri, 05 Sep 2025 09:53:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-tools/</guid>
+      <description>Linux 系统提供了丰富的网络工具来帮助管理员监控、诊断和排查网络问题。本文将详细介绍常用的网络工具使用方法，并提供实际的故障排查案例。
+概述 网络故障排查是系统管理员的重要技能。掌握以下工具能够帮助快速定位和解决网络问题：
+netstat：显示网络连接、路由表和网络接口信息 ss：现代化的 netstat 替代工具，性能更好 lsof：列出打开的文件和网络连接 tcpdump：网络数据包捕获和分析工具 ping/traceroute：网络连通性测试工具 nmap：网络扫描和端口检测工具 netstat 命令详解 基本语法 netstat [选项] 常用选项 选项 描述 -a 显示所有连接和监听端口 -t 显示 TCP 连接 -u 显示 UDP 连接 -n 以数字形式显示地址和端口 -l 只显示监听状态的端口 -p 显示进程 ID 和名称 -r 显示路由表 -i 显示网络接口统计 -s 显示网络统计信息 实用示例 1. 查看所有网络连接 # 显示所有 TCP 和 UDP 连接 netstat -an # 显示所有 TCP 连接，包含进程信息 netstat -antp # 显示所有 UDP 连接，包含进程信息 netstat -anup 2. 查看监听端口 # 查看所有监听端口 netstat -ln # 查看 TCP 监听端口 netstat -lnt # 查看 UDP 监听端口 netstat -lnu # 查看监听端口及对应进程 netstat -lntp 3.</description>
+    </item>
+    
+    <item>
+      <title>Systemd 和 Systemctl 完全指南</title>
+      <link>https://example.com/posts/systemctl/</link>
+      <pubDate>Fri, 05 Sep 2025 09:51:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/systemctl/</guid>
+      <description>Systemd 是现代 Linux 系统的核心组件，负责系统初始化和服务管理。本文将全面介绍 Systemd 和 Systemctl 的使用方法，从基础操作到高级配置。
+Systemd 简介 什么是 Systemd Systemd 是 Linux 系统的初始化系统和服务管理器，它替代了传统的 SysV init 系统。主要特点包括：
+并行启动：提高系统启动速度 按需启动：只在需要时启动服务 依赖管理：自动处理服务间的依赖关系 统一管理：提供统一的服务管理接口 日志集成：集成了完整的日志系统 核心概念 Unit（单元）：Systemd 管理的基本对象，包括服务、挂载点、设备等 Service（服务）：最常见的 Unit 类型，用于管理后台进程 Target（目标）：类似于传统的运行级别，定义系统状态 Socket（套接字）：用于进程间通信的 Unit Unit 类型 类型 扩展名 描述 Service .service 系统服务 Target .target 多个 Unit 的组合 Socket .socket 套接字 Mount .mount 挂载点 Timer .timer 定时器 Path .path 路径监控 Systemctl 基础命令 服务控制命令 启动和停止服务 # 启动服务 systemctl start &amp;lt;service_name&amp;gt; systemctl start nginx # 停止服务 systemctl stop &amp;lt;service_name&amp;gt; systemctl stop nginx # 重启服务 systemctl restart &amp;lt;service_name&amp;gt; systemctl restart nginx # 重新加载配置（不重启服务） systemctl reload &amp;lt;service_name&amp;gt; systemctl reload nginx # 重新加载或重启（如果不支持 reload） systemctl reload-or-restart &amp;lt;service_name&amp;gt; 服务状态查询 # 查看服务状态 systemctl status &amp;lt;service_name&amp;gt; systemctl status nginx # 检查服务是否运行 systemctl is-active &amp;lt;service_name&amp;gt; # 检查服务是否启用 systemctl is-enabled &amp;lt;service_name&amp;gt; # 检查服务是否失败 systemctl is-failed &amp;lt;service_name&amp;gt; 开机启动管理 # 设置开机启动 systemctl enable &amp;lt;service_name&amp;gt; systemctl enable nginx # 取消开机启动 systemctl disable &amp;lt;service_name&amp;gt; systemctl disable nginx # 启用并立即启动 systemctl enable --now &amp;lt;service_name&amp;gt; # 禁用并立即停止 systemctl disable --now &amp;lt;service_name&amp;gt; # 屏蔽服务（完全禁用） systemctl mask &amp;lt;service_name&amp;gt; # 取消屏蔽 systemctl unmask &amp;lt;service_name&amp;gt; 系统管理命令 系统状态和信息 # 查看系统状态 systemctl status # 列出所有服务 systemctl list-units --type=service # 列出所有启用的服务 systemctl list-unit-files --type=service --state=enabled # 列出失败的服务 systemctl --failed # 查看启动时间 systemd-analyze # 查看启动时间详情 systemd-analyze blame # 查看启动链 systemd-analyze critical-chain 系统控制 # 重启系统 systemctl reboot # 关闭系统 systemctl poweroff # 挂起系统 systemctl suspend # 休眠系统 systemctl hibernate # 进入救援模式 systemctl rescue # 进入紧急模式 systemctl emergency 配置管理 # 重新加载 systemd 配置 systemctl daemon-reload # 重新执行所有生成器 systemctl daemon-reexec # 清理失效的符号链接 systemctl reset-failed 服务状态详解 服务状态类型 状态 描述 active (running) 服务正在运行 active (exited) 服务已成功执行并退出 active (waiting) 服务正在等待事件 inactive (dead) 服务未运行 activating 服务正在启动 deactivating 服务正在停止 failed 服务启动失败 启用状态类型 状态 描述 enabled 开机启动已启用 disabled 开机启动已禁用 static 服务不能被启用，只能被其他服务依赖 masked 服务被屏蔽，无法启动 indirect 服务被其他启用的服务间接启用 自定义服务配置 服务文件位置 # 系统服务目录（优先级高） /etc/systemd/system/ # 软件包安装的服务目录 /lib/systemd/system/ /usr/lib/systemd/system/ # 用户服务目录 ~/.</description>
+    </item>
+    
+    <item>
+      <title>Vim 编辑器完全指南</title>
+      <link>https://example.com/posts/vim/</link>
+      <pubDate>Sun, 23 Feb 2025 20:10:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/vim/</guid>
+      <description>Vim 是一个功能强大的文本编辑器，被广泛应用于 Linux/Unix 系统中。本文将从基础操作开始，逐步介绍 Vim 的各种功能和使用技巧。
+基础操作 模式切换 Vim 有几种不同的工作模式：
+普通模式（Normal Mode）：默认模式，用于浏览和操作文本 插入模式（Insert Mode）：用于输入文本 可视模式（Visual Mode）：用于选择文本 命令模式（Command Mode）：用于执行命令 模式切换快捷键 i - 在光标前进入插入模式 I - 在行首进入插入模式 a - 在光标后进入插入模式 A - 在行尾进入插入模式 o - 在下一行进入插入模式 O - 在上一行进入插入模式 Esc - 返回普通模式 v - 进入可视模式 V - 进入行可视模式 Ctrl+v - 进入块可视模式 : - 进入命令模式 光标移动 基本移动 h - 左移一个字符 j - 下移一行 k - 上移一行 l - 右移一个字符 w - 移动到下一个单词开头 b - 移动到上一个单词开头 e - 移动到当前单词结尾 快速移动 0 - 移动到行首 ^ - 移动到行首第一个非空字符 $ - 移动到行尾 gg - 移动到文件开头 G - 移动到文件结尾 nG - 移动到第 n 行（如 10G 移动到第10行） Ctrl+f - 向下翻页 Ctrl+b - 向上翻页 Ctrl+d - 向下翻半页 Ctrl+u - 向上翻半页 文本编辑 删除操作 x - 删除光标下的字符 X - 删除光标前的字符 dd - 删除当前行 ndd - 删除 n 行（如 3dd 删除3行） dw - 删除到下一个单词 db - 删除到上一个单词 d$ - 删除到行尾 d0 - 删除到行首 复制和粘贴 yy - 复制当前行 nyy - 复制 n 行 yw - 复制一个单词 y$ - 复制到行尾 p - 在光标后粘贴 P - 在光标前粘贴 撤销和重做 u - 撤销上一次操作 Ctrl+r - 重做被撤销的操作 U - 撤销对当前行的所有修改 查找和替换 查找操作 /pattern - 向下查找 pattern ?</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes 调试技巧</title>
+      <link>https://example.com/posts/k8s-debug/</link>
+      <pubDate>Thu, 28 Nov 2024 15:56:23 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-debug/</guid>
+      <description>1. 介绍 在 Kubernetes 环境中进行 故障分析与调试 是一项重要的技能，因为 Kubernetes 涉及众多的组件和服务，且其工作负载通常是分布式的。在面对问题时，分析和调试的技巧将帮助你更快速地定位问题并找到解决方案
+2. 涉及工具 kubectl crictl kubeadm journalctl netstat ss lsof tcpdump ip iptables firewall-cmd traceroute nmap 3. 网络问题 首先，我们需要了解 k8s 整个网络架构，数据包是如何流转的，才能快速定位问题。
+架构图如下(以flannel为例)：
+具体如何排查，网络问题千万种，这里只提供一种思路，仅供参考。
+第一步：基本参数，如 overlay,br_netfilter,net.ipv4.ip_forward 等是否配置正确 第二步：防火墙，如 iptables, firewalld 第三步：路由表，如 ip route 第四步：网络插件，如 flannel, calico 第五步：服务发现，如 coredns 第六步：网络策略，如 networkpolicy 第七步：网络日志，如 kubectl describe pod, kubectl logs pod, flannel, calico,journalctl -fu kubelet 第八步：抓包诊断，如 tcpdump, ss, netstat # 基本参数 ## 1 为开启，0 为关闭 ## 查看方法一 lsmod | grep -E &amp;#39;overlay|br_netfilter&amp;#39; cat /proc/sys/net/ipv4/ip_forward cat /proc/sys/net/bridge/bridge-nf-call-iptables cat /proc/sys/net/bridge/bridge-nf-call-ip6tables ## 查看方法二 modprobe overlay modprobe br_netfilter sysctl net.</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes v1.22 升级至 v1.23</title>
+      <link>https://example.com/posts/k8s-upgrade-1.23/</link>
+      <pubDate>Mon, 12 Aug 2024 16:40:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-upgrade-1.23/</guid>
+      <description>Kubernetes 升级操作 1. 目录 Kubernetes 升级操作 1. 目录 2. 升级需知 3. 升级流程 4. 检查集群 5. 备份操作 5.1. 备份 etcd 数据 5.2. 备份 flannel 二进制文件 5.3. 备份 kubernetes 文件 6. 升级主master 6.1. 查看当前版本 6.2. 设置版本号 7. 规划升级版本 8. 查询 9. 升级主master 9.1. 设置版本号 9.2. 获取当前集群配置 9.3. kubeadm 升级 9.4. 查看计划&amp;amp;差异 9.5. 升级主master 9.6. 升级组件 9.7. 验证升级 10. 升级其它 master 11. 升级 worker 节点 11.1. 排空节点 11.2. 升级节点 11.3. 验证 12. 回滚 13.</description>
+    </item>
+    
+    <item>
+      <title>Vmware Linux 虚拟机初始化</title>
+      <link>https://example.com/posts/virtual-machine-init/</link>
+      <pubDate>Fri, 26 Jul 2024 10:24:35 +0800</pubDate>
+      
+      <guid>https://example.com/posts/virtual-machine-init/</guid>
+      <description>1. 网络配置 cat /etc/sysconfig/network-scripts/ifcfg-ens33 TYPE=Ethernet PROXY_METHOD=none BROWSER_ONLY=no BOOTPROTO=static # 修改成 static DEFROUTE=yes IPV4_FAILURE_FATAL=no IPV6INIT=yes IPV6_AUTOCONF=yes IPV6_DEFROUTE=yes IPV6_FAILURE_FATAL=no IPV6_ADDR_GEN_MODE=stable-privacy NAME=ens33 UUID=f72ecf66-d8b0-456b-9e61-05297b1d4131 DEVICE=ens33 ONBOOT=yes # 开机启动 IPADDR=192.168.9.100 # 设置本机IP GATEWAY=192.168.9.2 # 设置本机的网关,这是必须是2，ipconfig win机已经占用了1 NETMASK=255.255.255.0 # 设置本机的掩码 # 设置DNS cat /etc/resolv.conf nameserver 223.5.5.5 nameserver 114.114.114.114 # 重启网络服务 systemctl restart network # 查看网络状态 ip addr # 测试网络 ping www.baidu.com PING www.a.shifen.com (220.181.38.148) 56(84) bytes of data. 64 bytes from 220.181.38.148 (220.181.38.148): icmp_seq=1 ttl=128 time=8.00 ms 64 bytes from 220.</description>
+    </item>
+    
+    <item>
+      <title>Linux 网络命令</title>
+      <link>https://example.com/posts/linux-command-network/</link>
+      <pubDate>Wed, 28 Feb 2024 18:26:33 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-command-network/</guid>
+      <description>1. ping 遍天下 # windows 默认ping 3次 ping www.github.com # linux 默认无限次数 ping www.github.com # 限制次数 ping -c 3 www.github.com # 指定 ping 数据包的大小 ping -s 10240 -c 3 www.github.com # 指定 ping 时间间隔,默认1秒一次 ping -i 0.1 -c 100 www.github.com # 快速产生大量的 ping,一般用于测试网卡的丢包率 ping -f -c 1000 www.github.com 分析结果
+# ping -c 3 www.github.com PING github.com (20.205.243.166) 56(84) bytes of data. 64 bytes from 20.205.243.166 (20.205.243.166): icmp_seq=1 ttl=110 time=125 ms 64 bytes from 20.</description>
+    </item>
+    
+    <item>
+      <title>Linux ssh-agent 极简教程</title>
+      <link>https://example.com/posts/linux-ssh-agent/</link>
+      <pubDate>Tue, 30 Jan 2024 18:52:04 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ssh-agent/</guid>
+      <description>1. .1. ssh-agent 简介 2. .2. 原理图 3. .3. 生成密钥对 4. .4. 开启 ssh-agent 5. .5. ssh-add 管理密钥 5.1. .5.1. 添加 5.2. .5.2. 查看 5.3. .5.3. 删除 6. .6. 复制公钥 7. .7. ssh 免密连接 8. .8. 终结 ssh-agent 9. 自动化 10. DEBUG 1. .1. ssh-agent 简介 ssh-agent 是一个用于管理 SSH 密钥的认证代理，它可以在一段时间内缓存您的私钥，使得在此期间内无需重复输入密码即可进行 SSH 连接。下面是关于 ssh-agent 的优缺点：
+优点：
+方便性：ssh-agent 可以让用户在一定时间内轻松地管理和使用他们的 SSH 密钥，而无需反复输入密码。 安全性：通过 ssh-agent，用户可以将私钥保存在内存中而不是硬盘上，从而减少私钥被恶意获取的风险。 自动化：对于脚本或其他自动化操作，ssh-agent 可以让您无需人工干预即可进行安全的 SSH 连接。 缺点：
+安全性考量：尽管 ssh-agent 提高了私钥的安全性，但一旦攻击者获得了对系统的完全控制权限，仍然可能访问到内存中的私钥。 生命周期管理：ssh-agent 中缓存的密钥在一定时间内保持有效，这可能会导致一些安全隐患，特别是在共享计算机上使用时。</description>
+    </item>
+    
+    <item>
+      <title>Linux Ccze 彩色化日志文件输出的工具</title>
+      <link>https://example.com/posts/linux-ccze/</link>
+      <pubDate>Sun, 21 Jan 2024 17:50:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ccze/</guid>
+      <description>.1. 什么是 ccze ccze 是 Linux 一个用于彩色化日志文件输出的工具。它可以将文本文件中的日志内容进行颜色标记，以提高可读性。
+.2. 安装 # 对于Debian/Ubuntu系统 sudo apt-get install ccze # 对于CentOS/RHEL系统 sudo yum install ccze .3. 使用 -A 选项用于启用ANSI颜色代码 cat nginx.log |ccze -A cat nginx.log |ccze -A | more journalctl -xeu docker|ccze -A|more docker logs xxx |ccze 导出 HTML
+cat /var/log/messages |ccze -h &amp;gt; ~/messages.html .4. 参考 https://www.cnblogs.com/flashfish/p/11230141.html https://lintut.com/colorize-log-files-on-linux-using-ccze-tool/ </description>
+    </item>
+    
+    <item>
+      <title>Linux Firewalld 极简教程</title>
+      <link>https://example.com/posts/firewalld/</link>
+      <pubDate>Fri, 29 Dec 2023 15:44:25 +0800</pubDate>
+      
+      <guid>https://example.com/posts/firewalld/</guid>
+      <description>.1. 什么是 Firewalld Firewalld 是一个在 Linux 系统上提供动态防火墙管理的工具。它是一个用户和管理员友好的前端，用于配置和管理 iptables 规则，并提供了一种简化的方式来管理网络连接和保护系统免受未经授权的访问。
+Firewalld 的主要特点包括：
+基于区域的防火墙：Firewalld 将网络接口划分为不同的区域，例如公共区域、内部区域和信任区域。每个区域都有其自己的安全策略和规则集。 动态更新规则：Firewalld 允许实时添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。 服务和应用程序级别的访问控制：Firewalld 允许根据服务或应用程序的名称来控制网络访问权限，而不仅仅是基于端口号。 高级网络管理功能：Firewalld 支持网络地址转换（NAT）、端口转发、IPSec 和 IPv6 等高级网络功能。 兼容性和扩展性：Firewalld 可以与其他网络管理工具和服务集成，如 NetworkManager 和 SELinux。 使用 Firewalld，管理员可以轻松地配置和管理系统的防火墙设置，保护系统免受恶意网络活动和未经授权的访问。它提供了一种灵活且强大的方式来管理网络连接，并根据实际需求进行定制配置。
+需要注意的是，Firewalld 本身并不是防火墙，而是一个防火墙管理工具。
+.2. 工作原理 Firewalld 的工作原理可以简要概括如下：
+区域和服务定义：Firewalld 使用预定义的区域和服务来管理网络连接和访问控制。区域定义了特定接口的安全策略，而服务定义了允许的网络服务和端口。
+运行时状态：Firewalld 在运行时维护一个状态，以跟踪网络连接和防火墙规则的变化。它监视网络接口上的数据包流量，并根据规则进行决策。
+防火墙规则集：Firewalld 根据配置文件中定义的防火墙规则集来处理传入和传出的数据包。规则可以基于源 IP、目标 IP、源端口、目标端口等条件进行匹配，并决定是允许还是拒绝数据包。
+动态更新：Firewalld 允许在运行时动态地添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。这使得管理员可以实时地对网络连接进行调整和控制。
+网络地址转换（NAT）和端口转发：Firewalld 支持配置网络地址转换（NAT）和端口转发规则，以便将数据包从一个网络接口转发到另一个接口或端口。
+D-Bus 接口：Firewalld 提供了一个 D-Bus 接口，使其他应用程序和工具可以与其交互并管理防火墙设置。
+Firewalld 是通过定义防火墙规则最终交由内核的 netfilter 进行包过滤实现防火墙功能。
+.3. 架构图 以下是官方给出的架构图，https://firewalld.org/documentation/architecture.html
+Firewalld 是一个复杂的系统，包含了多个组件和模块来实现其功能。以下是关于每个组件的简要介绍：
+前端组件：
+firewall-cmd：firewall-cmd 是 Firewalld 的命令行前端工具，用于管理和配置防火墙规则、区域、服务等。 firewall-config：firewall-config 是一个图形化的前端工具，提供了一个易于使用的界面来配置和管理防火墙设置。 firewall-applet：firewall-applet 是 Firewalld 的系统托盘应用程序，可以在系统托盘中显示防火墙状态，并提供快速访问配置选项的功能。 firewall-offline-cmd：firewall-offline-cmd 是一个离线命令行工具，用于在没有网络连接的情况下配置和管理防火墙规则。 核心组件：</description>
+    </item>
+    
+    <item>
+      <title>Linux Chronyd 极简教程</title>
+      <link>https://example.com/posts/chronyd/</link>
+      <pubDate>Thu, 28 Dec 2023 23:28:45 +0800</pubDate>
+      
+      <guid>https://example.com/posts/chronyd/</guid>
+      <description>1. 什么是 Chrony 2. 安装 3. chrony.conf 配置 3.1. 服务端配置 3.2. 客户端配置 4. 常用命令 5. 实战分析 5.1. 服务器时钟跟踪状态信息 5.2. 查看时钟层级 5.3. 时间源的统计信息 5.4. chronyc tracking 6. 防火墙设置 7. 离线环境时钟同步设置 7.1. 主服务器配置 7.2. 客户端配置 7.3. 如果仍然有问题，查看日志 1. 什么是 Chrony Chrony 是一款用于时钟同步的程序，它可以通过网络协议（如 NTP、UDP）与外部时间源进行通信，从而使本地系统的时钟与参考时钟保持同步。相比其他时钟同步程序，Chrony 具有更高的精度和更好的稳定性，特别适用于在网络不稳定或移动设备上使用。
+以下是 Chrony 的一些主要特点：
+渐进式时钟调整：Chrony 通过缓慢地调整时钟频率和偏移量来避免大幅度调整引起的系统不稳定性。 时钟纠正算法：Chrony 使用一种称为 MLE（Maximum Likelihood Estimation）的算法来计算时钟偏移量和频率误差，从而提高时钟同步的准确性和稳定性。 无需 root 权限：Chrony 可以在普通用户下运行，并且不需要 root 权限。 安全性：Chrony 支持加密和身份验证，以防止恶意攻击和数据篡改。 网络适应性：Chrony 可以根据网络延迟和时钟偏移量自适应地选择最佳的时间源。 相比 NTP 更加精准好用。推荐使用 Chrony。
+总的来说，Chrony 是一款功能强大、精度高、稳定性好、安全性高的时钟同步程序，广泛用于各种 Linux 和 Unix 系统中。</description>
+    </item>
+    
+    <item>
+      <title>Haproxy &#43; Keepalived 实现 k8s 集群高可用</title>
+      <link>https://example.com/posts/k8s-haproxy-keepalived/</link>
+      <pubDate>Wed, 05 Jul 2023 11:41:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-haproxy-keepalived/</guid>
+      <description>1. 目录 1. 目录 2. 什么是 Kubernetes 的高可用 3. Haproxy + Keepalived 优缺点 3.1. Haproxy 3.2. Keepalived 4. 架构图 5. Haproxy 5.1. 底层原理 5.2. VRRP 底层原理 5.4. 安装(二进制方式) 6. KeepAlived 6.1. 底层原理 6.3. 安装 7. 参考 8. 关于作者 2. 什么是 Kubernetes 的高可用 高可用性是指系统或应用程序在面对故障或异常情况时能够保持持续运行和提供服务的能力。在构建高可用的Kubernetes集群时，可以采取以下一些高级方法和策略：
+多节点部署：使用多个节点来部署Kubernetes集群，确保即使某个节点发生故障，其他节点仍然可以继续提供服务。
+负载均衡：通过在集群前端引入负载均衡器，将流量分发到多个节点上，实现负载均衡和故障转移。这样即使某个节点发生故障，负载均衡器可以将流量重新路由到其他健康的节点上。
+自动伸缩：利用Kubernetes的自动伸缩功能，根据实际负载情况自动调整集群的节点数量，以满足应用程序的需求。这样可以在高负载时增加节点数量，保证性能，而在低负载时减少节点数量，节省资源。
+容器健康检查：通过定义容器的健康检查机制，Kubernetes可以监控容器的运行状态，并在容器出现故障或异常时自动重启或替换容器，确保应用程序的持续可用性。
+数据备份和恢复：定期对关键数据进行备份，并建立可靠的数据恢复机制，以防止数据丢失或损坏。这可以通过使用Kubernetes的持久化存储卷（Persistent Volume）和备份工具来实现。
+故障切换和容错：通过使用Kubernetes的故障切换功能，可以在节点或容器发生故障时自动将服务切换到备用节点或容器上，确保应用程序的连续性和可用性。
+监控和告警：建立全面的监控系统，实时监测集群和应用程序的运行状态，并设置告警机制，及时发现和处理潜在的故障或异常情况。
+通过采取这些高级方法和策略，可以有效地提高Kubernetes集群的可用性和稳定性，确保应用程序在运行时不会出现服务中断。
+3. Haproxy + Keepalived 优缺点 Haproxy和Keepalived是常用的组合，用于实现负载均衡和高可用性的解决方案。下面是它们的优缺点：
+3.1. Haproxy Haproxy的优点：
+高性能：Haproxy是一个高性能的负载均衡器，能够处理大量的并发连接和请求。 灵活的配置：Haproxy提供了丰富的配置选项，可以根据需求进行灵活的负载均衡策略和规则配置。 健康检查：Haproxy支持对后端服务器进行健康检查，可以自动排除故障的服务器，确保只将请求转发到健康的服务器上。 SSL终止：Haproxy可以作为SSL终止器，将SSL/TLS连接解密后再转发给后端服务器，减轻服务器的负担。 Haproxy 的缺点：
+单点故障：Haproxy本身是单点，如果Haproxy节点发生故障，可能会导致服务中断。 配置复杂：Haproxy的配置相对复杂，需要一定的学习和经验来正确配置和管理。 3.2. Keepalived Keepalived 的优点：</description>
+    </item>
+    
+    <item>
+      <title>Nginx 源码安装</title>
+      <link>https://example.com/posts/nginx-install/</link>
+      <pubDate>Fri, 03 Mar 2023 15:34:45 +0800</pubDate>
+      
+      <guid>https://example.com/posts/nginx-install/</guid>
+      <description>源码安装 nginx 下载 http://nginx.org/en/download.html
+wget http://nginx.org/download/nginx-1.23.3.tar.gz tar -zxvf nginx-1.23.3.tar.gz cd nginx-1.23.3 修改源码版本(可选) 增加安全性，可以修改 nginx 默认的版本名称,如 nginx/1.23.3, 可任意修改为: sgfoot/100.0.0
+vim src/core/nginx.h # 大约在14行左右 #define nginx_version 1023003 #define NGINX_VERSION &amp;#34;1.23.3&amp;#34; # 版本号修改 #define NGINX_VER &amp;#34;nginx/&amp;#34; NGINX_VERSION # 软件名称修改 安装 使用自定义用户和用户组,更加安全 开启模块:
+with-http_ssl_module SSL模块 with-http_stub_status_module 统计功能模块,分析 nginx 性能 with-http_realip_module 获取真实IP模块 with-threads 线程池模块,提高nginx性能 with-http_gzip_static_module 开启压缩功能 --with-http_v2_module 用于启用 Nginx 中的 HTTP/2 功能模块，以提供更快速和高效的 Web 服务 yum -y install gcc pcre pcre-devel zlib zlib-devel openssl openssl-devel # 添加用户和组， -s /sbin/nologin 不允许登陆的帐号，-M 没有/home的帐号，-g 添加到 nginx 组中 sudo groupadd nginx sudo useradd -s /sbin/nologin -M -g nginx nginx # 配置 .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(9) Kubernetes Pod 调度策略</title>
+      <link>https://example.com/posts/k8s-dispatch/</link>
+      <pubDate>Fri, 16 Dec 2022 18:14:20 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dispatch/</guid>
+      <description>1.1. 四大调度方式 1.1.1. 自动调试 1.1.2. 定向调度 1.1.2.1. NodeName 1.1.2.2. NodeSelector 1.1.3. 亲和性调度 1.1.3.1. NodeAffinity 1.1.3.2. PodAffinity 1.1.3.3. PodAntiAffinity 1.1.4. 污点（容忍）调度 1.1.4.1. 污点 1.1.4.2. 容忍 1.2. 参考 关于作者 1.1. 四大调度方式 自动调度：运行在哪个节点上完全由Scheduler经过一系列的算法计算得出 定向调度：NodeName、NodeSelector 亲和性调度：NodeAffinity、PodAffinity、PodAntiAffinity 污点（容忍）调度：Taints、Toleration 1.1.1. 自动调试 完全交由 kube-scheduler 来决定 pod 调度到哪里，不受人为控制。
+1.1.2. 定向调度 1.1.2.1. NodeName NodeName用于强制约束将Pod调度到指定的Name的Node节点上。这种方式，其实是直接跳过Scheduler的调度逻辑，直接将Pod调度到指定名称的节点。
+使用实例：
+apiVersion: v1 kind: Pod metadata: name: pod-nodename namespace: dev spec: nodeName: kube-11 # 指定调度到node1节点上 containers: - name: nginx image: nginx:1.17.1 tip: 这种调度不够灵活，必须指定某 node 节点，若 node 异常会导致调度失败。</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(8) Kubeadm 内网补丁版本升级，从v1.16.0至v1.16.15</title>
+      <link>https://example.com/posts/kubeadm-upgrade-v1.16/</link>
+      <pubDate>Fri, 09 Dec 2022 16:26:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-upgrade-v1.16/</guid>
+      <description>.1. 为什么升级 漏洞问题 使用新功能 .2. 特殊性 内网环境，没有外网。 多 master 集群。 外置 Etcd。 .3. 版本 kubeadm升级前版本：v1.16.0 kubeadm升级后版本：v1.16.15 .4. 升级前的检查 .4.1. 查看当前版本 kubeadm version kubeadm version: &amp;amp;version.Info{Major:&amp;#34;1&amp;#34;, Minor:&amp;#34;16&amp;#34;, GitVersion:&amp;#34;v1.16.0&amp;#34;, GitCommit:&amp;#34;72c30166b2105cd7d3350f2c28a219e6abcd79eb&amp;#34;, GitTreeState:&amp;#34;clean&amp;#34;, BuildDate:&amp;#34;2020-01-18T23:29:13Z&amp;#34;, GoVersion:&amp;#34;go1.13.5&amp;#34;, Compiler:&amp;#34;gc&amp;#34;, Platform:&amp;#34;linux/amd64&amp;#34;} .4.2. 离线下载 kubectl,kubeadm,kubelet 下载 # 必须本机没有安装以下软件 version=&amp;#34;1.16.15&amp;#34; yumdownloader --resolve --destdir=/opt/local-packages/ kubelet-${version} kubeadm-${version} kubectl-${version} .4.3. 制作共享 YUM 源 使用工具：saber
+假定本机IP：192.168.10.10
+# 安装 Createrepo yum install createrepo -y createrepo /opt/local-packages/ # 如果存在 repodata 则使用更新 createrepo --update /opt/local-packages/ # 共享文件 saber fs /opt/local-packages/ .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(6) k1s 工具使用教程</title>
+      <link>https://example.com/posts/k1s/</link>
+      <pubDate>Tue, 06 Dec 2022 16:46:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k1s/</guid>
+      <description>.1. k1s 是 kubectl 辅助工具 .2. 什么是 k1s .3. k1s 特色 .4. 安装 .5. 快速上手 .6. 功能 .6.1. Resources 列表( kubectl 系统对应) .6.2. Resources 列表(扩展功能) .6.3. Action 列表 .6.4. Extend 扩展功能 .6.5. 环境变量 .7. 使用说明 .7.1. 设置环境变量 .7.2. 日志查看 .7.3. 进入容器 .7.4. 资源操作 .7.4.1. nodes 资源 .7.4.2. pods 资源 .7.4.3. deployments 资源 .7.4.4. daemonsets 资源 .7.4.5. services 资源 .7.4.6. 清理垃圾 .8. 关于作者 .1. k1s 是 kubectl 辅助工具 so easy, so fast.</description>
+    </item>
+    
+    <item>
+      <title>Asciinema 搭配 asciicast2gif 终端录屏专家</title>
+      <link>https://example.com/posts/asciinema/</link>
+      <pubDate>Tue, 29 Nov 2022 17:40:13 +0800</pubDate>
+      
+      <guid>https://example.com/posts/asciinema/</guid>
+      <description>.1. 一点点 喜欢写博客的你，曾几何时开启录屏软件进行你的命令行录制，然后再转成 gif 动画图片。
+此刻你看着几兆大小的gif或几十兆大小的gif，是不是有种别无办法的选择了。
+现在告诉你有一种不行帧录制，而是文本录制，大小在 10 kb左右。神器就是：https://asciinema.org/
+如同它的名称，ascii + nema，存储文件里是字符，自然轻盈。
+.2. 介绍 asciinema 录制成文本文件,需要跳转到官方才能播放。 asciicast2gif 将录制的文本文件转成 gif .3. 安装 asciinema 由 python 编写
+CentOS：
+sudo yum install asciinema Ubuntu：
+sudo apt-get install asciinema MacOS：
+brew install asciinema .4. Asciinema 使用 .4.1. 登陆 登陆逻辑：
+asciinema 的登陆有别于传统的帐号密码，只需要一个邮箱即可实现个人登陆。
+使用：asciinema auth 生成一个URL，后面是一串 UUID，做为唯一码。 复制 URL 浏览器上，输入您的邮件地址，系统会发一封认证 URL。 打开邮件点击 URL，采用 Token JWT 实现的。 命令行上传文件时会携带 UUID 到服务器上验证，从而实现登陆功能。 -&amp;gt; # asciinema auth Open the following URL in a browser to register your API token and assign any recorded asciicasts to your profile: https://asciinema.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(4) Kubeadm etcd 堆叠式安装 k8s 1.20</title>
+      <link>https://example.com/posts/kubeadm-install-v1.20/</link>
+      <pubDate>Mon, 14 Nov 2022 18:27:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.20/</guid>
+      <description>.1. 回顾 .2. 安装前的准备 .2.1. 安装要求 .2.2. 集群规划 .2.3. 版本选择 .2.4. 基本设置 .3. Kubernetes 设置的参数 .3.1. br_netfilter 模块 .3.2. 桥接的IPv4流量传递到iptables的链 .3.3. 加载 IPVS .4. Docker 部署 .4.1. 设置 Docker 镜像源 .4.2. 列出 Docker 所有的版本 .4.3. 安装 docker .4.4. 设置 daemon.json .4.4.1. 设置CPU .4.4.2. 支持GPU .4.5. 启动 docker .5. 设置 firewall 防火墙规则 .5.1. k8s master需要开启以下端口 .5.2. k8s node需要开启以下端口 .5.3. 打开 NAT 转发功能 .5.4. calico 需要开启以下端口 .5.5. NFS 防火墙规则设置 .5.6. 其它端口 .</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(2) Kubeadm etcd 堆叠式安装 k8s 1.16</title>
+      <link>https://example.com/posts/kubeadm-install-v1.16/</link>
+      <pubDate>Thu, 04 Aug 2022 10:40:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/kubeadm-install-v1.16/</guid>
+      <description>1. .1. Kubeadm 高可用集群 2. .2. 安装前的准备 2.1. .2.1. 安装要求 2.2. .2.2. 集群规划 2.3. .2.3. 版本选择 2.4. .2.4. 设置IP 2.5. .2.5. 设置 HOSTNAME 2.6. .2.6. 添加阿里源 2.7. .2.7. 安装基础软件 2.8. .2.8. 关闭防火墙 2.9. .2.9. 关闭 selinux 2.10. .2.10. 关闭 swap 2.11. .2.11. 添加 HOST 2.12. .2.12. 时间同步 2.12.1. .2.12.1. chrony 安装 2.12.2. .2.12.2. 修改为中国时区 2.12.3. .2.12.3. 修改配置 2.12.4. .2.12.4. 同步时间 2.12.5. .2.12.5. 加入防火墙 3. .3. Kubernetes 设置的参数 3.1. .3.1. br_netfilter 模块 3.</description>
+    </item>
+    
+    <item>
+      <title>云运维笔记(1) CentOS7 安装</title>
+      <link>https://example.com/posts/centos-install/</link>
+      <pubDate>Wed, 03 Aug 2022 16:54:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/centos-install/</guid>
+      <description>1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
+CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
+2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
+新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&amp;gt; 编辑 -&amp;gt; 虚拟网络编辑器：</description>
+    </item>
+    
+    <item>
+      <title>Linux DNS 略解</title>
+      <link>https://example.com/posts/dns/</link>
+      <pubDate>Mon, 25 Apr 2022 09:58:14 +0800</pubDate>
+      
+      <guid>https://example.com/posts/dns/</guid>
+      <description>DNS 域名系统
+DNS 全称：Domain Name System
+域名系统相当于一个“翻译官”，将域名翻译成对应的IP地址，然后再请求目标IP。
+Linux 设置 DNS /etc/resolv 设置DNS无须重新网络，立即生效。
+cat /etc/resolv.conf search github.com options timeout:1 attempts:1 rotate nameserver 192.168.1.1 nameserver 192.168.1.2 nameserver 192.168.1.3 解释 nameserver:dns服务器的ip地址。最多能设三个。
+timeout:查询一个nameserver的超时时间，单位是秒。系统缺省是5，最大可以设为30。 attempts:这个是查询的整个都尝试一遍的次数。缺省是2。 rotate:这个参数的含义是随机选取一个作为首选查询的dns server。系统缺省是从上到下的。 DNS 排障方法 经常会出现某域名不通，需要使用 nslookup 工具诊断
+# 安装 yum -y install nslookup -&amp;gt; % nslookup www.github.com Server:	114.114.114.114 Address:	114.114.114.114#53 Non-authoritative answer: www.github.com	canonical name = github.com. Name:	github.com Address: 20.205.243.166 </description>
+    </item>
+    
+    <item>
+      <title>查看 Linux 系统资源</title>
+      <link>https://example.com/posts/linux-system-info/</link>
+      <pubDate>Thu, 17 Feb 2022 15:36:03 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-system-info/</guid>
+      <description>1. 系统 uname -a # 查看系统版本全部信息 uname -r # 查看内核版本 hostname # 查看主机名称 cat /etc/redhat-release # 打印系统类型，只对红帽系统有用, 如 CentOS env # 显示环境变量 lspci # 主板信息 2. 资源 free -mh # 查看内存使用量和交换区使用量 df -h # 查看各分区使用情况 du -sh &amp;lt;目录名&amp;gt; # 查看指定目录的大小 uptime # 查看系统运行时间、用户数、负载 cat /proc/loadavg # 查看系统负载 lsblk # 树形显示硬盘结构 nvidia-smi # 显卡信息 cat /proc/cpuinfo | grep &amp;#39;model name&amp;#39; | sort | uniq # 查看CPU型号 cat /proc/cpuinfo | grep &amp;#39;physical id&amp;#39; | sort | uniq | wc -l # 查看 CPU 颗数, 实际Server中插槽上的CPU个数, 物理cpu数量 cat /proc/cpuinfo |grep &amp;#34;cores&amp;#34;|uniq|awk &amp;#39;{print $4}&amp;#39; # 查看 CPU 核数, 一颗CPU上面能处理数据的芯片组的数量。 cat /proc/cpuinfo |grep &amp;#34;processor&amp;#34;|wc -l # 逻辑CPU核数，逻辑CPU数量=物理cpu数量 x cpu cores 这个规格值 x 2(如果支持并开启超线程)。 lspci | grep -i nvidia # 查看nvidia显卡，如果没有lspci, yum -y install pciutils lspci | grep -i vga # 查看内置GPU nvidia-smi # 查看GPU watch -n 10 nvidia-smi # 动态查看GPU 3.</description>
+    </item>
+    
+    <item>
+      <title>Systemd 管理 Golang 进程</title>
+      <link>https://example.com/posts/systemd-golang/</link>
+      <pubDate>Mon, 15 Mar 2021 20:13:44 +0800</pubDate>
+      
+      <guid>https://example.com/posts/systemd-golang/</guid>
+      <description>systemd 脚本 #!/bin/bash project_name=&amp;#34;mygo&amp;#34; project_path=&amp;#34;/data/backend/&amp;#34; exec_path=&amp;#34;${project_path}${project_name}&amp;#34; cat &amp;gt; /lib/systemd/system/${project_name}.service &amp;lt;&amp;lt; EOF [Unit] Description=mygo systemd Documentation=https://yezihack.github.io After=network.target [Service] Type=simple User=root # 启动命令 ExecStart=${exec_path} # 重启命令 ExecReload=/bin/kill -SIGINT # 环境变量 Environment=&amp;#34;SGFOOT_ENV=pro&amp;#34; Environment=&amp;#34;SGFOOT_PATH=/data/conf&amp;#34; KillMode=process Restart=on-failure RestartSec=3s [Install] WantedBy=multi-user.targe EOF 管理 systemctl daemon-reload # 更新配置 systemctl start mygo # 启动 systemctl stop mygo # 停止 systemctl restart mygo # 重启 systemctl enable mygo # 加入开机启动 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>linux 忘记密码</title>
+      <link>https://example.com/posts/linux-forget-password/</link>
+      <pubDate>Wed, 03 Mar 2021 15:57:12 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-forget-password/</guid>
+      <description>启动 使用上下键选择不同的内核（可能有些机器就只有一个内核） 选中内核后，按e 键进入编辑状态 编辑 以下内容都是可以编辑，添加或删除的代码。（谨慎操作） 找到linux16的字符串， 然后再在本行中找到ro的字母，将其替换成rw init=/sysroot/bin/sh 然后按ctrl+x组合键，系统进入emergency(紧急情况)模式 chroot /sysroot/ # 切换回原始系统 LANG=en # 如果出现方块，不是字母的情况下设置成英文语言 passwd root # 对 root 修改密码 touch /.autorelabel # 使SELinux生效，密码生效 exit # 退出 reboot # 重启命令 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>Iptables 防火墙基础操作(一)</title>
+      <link>https://example.com/posts/iptables/</link>
+      <pubDate>Tue, 23 Feb 2021 11:53:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/iptables/</guid>
+      <description> 基于 linxu centos 7
+查看防火墙 iptables 命令大小写敏感
+iptables -nL 添加一条规则 添加一条开放 9090 端口的规则
+# 插入最前面 iptables -I INPUT -p tcp --dport 9090 -j ACCEPT # 追加最后面 iptables -A INPUT -p tcp --dport 9090 -j ACCEPT # 插入某指定位置 iptables -I INPUT 3 -p tcp --dport 9090 -j ACCEPT 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+    <item>
+      <title>解决tcp6问题</title>
+      <link>https://example.com/posts/fix-tcp-tcp6/</link>
+      <pubDate>Sat, 19 Dec 2020 18:00:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/fix-tcp-tcp6/</guid>
+      <description>背景: 在 windows 上安装了 vmware linux . 在 linux 上开启一个服务对外提供8080端口, 而在 windows 上无法访问到.
+解决思路 使用 netstat -nplt 查看端口上 tcp, 还是 tcp6 查看是否只绑定在 ipv6 上 sysctl net.ipv6.bindv6only 查看ipv4 上可以转发数据 : sysctl net.ipv4.ip_forward 查看防火墙是否禁用端口. 第一步: 查看端口 netstat -nplt
+-&amp;gt; # netstat -nplt Active Internet connections (only servers) Proto Recv-Q Send-Q Local Address Foreign Address State PID/Program name tcp 0 0 0.0.0.0:22 0.0.0.0:* LISTEN 1001/sshd tcp 0 0 127.0.0.1:25 0.0.0.0:* LISTEN 1156/master tcp6 0 0 :::8080 :::* LISTEN 28187/output/bin/go 可以看出 8080端口只出现在 tcp6 上.</description>
+    </item>
+    
+    <item>
+      <title>linux 制作绿色安装包</title>
+      <link>https://example.com/posts/make-linux-green-soft/</link>
+      <pubDate>Mon, 16 Nov 2020 17:51:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/make-linux-green-soft/</guid>
+      <description>绿色安装包的概念来自于 win 的概念, 也就是说无需安装即可使用软件. 即为绿色安装包. 在 linux 为了方便, 我们也需要制作绿色安装包, 方便相同系统之间的 copy. 即高效又好用. 何乐不为.
+你将了解到 LD_LIBRARY_PATH 的概念 ldd 是什么东西 如何制作绿色安装包 安装 mediainfo 在 CentOS7 192.168.1. 100 机器上操作.
+yum -y install mediainfo 制作ldd打包脚本 本脚本用于将 mediainfo 所依赖的动态库或依赖文件都复制出来
+文件名:pack.sh
+#!/bin/bash set +x # 需要打包的命令全路径 file_path=$1 # 需要复制的目录 target_dir=$2 # check file path if [ ! -f $file_path ];then echo &amp;#34;$file_path is not file&amp;#34; exit 0 fi # 判断目录是否为空 if [ -z $target_dir ]; then echo &amp;#34;target_dir is null&amp;#34; exit 0 fi # 目录不存在,自动创建 if [ !</description>
+    </item>
+    
+    <item>
+      <title>rsyslog 占用内存过高</title>
+      <link>https://example.com/posts/fix-rsyslog/</link>
+      <pubDate>Fri, 16 Oct 2020 10:38:58 +0800</pubDate>
+      
+      <guid>https://example.com/posts/fix-rsyslog/</guid>
+      <description>排查问题 使用top 再按大写M， 对内存采用降序显示，一目了然看到谁占用内存最高。
+定位到rsyslogd进程占用内存25.7%，非常可怕，需要急需解决掉它。
+什么是rsyslog: 系统提供的多线性日志系统，参考: https://www.rsyslog.com/
+解决问题 rsyslogd是它的守护进程，可以通过systemctl status rsyslog 查看运行状态
+红色显示错误信息。
+使用journalctl --verify 检查系统日志卷文件损坏情况
+如果检查出来有红色的文件，则直接删除即可。
+删除/var/lib/rsyslog/imjournal.state 文件
+重启rsyslogd进程， systemctl restart rsyslog
+然后使用 top 查看，内存占用率是否没有啦。
+避免再次发生 修改/etc/rsyslog.conf 文件
+最后行添加2行代码
+$imjournalRatelimitInterval 0 $imjournalRatelimitBurst 0 重启服务:systemctl restart rsyslog
+关闭 journal 压缩配置
+vim /etc/systemd/journald.conf # 找到 #Compress=yes 修改成 no Compress=no # 重启服务 systemctl restart systemd-journald </description>
+    </item>
+    
+    <item>
+      <title>fdisk lvm对根目录扩容</title>
+      <link>https://example.com/posts/fdisk-rsync/</link>
+      <pubDate>Tue, 22 Sep 2020 20:04:14 +0800</pubDate>
+      
+      <guid>https://example.com/posts/fdisk-rsync/</guid>
+      <description>生产服务器根目录空间余量告急，你可能会选择对重装系统重装，这种方式对生产服务器不友好，也不推荐。网上你可以看到很多文章进行LVM进行根目录扩容，当然一顿猛操作后，发现无计于事，因为你的根目录挂载的磁盘根本不是LVM方式，无法这样操作。在不重装，也不影响线上生产，有没有一种方式可以实现动态扩容呢？答案：有
+概要 使用rsync命令带属性方式转移数据 然后再使用lvm方式进行对某些目录进行重装挂载 这样就可以扩出容量。 LVM 原理 LVM的工作原理其实很简单，它就是通过将底层的物理硬盘抽象的封装起来，然后以逻辑卷的方式呈现给上层应用
+掌握4个基本的逻辑卷概念
+PE(Physical Extend) 物理扩展（底层） PV(Physical Volume) 物理卷（底层） VG(Volume Group) 卷组 LV(Logical Volume) 逻辑卷（上层） 工作原理
+常用命令操作
+# 格式为物理卷 pvcreate /dev/vda1 [可以多个] pvdisplay #查看物理卷 pvs #查看物理卷列表 # 创建卷组 vgcreate vg1 /dev/vda1 # vg1 是卷组名称， /dev/vda1 是分区名称 vgdisplay # 查看卷组 vgs # 查看卷组列表 # 创建逻辑卷 lvcreate -n lv1 -L 50G vg1 # lv1 是逻辑卷名称， 50G 是转成逻辑卷大小 vg1就是卷组 lvdisplay # 查看逻辑卷信息 lvs # 查看逻辑卷列表 实战 查看你的磁盘分区信息(df -h) 查看你的磁盘信息(fdisk -l) 对指点磁盘进行分区操作(fdisk /dev/vdc 每个人的磁盘分区名称不一样) 创建物理卷 创建卷组 创建逻辑卷 对逻辑卷进行格式化 ext4 挂载某目录 # 1.</description>
+    </item>
+    
+    <item>
+      <title>Linux 命令集</title>
+      <link>https://example.com/posts/linux-commands/</link>
+      <pubDate>Mon, 06 Jul 2020 18:07:38 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-commands/</guid>
+      <description>1. 文件类 1.1. 查看文件大小 # 加 h 查看可读性的文件大小 ll -h # 查看文件夹大小 # --max-depth=1 表示查看文件夹的一层 du -h --max-depth=1 /usr 1.2. 压缩 ZIP
+-r 递归处理，将指定目录下的所有文件和子目录一并处理。 -y 直接保存符号连接，而非该连接所指向的文件，本参数仅在UNIX之类的系统下有效。 -v 显示指令执行过程或显示版本信息。 -j 只保存文件名称及其内容，而不存放任何目录名称。 -b 添加注释 -u 更新文件 # 压缩 # target.zip 是压缩后的文件名 # source-dir 要压缩的文件夹名 zip -r target.zip source-dir # 压缩保留软链, 只对类 unix 系统有效 # -y 保留软链 zip -ry target.zip source-dir # 压缩带注释 zip -ryb target.zip source-dir # 解压 unzip target.zip # 查看压缩文件, 不压缩 unzip -v target.</description>
+    </item>
+    
+    <item>
+      <title>Top</title>
+      <link>https://example.com/posts/top/</link>
+      <pubDate>Mon, 22 Jun 2020 10:21:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/top/</guid>
+      <description>top 是 linux 最常用的命令, 包括很多少直观的信息, 有利于我们对系统运行状态的把握.
+top 使用 top 系统自带命令,可以直接使用.
+top top 详情 a. 如图编号(1)
+top - 10:34:07 up 16 min, 1 user, load average: 0.00, 0.01, 0.05 10:34:07 当前时间 up 16 min 系统运行时间, 如 16 分钟 1 user 当前登陆用户数 load average: 0.00, 0.01, 0.05 系统负载. 三个数值分别为 1分钟、5分钟、15分钟前到现在的平均值。 b. 如图编号(2)
+Tasks: 206 total, 1 running, 205 sleeping, 0 stopped, 0 zombie Tasks: 206 total 进程总数 1 running 正在运行的进程数 205 sleeping 睡眠进程数 0 stopped 停止进程数 0 zombie 僵尸进程数 c.</description>
+    </item>
+    
+    <item>
+      <title>Shell运算符</title>
+      <link>https://example.com/posts/shell/</link>
+      <pubDate>Thu, 04 Jun 2020 11:03:14 +0800</pubDate>
+      
+      <guid>https://example.com/posts/shell/</guid>
+      <description>运算符 算术运算符 八种运算符号 +, -, *, /, %, =, ==, !=采用此表达式: `expr $a + $b` 计算加法, 其它类似数字判断相等: [ $a == $b ] 数字判断不相等: [ $a != $b ] 乘号比较特殊: val=`expr $a \* $b` 需要加\才能运算不使用expr, 可以使用$((表达式))代替例: a=10b=20val=`expr $a + $b`echo &amp;#34;a + b : $val&amp;#34; 关系运算符 关系运算符只支持数字, 不支持字符串,除非字符串是数字
+六种运算符号-eq 判断左边等于右边-ne 判断左边不相等右边-gt 判断左边大于右边-lt 判断左边小于右边-ge 判断左边大于等于右边-le 判断左边小于等于右边例: a=10b=20if [ $a -eq $b ]; thenecho &amp;#34;a与b相等&amp;#34;elseecho &amp;#34;a与b不相等&amp;#34;fi 布尔运算符 共三种符号: !</description>
+    </item>
+    
+    <item>
+      <title>Supervisor进程守护工具</title>
+      <link>https://example.com/posts/supervisor/</link>
+      <pubDate>Wed, 27 May 2020 14:46:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/supervisor/</guid>
+      <description>介绍 supervisor是python写的一个进程守护工具,非常实用,时时监听你的进程是否正常, 发现异常自动启动, 生产环境必备软件.
+安装 CentOS Yum安装 #!/bin/bashyum install -y epel-release # 依赖yum install -y supervisor # 安装systemctl enable supervisord # 开机自启动systemctl start supervisord # 启动supervisord服务systemctl status supervisord # 查看supervisord服务状态ps -ef|grep supervisord # 查看是否存在supervisord进程 离线安装 参考: https://segmentfault.com/a/1190000011696023 基础 supervisord 启动工具 echo_supervisord_conf 生成配置工具 supervisorctl 管理进程工具 /etc/supervisor.conf 默认配置工具路径 /etc/supervisord.d/ 配置工具目录 supervisorctl 命令使用 status 查看状态 reload 重启所有服务 update 更新 stop [进程名] start [进程名] restart [进程名] supervisor.conf配置 vim /etc/supervisor.</description>
+    </item>
+    
+  </channel>
+</rss>

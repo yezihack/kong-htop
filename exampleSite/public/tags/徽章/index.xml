@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>徽章 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E5%BE%BD%E7%AB%A0/</link>
+    <description>Recent content in 徽章 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 22 Jan 2021 14:23:07 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E5%BE%BD%E7%AB%A0/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub 徽章制作</title>
+      <link>https://example.com/posts/badge/</link>
+      <pubDate>Fri, 22 Jan 2021 14:23:07 +0800</pubDate>
+      
+      <guid>https://example.com/posts/badge/</guid>
+      <description>很早前写过一篇关于Golang持续集成服务之Travis教程, 今天再写写关于 github 上常见的徽章是如何制作的. 让你的开源项目更高大上, 让你的代码也更健壮.
+徽章的含意 当你浏览一个开源项目时,看到各种徽章, 有些徽章是直接反应这个开源库的质量和完整性等等.
+如上图所示
+第一个徽章即 Github 自带的 workflow 提供的持续集成(CI)和持续部署(CD), 官方称之为 Actions, 图示显示为 CI, CD 是否通过 第二个徽章即 Codecov 是一个测试结果分析工具, 图标显示测试覆盖率. 第三个徽章即 shields.io 一个可以自定义徽章的网站 第四个徽章即 goreportcard 是一个项目综合评分网站 第五个徽章即 gitter 自定义讨论组的网站 CI&amp;amp;CD 徽章 github 于2018. 10月推荐 GitHub Actions 持续集成服务, 在此之前大家都是使用 https://travis-ci.org/ 持续集成服务, 之前我也写过相关文章. Golang持续集成服务之Travis教程.
+持续集成和持续部署目前 github 官方自带支持, 官方称之为 GitHub Actions.
+只要你在 github 上创建一个开源项目仓库就自带 Actions 功能, 支持各种语言. 还可以自动发布 GitHub Pages 等功能, 十分强大.
+如何使用可以参考阮一峰写的GitHub Actions 入门教程
+关于GO的持续集成服务模板参考:
+使用 GitHub Actions 后会在你的项目里自带生成一个.</description>
+    </item>
+    
+    <item>
+      <title>Golang持续集成服务之Travis教程</title>
+      <link>https://example.com/posts/golang-travis/</link>
+      <pubDate>Fri, 24 Apr 2020 20:19:39 +0800</pubDate>
+      
+      <guid>https://example.com/posts/golang-travis/</guid>
+      <description>为什么使用集成服务呢 我们向github提交代码时, 我们得保证我们的代码是能运行的, 我们会写测试用例, 保证我们的代码功能能正常使用.常见大神们的开源项目都一个绿色图标&amp;quot;build|passing 表示构建OK
+如何使用Travis服务呢 打开这个网站 https://travis-ci.org/ 点击登陆, 使用github登陆.目前似也只支持github
+1. 添加仓库 2. 开启集成 3. 项目根目录添加.travis.yml文件 cd ~/github_webhooktouch .travis.yml 4. 编写.travis.yml文件 language: go 表示当前仓库是go语言 go - 1.14 表示使用golang版本 sudo:required 表示需要root权限 os 表示使用运行环境, linux, osx是苹果系统 install 安装需要集成的必要软件 script 代表运行的脚本 以下是个测试空命令文件, 可以拿测试.看看能不能运行
+language: gogo:- 1.14sudo: requiredos:- linux- osxinstall:- echo &amp;#34;install&amp;#34;script:- echo &amp;#34;script&amp;#34; 以下是一个正式的集成测试文件
+language: gogo:- 1.14sudo: requiredos:- linux- osxinstall:- echo &amp;#34;install&amp;#34;- go get -u github.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>calico on Kong-Htop Example</title>
+    <link>https://example.com/tags/calico/</link>
+    <description>Recent content in calico on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 03 Nov 2025 10:35:01 +0800</lastBuildDate><atom:link href="https://example.com/tags/calico/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kubernetes 网络深度解析：从入门到实战</title>
+      <link>https://example.com/posts/k8s-net/</link>
+      <pubDate>Mon, 03 Nov 2025 10:35:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-net/</guid>
+      <description>从零开始理解 K8s 网络模型，深入 Flannel 和 Calico 原理，掌握网络故障排查与解决方案
+目录 Kubernetes 网络基础 Pod 间通信原理 Service 与 DNAT 机制 Flannel 网络方案详解 Calico 网络方案详解 网络故障排查实战 复杂场景解决方案 1. Kubernetes 网络基础 1.1 K8s 网络模型的三大原则 Kubernetes 采用扁平网络模型（Flat Network Model），核心原则：
+✅ 原则 1：所有 Pod 可以在不使用 NAT 的情况下与其他 Pod 通信✅ 原则 2：所有节点可以在不使用 NAT 的情况下与所有 Pod 通信 ✅ 原则 3：Pod 看到的自己的 IP 和其他 Pod 看到的 IP 是同一个 这意味着：
+Pod 之间是&amp;quot;直连&amp;quot;的（IP 层面） 没有复杂的 NAT 转换 网络拓扑清晰简单 1.2 网络组件架构 ┌─────────────────────────────────────────────────────┐│ Application ││ (你的应用) │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Service (ClusterIP) ││ 虚拟 IP + 负载均衡 (kube-proxy) │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Pod Network (CNI) ││ Flannel / Calico / Cilium 等 │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Node Network ││ 物理网络 / 云厂商 VPC │└─────────────────────────────────────────────────────┘ 1.</description>
+    </item>
+    
+  </channel>
+</rss>

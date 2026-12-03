@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>例 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E4%BE%8B/</link>
+    <description>Recent content in 例 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/%E4%BE%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kong-Htop テーマへようこそ</title>
+      <link>https://example.com/posts/welcome-ja/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-ja/</guid>
+      <description>👋 ようこそ Kong-Htop テーマへようこそ！これはグラスモーフィズムデザインスタイルを採用したモダンでエレガントな Hugo テーマです。
+✨ テーマの特徴 このテーマは多くの強力な機能を提供します：
+🎨 モダンなグラスモーフィズムデザイン - ガラス質感の UI デザインスタイル 🌓 完全なダークモード対応 - システムテーマ設定の自動検出 📱 レスポンシブデザイン - デスクトップ、タブレット、モバイルデバイスに完全対応 🏷️ モダンなタグクラウド - 動的なフォントサイズとホバーアニメーション 📝 記事タイムライン - 年度別にグループ化されたコンパクトなリスト表示 🔍 ローカル検索機能 - JSON ベースのフルテキストローカル検索 📚 記事の目次 - 自動生成されるサイドバーナビゲーション ⚡ 高性能 - GPU アクセラレーションされたアニメーションと最適化された CSS 🚀 クイックスタート 1. テーマのインストール git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop 2. サイトの設定 サンプル設定をコピー：
+cp themes/kong-htop/exampleSite/hugo.toml ./ 3. 記事の作成 hugo new posts/my-post.md 4. ローカルプレビュー hugo server http://localhost:1313 にアクセスして結果を確認してください。</description>
+    </item>
+    
+  </channel>
+</rss>

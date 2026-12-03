@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Containerd 容器安装</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Containerd&#32;容器安装 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Containerd&#32;容器安装 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Containerd&#32;容器安装 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Containerd&#32;容器安装 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/containerd/" />
+<link rel="canonical" href="https://example.com/posts/containerd/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/containerd/" />
+<meta name="twitter:url" content="https://example.com/posts/containerd/" />
+<meta property="og:url" content="https://example.com/posts/containerd/" />
+
+
+
+
+
+<meta property="og:updated_time" content=27009-27-04T959:10:24&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=27009-27-04T959:10:24&#43;0800 />
+<meta property="article:published_time" content=27009-27-04T959:10:24&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Containerd 容器安装",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2024-09-27",
+    "description": "",
+    "wordCount": "668",
+    "mainEntityOfPage": "True",
+    "dateModified": "2024-09-27",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/containerd/">Containerd 容器安装</a>
+    </h1>
+    
+        <time datetime="2024-09-27T16:59:10&#43;0800" class="post-date">
+            September 27, 2024
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">668</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-containerd">
+            <a href="https://example.com/tags/containerd">containerd</a>
+        </li>
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-docker">
+            <a href="https://example.com/tags/docker">docker</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-containerd-%e8%bd%af%e4%bb%b6%e5%ae%89%e8%a3%85">1. Containerd 软件安装</a>
+<ul>
+<li><a href="#11-containerd-%e7%bb%84%e4%bb%b6%e4%bb%8b%e7%bb%8d">1.1. Containerd 组件介绍</a></li>
+</ul>
+</li>
+<li><a href="#2-runc-%e5%ae%89%e8%a3%85">2. runc 安装</a></li>
+<li><a href="#3-crictl-%e5%ae%89%e8%a3%85">3. crictl 安装</a>
+<ul>
+<li><a href="#31-crictl-%e9%85%8d%e7%bd%ae">3.1. crictl 配置</a></li>
+</ul>
+</li>
+<li><a href="#4-containerd-%e9%85%8d%e7%bd%ae">4. containerd 配置</a>
+<ul>
+<li><a href="#41-%e4%bf%ae%e6%94%b9%e9%85%8d%e7%bd%ae">4.1. 修改配置</a></li>
+<li><a href="#42-%e9%85%8d%e7%bd%ae%e9%95%9c%e5%83%8f%e5%8a%a0%e9%80%9f">4.2. 配置镜像加速</a></li>
+</ul>
+</li>
+<li><a href="#5-%e6%b7%bb%e5%8a%a0-containerd-%e5%88%b0-systemd">5. 添加 containerd 到 systemd</a></li>
+<li><a href="#6-containerd-%e4%bd%bf%e7%94%a8%e8%af%b4%e6%98%8e">6. Containerd 使用说明</a>
+<ul>
+<li><a href="#61-crictl-%e5%91%bd%e4%bb%a4">6.1. crictl 命令</a></li>
+<li><a href="#62-cri-%e5%91%bd%e4%bb%a4">6.2. cri 命令</a></li>
+</ul>
+</li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="1-containerd-软件安装">1. Containerd 软件安装</h2>
+<ul>
+<li><a href="https://github.com/containerd/containerd/releases" target="_blank">https://github.com/containerd/containerd/releases</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 下载</span>
+</span></span><span style="display:flex;"><span>wget https://github.com/containerd/containerd/releases/download/v1.7.22/containerd-1.7.22-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 解压</span>
+</span></span><span style="display:flex;"><span>tar -zxvf containerd-1.7.22-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 移动</span>
+</span></span><span style="display:flex;"><span>mv bin/* /usr/local/bin/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># ctr version</span>
+</span></span><span style="display:flex;"><span>Client:
+</span></span><span style="display:flex;"><span>  Version:  v1.7.22
+</span></span><span style="display:flex;"><span>  Revision: 7f7fdf5fed64eb6a7caf99b3e12efcf9d60e311c
+</span></span><span style="display:flex;"><span>  Go version: go1.22.7
+</span></span></code></pre></div><h3 id="11-containerd-组件介绍">1.1. Containerd 组件介绍</h3>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>名称</th>
+<th>介绍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>containerd-shim-runc-v1</td>
+<td><code>containerd</code> 的旧版本 shim 进程，用于管理单个容器的生命周期。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>containerd-shim-runc-v2</td>
+<td><code>containerd</code> 的更新版本 shim 进程，用于管理单个容器的生命周期。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>containerd-stress</td>
+<td>用于压力测试 <code>containerd</code> 的工具。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>containerd</td>
+<td><code>containerd</code> 的主要守护进程，负责管理容器的生命周期和镜像存储。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>containerd-shim</td>
+<td><code>containerd</code> 的 shim 进程，用于在容器和 <code>containerd</code> 守护进程之间建立通信。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>ctr</td>
+<td><code>containerd</code> 的命令行界面（CLI）工具，允许直接与 <code>containerd</code> 守护进程交互。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-runc-安装">2. runc 安装</h2>
+<ul>
+<li><a href="https://github.com/opencontainers/runc/releases" target="_blank">https://github.com/opencontainers/runc/releases</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>wget https://github.com/opencontainers/runc/releases/download/v1.1.14/runc.amd64
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 移动</span>
+</span></span><span style="display:flex;"><span>mv runc.amd64 /usr/local/bin/runc
+</span></span></code></pre></div><h2 id="3-crictl-安装">3. crictl 安装</h2>
+<ul>
+<li>版本选择：<a href="https://github.com/kubernetes-sigs/cri-tools/releases" target="_blank">https://github.com/kubernetes-sigs/cri-tools/releases</a></li>
+</ul>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20240923205442.png" alt="crictl"></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>wget https://github.com/kubernetes-sigs/cri-tools/releases/download/v1.31.1/crictl-v1.31.1-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 解压</span>
+</span></span><span style="display:flex;"><span>tar -zxvf crictl-v1.31.1-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 移动</span>
+</span></span><span style="display:flex;"><span>mv crictl /usr/local/bin/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># crictl version</span>
+</span></span><span style="display:flex;"><span>crictl info 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 sock文件</span>
+</span></span><span style="display:flex;"><span>cat /etc/containerd/config.toml | grep sock
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 验证</span>
+</span></span><span style="display:flex;"><span>crictl --runtime-endpoint<span style="color:#f92672">=</span>unix:///run/containerd/containerd.sock  version
+</span></span></code></pre></div><h3 id="31-crictl-配置">3.1. crictl 配置</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 方法一：创建文件</span>
+</span></span><span style="display:flex;"><span>cat &gt; /etc/crictl.yaml <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">runtime-endpoint: unix:///run/containerd/containerd.sock
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">image-endpoint: unix:///run/containerd/containerd.sock
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">timeout: 0
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">debug: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">pull-image-on-create: false
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方法二：环境变量</span>
+</span></span><span style="display:flex;"><span>export CONTAINER_RUNTIME_ENDPOINT<span style="color:#f92672">=</span>unix:///run/containerd/containerd.sock
+</span></span><span style="display:flex;"><span>export IMAGE_SERVICE_ENDPOINT<span style="color:#f92672">=</span>unix:///run/containerd/containerd.sock
+</span></span></code></pre></div><h2 id="4-containerd-配置">4. containerd 配置</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 生成配置文件</span>
+</span></span><span style="display:flex;"><span>mkdir -p /etc/containerd
+</span></span><span style="display:flex;"><span>containerd config default &gt; /etc/containerd/config.toml
+</span></span></code></pre></div><h3 id="41-修改配置">4.1. 修改配置</h3>
+<ul>
+<li><code>containerdEndpoint</code> 指定了 containerd 服务监听的 Unix 套接字文件路径</li>
+<li><code>containerdRootDir</code>: 指定了 containerd 的根目录，这是 containerd 存储其数据和状态的地方。默认情况下，它通常位于 /var/lib/containerd。</li>
+<li><code>sandboxImage</code>: 指定了用于创建 Pod 沙箱（Pod 内的隔离环境）的基础镜像。</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>vim /etc/containerd/config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># root</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;s/\/var\/lib\/containerd/\/data01\/containerd/&#39;</span>  /etc/containerd/config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># systemd</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;s/SystemdCgroup = false/SystemdCgroup = true/&#39;</span>  /etc/containerd/config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#  sandbox_image</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;s/sandbox_image.*/sandbox_image = &#34;registry.aliyuncs.com\/google_containers\/pause:3.8&#34;/&#39;</span> /etc/containerd/config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#  registry.mirrors</span>
+</span></span><span style="display:flex;"><span>sed -i <span style="color:#e6db74">&#39;s|^config_path[[:space:]]*=.*|config_path = &#34;/etc/containerd/certs.d&#34;|&#39;</span> /etc/containerd/config.toml
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 检查</span>
+</span></span><span style="display:flex;"><span>cat /etc/containerd/config.toml |grep -E <span style="color:#e6db74">&#34;root|SystemdCgroup|sandbox_image|config_path&#34;</span>|grep -v root_path|grep -v runtime_root
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># root = &#34;/data01/containerd&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#     sandbox_image = &#34;registry.aliyuncs.com/google_containers/pause:3.8&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#             SystemdCgroup = true</span>
+</span></span></code></pre></div><h3 id="42-配置镜像加速">4.2. 配置镜像加速</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># docker hub镜像加速</span>
+</span></span><span style="display:flex;"><span>mkdir -p /etc/containerd/certs.d
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mkdir -p /etc/containerd/certs.d/docker.io
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cat &gt; /etc/containerd/certs.d/docker.io/hosts.toml <span style="color:#e6db74">&lt;&lt; EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">server = &#34;https://docker.io&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[host.&#34;https://dockerproxy.com&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  capabilities = [&#34;pull&#34;, &#34;resolve&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[host.&#34;https://docker.m.daocloud.io&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  capabilities = [&#34;pull&#34;, &#34;resolve&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[host.&#34;https://reg-mirror.qiniu.com&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  capabilities = [&#34;pull&#34;, &#34;resolve&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[host.&#34;https://registry.docker-cn.com&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  capabilities = [&#34;pull&#34;, &#34;resolve&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[host.&#34;http://hub-mirror.c.163.com&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">  capabilities = [&#34;pull&#34;, &#34;resolve&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 配置 config.toml</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 编辑 /etc/containerd/config.toml 文件，设置 config_path 指向你创建的证书目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>plugins.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.registry<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>config_path <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;/etc/containerd/certs.d&#34;</span>
+</span></span></code></pre></div><ul>
+<li>直接修改 config.toml 文件</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#75715e"># 设置存储目录</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">root</span>=<span style="color:#e6db74">&#34;/var/lib/containerd&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置 cgroup = systemd</span>
+</span></span><span style="display:flex;"><span>[<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.<span style="color:#a6e22e">containerd</span>.<span style="color:#a6e22e">runtimes</span>.<span style="color:#a6e22e">runc</span>.<span style="color:#a6e22e">options</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">SystemdCgroup</span> = <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置镜像仓库</span>
+</span></span><span style="display:flex;"><span>[<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># sandbox_image = &#34;registry.k8s.io/pause:3.8&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">sandbox_image</span> = <span style="color:#e6db74">&#34;registry.aliyuncs.com/google_containers/pause:3.9&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置镜像仓库地址</span>
+</span></span><span style="display:flex;"><span>[<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.<span style="color:#a6e22e">registry</span>.<span style="color:#a6e22e">mirrors</span>]
+</span></span><span style="display:flex;"><span>  [<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.<span style="color:#a6e22e">registry</span>.<span style="color:#a6e22e">mirrors</span>.<span style="color:#e6db74">&#34;docker.io&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">endpoint</span> = [<span style="color:#e6db74">&#34;https://registry-1.docker.io&#34;</span>]
+</span></span><span style="display:flex;"><span>  [<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.<span style="color:#a6e22e">registry</span>.<span style="color:#a6e22e">mirrors</span>.<span style="color:#e6db74">&#34;gcr.io&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">endpoint</span> = [<span style="color:#e6db74">&#34;https://gcr.azk8s.cn/google-containers&#34;</span>]
+</span></span><span style="display:flex;"><span>  [<span style="color:#a6e22e">plugins</span>.<span style="color:#e6db74">&#34;io.containerd.grpc.v1.cri&#34;</span>.<span style="color:#a6e22e">registry</span>.<span style="color:#a6e22e">mirrors</span>.<span style="color:#e6db74">&#34;k8s.gcr.io&#34;</span>]
+</span></span></code></pre></div><h2 id="5-添加-containerd-到-systemd">5. 添加 containerd 到 systemd</h2>
+<ul>
+<li>官方提供的 systemd 文件<a href="https://raw.githubusercontent.com/containerd/containerd/refs/heads/main/containerd.service" target="_blank">https://raw.githubusercontent.com/containerd/containerd/refs/heads/main/containerd.service</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/systemd/system/containerd.service <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Description=containerd container runtime
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Documentation=https://containerd.io
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">After=network.target local-fs.target
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ExecStartPre=-/sbin/modprobe overlay
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ExecStart=/usr/local/bin/containerd
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Type=notify
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Delegate=yes
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">KillMode=process
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Restart=always
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">RestartSec=5
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># Having non-zero Limit*s causes performance problems due to accounting overhead
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># in the kernel. We recommend using cgroups to do container-local accounting.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">LimitNPROC=infinity
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">LimitCORE=infinity
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># Comment TasksMax if your systemd version does not supports it.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># Only systemd 226 and above support this version.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">TasksMax=infinity
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">OOMScoreAdjust=-999
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">WantedBy=multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启动</span>
+</span></span><span style="display:flex;"><span>systemctl daemon-reload
+</span></span><span style="display:flex;"><span>systemctl enable containerd --now 
+</span></span></code></pre></div><h2 id="6-containerd-使用说明">6. Containerd 使用说明</h2>
+<h3 id="61-crictl-命令">6.1. crictl 命令</h3>
+<ul>
+<li><code>crictl</code> 是一个与 Kubernetes 集群中的容器运行时接口（CRI）兼容的命令行工具，它允许用户直接与容器运行时进行交互。在非 Kubernetes 环境中，<code>crictl</code> 的某些命令可能不适用或者行为不同。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crictl ps</code></td>
+<td>列出当前运行的容器。</td>
+</tr>
+<tr>
+<td><code>crictl pods</code></td>
+<td>列出当前运行的 Pod 容器。（注意：<code>crictl</code> 通常不直接管理 Pod，这个命令可能与 Kubernetes 集群中的 Pod 概念不同）</td>
+</tr>
+<tr>
+<td><code>crictl images</code></td>
+<td>列出当前本地存储的镜像。</td>
+</tr>
+<tr>
+<td><code>crictl pull &lt;image&gt;</code></td>
+<td>从指定的容器镜像仓库拉取一个镜像。例如：<code>crictl pull alpine:latest</code> 会拉取最新的 Alpine Linux 镜像。</td>
+</tr>
+<tr>
+<td><code>crictl runp &lt;image&gt;</code></td>
+<td>运行一个指定的镜像作为一个新容器。例如：<code>crictl runp docker.io/library/alpine:latest</code> 会创建一个新的 Alpine 容器。</td>
+</tr>
+<tr>
+<td><code>crictl rmp &lt;id&gt;</code></td>
+<td>移除指定的镜像。例如：<code>crictl rmp 1</code> 会移除 ID 为 1 的镜像。</td>
+</tr>
+<tr>
+<td><code>crictl rm &lt;id&gt;</code></td>
+<td>移除指定的容器。例如：<code>crictl rm 1</code> 会移除 ID 为 1 的容器。</td>
+</tr>
+<tr>
+<td><code>crictl rmi &lt;image&gt;</code></td>
+<td>移除指定的镜像。例如：<code>crictl rmi alpine:latest</code> 会移除 Alpine 镜像。</td>
+</tr>
+<tr>
+<td><code>crictl stop &lt;id&gt;</code></td>
+<td>停止指定的容器。例如：<code>crictl stop 1</code> 会停止 ID 为 1 的容器。</td>
+</tr>
+<tr>
+<td><code>crictl stopp &lt;id&gt;</code></td>
+<td>停止指定的 Pod 容器。（注意：<code>crictl</code> 通常不直接管理 Pod，这个命令可能与 Kubernetes 集群中的 Pod 概念不同）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-cri-命令">6.2. cri 命令</h3>
+<ul>
+<li>ctr 是 containerd 的命令行界面工具，它允许用户直接与 containerd 守护进程交互，执行容器相关的操作。这些命令涵盖了镜像管理、容器的运行和删除、以及任务（容器）的执行和管理。</li>
+</ul>
+<p>下面是根据您提供的 <code>ctr</code> 命令生成的表格：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ctr images ls</code></td>
+<td>列出当前本地存储的镜像。</td>
+</tr>
+<tr>
+<td><code>ctr run -d --rm &lt;image&gt; &lt;command&gt;</code></td>
+<td>运行指定的镜像作为一个新容器，并在后台运行。<code>--rm</code> 标志表示容器退出后自动删除容器。例如：<code>ctr run -d --rm docker.io/library/alpine:latest /bin/sh</code> 会启动 Alpine 镜像并在后台运行 <code>/bin/sh</code>。</td>
+</tr>
+<tr>
+<td><code>ctr ps</code></td>
+<td>列出当前运行的容器。</td>
+</tr>
+<tr>
+<td><code>ctr tasks ls</code></td>
+<td>列出当前运行的任务（容器）。</td>
+</tr>
+<tr>
+<td><code>ctr tasks ps</code></td>
+<td>显示当前任务（容器）的详细状态和资源使用情况。</td>
+</tr>
+<tr>
+<td><code>ctr tasks exec -t &lt;container-id&gt; &lt;command&gt;</code></td>
+<td>在指定的容器内执行命令。<code>-t</code> 标志分配一个伪终端。例如：<code>ctr tasks exec -t 1 /bin/sh</code> 会在容器 ID 为 1 的容器内启动一个新的 shell 会话。</td>
+</tr>
+<tr>
+<td><code>ctr tasks kill &lt;container-id&gt;</code></td>
+<td>发送信号（默认为 SIGTERM）来停止指定的容器。</td>
+</tr>
+<tr>
+<td><code>ctr tasks rm &lt;container-id&gt;</code></td>
+<td>删除指定的容器。</td>
+</tr>
+<tr>
+<td><code>ctr tasks rm &lt;container-id&gt; --force</code></td>
+<td>强制删除指定的容器，即使容器当前正在运行。</td>
+</tr>
+<tr>
+<td><code>ctr containers ls</code></td>
+<td>列出当前容器的概览信息。</td>
+</tr>
+<tr>
+<td><code>ctr containers rm &lt;container-id&gt;</code></td>
+<td>删除指定的容器。</td>
+</tr>
+<tr>
+<td><code>ctr containers rm &lt;container-id&gt; --force</code></td>
+<td>强制删除指定的容器，即使容器当前正在运行。</td>
+</tr>
+<tr>
+<td><code>ctr images ls</code></td>
+<td>列出当前本地存储的镜像。</td>
+</tr>
+<tr>
+<td><code>ctr images rm &lt;image&gt;</code></td>
+<td>删除指定的镜像。</td>
+</tr>
+<tr>
+<td><code>ctr images rm &lt;image&gt; --force</code></td>
+<td>强制删除指定的镜像，即使镜像当前正在被使用。</td>
+</tr>
+</tbody>
+</table>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/mysql-standalone/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    MySQL v5.7.44 单机部署
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/k8s-debug/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Kubernetes 调试技巧
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-containerd-软件安装">1. Containerd 软件安装</a>
+      <ul>
+        <li><a href="#11-containerd-组件介绍">1.1. Containerd 组件介绍</a></li>
+      </ul>
+    </li>
+    <li><a href="#2-runc-安装">2. runc 安装</a></li>
+    <li><a href="#3-crictl-安装">3. crictl 安装</a>
+      <ul>
+        <li><a href="#31-crictl-配置">3.1. crictl 配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-containerd-配置">4. containerd 配置</a>
+      <ul>
+        <li><a href="#41-修改配置">4.1. 修改配置</a></li>
+        <li><a href="#42-配置镜像加速">4.2. 配置镜像加速</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-添加-containerd-到-systemd">5. 添加 containerd 到 systemd</a></li>
+    <li><a href="#6-containerd-使用说明">6. Containerd 使用说明</a>
+      <ul>
+        <li><a href="#61-crictl-命令">6.1. crictl 命令</a></li>
+        <li><a href="#62-cri-命令">6.2. cri 命令</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

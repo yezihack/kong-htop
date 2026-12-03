@@ -5,7 +5,7 @@ description = "A modern, elegant Hugo theme with glassmorphism design. Built on 
 homepage = "https://github.com/yezihack/kong-htop"
 demosite = "https://yezihack.github.io"
 tags = ["blog", "personal", "dark", "dark-mode", "light", "minimal", "glassmorphism", "modern", "responsive"]
-features = ["blog", "katex", "table-of-contents", "tabs", "dark-mode", "series", "search", "tag-cloud", "timeline-posts", "responsive"]
+features = ["blog", "katex", "table-of-contents", "tabs", "dark-mode", "series", "search", "tag-cloud", "timeline-posts", "responsive", "video-embeds", "floating-menu"]
 min_version = "0.101.0"
 
 [author]

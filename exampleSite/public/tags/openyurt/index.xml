@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>openyurt on Kong-Htop Example</title>
+    <link>https://example.com/tags/openyurt/</link>
+    <description>Recent content in openyurt on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 29 Oct 2025 17:37:54 +0800</lastBuildDate><atom:link href="https://example.com/tags/openyurt/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>OpenYurt 完整使用手册 - 从入门到实践</title>
+      <link>https://example.com/posts/k8s-openyurt/</link>
+      <pubDate>Wed, 29 Oct 2025 17:37:54 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-openyurt/</guid>
+      <description>目录 什么是 OpenYurt 核心概念与架构 环境准备 快速开始 集群部署详解 边缘节点管理 边缘应用部署 进阶特性 运维与监控 故障排查 最佳实践 什么是 OpenYurt 简介 OpenYurt 是阿里云开源的边缘计算平台，基于原生 Kubernetes 构建，专门为边缘计算场景设计。它将 Kubernetes 的能力无缝延伸到边缘端，使云端和边缘能够协同工作。
+核心优势 非侵入式：无需修改 Kubernetes 核心代码 云边协同：支持云端统一管理边缘资源 边缘自治：网络断连时边缘节点可独立运行 原生兼容：完全兼容 Kubernetes API 和生态 轻量化：针对边缘资源受限场景优化 适用场景 物联网 (IoT)：设备管理、数据采集 CDN 边缘节点：内容分发、边缘缓存 智慧城市：交通监控、视频分析 工业互联网：设备监控、生产管理 5G MEC：边缘计算、低延迟应用 核心概念与架构 整体架构 ┌─────────────────────────────────────────────────┐│ Cloud (云端) ││ ┌──────────────┐ ┌──────────────┐ ││ │ Kube-APIServer│ │ YurtHub │ ││ └──────────────┘ │ (云端代理) │ ││ ┌──────────────┐ └──────────────┘ ││ │ YurtManager │ ┌──────────────┐ ││ │ (控制器) │ │ YurtIoTDock │ ││ └──────────────┘ └──────────────┘ │└─────────────────────────────────────────────────┘││ 不稳定网络│┌─────────────────────────────────────────────────┐│ Edge (边缘) ││ ┌──────────────┐ ┌──────────────┐ ││ │ YurtHub │ │ Kubelet │ ││ │ (边缘代理) │ └──────────────┘ ││ │ (缓存/过滤) │ ┌──────────────┐ ││ └──────────────┘ │ 容器运行时 │ ││ └──────────────┘ │└─────────────────────────────────────────────────┘ 核心组件 1.</description>
+    </item>
+    
+  </channel>
+</rss>

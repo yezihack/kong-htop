@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - 从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;从零实现&#32;DLNA&#32;投屏：让桌面应用把音乐推送到小爱音箱 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;从零实现&#32;DLNA&#32;投屏：让桌面应用把音乐推送到小爱音箱 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;从零实现&#32;DLNA&#32;投屏：让桌面应用把音乐推送到小爱音箱 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;从零实现&#32;DLNA&#32;投屏：让桌面应用把音乐推送到小爱音箱 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/dlna-casting-to-xiaomi-speaker/" />
+<link rel="canonical" href="https://example.com/posts/dlna-casting-to-xiaomi-speaker/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/dlna-casting-to-xiaomi-speaker/" />
+<meta name="twitter:url" content="https://example.com/posts/dlna-casting-to-xiaomi-speaker/" />
+<meta property="og:url" content="https://example.com/posts/dlna-casting-to-xiaomi-speaker/" />
+
+
+
+
+
+<meta property="og:updated_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=20011-20-03T1124:01:26&#43;0800 />
+<meta property="article:published_time" content=20011-20-03T1124:01:26&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-11-20",
+    "description": "",
+    "wordCount": "678",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-11-20",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+    </h1>
+    
+        <time datetime="2026-11-20T15:24:01&#43;0800" class="post-date">
+            November 20, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">678</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-DLNA">
+            <a href="https://example.com/tags/dlna">DLNA</a>
+        </li>
+        
+        <li class="tag-小米音响">
+            <a href="https://example.com/tags/%E5%B0%8F%E7%B1%B3%E9%9F%B3%E5%93%8D">小米音响</a>
+        </li>
+        
+        <li class="tag-音乐">
+            <a href="https://example.com/tags/%E9%9F%B3%E4%B9%90">音乐</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <blockquote>
+<p>本文记录一个桌面应用音乐模块接入 DLNA 的完整过程：从协议认知、架构设计，到 Go 侧 SSDP / SOAP 实现、局域网音频转发改造、Wails 绑定与 Vue 前端接入，以及一路踩过的坑。</p>
+<p>最终效果：在播放器条点一下投屏按钮，自动发现家里的小爱音箱，一键推送当前曲目；播放、暂停、音量、进度都从桌面遥控；切歌自动跟过去，本地音频自动暂停，不会两边同时出声。</p>
+</blockquote>
+<hr>
+<h2 id="一先搞清楚dlna-到底是怎么投的">一、先搞清楚：DLNA 到底是怎么&quot;投&quot;的</h2>
+<p>很多人第一次做投屏会直觉地以为&quot;我的程序把音频流推给音箱&quot;。DLNA 里恰好相反：</p>
+<blockquote>
+<p><strong>音箱主动来拉一个 URL，你的程序只负责发控制指令。</strong></p>
+</blockquote>
+<p>这一条认知是整个实现的分水岭。它决定了两件事：</p>
+<ol>
+<li>你必须给音箱一个<strong>它能访问到的网络地址</strong>，而不是程序自己能访问的 <code>127.0.0.1</code>；</li>
+<li>你不需要实现推流和转码，只需要一个能返回音频字节的 HTTP 端点。</li>
+</ol>
+<p>涉及的三个角色：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>协议中的名字</th>
+<th>本文中的对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制点</td>
+<td>Control Point</td>
+<td>桌面客户端（Vue 前端 + Go 后端）</td>
+</tr>
+<tr>
+<td>渲染设备</td>
+<td>MediaRenderer</td>
+<td>小爱音箱</td>
+</tr>
+<tr>
+<td>待播放内容</td>
+<td>Media URL</td>
+<td>本机音频转发端点 <code>/stream/{trackID}</code></td>
+</tr>
+</tbody>
+</table>
+<p>两个关键服务：</p>
+<ul>
+<li><strong>AVTransport</strong>：负责&quot;播什么&quot;和播放状态——推送地址、播放/暂停/停止、跳转进度、读状态；</li>
+<li><strong>RenderingControl</strong>：负责渲染参数——主要是音量。</li>
+</ul>
+<h3 id="动手前要确认的前提">动手前要确认的前提</h3>
+<ul>
+<li>小爱音箱 App 中打开「DLNA 音乐播放」开关（小米 AI 音箱、小爱音箱、Pro、Art、HD 等型号支持）；</li>
+<li>音箱和电脑在同一局域网，路由器没开 AP 隔离；</li>
+<li>Windows 防火墙允许该应用通过（SSDP 响应的 UDP 入站 + 音频端点的 TCP 入站），首次运行会弹窗，别手滑点&quot;取消&quot;。</li>
+</ul>
+<hr>
+<h2 id="二整体架构控制链路与音频链路分离">二、整体架构：控制链路与音频链路分离</h2>
+<p><div class="video-embed">
+      <iframe src="https://www.youtube-nocookie.com/embed/gXT0iZQCYUw"
+              title="YouTube video gXT0iZQCYUw"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+              loading="lazy"></iframe>
+    </div>
+<div class="video-embed">
+        <iframe src="https://player.bilibili.com/player.html?bvid=BV1gj1WzUEVG&page=1&high_quality=1"
+                title="Bilibili video BV1gj1WzUEVG"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                loading="lazy"></iframe>
+      </div></p>
+<pre tabindex="0"><code class="language-mermaid" data-lang="mermaid">flowchart LR
+    subgraph 桌面客户端
+        UI[&#34;Vue 播放器条 / Pinia store&#34;]
+        GW[&#34;Wails 绑定层&#34;]
+        DLNA[&#34;DLNA 控制器&lt;br/&gt;SSDP 发现 + SOAP 遥控&#34;]
+        PROXY[&#34;本地音频转发服务 :随机端口&lt;br/&gt;监听所有网卡&#34;]
+    end
+
+    SPEAKER[&#34;小爱音箱&lt;br/&gt;MediaRenderer&#34;]
+
+    UI --&gt;|&#34;Wails binding&#34;| GW
+    GW --&gt; DLNA
+    DLNA --&gt;|&#34;SOAP / HTTP&lt;br/&gt;SetAVTransportURI, Play...&#34;| SPEAKER
+    DLNA -.-&gt;|&#34;GetPositionInfo&#34;| SPEAKER
+    GW --&gt;|&#34;生成局域网 URL&#34;| PROXY
+    SPEAKER --&gt;|&#34;主动拉取音频&lt;br/&gt;GET /stream/{id}&#34;| PROXY
+    PROXY --&gt;|&#34;带 Referer 取流&#34;| UPSTREAM[&#34;上游曲库 CDN&#34;]
+</code></pre><p>两条链路各管各的：</p>
+<ul>
+<li><strong>控制链路</strong>：前端 → Wails 绑定 → DLNA 控制器 → SOAP → 音箱，只发指令、读状态，数据量极小；</li>
+<li><strong>音频链路</strong>：音箱 → 本机音频转发服务 → 上游曲库 CDN，客户端不推流、不转码。</li>
+</ul>
+<p>这样切分的好处是：上游地址的防盗链处理、签名时效、凭证解密全都留在 Go 侧，既不越过 Wails 绑定边界，也不需要音箱理解任何鉴权逻辑。</p>
+<hr>
+<h2 id="三第一步ssdp-自动发现音箱">三、第一步：SSDP 自动发现音箱</h2>
+<p>DLNA 设备发现走 SSDP（简单服务发现协议），本质是往组播地址发一条 UDP 请求：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-text" data-lang="text"><span style="display:flex;"><span>M-SEARCH * HTTP/1.1
+</span></span><span style="display:flex;"><span>HOST: 239.255.255.250:1900
+</span></span><span style="display:flex;"><span>MAN: &#34;ssdp:discover&#34;
+</span></span><span style="display:flex;"><span>MX: 1
+</span></span><span style="display:flex;"><span>ST: urn:schemas-upnp-org:device:MediaRenderer:1
+</span></span></code></pre></div><p><code>ST</code> 指定只找音频渲染器。线上设备回应的 <code>LOCATION</code> 指向它的描述 XML，里面能拿到设备名、UDN 和控制地址。</p>
+<p>实现时几个细节值得单独说：</p>
+<p><strong>1. 逐网卡发送，而不是只发一次。</strong> 电脑上经常同时有 Wi-Fi、网线、Hyper-V / WSL 虚拟网卡。如果让系统随便选出口，M-SEARCH 可能从没有音箱的那张网卡发出去，自然收不到回复。所以枚举所有 <code>UP</code> 且非回环的 IPv4 地址，每张网卡绑定一个 UDP socket 分别发。</p>
+<p><strong>2. 连发两次。</strong> 家用路由器偶尔丢 UDP 包，两次发送间隔 200ms，成本极低但成功率高不少。</p>
+<p><strong>3. 只认能投屏的设备。</strong> 描述 XML 里带 <code>AVTransport</code> 服务的才算渲染器——媒体服务器（MediaServer）也会响应类似的搜索，但它不能播音频。</p>
+<p><strong>4. 相对地址要拼成绝对地址。</strong> 设备描述里的 <code>controlURL</code> 经常是 <code>/upnp/control/AVTransport</code> 这样的相对路径，用 <code>URLBase</code>（没有就用 <code>LOCATION</code>）做基准解析：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#a6e22e">u</span>, <span style="color:#a6e22e">_</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">url</span>.<span style="color:#a6e22e">Parse</span>(<span style="color:#a6e22e">ref</span>)
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">resolved</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">base</span>.<span style="color:#a6e22e">ResolveReference</span>(<span style="color:#a6e22e">u</span>) <span style="color:#75715e">// 相对 → 绝对
+</span></span></span></code></pre></div><p>整个发现过程控制在 3 秒内（App 绑定层再套一层 4 秒的 context 超时），结果按设备名排序后返回前端。</p>
+<hr>
+<h2 id="四第二步让音箱拿得到音频最关键的一个坑">四、第二步：让音箱拿得到音频（最关键的一个坑）</h2>
+<p>原来的转发服务是这样启动的：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#a6e22e">listener</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">net</span>.<span style="color:#a6e22e">Listen</span>(<span style="color:#e6db74">&#34;tcp&#34;</span>, <span style="color:#e6db74">&#34;127.0.0.1:0&#34;</span>)
+</span></span></code></pre></div><p>这对浏览器里的 <code>&lt;audio&gt;</code> 没问题，但对音箱是灾难——推给音箱的地址会变成 <code>http://127.0.0.1:xxxxx/stream/...</code>，在音箱眼里 <code>127.0.0.1</code> 是它自己。</p>
+<p>改造分三步：</p>
+<p><strong>1. 监听所有网卡。</strong> 端点改为 <code>net.Listen(&quot;tcp&quot;, &quot;:0&quot;)</code>，随机端口不变。</p>
+<p><strong>2. 前端地址保持原样。</strong> <code>BaseURL()</code> 仍然返回 <code>http://127.0.0.1:PORT</code>，前端零改动，本地播放行为完全不受影响。</p>
+<p><strong>3. 新增面向音箱的 <code>LANBaseURL(remoteHost)</code>。</strong> 难点是选哪个本机 IP：直接取&quot;第一张网卡&quot;经常翻车，因为虚拟网卡可能排在前面。这里用了一个小技巧：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-go" data-lang="go"><span style="display:flex;"><span><span style="color:#75715e">// UDP connect 不真正发包，只让内核按路由表算出访问目标时应使用的源 IP。
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#a6e22e">conn</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">net</span>.<span style="color:#a6e22e">Dial</span>(<span style="color:#e6db74">&#34;udp4&#34;</span>, <span style="color:#a6e22e">net</span>.<span style="color:#a6e22e">JoinHostPort</span>(<span style="color:#a6e22e">remoteHost</span>, <span style="color:#e6db74">&#34;1900&#34;</span>))
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">==</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">defer</span> <span style="color:#a6e22e">conn</span>.<span style="color:#a6e22e">Close</span>()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">addr</span>, <span style="color:#a6e22e">ok</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">conn</span>.<span style="color:#a6e22e">LocalAddr</span>().(<span style="color:#f92672">*</span><span style="color:#a6e22e">net</span>.<span style="color:#a6e22e">UDPAddr</span>); <span style="color:#a6e22e">ok</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#a6e22e">addr</span>.<span style="color:#a6e22e">IP</span>.<span style="color:#a6e22e">To4</span>() <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">addr</span>.<span style="color:#a6e22e">IP</span>.<span style="color:#a6e22e">To4</span>().<span style="color:#a6e22e">String</span>()
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>拿不到时再退化为枚举网卡，优先挑 <code>192.168.*</code> / <code>10.*</code> / <code>172.16~31.*</code> 私网地址。端口拼接统一用 <code>net.JoinHostPort</code>，别自己拼字符串。</p>
+<p>转发端点本身还有两个原有设计正好派上用场：</p>
+<ul>
+<li><strong>每次请求都重新解析上游播放地址</strong>，天然绕开上游 URL 的时效性；</li>
+<li><strong>透传 <code>Range</code> 请求头</strong>，所以音箱和浏览器一样可以拖拽进度。</li>
+</ul>
+<blockquote>
+<p>提醒：改成监听所有网卡后，等于在本机开了一个局域网可访问的端口。首次运行请确认 Windows 防火墙允许&quot;专用网络&quot;入站，否则设备发现得了、音频却拉不动。</p>
+</blockquote>
+<hr>
+<h2 id="五第三步soap-遥控与会话状态">五、第三步：SOAP 遥控与会话状态</h2>
+<p>控制指令是标准的 UPnP SOAP 调用，例如播放：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-http" data-lang="http"><span style="display:flex;"><span><span style="color:#a6e22e">POST</span> /upnp/control/AVTransport <span style="color:#66d9ef">HTTP</span><span style="color:#f92672">/</span><span style="color:#ae81ff">1.1</span>
+</span></span><span style="display:flex;"><span>SOAPACTION<span style="color:#f92672">:</span> <span style="color:#ae81ff">&#34;urn:schemas-upnp-org:service:AVTransport:1#Play&#34;</span>
+</span></span><span style="display:flex;"><span>Content-Type<span style="color:#f92672">:</span> <span style="color:#ae81ff">text/xml; charset=&#34;utf-8&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;s:Envelope</span> <span style="color:#a6e22e">xmlns:s=</span><span style="color:#e6db74">&#34;http://schemas.xmlsoap.org/soap/envelope/&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;s:Body&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;u:Play</span> <span style="color:#a6e22e">xmlns:u=</span><span style="color:#e6db74">&#34;urn:schemas-upnp-org:service:AVTransport:1&#34;</span><span style="color:#f92672">&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&lt;InstanceID&gt;</span>0<span style="color:#f92672">&lt;/InstanceID&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">&lt;Speed&gt;</span>1<span style="color:#f92672">&lt;/Speed&gt;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&lt;/u:Play&gt;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&lt;/s:Body&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">&lt;/s:Envelope&gt;</span>
+</span></span></code></pre></div><p>封装好的动作：</p>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>动作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVTransport</td>
+<td><code>SetAVTransportURI</code></td>
+<td>推送音频地址，投屏的核心一步</td>
+</tr>
+<tr>
+<td>AVTransport</td>
+<td><code>Play</code> / <code>Pause</code> / <code>Stop</code></td>
+<td>播放控制</td>
+</tr>
+<tr>
+<td>AVTransport</td>
+<td><code>Seek</code></td>
+<td><code>Unit=REL_TIME</code>，时间格式 <code>HH:MM:SS</code></td>
+</tr>
+<tr>
+<td>AVTransport</td>
+<td><code>GetTransportInfo</code> / <code>GetPositionInfo</code></td>
+<td>读播放状态和进度</td>
+</tr>
+<tr>
+<td>RenderingControl</td>
+<td><code>SetVolume</code> / <code>GetVolume</code></td>
+<td><code>Channel=Master</code>，0–100</td>
+</tr>
+</tbody>
+</table>
+<p>几个实现要点：</p>
+<ul>
+<li>参数按 key 排序后再拼 XML，行为可预测、方便断言；URL 里的 <code>&amp;</code> 等字符用 <code>xml.EscapeText</code> 转义；</li>
+<li>设备返回 SOAP Fault 时，提取 <code>faultstring</code> 转成简短中文提示，<strong>原始 XML 不抛给前端</strong>；</li>
+<li><code>RelTime</code> 解析要宽容：小爱音箱可能返回 <code>00:01:23</code>，有些设备返回 <code>1:05</code>，未开始播放时甚至返回空串（按 0 处理）。</li>
+</ul>
+<p><strong>踩坑记录：</strong> 最初用 <code>DecodeElement</code> 解析 SOAP 响应，结果 <code>&lt;u:GetVolumeResponse&gt;</code> 这个包装节点会把子元素 <code>&lt;CurrentVolume&gt;</code> 的文本一起消费掉，最终 map 里的结果被空值覆盖。改成用 <code>Token()</code> 逐 token 遍历 + 元素名栈，只收集叶子节点的 <code>CharData</code> 才解决。</p>
+<h3 id="会话管理">会话管理</h3>
+<p><code>Renderer</code> 持有最近一次搜索到的设备列表和当前投屏会话。因为 Wails 绑定可能被连续触发（切歌、拖音量），所有状态读写都放在 mutex 下，但<strong>网络调用不持锁</strong>——否则一台慢设备就能卡住所有状态读取。</p>
+<p><code>Status()</code> 每次从设备补读播放状态和进度；读取失败时回退到本地记录。这样音箱短暂失联时界面不会突然&quot;消失&quot;，只是进度不更新。</p>
+<hr>
+<h2 id="六第四步wails-绑定层">六、第四步：Wails 绑定层</h2>
+<p>Go 侧暴露 7 个绑定方法：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MusicDLNADevices()</code></td>
+<td>SSDP 搜索设备，结果缓存在 Renderer 中</td>
+</tr>
+<tr>
+<td><code>MusicDLNACast(deviceID, trackID)</code></td>
+<td>生成局域网 URL 并推送播放</td>
+</tr>
+<tr>
+<td><code>MusicDLNAControl(action)</code></td>
+<td><code>play</code> / <code>pause</code> / <code>stop</code></td>
+</tr>
+<tr>
+<td><code>MusicDLNASetVolume(volume)</code></td>
+<td>设置音箱音量</td>
+</tr>
+<tr>
+<td><code>MusicDLNASeek(seconds)</code></td>
+<td>跳转进度</td>
+</tr>
+<tr>
+<td><code>MusicDLNAStatus()</code></td>
+<td>读取当前投屏状态</td>
+</tr>
+<tr>
+<td><code>MusicDLNADisconnect()</code></td>
+<td>停止播放并结束会话</td>
+</tr>
+</tbody>
+</table>
+<p>绑定层做了几件&quot;脏活&quot;：</p>
+<ul>
+<li>结构体字段统一 <code>snake_case</code>，与生成的 TypeScript 绑定对齐；</li>
+<li>领域错误映射成稳定的 <code>reason</code> 码（<code>no_devices</code> / <code>not_casting</code> / <code>device_not_found</code> / <code>unavailable</code> …），前端据此决定提示文案或降级动作；</li>
+<li>音频地址、曲库凭证等敏感信息不越过绑定边界；<code>Cast</code> 前只做凭证有效性校验；</li>
+<li>设备列表可能过期（音箱重启后 UDN 变化），按 ID 找不到时自动重搜一次。</li>
+</ul>
+<p>改完导出方法后重新生成绑定：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wails generate module
+</span></span></code></pre></div><p><strong>踩坑记录：</strong> 生成的代码里有个函数叫 <code>MusicDLNAStatus</code>，而前端自定义类型也叫 <code>MusicDLNAStatus</code>，同名冲突导致类型检查失败。解决方式是在 <code>backend.ts</code> 里给导入的函数加别名：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ts" data-lang="ts"><span style="display:flex;"><span><span style="color:#66d9ef">import</span> { <span style="color:#a6e22e">MusicDLNAStatus</span> <span style="color:#66d9ef">as</span> <span style="color:#a6e22e">GoMusicDLNAStatus</span> } <span style="color:#66d9ef">from</span> <span style="color:#e6db74">&#39;wailsjs/go/app/App&#39;</span>
+</span></span></code></pre></div><hr>
+<h2 id="七第五步前端播放器接入">七、第五步：前端播放器接入</h2>
+<p>投屏状态收进 Pinia 的 <code>musicPlayer</code> store，用一个 <code>dlnaCasting</code> 标志做分支，避免本地播放和音箱播放两套逻辑互相打架：</p>
+<ul>
+<li><code>togglePlay()</code>：投屏中走 SOAP 控制，否则操作 <code>&lt;audio&gt;</code>；</li>
+<li><code>seek()</code>：投屏中下发 <code>MusicDLNASeek</code>，否则改 <code>audio.currentTime</code>；</li>
+<li><code>setVolume()</code>：投屏时音量属于音箱，只更新本地显示并做 <strong>250ms 防抖</strong>后下发，避免拖动滑块时每个 <code>input</code> 事件都发一次 SOAP；</li>
+<li><code>play()</code>：投屏中切歌只把新曲目推给音箱，然后 <code>pause()</code> 本地音频，<strong>不恢复本地播放</strong>；推送失败则退出投屏状态，自然回落到本地播放；</li>
+<li><code>stopCast()</code>：先 <code>Disconnect</code>，再恢复本地播放。</li>
+</ul>
+<p>播放器条上挂了一个 4 秒定时器调用 <code>syncDLNAStatus()</code>，同步音箱上报的进度、状态和音量；未投屏时 store 内部直接返回，没有额外开销；组件卸载时清理定时器。</p>
+<p>UI 侧补了一枚投屏按钮（投屏中高亮）、一个设备选择弹窗（搜索按钮 / 设备列表 / 投屏播放 / 断开投屏），以及一行前置条件提示：打开 App 里的 DLNA 开关、连同一个 Wi-Fi、检查防火墙。</p>
+<hr>
+<h2 id="八没有真机怎么测">八、没有真机怎么测</h2>
+<p>手边没有音箱，也能把大部分逻辑测掉。用 <code>httptest</code> 造一个假设备：</p>
+<ul>
+<li><code>/desc.xml</code> 返回带 <code>AVTransport</code> 和 <code>RenderingControl</code> 两个服务的设备描述；</li>
+<li><code>/control</code> 根据 <code>SOAPACTION</code> 记录动作名，并返回对应的 <code>GetVolumeResponse</code> / <code>GetPositionInfoResponse</code>。</li>
+</ul>
+<p>然后断言：</p>
+<ul>
+<li>发现流程能解析出设备名、UDN 和控制地址；</li>
+<li>投屏时推过去的 URL 正是预期的局域网地址；</li>
+<li>动作序列是 <code>SetAVTransportURI → Play → GetVolume</code>；</li>
+<li>SOAP Fault、相对地址解析、<code>RelTime</code> 解析等纯函数各有独立用例。</li>
+</ul>
+<p>最终验证：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>go test ./...                       <span style="color:#75715e"># Go 全量单测</span>
+</span></span><span style="display:flex;"><span>cd frontend <span style="color:#f92672">&amp;&amp;</span> npm run typecheck    <span style="color:#75715e"># vue-tsc</span>
+</span></span><span style="display:flex;"><span>npm run build                       <span style="color:#75715e"># vite 生产构建</span>
+</span></span></code></pre></div><p>三项全部通过。真机联调只需要验证网络侧（防火墙、同网段）和音质表现。</p>
+<hr>
+<h2 id="九给使用者的三步说明">九、给使用者的三步说明</h2>
+<ol>
+<li>在小爱音箱 App 里打开「DLNA 音乐播放」，确认音箱和电脑连的是同一个 Wi-Fi；</li>
+<li>在应用播放器里随便点一首歌，点播放器条的投屏按钮 →「搜索设备」→ 选中音箱 →「投屏播放」；</li>
+<li>投屏成功后本地自动静默，进度条和音量直接遥控音箱；点「断开投屏」即可回到本地播放。</li>
+</ol>
+<p>搜不到设备时，按这个顺序排查：App 开关 → 是否同一网段 / AP 隔离 → Windows 防火墙 → 音箱重启后再搜一次。</p>
+<hr>
+<h2 id="十踩坑速查表">十、踩坑速查表</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>根因</th>
+<th>解决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>搜不到任何设备</td>
+<td>App 未开 DLNA 开关、AP 隔离、组播被拦</td>
+<td>按第九节顺序排查</td>
+</tr>
+<tr>
+<td>能搜到设备但播放失败</td>
+<td>推给音箱的是 <code>127.0.0.1</code></td>
+<td>用 <code>LANBaseURL()</code> 生成局域网地址</td>
+</tr>
+<tr>
+<td>多网卡环境下地址不对</td>
+<td>取了虚拟网卡的 IP</td>
+<td>UDP 路由探测选出口 IP</td>
+</tr>
+<tr>
+<td>音量读出来是空</td>
+<td>SOAP 包装节点覆盖了结果字段</td>
+<td>用 Token 栈只收集叶子节点</td>
+</tr>
+<tr>
+<td>前端类型检查报同名冲突</td>
+<td>生成的函数与自定义类型同名</td>
+<td>import 时加别名</td>
+</tr>
+<tr>
+<td>投屏后进度条不走</td>
+<td>本地 <code>&lt;audio&gt;</code> 的 <code>timeupdate</code> 与音箱无关</td>
+<td>定时同步设备上报的进度</td>
+</tr>
+<tr>
+<td>拖音量时音箱卡顿</td>
+<td>每个 input 事件都发一次 SOAP</td>
+<td>250ms 防抖</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="十一写在最后">十一、写在最后</h2>
+<p>这次实现里最值得复用的经验有四条：</p>
+<ol>
+<li><strong>先搞清楚数据流向再动手。</strong> &ldquo;谁拉谁&quot;搞反了，后面写再多代码都是白费；</li>
+<li><strong>控制面和数据面分开。</strong> SOAP 指令和音频流走两条链路，任何一边出问题都不会拖垮另一边；</li>
+<li><strong>给外部设备的地址要从路由表推导。</strong> 遍历网卡&quot;猜&quot;出来的 IP，在多网卡环境下几乎必错；</li>
+<li><strong>边界层输出 reason 码而不是底层异常。</strong> 前端拿到稳定的枚举值，既能友好提示，也能做自动降级。</li>
+</ol>
+<p>整个功能没有引入任何第三方 UPnP 库，只用 Go 标准库实现了 SSDP 和 SOAP；硬件不在身边时，靠协议替身也能把逻辑验证得七七八八。希望这份记录对你接入其他 DLNA 设备（不只是小爱音箱）有帮助。</p>
+<hr>
+<p><em>说明：本文按通用技术视角记录实现过程，未包含具体项目的仓库路径与版本标识。</em></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/taste-skill/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Taste Skill 上手指南：让 AI 写出不像 AI 写的前端
+                </a>
+            </div>
+        
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一先搞清楚dlna-到底是怎么投的">一、先搞清楚：DLNA 到底是怎么&quot;投&quot;的</a>
+      <ul>
+        <li><a href="#动手前要确认的前提">动手前要确认的前提</a></li>
+      </ul>
+    </li>
+    <li><a href="#二整体架构控制链路与音频链路分离">二、整体架构：控制链路与音频链路分离</a></li>
+    <li><a href="#三第一步ssdp-自动发现音箱">三、第一步：SSDP 自动发现音箱</a></li>
+    <li><a href="#四第二步让音箱拿得到音频最关键的一个坑">四、第二步：让音箱拿得到音频（最关键的一个坑）</a></li>
+    <li><a href="#五第三步soap-遥控与会话状态">五、第三步：SOAP 遥控与会话状态</a>
+      <ul>
+        <li><a href="#会话管理">会话管理</a></li>
+      </ul>
+    </li>
+    <li><a href="#六第四步wails-绑定层">六、第四步：Wails 绑定层</a></li>
+    <li><a href="#七第五步前端播放器接入">七、第五步：前端播放器接入</a></li>
+    <li><a href="#八没有真机怎么测">八、没有真机怎么测</a></li>
+    <li><a href="#九给使用者的三步说明">九、给使用者的三步说明</a></li>
+    <li><a href="#十踩坑速查表">十、踩坑速查表</a></li>
+    <li><a href="#十一写在最后">十一、写在最后</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

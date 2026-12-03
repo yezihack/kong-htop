@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Linux ip 命令完全指南</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Linux&#32;ip&#32;命令完全指南 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Linux&#32;ip&#32;命令完全指南 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Linux&#32;ip&#32;命令完全指南 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Linux&#32;ip&#32;命令完全指南 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/linux-ip/" />
+<link rel="canonical" href="https://example.com/posts/linux-ip/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/linux-ip/" />
+<meta name="twitter:url" content="https://example.com/posts/linux-ip/" />
+<meta property="og:url" content="https://example.com/posts/linux-ip/" />
+
+
+
+
+
+<meta property="og:updated_time" content=25011-25-11T112:27:25&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=25011-25-11T112:27:25&#43;0800 />
+<meta property="article:published_time" content=25011-25-11T112:27:25&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Linux ip 命令完全指南",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2025-11-25",
+    "description": "",
+    "wordCount": "1396",
+    "mainEntityOfPage": "True",
+    "dateModified": "2025-11-25",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/linux-ip/">Linux ip 命令完全指南</a>
+    </h1>
+    
+        <time datetime="2025-11-25T11:02:27&#43;0800" class="post-date">
+            November 25, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1396</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">7 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-ip">
+            <a href="https://example.com/tags/ip">ip</a>
+        </li>
+        
+        <li class="tag-工具">
+            <a href="https://example.com/tags/%E5%B7%A5%E5%85%B7">工具</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="目录">目录</h2>
+<ol>
+<li><a href="#%e7%ae%80%e4%bb%8b">简介</a></li>
+<li><a href="#%e5%9f%ba%e7%a1%80%e8%af%ad%e6%b3%95">基础语法</a></li>
+<li><a href="#%e5%91%bd%e4%bb%a4%e5%88%86%e7%b1%bb%e8%af%a6%e8%a7%a3">命令分类详解</a></li>
+<li><a href="#%e6%97%a5%e5%b8%b8%e8%bf%90%e7%bb%b4%e6%93%8d%e4%bd%9c">日常运维操作</a></li>
+<li><a href="#%e6%95%85%e9%9a%9c%e6%8e%92%e6%9f%a5%e5%ae%9e%e6%88%98">故障排查实战</a></li>
+<li><a href="#%e6%9c%80%e4%bd%b3%e5%ae%9e%e8%b7%b5">最佳实践</a></li>
+</ol>
+<hr>
+<h2 id="简介">简介</h2>
+<p><code>ip</code> 命令是 Linux 系统中用于网络配置和管理的现代化工具,属于 <code>iproute2</code> 工具包。它是传统 <code>ifconfig</code>、<code>route</code>、<code>arp</code> 等命令的替代品,功能更强大、更灵活。</p>
+<h3 id="为什么使用-ip-命令">为什么使用 ip 命令?</h3>
+<ul>
+<li><strong>功能全面</strong>: 统一管理网络接口、路由、隧道、策略路由等</li>
+<li><strong>输出清晰</strong>: 结构化的输出格式,便于脚本解析</li>
+<li><strong>持续维护</strong>: 活跃开发,支持最新的内核特性</li>
+<li><strong>性能更好</strong>: 直接与内核 netlink 接口通信</li>
+</ul>
+<hr>
+<h2 id="基础语法">基础语法</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>ip <span style="color:#f92672">[</span> OPTIONS <span style="color:#f92672">]</span> OBJECT <span style="color:#f92672">{</span> COMMAND | help <span style="color:#f92672">}</span>
+</span></span></code></pre></div><h3 id="常用选项-options">常用选项 (OPTIONS)</h3>
+<ul>
+<li><code>-4</code> 或 <code>-6</code>: 指定 IPv4 或 IPv6</li>
+<li><code>-s</code>: 显示统计信息 (statistics)</li>
+<li><code>-d</code>: 显示详细信息 (details)</li>
+<li><code>-c</code>: 彩色输出</li>
+<li><code>-br</code>: 简洁输出 (brief)</li>
+<li><code>-j</code>: JSON 格式输出</li>
+<li><code>-p</code>: 美化输出 (pretty print)</li>
+</ul>
+<h3 id="对象类型-object">对象类型 (OBJECT)</h3>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>简写</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>link</td>
+<td>l</td>
+<td>网络设备 (网卡)</td>
+</tr>
+<tr>
+<td>address</td>
+<td>addr/a</td>
+<td>IP 地址</td>
+</tr>
+<tr>
+<td>route</td>
+<td>r</td>
+<td>路由表</td>
+</tr>
+<tr>
+<td>neighbor</td>
+<td>neigh/n</td>
+<td>ARP 或 NDISC 缓存</td>
+</tr>
+<tr>
+<td>rule</td>
+<td>ru</td>
+<td>路由策略</td>
+</tr>
+<tr>
+<td>tunnel</td>
+<td>t</td>
+<td>IP 隧道</td>
+</tr>
+<tr>
+<td>maddress</td>
+<td>maddr</td>
+<td>组播地址</td>
+</tr>
+<tr>
+<td>netns</td>
+<td>netns</td>
+<td>网络命名空间</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="命令分类详解">命令分类详解</h2>
+<h3 id="1-网络接口管理-ip-link">1. 网络接口管理 (ip link)</h3>
+<h4 id="查看网络接口">查看网络接口</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看所有网络接口</span>
+</span></span><span style="display:flex;"><span>ip link show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看指定接口</span>
+</span></span><span style="display:flex;"><span>ip link show dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 简洁输出</span>
+</span></span><span style="display:flex;"><span>ip -br link show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 带统计信息</span>
+</span></span><span style="display:flex;"><span>ip -s link show eth0
+</span></span></code></pre></div><h4 id="启用禁用网络接口">启用/禁用网络接口</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 启用接口</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 禁用接口</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 down
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置 MTU</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 mtu <span style="color:#ae81ff">1400</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置 MAC 地址</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 address 00:11:22:33:44:55
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 修改接口名称</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 name wan0
+</span></span></code></pre></div><h4 id="创建虚拟接口">创建虚拟接口</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建 VLAN 接口</span>
+</span></span><span style="display:flex;"><span>ip link add link eth0 name eth0.100 type vlan id <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建网桥</span>
+</span></span><span style="display:flex;"><span>ip link add name br0 type bridge
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 veth pair (容器网络常用)</span>
+</span></span><span style="display:flex;"><span>ip link add veth0 type veth peer name veth1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 bond 接口</span>
+</span></span><span style="display:flex;"><span>ip link add bond0 type bond mode 802.3ad
+</span></span></code></pre></div><hr>
+<h3 id="2-ip-地址管理-ip-address">2. IP 地址管理 (ip address)</h3>
+<h4 id="查看-ip-地址">查看 IP 地址</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看所有地址</span>
+</span></span><span style="display:flex;"><span>ip addr show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看指定接口地址</span>
+</span></span><span style="display:flex;"><span>ip addr show dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 只显示 IPv4</span>
+</span></span><span style="display:flex;"><span>ip -4 addr show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 只显示 IPv6</span>
+</span></span><span style="display:flex;"><span>ip -6 addr show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 简洁格式</span>
+</span></span><span style="display:flex;"><span>ip -br addr show
+</span></span></code></pre></div><h4 id="添加删除-ip-地址">添加/删除 IP 地址</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 添加 IPv4 地址</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.100/24 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加带广播地址的 IP</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.100/24 brd + dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加 IPv6 地址</span>
+</span></span><span style="display:flex;"><span>ip addr add 2001:db8::1/64 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加次要地址</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.101/24 dev eth0 label eth0:1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除 IP 地址</span>
+</span></span><span style="display:flex;"><span>ip addr del 192.168.1.100/24 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 清空接口所有地址</span>
+</span></span><span style="display:flex;"><span>ip addr flush dev eth0
+</span></span></code></pre></div><hr>
+<h3 id="3-路由管理-ip-route">3. 路由管理 (ip route)</h3>
+<h4 id="查看路由表">查看路由表</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看主路由表</span>
+</span></span><span style="display:flex;"><span>ip route show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看指定路由表</span>
+</span></span><span style="display:flex;"><span>ip route show table local
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看所有路由表</span>
+</span></span><span style="display:flex;"><span>ip route show table all
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看到特定目标的路由</span>
+</span></span><span style="display:flex;"><span>ip route get 8.8.8.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 显示缓存路由</span>
+</span></span><span style="display:flex;"><span>ip route show cache
+</span></span></code></pre></div><h4 id="添加删除路由">添加/删除路由</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 添加默认路由</span>
+</span></span><span style="display:flex;"><span>ip route add default via 192.168.1.1 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加静态路由</span>
+</span></span><span style="display:flex;"><span>ip route add 10.0.0.0/8 via 192.168.1.254
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加带 metric 的路由</span>
+</span></span><span style="display:flex;"><span>ip route add 172.16.0.0/16 via 192.168.1.254 metric <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加到指定表</span>
+</span></span><span style="display:flex;"><span>ip route add 192.168.2.0/24 via 192.168.1.254 table <span style="color:#ae81ff">10</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除路由</span>
+</span></span><span style="display:flex;"><span>ip route del 10.0.0.0/8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除默认路由</span>
+</span></span><span style="display:flex;"><span>ip route del default
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 替换路由</span>
+</span></span><span style="display:flex;"><span>ip route replace default via 192.168.1.2
+</span></span></code></pre></div><h4 id="高级路由">高级路由</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 多路径负载均衡</span>
+</span></span><span style="display:flex;"><span>ip route add default <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nexthop via 192.168.1.1 weight <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  nexthop via 192.168.1.2 weight <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 策略路由 - 基于源地址</span>
+</span></span><span style="display:flex;"><span>ip rule add from 192.168.2.0/24 table <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>ip route add default via 10.0.0.1 table <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 策略路由 - 基于标记</span>
+</span></span><span style="display:flex;"><span>ip rule add fwmark <span style="color:#ae81ff">1</span> table <span style="color:#ae81ff">200</span>
+</span></span></code></pre></div><hr>
+<h3 id="4-邻居表管理-ip-neighbor">4. 邻居表管理 (ip neighbor)</h3>
+<p>ARP (IPv4) 和 NDP (IPv6) 缓存管理。</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看 ARP 缓存</span>
+</span></span><span style="display:flex;"><span>ip neigh show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看指定接口</span>
+</span></span><span style="display:flex;"><span>ip neigh show dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加静态 ARP 条目</span>
+</span></span><span style="display:flex;"><span>ip neigh add 192.168.1.1 lladdr 00:11:22:33:44:55 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除 ARP 条目</span>
+</span></span><span style="display:flex;"><span>ip neigh del 192.168.1.1 dev eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 清空 ARP 缓存</span>
+</span></span><span style="display:flex;"><span>ip neigh flush dev eth0
+</span></span></code></pre></div><hr>
+<h3 id="5-网络命名空间-ip-netns">5. 网络命名空间 (ip netns)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建命名空间</span>
+</span></span><span style="display:flex;"><span>ip netns add ns1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 列出所有命名空间</span>
+</span></span><span style="display:flex;"><span>ip netns list
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在命名空间中执行命令</span>
+</span></span><span style="display:flex;"><span>ip netns exec ns1 ip addr show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除命名空间</span>
+</span></span><span style="display:flex;"><span>ip netns del ns1
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 将接口移到命名空间</span>
+</span></span><span style="display:flex;"><span>ip link set veth1 netns ns1
+</span></span></code></pre></div><hr>
+<h2 id="日常运维操作">日常运维操作</h2>
+<h3 id="配置静态-ip">配置静态 IP</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># 完整的静态 IP 配置</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>INTERFACE<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;eth0&#34;</span>
+</span></span><span style="display:flex;"><span>IP_ADDR<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;192.168.1.100/24&#34;</span>
+</span></span><span style="display:flex;"><span>GATEWAY<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;192.168.1.1&#34;</span>
+</span></span><span style="display:flex;"><span>DNS1<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;8.8.8.8&#34;</span>
+</span></span><span style="display:flex;"><span>DNS2<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;8.8.4.4&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. 配置 IP 地址</span>
+</span></span><span style="display:flex;"><span>ip addr flush dev $INTERFACE
+</span></span><span style="display:flex;"><span>ip addr add $IP_ADDR dev $INTERFACE
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 启用接口</span>
+</span></span><span style="display:flex;"><span>ip link set $INTERFACE up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 配置网关</span>
+</span></span><span style="display:flex;"><span>ip route add default via $GATEWAY dev $INTERFACE
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 4. 配置 DNS (写入 /etc/resolv.conf)</span>
+</span></span><span style="display:flex;"><span>cat &gt; /etc/resolv.conf <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nameserver $DNS1
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">nameserver $DNS2
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><h3 id="配置网桥">配置网桥</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建网桥并添加接口</span>
+</span></span><span style="display:flex;"><span>ip link add br0 type bridge
+</span></span><span style="display:flex;"><span>ip link set br0 up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加物理接口到网桥</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 master br0
+</span></span><span style="display:flex;"><span>ip link set eth1 master br0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 配置网桥 IP</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.1/24 dev br0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看网桥信息</span>
+</span></span><span style="display:flex;"><span>ip link show master br0
+</span></span></code></pre></div><h3 id="配置-vlan">配置 VLAN</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 加载 8021q 模块</span>
+</span></span><span style="display:flex;"><span>modprobe 8021q
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建 VLAN 100</span>
+</span></span><span style="display:flex;"><span>ip link add link eth0 name eth0.100 type vlan id <span style="color:#ae81ff">100</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.100.1/24 dev eth0.100
+</span></span><span style="display:flex;"><span>ip link set eth0.100 up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除 VLAN</span>
+</span></span><span style="display:flex;"><span>ip link del eth0.100
+</span></span></code></pre></div><h3 id="配置绑定-bonding">配置绑定 (Bonding)</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建 bond 接口 (主备模式)</span>
+</span></span><span style="display:flex;"><span>ip link add bond0 type bond mode active-backup
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加从接口</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 master bond0
+</span></span><span style="display:flex;"><span>ip link set eth1 master bond0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 配置 IP 并启用</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.100/24 dev bond0
+</span></span><span style="display:flex;"><span>ip link set bond0 up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 bond 状态</span>
+</span></span><span style="display:flex;"><span>cat /proc/net/bonding/bond0
+</span></span></code></pre></div><h3 id="监控网络流量">监控网络流量</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 实时监控接口流量</span>
+</span></span><span style="display:flex;"><span>watch -n <span style="color:#ae81ff">1</span> <span style="color:#e6db74">&#34;ip -s link show eth0&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看接口统计信息</span>
+</span></span><span style="display:flex;"><span>ip -s -s link show eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输出格式化统计</span>
+</span></span><span style="display:flex;"><span>ip -s -j link show | jq
+</span></span></code></pre></div><hr>
+<h2 id="故障排查实战">故障排查实战</h2>
+<h3 id="1-网络不通诊断流程">1. 网络不通诊断流程</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 步骤 1: 检查网卡状态</span>
+</span></span><span style="display:flex;"><span>ip link show
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 确保状态为 UP,LOWER_UP</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 步骤 2: 检查 IP 地址配置</span>
+</span></span><span style="display:flex;"><span>ip addr show
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 确认 IP、掩码、广播地址正确</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 步骤 3: 检查路由</span>
+</span></span><span style="display:flex;"><span>ip route show
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 确认默认网关存在</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 步骤 4: 检查网关可达性</span>
+</span></span><span style="display:flex;"><span>ping -c <span style="color:#ae81ff">4</span> <span style="color:#66d9ef">$(</span>ip route | grep default | awk <span style="color:#e6db74">&#39;{print $3}&#39;</span><span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 步骤 5: 检查 ARP 解析</span>
+</span></span><span style="display:flex;"><span>ip neigh show
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看网关 MAC 是否解析成功</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 步骤 6: 检查 DNS</span>
+</span></span><span style="display:flex;"><span>cat /etc/resolv.conf
+</span></span><span style="display:flex;"><span>ping -c <span style="color:#ae81ff">4</span> 8.8.8.8
+</span></span></code></pre></div><h3 id="2-网卡未启动">2. 网卡未启动</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 诊断</span>
+</span></span><span style="display:flex;"><span>ip link show eth0
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 如果显示 DOWN</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 解决</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 up
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 检查驱动</span>
+</span></span><span style="display:flex;"><span>ethtool eth0
+</span></span><span style="display:flex;"><span>dmesg | grep eth0
+</span></span></code></pre></div><h3 id="3-ip-冲突检测">3. IP 冲突检测</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 发送 ARP 请求检测冲突</span>
+</span></span><span style="display:flex;"><span>arping -I eth0 -c <span style="color:#ae81ff">3</span> 192.168.1.100
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 ARP 表中是否有重复</span>
+</span></span><span style="display:flex;"><span>ip neigh show | sort
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 临时更换 IP 测试</span>
+</span></span><span style="display:flex;"><span>ip addr add 192.168.1.200/24 dev eth0
+</span></span></code></pre></div><h3 id="4-路由问题排查">4. 路由问题排查</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看到目标的完整路由路径</span>
+</span></span><span style="display:flex;"><span>ip route get 8.8.8.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 追踪路由</span>
+</span></span><span style="display:flex;"><span>traceroute 8.8.8.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 检查路由表优先级</span>
+</span></span><span style="display:flex;"><span>ip rule show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看所有路由表</span>
+</span></span><span style="display:flex;"><span>ip route show table all
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 临时添加测试路由</span>
+</span></span><span style="display:flex;"><span>ip route add 8.8.8.0/24 via 192.168.1.254
+</span></span></code></pre></div><h3 id="5-mtu-问题诊断">5. MTU 问题诊断</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看当前 MTU</span>
+</span></span><span style="display:flex;"><span>ip link show eth0 | grep mtu
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 测试 MTU (不分片)</span>
+</span></span><span style="display:flex;"><span>ping -M <span style="color:#66d9ef">do</span> -s <span style="color:#ae81ff">1472</span> 8.8.8.8
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 调整 MTU</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 mtu <span style="color:#ae81ff">1400</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 路由中指定 MTU</span>
+</span></span><span style="display:flex;"><span>ip route add 10.0.0.0/8 via 192.168.1.1 mtu <span style="color:#ae81ff">1400</span>
+</span></span></code></pre></div><h3 id="6-双网卡路由问题">6. 双网卡路由问题</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 场景: eth0 (内网), eth1 (外网)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看当前路由</span>
+</span></span><span style="display:flex;"><span>ip route show
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加策略路由</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 内网流量走 eth0</span>
+</span></span><span style="display:flex;"><span>ip rule add from 192.168.1.0/24 table <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>ip route add default via 192.168.1.1 table <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 外网流量走 eth1</span>
+</span></span><span style="display:flex;"><span>ip rule add from 10.0.0.0/24 table <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>ip route add default via 10.0.0.1 table <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 验证</span>
+</span></span><span style="display:flex;"><span>ip route get 192.168.1.100 from 192.168.1.50
+</span></span><span style="display:flex;"><span>ip route get 8.8.8.8 from 10.0.0.50
+</span></span></code></pre></div><h3 id="7-网络丢包分析">7. 网络丢包分析</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看接口错误统计</span>
+</span></span><span style="display:flex;"><span>ip -s link show eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 关键指标:</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># RX errors - 接收错误</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># TX errors - 发送错误</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># dropped - 丢弃的包</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># overruns - 缓冲区溢出</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 详细统计</span>
+</span></span><span style="display:flex;"><span>ip -s -s link show eth0
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 使用 ethtool 查看更多信息</span>
+</span></span><span style="display:flex;"><span>ethtool -S eth0
+</span></span></code></pre></div><hr>
+<h2 id="最佳实践">最佳实践</h2>
+<h3 id="1-脚本中使用-ip-命令">1. 脚本中使用 ip 命令</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e"># 始终检查命令执行结果</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> ip addr add 192.168.1.100/24 dev eth0; <span style="color:#66d9ef">then</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;IP 地址配置成功&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">else</span>
+</span></span><span style="display:flex;"><span>    echo <span style="color:#e6db74">&#34;IP 地址配置失败&#34;</span> &gt;&amp;<span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>    exit <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">fi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 使用 JSON 输出便于解析</span>
+</span></span><span style="display:flex;"><span>IP_INFO<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>ip -j addr show dev eth0<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>echo $IP_INFO | jq -r <span style="color:#e6db74">&#39;.[0].addr_info[0].local&#39;</span>
+</span></span></code></pre></div><h3 id="2-持久化配置">2. 持久化配置</h3>
+<p>ip 命令的配置是临时的,重启后失效。持久化配置方法:</p>
+<p><strong>CentOS/RHEL 系统:</strong>
+编辑 <code>/etc/sysconfig/network-scripts/ifcfg-eth0</code></p>
+<p><strong>Ubuntu/Debian 系统:</strong>
+编辑 <code>/etc/netplan/*.yaml</code> (netplan) 或 <code>/etc/network/interfaces</code></p>
+<p><strong>通用方法:</strong>
+将命令写入 <code>/etc/rc.local</code> 或创建 systemd 服务</p>
+<h3 id="3-安全建议">3. 安全建议</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 禁用不需要的接口</span>
+</span></span><span style="display:flex;"><span>ip link set eth1 down
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 限制 ARP 刷新</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">1</span> &gt; /proc/sys/net/ipv4/conf/all/arp_ignore
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">2</span> &gt; /proc/sys/net/ipv4/conf/all/arp_announce
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启用反向路径过滤</span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#ae81ff">1</span> &gt; /proc/sys/net/ipv4/conf/all/rp_filter
+</span></span></code></pre></div><h3 id="4-性能优化">4. 性能优化</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 调整网卡队列长度</span>
+</span></span><span style="display:flex;"><span>ip link set eth0 txqueuelen <span style="color:#ae81ff">10000</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启用网卡多队列</span>
+</span></span><span style="display:flex;"><span>ethtool -L eth0 combined <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 调整 ring buffer</span>
+</span></span><span style="display:flex;"><span>ethtool -G eth0 rx <span style="color:#ae81ff">4096</span> tx <span style="color:#ae81ff">4096</span>
+</span></span></code></pre></div><h3 id="5-常用别名">5. 常用别名</h3>
+<p>添加到 <code>~/.bashrc</code>:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>alias ipb<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;ip -br -c&#39;</span>
+</span></span><span style="display:flex;"><span>alias ipa<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;ip -br -c addr&#39;</span>
+</span></span><span style="display:flex;"><span>alias ipl<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;ip -br -c link&#39;</span>
+</span></span><span style="display:flex;"><span>alias ipr<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;ip -c route&#39;</span>
+</span></span></code></pre></div><hr>
+<h2 id="快速参考">快速参考</h2>
+<h3 id="常用命令速查">常用命令速查</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看</span>
+</span></span><span style="display:flex;"><span>ip a                    <span style="color:#75715e"># 查看所有地址</span>
+</span></span><span style="display:flex;"><span>ip -4 a                 <span style="color:#75715e"># 只看 IPv4</span>
+</span></span><span style="display:flex;"><span>ip r                    <span style="color:#75715e"># 查看路由</span>
+</span></span><span style="display:flex;"><span>ip n                    <span style="color:#75715e"># 查看 ARP</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 配置</span>
+</span></span><span style="display:flex;"><span>ip a add IP/MASK dev IF      <span style="color:#75715e"># 添加 IP</span>
+</span></span><span style="display:flex;"><span>ip r add default via GW      <span style="color:#75715e"># 添加默认网关</span>
+</span></span><span style="display:flex;"><span>ip l set IF up               <span style="color:#75715e"># 启用接口</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 删除</span>
+</span></span><span style="display:flex;"><span>ip a del IP/MASK dev IF      <span style="color:#75715e"># 删除 IP</span>
+</span></span><span style="display:flex;"><span>ip r del NET                 <span style="color:#75715e"># 删除路由</span>
+</span></span><span style="display:flex;"><span>ip l set IF down             <span style="color:#75715e"># 禁用接口</span>
+</span></span></code></pre></div><h3 id="与传统命令对比">与传统命令对比</h3>
+<table>
+<thead>
+<tr>
+<th>传统命令</th>
+<th>ip 命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ifconfig</td>
+<td>ip addr</td>
+<td>查看 IP 地址</td>
+</tr>
+<tr>
+<td>ifconfig eth0 up</td>
+<td>ip link set eth0 up</td>
+<td>启用接口</td>
+</tr>
+<tr>
+<td>route -n</td>
+<td>ip route</td>
+<td>查看路由表</td>
+</tr>
+<tr>
+<td>arp -n</td>
+<td>ip neigh</td>
+<td>查看 ARP 表</td>
+</tr>
+<tr>
+<td>ifconfig eth0 192.168.1.1</td>
+<td>ip addr add 192.168.1.1/24 dev eth0</td>
+<td>配置 IP</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="总结">总结</h2>
+<p><code>ip</code> 命令是现代 Linux 网络管理的核心工具,掌握它对于系统管理员至关重要。关键要点:</p>
+<ol>
+<li><strong>统一性</strong>: 一个命令管理所有网络配置</li>
+<li><strong>灵活性</strong>: 支持复杂的网络场景和策略</li>
+<li><strong>可脚本化</strong>: 输出格式友好,便于自动化</li>
+<li><strong>持续更新</strong>: 紧跟内核特性发展</li>
+</ol>
+<p>建议在日常工作中逐步替换传统的 <code>ifconfig</code> 和 <code>route</code> 命令,充分利用 <code>ip</code> 命令的强大功能。</p>
+<hr>
+<p><strong>相关资源:</strong></p>
+<ul>
+<li>man ip</li>
+<li>man ip-address</li>
+<li>man ip-route</li>
+<li>man ip-link</li>
+<li><a href="https://wiki.linuxfoundation.org/networking/iproute2" target="_blank">iproute2 官方文档</a></li>
+</ul>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-net/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Kubernetes 网络深度解析：从入门到实战
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/linux-conntrack/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    深入理解 Linux conntrack：原理、用途、调优与生产实践
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#目录">目录</a></li>
+    <li><a href="#简介">简介</a>
+      <ul>
+        <li><a href="#为什么使用-ip-命令">为什么使用 ip 命令?</a></li>
+      </ul>
+    </li>
+    <li><a href="#基础语法">基础语法</a>
+      <ul>
+        <li><a href="#常用选项-options">常用选项 (OPTIONS)</a></li>
+        <li><a href="#对象类型-object">对象类型 (OBJECT)</a></li>
+      </ul>
+    </li>
+    <li><a href="#命令分类详解">命令分类详解</a>
+      <ul>
+        <li><a href="#1-网络接口管理-ip-link">1. 网络接口管理 (ip link)</a></li>
+        <li><a href="#2-ip-地址管理-ip-address">2. IP 地址管理 (ip address)</a></li>
+        <li><a href="#3-路由管理-ip-route">3. 路由管理 (ip route)</a></li>
+        <li><a href="#4-邻居表管理-ip-neighbor">4. 邻居表管理 (ip neighbor)</a></li>
+        <li><a href="#5-网络命名空间-ip-netns">5. 网络命名空间 (ip netns)</a></li>
+      </ul>
+    </li>
+    <li><a href="#日常运维操作">日常运维操作</a>
+      <ul>
+        <li><a href="#配置静态-ip">配置静态 IP</a></li>
+        <li><a href="#配置网桥">配置网桥</a></li>
+        <li><a href="#配置-vlan">配置 VLAN</a></li>
+        <li><a href="#配置绑定-bonding">配置绑定 (Bonding)</a></li>
+        <li><a href="#监控网络流量">监控网络流量</a></li>
+      </ul>
+    </li>
+    <li><a href="#故障排查实战">故障排查实战</a>
+      <ul>
+        <li><a href="#1-网络不通诊断流程">1. 网络不通诊断流程</a></li>
+        <li><a href="#2-网卡未启动">2. 网卡未启动</a></li>
+        <li><a href="#3-ip-冲突检测">3. IP 冲突检测</a></li>
+        <li><a href="#4-路由问题排查">4. 路由问题排查</a></li>
+        <li><a href="#5-mtu-问题诊断">5. MTU 问题诊断</a></li>
+        <li><a href="#6-双网卡路由问题">6. 双网卡路由问题</a></li>
+        <li><a href="#7-网络丢包分析">7. 网络丢包分析</a></li>
+      </ul>
+    </li>
+    <li><a href="#最佳实践">最佳实践</a>
+      <ul>
+        <li><a href="#1-脚本中使用-ip-命令">1. 脚本中使用 ip 命令</a></li>
+        <li><a href="#2-持久化配置">2. 持久化配置</a></li>
+        <li><a href="#3-安全建议">3. 安全建议</a></li>
+        <li><a href="#4-性能优化">4. 性能优化</a></li>
+        <li><a href="#5-常用别名">5. 常用别名</a></li>
+      </ul>
+    </li>
+    <li><a href="#快速参考">快速参考</a>
+      <ul>
+        <li><a href="#常用命令速查">常用命令速查</a></li>
+        <li><a href="#与传统命令对比">与传统命令对比</a></li>
+      </ul>
+    </li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

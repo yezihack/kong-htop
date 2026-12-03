@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>集群 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E9%9B%86%E7%BE%A4/</link>
+    <description>Recent content in 集群 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 17 Oct 2025 09:32:51 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E9%9B%86%E7%BE%A4/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Redis 集群完全指南：从原理到实战</title>
+      <link>https://example.com/posts/redis-cluster/</link>
+      <pubDate>Fri, 17 Oct 2025 09:32:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/redis-cluster/</guid>
+      <description>目录 为什么需要 Redis 集群 Redis 集群核心概念 集群架构深度解析 搭建第一个 Redis 集群 集群操作命令大全 数据分片与路由 故障检测与自动恢复 集群扩容与缩容 性能优化与最佳实践 常见问题与故障排查 1. 为什么需要 Redis 集群 1.1 单机 Redis 的局限性 问题一：容量瓶颈
+单机 Redis 内存上限：- 理论上限：512GB（受操作系统限制）- 实际生产：通常 32GB-64GB- 问题：业务数据超过单机容量怎么办？ 问题二：性能瓶颈
+单机 QPS 极限：- 读操作：约 10万 QPS- 写操作：约 8万 QPS- 问题：高并发场景无法满足 问题三：可用性问题
+单点故障：- 主机宕机 → 服务完全不可用- 硬件故障 → 数据可能丢失- 维护升级 → 必须停机 1.2 Redis 集群的优势 特性 单机 Redis 主从复制 Redis 集群 数据容量 受限于单机内存 受限于单机内存 ✅ 水平扩展，无限容量 读性能 约 10万 QPS ✅ 可扩展（主从分离） ✅ 线性扩展 写性能 约 8万 QPS 受限于主节点 ✅ 线性扩展 高可用 ❌ 单点故障 ⚠️ 需要 Sentinel ✅ 自动故障转移 数据分片 ❌ 不支持 ❌ 不支持 ✅ 自动分片 2.</description>
+    </item>
+    
+  </channel>
+</rss>

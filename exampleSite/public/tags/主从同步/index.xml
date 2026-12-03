@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>主从同步 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E4%B8%BB%E4%BB%8E%E5%90%8C%E6%AD%A5/</link>
+    <description>Recent content in 主从同步 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Sep 2025 18:30:05 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E4%B8%BB%E4%BB%8E%E5%90%8C%E6%AD%A5/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 主从同步修复完整指南</title>
+      <link>https://example.com/posts/mysql-fix-replica/</link>
+      <pubDate>Thu, 04 Sep 2025 18:30:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-fix-replica/</guid>
+      <description>MySQL 主从同步是保证数据高可用性的重要技术。当主从同步出现问题时，需要通过重新同步来修复。本文将详细介绍修复流程，明确标注每个命令的执行位置。
+环境说明 主库服务器：10.244.1.10（Master） 从库服务器：从库IP（Slave） 数据库：mybook 同步方式：基于 GTID 的主从同步 第一步：主库操作 - 备份数据 1.1 登录主库服务器并执行备份 执行位置：主库服务器（10.244.1.10）
+# 1. SSH 登录主库服务器 ssh root@10.244.1.10 # 2. 执行 mysqldump 备份命令 mysqldump --single-transaction \ --routines \ --triggers \ --master-data=2 \ --set-gtid-purged=ON \ --databases mybook \ -u root -p &amp;gt; /tmp/mybook_backup_$(date +%Y%m%d_%H%M%S).sql # 输入 MySQL root 密码后等待备份完成... 参数说明：
+参数 说明 --single-transaction 保证备份的一致性，适用于 InnoDB 表 --routines 备份存储过程和函数 --triggers 备份触发器 --master-data=2 在备份文件中记录二进制日志位置信息（注释形式） --set-gtid-purged=ON 在备份文件中包含 GTID 信息 --databases mybook 指定要备份的数据库名称 -u root -p 使用 root 用户连接，提示输入密码 1.</description>
+    </item>
+    
+  </channel>
+</rss>

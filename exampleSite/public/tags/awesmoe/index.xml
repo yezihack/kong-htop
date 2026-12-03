@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>awesmoe on Kong-Htop Example</title>
+    <link>https://example.com/tags/awesmoe/</link>
+    <description>Recent content in awesmoe on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 28 Sep 2021 20:35:09 +0800</lastBuildDate><atom:link href="https://example.com/tags/awesmoe/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Awesome Go</title>
+      <link>https://example.com/posts/awesome-go/</link>
+      <pubDate>Tue, 28 Sep 2021 20:35:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/awesome-go/</guid>
+      <description> 收录极好的Golang库及框架，也是本人使用过，认为不错的。分享给大家。
+框架类 名称 网址 Gin Web 框架 https://github.com/gin-gonic/gin Colly 爬虫框架 https://github.com/gocolly/colly 工具类 名称 网址 Gjson 动态获取JSON https://github.com/tidwall/gjson Sjson 动态设置JSON https://github.com/tidwall/sjson 关于我 我的博客：https://yezihack.github.io
+欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
+    </item>
+    
+  </channel>
+</rss>

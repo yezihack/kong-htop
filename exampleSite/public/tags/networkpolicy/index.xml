@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>networkpolicy on Kong-Htop Example</title>
+    <link>https://example.com/tags/networkpolicy/</link>
+    <description>Recent content in networkpolicy on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 04 Aug 2025 17:53:05 +0800</lastBuildDate><atom:link href="https://example.com/tags/networkpolicy/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kubernetes NetworkPolicy 完全指南：从入门到实战</title>
+      <link>https://example.com/posts/networkpolicy/</link>
+      <pubDate>Mon, 04 Aug 2025 17:53:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/networkpolicy/</guid>
+      <description>前言 在 Kubernetes 集群中，默认情况下所有 Pod 之间都可以自由通信。但在生产环境中，我们往往需要对网络流量进行精细化控制，这时就需要用到 NetworkPolicy。本文将从基础概念到实际应用，全面介绍 NetworkPolicy 的使用方法。
+什么是 NetworkPolicy？ NetworkPolicy 是 Kubernetes 的一种资源对象，用于定义 Pod 之间的网络访问规则。它类似于传统网络中的防火墙规则，可以控制：
+入站流量（Ingress）：哪些来源可以访问目标 Pod 出站流量（Egress）：目标 Pod 可以访问哪些目的地 前置条件 在开始之前，确保您的集群满足以下条件：
+1. CNI 插件支持 NetworkPolicy 需要 CNI 插件的支持，常见支持的插件包括：
+Calico（推荐） Cilium Weave Net Antrea ⚠️ 注意：Flannel 默认不支持 NetworkPolicy
+2. 验证支持情况 # 检查当前 CNI 插件 kubectl get pods -n kube-system | grep -E &amp;#34;(calico|cilium|weave|antrea)&amp;#34; # 创建测试策略验证支持 kubectl apply -f - &amp;lt;&amp;lt;EOF apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: test-policy namespace: default spec: podSelector: {} policyTypes: [] EOF # 如果支持，会输出 &amp;#34;networkpolicy/test-policy created&amp;#34; kubectl get networkpolicies -n default NetworkPolicy 基础语法 完整结构示例 apiVersion: networking.</description>
+    </item>
+    
+  </channel>
+</rss>

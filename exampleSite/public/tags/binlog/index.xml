@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>binlog on Kong-Htop Example</title>
+    <link>https://example.com/tags/binlog/</link>
+    <description>Recent content in binlog on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Sep 2025 10:13:09 +0800</lastBuildDate><atom:link href="https://example.com/tags/binlog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 开启 Binlog 与误删除后的数据库恢复实战</title>
+      <link>https://example.com/posts/mysql-binlog-use/</link>
+      <pubDate>Mon, 22 Sep 2025 10:13:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog-use/</guid>
+      <description>在日常运维工作中，MySQL 的 binlog（二进制日志） 往往是最后一道“后悔药”。 很多新手 DBA 或开发者认为 单实例不需要 binlog，直到哪一天手滑执行了 DROP DATABASE，才发现： ——没有 binlog，数据只能恢复到最近一次全量备份； ——有了 binlog，我们就能基于 时间点恢复（PITR） 把数据救回来。
+这篇文章将从 开启 binlog、误删除恢复演练 到 生产环境最佳实践，带你完整走一遍。
+一、为什么要开启 binlog？ binlog 的作用主要有三点：
+数据恢复：结合全量备份，支持时间点恢复（Point-In-Time Recovery，PITR）。 主从复制：MySQL 主从架构依赖 binlog。 审计与排查：可以追溯数据修改的来源与内容。 不开启 binlog，你的恢复手段就只能依赖全量备份，而全量备份通常是 T+1 或每周一次，数据丢失窗口巨大。
+二、如何开启 binlog 1. 修改 MySQL 配置 在 /etc/my.cnf（或 /etc/mysql/my.cnf）中，[mysqld] 段添加：
+[mysqld] # 开启 binlog log_bin = /var/lib/mysql/mysql-bin # server-id 必须非0（即使单机也要设置） server-id = 1 # binlog 格式：ROW 更安全（记录行级别变化） binlog_format = ROW # binlog 过期清理天数, 5.7 expire_logs_days = 7 # binlog 过期清理天数, 8.</description>
+    </item>
+    
+    <item>
+      <title>MySQL持久化参数深度解析与面试指南</title>
+      <link>https://example.com/posts/mysql-binlog/</link>
+      <pubDate>Tue, 05 Aug 2025 14:23:49 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog/</guid>
+      <description>1. 核心参数详解 1.1. sync_binlog 参数 1.1.1. 参数含义 sync_binlog 控制MySQL何时将二进制日志从OS缓存同步到磁盘。
+1.1.2. 可选值与含义 sync_binlog = 0：完全依赖操作系统，MySQL不主动同步 sync_binlog = 1：每次事务提交后立即同步到磁盘 sync_binlog = N (N&amp;gt;1)：每N次事务提交后同步一次 1.1.3. 工作机制 事务提交 → 写入binlog buffer → 写入OS cache → sync_binlog控制 → 刷写到磁盘 1.1.4. 配置建议 # 生产环境推荐配置 sync_binlog = 1 # 最高安全级别 # 高并发场景可考虑 sync_binlog = 10 # 平衡性能与安全 # 开发测试环境 sync_binlog = 0 # 最佳性能 1.2. innodb_flush_log_at_trx_commit 参数 1.2.1. 参数含义 控制InnoDB事务日志（redo log）的刷盘策略。
+1.2.2. 可选值详解 0：每秒刷写一次，事务提交时不立即刷盘 1：每次事务提交都立即刷写到磁盘（最安全） 2：每次事务提交写入OS缓存，每秒刷写到磁盘 1.2.3. 工作流程对比 值为0: 事务提交 → redo log buffer → (每秒) → OS cache → 磁盘 值为1: 事务提交 → redo log buffer → OS cache → 立即刷盘 值为2: 事务提交 → redo log buffer → OS cache → (每秒) → 磁盘 1.</description>
+    </item>
+    
+  </channel>
+</rss>

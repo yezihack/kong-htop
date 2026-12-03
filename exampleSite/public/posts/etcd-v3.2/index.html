@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - 云运维笔记(10) Etcd V3.2 集群二进制搭建</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(10)&#32;Etcd&#32;V3.2&#32;集群二进制搭建 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(10)&#32;Etcd&#32;V3.2&#32;集群二进制搭建 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(10)&#32;Etcd&#32;V3.2&#32;集群二进制搭建 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;云运维笔记(10)&#32;Etcd&#32;V3.2&#32;集群二进制搭建 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/etcd-v3.2/" />
+<link rel="canonical" href="https://example.com/posts/etcd-v3.2/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/etcd-v3.2/" />
+<meta name="twitter:url" content="https://example.com/posts/etcd-v3.2/" />
+<meta property="og:url" content="https://example.com/posts/etcd-v3.2/" />
+
+
+
+
+
+<meta property="og:updated_time" content=16005-16-11T524:46:23&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=16005-16-11T524:46:23&#43;0800 />
+<meta property="article:published_time" content=16005-16-11T524:46:23&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "云运维笔记(10) Etcd V3.2 集群二进制搭建",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2023-05-16",
+    "description": "",
+    "wordCount": "770",
+    "mainEntityOfPage": "True",
+    "dateModified": "2023-05-16",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/etcd-v3.2/">云运维笔记(10) Etcd V3.2 集群二进制搭建</a>
+    </h1>
+    
+        <time datetime="2023-05-16T11:24:46&#43;0800" class="post-date">
+            May 16, 2023
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">770</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-etcd">
+            <a href="https://example.com/tags/etcd">etcd</a>
+        </li>
+        
+        <li class="tag-etcd-3.2">
+            <a href="https://example.com/tags/etcd-3.2">etcd-3.2</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="1-准备工作">1. 准备工作</h2>
+<p>搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。</p>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>HOSTNAME</th>
+<th>IP</th>
+<th>etcd 节点名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>kube-10</td>
+<td>192.168.9.10</td>
+<td>etcd01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>kube-11</td>
+<td>192.168.9.11</td>
+<td>etcd02</td>
+</tr>
+<tr>
+<td>3</td>
+<td>kube-13</td>
+<td>192.168.9.13</td>
+<td>etcd03</td>
+</tr>
+</tbody>
+</table>
+<p>创建目录：</p>
+<ul>
+<li>bin 存储 etcd 二进制文件</li>
+<li>data 存储数据目录</li>
+<li>sh 脚本目录</li>
+<li>ssl 证书目录</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 每个机器上都执行</span>
+</span></span><span style="display:flex;"><span>mkdir -p /opt/etcd/<span style="color:#f92672">{</span>bin,data,sh,ssl<span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="2-证书生成">2. 证书生成</h2>
+<h3 id="21-cfssl-工具">2.1. cfssl 工具</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 下载</span>
+</span></span><span style="display:flex;"><span>wget https://pkg.cfssl.org/R1.2/cfssl_linux-amd64
+</span></span><span style="display:flex;"><span>wget https://pkg.cfssl.org/R1.2/cfssljson_linux-amd64
+</span></span><span style="display:flex;"><span>wget https://pkg.cfssl.org/R1.2/cfssl-certinfo_linux-amd64
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 改名</span>
+</span></span><span style="display:flex;"><span>mv cfssl_linux-amd64 cfssl
+</span></span><span style="display:flex;"><span>mv cfssljson_linux-amd64 cfssljson
+</span></span><span style="display:flex;"><span>mv cfssl-certinfo_linux-amd64 cfssl-certinfo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加执行权限</span>
+</span></span><span style="display:flex;"><span>chmod +x cfssl cfssljson cfssl-certinfo
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 复制到 /usr/local/bin</span>
+</span></span><span style="display:flex;"><span>cp cfssl cfssl-cerinfo cfssljson /usr/local/bin
+</span></span></code></pre></div><h3 id="22-生成-json-配置">2.2. 生成 json 配置</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src/certs
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 生成默认配置</span>
+</span></span><span style="display:flex;"><span>cfssl print-defaults config &gt; ca-config.json 
+</span></span><span style="display:flex;"><span>cfssl print-defaults csr &gt; ca-csr.json
+</span></span></code></pre></div><p>修改 ca-csr.json 文件</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;CN&#34;</span>: <span style="color:#e6db74">&#34;CA&#34;</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;key&#34;</span>: <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;algo&#34;</span>: <span style="color:#e6db74">&#34;rsa&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;size&#34;</span>: <span style="color:#ae81ff">2048</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">}</span>,
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;names&#34;</span>: <span style="color:#f92672">[</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">{</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;C&#34;</span>: <span style="color:#e6db74">&#34;CN&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;ST&#34;</span>: <span style="color:#e6db74">&#34;BeiJing&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;L&#34;</span>: <span style="color:#e6db74">&#34;BeiJing&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;O&#34;</span>: <span style="color:#e6db74">&#34;etcd&#34;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#34;OU&#34;</span>: <span style="color:#e6db74">&#34;System&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">}</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><p>生成 ca 相关证书：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># cfssl gencert -initca ca-csr.json | cfssljson -bare ca</span>
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> generating a new CA key and certificate from CSR
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> generate received request
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> received CSR
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> generating key: rsa-2048
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> encoded CSR
+</span></span><span style="display:flex;"><span>2023/04/24 07:32:57 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> signed certificate with serial number <span style="color:#ae81ff">375456288458839559624029196548550817711678376679</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>├── ca-config.json
+</span></span><span style="display:flex;"><span>├── ca.csr  <span style="color:#75715e"># 新增 ca 请求文件</span>
+</span></span><span style="display:flex;"><span>├── ca-csr.json
+</span></span><span style="display:flex;"><span>├── ca-key.pem <span style="color:#75715e"># 新增 ca 私钥</span>
+</span></span><span style="display:flex;"><span>└── ca.pem   <span style="color:#75715e"># 新增 ca证书</span>
+</span></span></code></pre></div><p>修改 ca-config.json</p>
+<ul>
+<li>ca-config.json：可以定义多个 profiles，分别指定不同的过期时间、使用场景等参数；后续在签名证书时使用某个 profile；</li>
+<li>signing：表示该证书可用于签名其它证书；生成的 ca.pem 证书中 CA=TRUE；</li>
+<li>server auth：表示 client 可以用该 CA 对 server 提供的证书进行验证</li>
+<li>client auth：表示 server 可以用该CA对 client 提供的证书进行验证</li>
+<li>peer auth：表示 etcd 节点与节点之间通信提供的证书进行验证</li>
+<li>expiry：也表示过期时间，如果不写以 default 中的为准。</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;signing&#34;</span>:{
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;default&#34;</span>:{
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;expiry&#34;</span>:<span style="color:#e6db74">&#34;87600h&#34;</span>
+</span></span><span style="display:flex;"><span>        },
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;profiles&#34;</span>:{
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;etcd&#34;</span>:{
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;usages&#34;</span>:[
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;signing&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;key encipherment&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;server auth&#34;</span>,
+</span></span><span style="display:flex;"><span>                    <span style="color:#e6db74">&#34;client auth&#34;</span>
+</span></span><span style="display:flex;"><span>                ],
+</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;expiry&#34;</span>:<span style="color:#e6db74">&#34;87600h&#34;</span>
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>新增 etcd 签发证书 etct-csr.json 文件</p>
+<ul>
+<li>将服务地址填入</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;CN&#34;</span>:<span style="color:#e6db74">&#34;etcd&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;key&#34;</span>:{
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;algo&#34;</span>:<span style="color:#e6db74">&#34;rsa&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;size&#34;</span>:<span style="color:#ae81ff">2048</span>
+</span></span><span style="display:flex;"><span>    },
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;hosts&#34;</span>:[
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;localhost&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;127.0.0.1&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;192.168.9.10&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;192.168.9.11&#34;</span>,
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#34;192.168.9.13&#34;</span>
+</span></span><span style="display:flex;"><span>    ],
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;names&#34;</span>:[
+</span></span><span style="display:flex;"><span>        {
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;C&#34;</span>: <span style="color:#e6db74">&#34;CN&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;ST&#34;</span>: <span style="color:#e6db74">&#34;BeiJing&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;L&#34;</span>: <span style="color:#e6db74">&#34;BeiJing&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;O&#34;</span>: <span style="color:#e6db74">&#34;etcd&#34;</span>,
+</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;OU&#34;</span>: <span style="color:#e6db74">&#34;System&#34;</span>
+</span></span><span style="display:flex;"><span>        }
+</span></span><span style="display:flex;"><span>    ]
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>生成 etcd 相关证书：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cfssl gencert -ca<span style="color:#f92672">=</span>ca.pem -ca-key<span style="color:#f92672">=</span>ca-key.pem -config<span style="color:#f92672">=</span>ca-config.json -profile<span style="color:#f92672">=</span>etcd etcd-csr.json | cfssljson -bare etcd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> generate received request
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> received CSR
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> generating key: rsa-2048
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> encoded CSR
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>INFO<span style="color:#f92672">]</span> signed certificate with serial number <span style="color:#ae81ff">299977400939279198682002747109587400028800435906</span>
+</span></span><span style="display:flex;"><span>2023/04/24 07:42:34 <span style="color:#f92672">[</span>WARNING<span style="color:#f92672">]</span> This certificate lacks a <span style="color:#e6db74">&#34;hosts&#34;</span> field. This makes it unsuitable <span style="color:#66d9ef">for</span>
+</span></span><span style="display:flex;"><span>websites. For more information see the Baseline Requirements <span style="color:#66d9ef">for</span> the Issuance and Management
+</span></span><span style="display:flex;"><span>of Publicly-Trusted Certificates, v.1.1.6, from the CA/Browser Forum <span style="color:#f92672">(</span>https://cabforum.org<span style="color:#f92672">)</span>;
+</span></span><span style="display:flex;"><span>specifically, section 10.2.3 <span style="color:#f92672">(</span><span style="color:#e6db74">&#34;Information Requirements&#34;</span><span style="color:#f92672">)</span>.
+</span></span></code></pre></div><p>参数解释：</p>
+<ul>
+<li><code>-config=ca-config.json</code> 使用 ca-config 文件。</li>
+<li><code>-profile=etcd</code> 是使用 ca-config.json profiles.etcd 字段里的信息。</li>
+<li><code>-bare etcd</code> 生成名称为 etcd 前缀。</li>
+</ul>
+<p>文件列表信息：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>├── ca-key.pem <span style="color:#75715e"># ca 根私钥</span>
+</span></span><span style="display:flex;"><span>├── ca.pem  <span style="color:#75715e"># ca 根证书</span>
+</span></span><span style="display:flex;"><span>├── etcd-key.pem <span style="color:#75715e"># etcd 私钥</span>
+</span></span><span style="display:flex;"><span>└── etcd.pem <span style="color:#75715e"># etcd 证书</span>
+</span></span></code></pre></div><p>证书验证</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cfssl-certinfo -cert etcd.pem
+</span></span></code></pre></div><p>复制证书</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cp ca-key.pem ca.pem etcd-key.pem etcd.pem /opt/etcd/ssl
+</span></span></code></pre></div><h2 id="3-部署-etcd">3. 部署 ETCD</h2>
+<h3 id="31-下载软件">3.1. 下载软件</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>wget https://github.com/etcd-io/etcd/releases/download/v3.2.32/etcd-v3.2.32-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tar -zxvf etcd-v3.2.32-linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cp etcd-v3.2.32-linux-amd64/etcd etcd-v3.2.32-linux-amd64/etcdctl /opt/etcd/bin
+</span></span></code></pre></div><h3 id="32-制作启动脚本">3.2. 制作启动脚本</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/etcd/sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>touch start.sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>chmod +x start.sh
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#75715e">#################</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#  etcd 启动脚本</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#################</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 本机的基本信息</span>
+</span></span><span style="display:flex;"><span>ETCD_NAME<span style="color:#f92672">=</span>etcd01 <span style="color:#75715e"># 修改成对应的节点名称。</span>
+</span></span><span style="display:flex;"><span>HOST<span style="color:#f92672">=</span>192.168.9.10 <span style="color:#75715e"># 填写本服务器的地址，在192.168.9.10 就填 192.168.9.10</span>
+</span></span><span style="display:flex;"><span>ETCD_DATA_DIR<span style="color:#f92672">=</span>/opt/etcd/data
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 所有节点的信息</span>
+</span></span><span style="display:flex;"><span>etcd01<span style="color:#f92672">=</span>192.168.9.10
+</span></span><span style="display:flex;"><span>etcd02<span style="color:#f92672">=</span>192.168.9.11
+</span></span><span style="display:flex;"><span>etcd03<span style="color:#f92672">=</span>192.168.9.13
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 通信信息</span>
+</span></span><span style="display:flex;"><span>ETCD_LISTEN_PEER_URLS<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>HOST<span style="color:#e6db74">}</span>:2380
+</span></span><span style="display:flex;"><span>ETCD_LISTEN_CLIENT_URLS<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>HOST<span style="color:#e6db74">}</span>:2379
+</span></span><span style="display:flex;"><span>ETCD_INITIAL_ADVERTISE_PEER_URLS<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>HOST<span style="color:#e6db74">}</span>:2380
+</span></span><span style="display:flex;"><span>ETCD_ADVERTISE_CLIENT_URLS<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>HOST<span style="color:#e6db74">}</span>:2379,http://127.0.0.1:2379
+</span></span><span style="display:flex;"><span>ETCD_INITIAL_CLUSTER<span style="color:#f92672">=</span>etcd01<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>etcd01<span style="color:#e6db74">}</span>:2380,etcd02<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>etcd02<span style="color:#e6db74">}</span>:2380,etcd03<span style="color:#f92672">=</span>https://<span style="color:#e6db74">${</span>etcd03<span style="color:#e6db74">}</span>:2380
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 证书信息</span>
+</span></span><span style="display:flex;"><span>CA_FILE<span style="color:#f92672">=</span>/opt/etcd/ssl/ca.pem <span style="color:#75715e"># 根证书</span>
+</span></span><span style="display:flex;"><span>KEY_FILE<span style="color:#f92672">=</span>/opt/etcd/ssl/etcd-key.pem <span style="color:#75715e"># 服务器私钥</span>
+</span></span><span style="display:flex;"><span>CERT_FILE<span style="color:#f92672">=</span>/opt/etcd/ssl/etcd.pem <span style="color:#75715e"># 服务器证书</span>
+</span></span><span style="display:flex;"><span>ETCD_INITIAL_CLUSTER_TOKEN<span style="color:#f92672">=</span>etcd-cluster
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 启动命令</span>
+</span></span><span style="display:flex;"><span>/opt/etcd/bin/etcd <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --name <span style="color:#e6db74">${</span>ETCD_NAME<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --data-dir<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>ETCD_DATA_DIR<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --listen-peer-urls <span style="color:#e6db74">${</span>ETCD_LISTEN_PEER_URLS<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --listen-client-urls <span style="color:#e6db74">${</span>ETCD_LISTEN_CLIENT_URLS<span style="color:#e6db74">}</span>,http://127.0.0.1:2379 <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --quota-backend-bytes <span style="color:#ae81ff">800000000</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --initial-advertise-peer-urls <span style="color:#e6db74">${</span>ETCD_INITIAL_ADVERTISE_PEER_URLS<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --advertise-client-urls <span style="color:#e6db74">${</span>ETCD_ADVERTISE_CLIENT_URLS<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --initial-cluster <span style="color:#e6db74">${</span>ETCD_INITIAL_CLUSTER<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --initial-cluster-token <span style="color:#e6db74">${</span>ETCD_INITIAL_CLUSTER_TOKEN<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --ca-file <span style="color:#e6db74">${</span>CA_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --peer-ca-file <span style="color:#e6db74">${</span>CA_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --cert-file <span style="color:#e6db74">${</span>CERT_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --key-file <span style="color:#e6db74">${</span>KEY_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --client-cert-auth <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --trusted-ca-file <span style="color:#e6db74">${</span>CA_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --peer-cert-file <span style="color:#e6db74">${</span>CERT_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --peer-key-file <span style="color:#e6db74">${</span>KEY_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --peer-client-cert-auth <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --peer-trusted-ca-file <span style="color:#e6db74">${</span>CA_FILE<span style="color:#e6db74">}</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --initial-cluster-state new <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --log-output stdout <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --logger<span style="color:#f92672">=</span>zap
+</span></span></code></pre></div><h3 id="33-使用-systemd-管理">3.3. 使用 systemd 管理</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/systemd/system/etcd.service <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Unit]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Description=etcd
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Documentation=https://github.com/coreos/etcd
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">After=network.target
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Service]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">User=root
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ExecStart=/opt/etcd/sh/start.sh
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">Restart=on-failure
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">RestartSec=10s
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">LimitNOFILE=65536
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">[Install]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">WantedBy=multi-user.target
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span></code></pre></div><p>管理</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl daemon-reload
+</span></span><span style="display:flex;"><span>systemctl enable etcd
+</span></span><span style="display:flex;"><span>systemctl start etcd
+</span></span><span style="display:flex;"><span>systemctl restart etcd
+</span></span></code></pre></div><h2 id="4-打包分发">4. 打包分发</h2>
+<ul>
+<li>把 /opt/etcd 下的文件分发到其它机器上</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tar --exclude<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;etcd/data/*&#39;</span> -zcvf etcd.tgz etcd
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 发送服务器</span>
+</span></span><span style="display:flex;"><span>nc 192.168.9.11 <span style="color:#ae81ff">9999</span> &lt; etcd.tgz
+</span></span><span style="display:flex;"><span>nc 192.168.9.13 <span style="color:#ae81ff">9999</span> &lt; etcd.tgz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 接收服务器</span>
+</span></span><span style="display:flex;"><span>cd /opt/
+</span></span><span style="display:flex;"><span>nc -l <span style="color:#ae81ff">9999</span> &gt; etcd.tgz
+</span></span></code></pre></div><p>修改 /opt/etcd/sh/start.sh 文件的二行信息</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 192.168.9.10</span>
+</span></span><span style="display:flex;"><span>ETCD_NAME<span style="color:#f92672">=</span>etcd01
+</span></span><span style="display:flex;"><span>HOST<span style="color:#f92672">=</span>192.168.9.10
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 192.168.9.11</span>
+</span></span><span style="display:flex;"><span>ETCD_NAME<span style="color:#f92672">=</span>etcd02
+</span></span><span style="display:flex;"><span>HOST<span style="color:#f92672">=</span>192.168.9.10
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 192.168.9.13</span>
+</span></span><span style="display:flex;"><span>ETCD_NAME<span style="color:#f92672">=</span>etcd03
+</span></span><span style="display:flex;"><span>HOST<span style="color:#f92672">=</span>192.168.9.13
+</span></span></code></pre></div><h2 id="5-验证-etcd-集群">5. 验证 ETCD 集群</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 当前 etcd 状态</span>
+</span></span><span style="display:flex;"><span>ETCDCTL_API<span style="color:#f92672">=</span><span style="color:#ae81ff">3</span> /opt/etcd/bin/etcdctl endpoint health
+</span></span><span style="display:flex;"><span>127.0.0.1:2379 is healthy: successfully committed proposal: took <span style="color:#f92672">=</span> 3.469256ms
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看集群健康状态</span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># /opt/etcd/bin/etcdctl cluster-health</span>
+</span></span><span style="display:flex;"><span>member 8221ca9600a5f70e is healthy: got healthy result from http://127.0.0.1:2379
+</span></span><span style="display:flex;"><span>member b0e02ecc310302e5 is healthy: got healthy result from http://127.0.0.1:2379
+</span></span><span style="display:flex;"><span>member eae486fb5250a72f is healthy: got healthy result from http://127.0.0.1:2379
+</span></span><span style="display:flex;"><span>cluster is healthy
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看成员信息</span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># ETCDCTL_API=3 /opt/etcd/bin/etcdctl member list</span>
+</span></span><span style="display:flex;"><span>8221ca9600a5f70e: name<span style="color:#f92672">=</span>etcd03 peerURLs<span style="color:#f92672">=</span>https://192.168.9.13:2380 clientURLs<span style="color:#f92672">=</span>http://127.0.0.1:2379,https://192.168.9.13:2379 isLeader<span style="color:#f92672">=</span>false
+</span></span><span style="display:flex;"><span>b0e02ecc310302e5: name<span style="color:#f92672">=</span>etcd02 peerURLs<span style="color:#f92672">=</span>https://192.168.9.11:2380 clientURLs<span style="color:#f92672">=</span>http://127.0.0.1:2379,https://192.168.9.11:2379 isLeader<span style="color:#f92672">=</span>false
+</span></span><span style="display:flex;"><span>eae486fb5250a72f: name<span style="color:#f92672">=</span>etcd01 peerURLs<span style="color:#f92672">=</span>https://192.168.9.10:2380 clientURLs<span style="color:#f92672">=</span>http://127.0.0.1:2379,https://192.168.9.10:2379 isLeader<span style="color:#f92672">=</span>true
+</span></span></code></pre></div><p>存储数据</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 在 192.168.9.10 执行</span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># ETCDCTL_API=3 /opt/etcd/bin/etcdctl put /test/value 100     </span>
+</span></span><span style="display:flex;"><span>OK
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在 192.168.9.11 执行</span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># ETCDCTL_API=3 /opt/etcd/bin/etcdctl get /test/value</span>
+</span></span><span style="display:flex;"><span>/test/value
+</span></span><span style="display:flex;"><span><span style="color:#ae81ff">100</span>
+</span></span></code></pre></div><h2 id="6-异常排查方法">6. 异常排查方法</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 查看端口</span>
+</span></span><span style="display:flex;"><span>netstat -nlpt |grep -E <span style="color:#e6db74">&#34;2379|2380&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看 etcd 日志</span>
+</span></span><span style="display:flex;"><span>journalctl -xeu etcd -f
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 查看网络状态</span>
+</span></span><span style="display:flex;"><span>lsof -i:2379 -r
+</span></span><span style="display:flex;"><span>lsof -i:2380 -r
+</span></span></code></pre></div><h2 id="7-关于作者">7. 关于作者</h2>
+<p>我的博客：<a href="https://yezihack.github.io" target="_blank">https://yezihack.github.io</a></p>
+<p>欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/etcd-v3.4/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    云运维笔记(11) Etcd V3.4 集群二进制搭建
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/istio-install/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Istio 安装
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-准备工作">1. 准备工作</a></li>
+    <li><a href="#2-证书生成">2. 证书生成</a>
+      <ul>
+        <li><a href="#21-cfssl-工具">2.1. cfssl 工具</a></li>
+        <li><a href="#22-生成-json-配置">2.2. 生成 json 配置</a></li>
+      </ul>
+    </li>
+    <li><a href="#3-部署-etcd">3. 部署 ETCD</a>
+      <ul>
+        <li><a href="#31-下载软件">3.1. 下载软件</a></li>
+        <li><a href="#32-制作启动脚本">3.2. 制作启动脚本</a></li>
+        <li><a href="#33-使用-systemd-管理">3.3. 使用 systemd 管理</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-打包分发">4. 打包分发</a></li>
+    <li><a href="#5-验证-etcd-集群">5. 验证 ETCD 集群</a></li>
+    <li><a href="#6-异常排查方法">6. 异常排查方法</a></li>
+    <li><a href="#7-关于作者">7. 关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

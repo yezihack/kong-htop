@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Categraf 采集器开发</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Categraf&#32;采集器开发 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Categraf&#32;采集器开发 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Categraf&#32;采集器开发 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Categraf&#32;采集器开发 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/categraf-dev/" />
+<link rel="canonical" href="https://example.com/posts/categraf-dev/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/categraf-dev/" />
+<meta name="twitter:url" content="https://example.com/posts/categraf-dev/" />
+<meta property="og:url" content="https://example.com/posts/categraf-dev/" />
+
+
+
+
+
+<meta property="og:updated_time" content=25007-25-01T724:37:24&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=25007-25-01T724:37:24&#43;0800 />
+<meta property="article:published_time" content=25007-25-01T724:37:24&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Categraf 采集器开发",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2024-07-25",
+    "description": "",
+    "wordCount": "687",
+    "mainEntityOfPage": "True",
+    "dateModified": "2024-07-25",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/categraf-dev/">Categraf 采集器开发</a>
+    </h1>
+    
+        <time datetime="2024-07-25T13:24:37&#43;0800" class="post-date">
+            July 25, 2024
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">687</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">4 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-prometheus">
+            <a href="https://example.com/tags/prometheus">prometheus</a>
+        </li>
+        
+        <li class="tag-categraf">
+            <a href="https://example.com/tags/categraf">categraf</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="1-目录">1. 目录</h2>
+<!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%e7%9b%ae%e5%bd%95">1. 目录</a></li>
+<li><a href="#2-categraf-%e4%bb%8b%e7%bb%8d">2. Categraf 介绍</a></li>
+<li><a href="#3-%e5%b0%8f%e8%af%95%e7%89%9b%e5%88%80">3. 小试牛刀</a>
+<ul>
+<li><a href="#31-categraf-%e4%b8%8b%e8%bd%bd%e6%ba%90%e7%a0%81">3.1. Categraf 下载源码</a></li>
+<li><a href="#32-%e9%85%8d%e7%bd%ae-golang-%e7%8e%af%e5%a2%83">3.2. 配置 golang 环境</a></li>
+<li><a href="#33-categraf-%e7%bc%96%e8%af%91">3.3. Categraf 编译</a></li>
+<li><a href="#34-%e8%bf%90%e8%a1%8c-categraf">3.4. 运行 categraf</a></li>
+</ul>
+</li>
+<li><a href="#4-%e4%ba%8c%e6%ac%a1%e5%bc%80%e5%8f%91">4. 二次开发</a>
+<ul>
+<li><a href="#41-%e7%9b%ae%e5%bd%95%e8%af%b4%e6%98%8e">4.1. 目录说明</a></li>
+<li><a href="#42-%e6%8f%92%e4%bb%b6%e5%bc%80%e5%8f%91">4.2. 插件开发</a>
+<ul>
+<li><a href="#421-%e9%85%8d%e7%bd%ae%e6%96%87%e4%bb%b6">4.2.1. 配置文件</a></li>
+<li><a href="#422-%e4%bb%a3%e7%a0%81%e9%80%bb%e8%be%91">4.2.2. 代码逻辑</a></li>
+<li><a href="#423-%e6%b3%a8%e5%86%8c-%e6%8f%92%e4%bb%b6">4.2.3. 注册 插件</a></li>
+<li><a href="#424-%e7%bc%96%e8%af%91%e6%ba%90%e7%a0%81">4.2.4. 编译源码</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#5-%e6%8e%a8%e9%80%81%e8%87%b3-prometheus">5. 推送至 prometheus</a>
+<ul>
+<li><a href="#51-%e5%ae%89%e8%a3%85-prometheus">5.1. 安装 prometheus</a></li>
+<li><a href="#52-prometheus-%e9%85%8d%e7%bd%ae-systemd">5.2. prometheus 配置 systemd</a></li>
+<li><a href="#53-%e5%90%af%e5%8a%a8-prometheus">5.3. 启动 prometheus</a></li>
+<li><a href="#54-categraf-%e9%85%8d%e7%bd%ae-prometheus">5.4. categraf 配置 prometheus</a></li>
+<li><a href="#55-prometheus-%e6%9f%a5%e7%9c%8b-categraf-%e4%b8%8a%e6%8a%a5%e7%9a%84%e6%95%b0%e6%8d%ae">5.5. prometheus 查看 categraf 上报的数据</a></li>
+</ul>
+</li>
+<li><a href="#6-%e5%8f%82%e8%80%83">6. 参考</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="2-categraf-介绍">2. Categraf 介绍</h2>
+<p>Categraf 是一个开源的监控采集 Agent，类似 Telegraf、Grafana-Agent、Datadog-Agent，希望对所有常见监控对象提供高质量的监控数据采集能力，采用了 All-in-one 的设计理念，可以同时支持指标、日志、链路追踪数据的采集</p>
+<h2 id="3-小试牛刀">3. 小试牛刀</h2>
+<h3 id="31-categraf-下载源码">3.1. Categraf 下载源码</h3>
+<ul>
+<li><a href="https://github.com/flashcatcloud/categraf" target="_blank">https://github.com/flashcatcloud/categraf</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>wget https://github.com/flashcatcloud/categraf.git
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cd categraf
+</span></span></code></pre></div><h3 id="32-配置-golang-环境">3.2. 配置 golang 环境</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>wget https://studygolang.com/dl/golang/go1.22.5.linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tar -zxvf go1.22.5.linux-amd64.tar.gz -C /usr/local/
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/profile.d/go.sh <span style="color:#e6db74">&lt;&lt;EOF
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export GOROOT=/usr/local/go
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export GOPATH=/opt/gopath
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export GOBIN=\$GOROOT/bin
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export PATH=\$PATH:\$GOBIN
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export GO111MODULE=on
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">export GOPROXY=https://goproxy.cn,direct
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>source /etc/profile
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>go env
+</span></span></code></pre></div><h3 id="33-categraf-编译">3.3. Categraf 编译</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src/categraf
+</span></span><span style="display:flex;"><span>make
+</span></span></code></pre></div><h3 id="34-运行-categraf">3.4. 运行 categraf</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>./categraf -debug
+</span></span></code></pre></div><h2 id="4-二次开发">4. 二次开发</h2>
+<h3 id="41-目录说明">4.1. 目录说明</h3>
+<blockquote>
+<p>需要关注的目录</p>
+</blockquote>
+<ul>
+<li><code>conf</code>：配置目录，命名规则，以 input. 开头，如 input.cpu 表示 cpu 的配置</li>
+<li><code>inputs</code>：代码逻辑文件夹，命名规则与 conf 同名，如 input.cpu 对应的代码文件为 inputs/cpu/cpu.go</li>
+<li><code>agent/metrics_agent.go</code>：注册入口， 在 import 中注册插件路径，如：<code>_ &quot;flashcat.cloud/categraf/inputs/cpu&quot;</code></li>
+</ul>
+<h3 id="42-插件开发">4.2. 插件开发</h3>
+<ul>
+<li>插件开发需要遵循 Categraf 的插件规范，包括插件的配置文件、数据采集逻辑等</li>
+</ul>
+<p>以 linux-exec 为 例，开发一个简单的插件，实现 linux 命令执行</p>
+<h4 id="421-配置文件">4.2.1. 配置文件</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>mkdir -p conf/linux-exec
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>touch conf/linux-exec/linux-exec.toml
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span><span style="color:#75715e"># # collect interval</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">interval</span> = <span style="color:#ae81ff">15</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 获取 linux 内核版本</span>
+</span></span><span style="display:flex;"><span>[[<span style="color:#a6e22e">instances</span>]]
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">labels</span> = { <span style="color:#a6e22e">query_type</span>=<span style="color:#e6db74">&#34;system&#34;</span> }
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">field</span>=<span style="color:#e6db74">&#34;hostname&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">query_command</span>=<span style="color:#e6db74">&#34;hostname&#34;</span>
+</span></span></code></pre></div><h4 id="422-代码逻辑">4.2.2. 代码逻辑</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>touch inputs/linux-exec/linux-exec.go
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">package</span> <span style="color:#a6e22e">linux</span><span style="color:#f92672">-</span><span style="color:#a6e22e">exec</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;log&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;os/exec&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;flashcat.cloud/categraf/config&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;flashcat.cloud/categraf/inputs&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#e6db74">&#34;flashcat.cloud/categraf/types&#34;</span>
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">//  插件名称，与配置文件中的 input. 开头一致
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">const</span> <span style="color:#a6e22e">inputName</span> = <span style="color:#e6db74">&#34;linux-exec&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 定义结构体，用于解析配置文件
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">LinuxExec</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">config</span>.<span style="color:#a6e22e">PluginConfig</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Instances</span> []<span style="color:#f92672">*</span><span style="color:#a6e22e">Instance</span> <span style="color:#e6db74">`toml:&#34;instances&#34;`</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> <span style="color:#a6e22e">init</span>() {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">inputs</span>.<span style="color:#a6e22e">Add</span>(<span style="color:#a6e22e">inputName</span>, <span style="color:#66d9ef">func</span>() <span style="color:#a6e22e">inputs</span>.<span style="color:#a6e22e">Input</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">LinuxExec</span>{}
+</span></span><span style="display:flex;"><span>  })
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">pt</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">LinuxExec</span>) <span style="color:#a6e22e">Clone</span>() <span style="color:#a6e22e">inputs</span>.<span style="color:#a6e22e">Input</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> <span style="color:#f92672">&amp;</span><span style="color:#a6e22e">LinuxExec</span>{}
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">pt</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">LinuxExec</span>) <span style="color:#a6e22e">Name</span>() <span style="color:#66d9ef">string</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">inputName</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">pt</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">LinuxExec</span>) <span style="color:#a6e22e">GetInstances</span>() []<span style="color:#a6e22e">inputs</span>.<span style="color:#a6e22e">Instance</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">ret</span> <span style="color:#f92672">:=</span> make([]<span style="color:#a6e22e">inputs</span>.<span style="color:#a6e22e">Instance</span>, len(<span style="color:#a6e22e">pt</span>.<span style="color:#a6e22e">Instances</span>))
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">for</span> <span style="color:#a6e22e">i</span> <span style="color:#f92672">:=</span> <span style="color:#ae81ff">0</span>; <span style="color:#a6e22e">i</span> &lt; len(<span style="color:#a6e22e">pt</span>.<span style="color:#a6e22e">Instances</span>); <span style="color:#a6e22e">i</span><span style="color:#f92672">++</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ret</span>[<span style="color:#a6e22e">i</span>] = <span style="color:#a6e22e">pt</span>.<span style="color:#a6e22e">Instances</span>[<span style="color:#a6e22e">i</span>]
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">return</span> <span style="color:#a6e22e">ret</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">type</span> <span style="color:#a6e22e">Instance</span> <span style="color:#66d9ef">struct</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">config</span>.<span style="color:#a6e22e">InstanceConfig</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">Field</span>        <span style="color:#66d9ef">string</span> <span style="color:#e6db74">`toml:&#34;field&#34;`</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">QueryCommand</span> <span style="color:#66d9ef">string</span> <span style="color:#e6db74">`toml:&#34;query_command&#34;`</span>
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">// 逻辑处理
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">func</span> (<span style="color:#a6e22e">ins</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">Instance</span>) <span style="color:#a6e22e">Gather</span>(<span style="color:#a6e22e">slist</span> <span style="color:#f92672">*</span><span style="color:#a6e22e">types</span>.<span style="color:#a6e22e">SampleList</span>) {
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">ins</span>.<span style="color:#a6e22e">Field</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">log</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;E!&#34;</span>, <span style="color:#e6db74">&#34;missing field for linux_exec_query&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">ins</span>.<span style="color:#a6e22e">QueryCommand</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">log</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;E!&#34;</span>, <span style="color:#e6db74">&#34;missing query_command for linux_exec&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#a6e22e">result</span>, <span style="color:#a6e22e">err</span> <span style="color:#f92672">:=</span> <span style="color:#a6e22e">exec</span>.<span style="color:#a6e22e">Command</span>(<span style="color:#e6db74">&#34;sh&#34;</span>, <span style="color:#e6db74">&#34;-c&#34;</span>, <span style="color:#a6e22e">ins</span>.<span style="color:#a6e22e">QueryCommand</span>).<span style="color:#a6e22e">Output</span>()
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">if</span> <span style="color:#a6e22e">err</span> <span style="color:#f92672">!=</span> <span style="color:#66d9ef">nil</span> {
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">log</span>.<span style="color:#a6e22e">Println</span>(<span style="color:#e6db74">&#34;E!&#34;</span>, <span style="color:#e6db74">&#34;failed to run query_command for linux_exec:&#34;</span>, <span style="color:#a6e22e">err</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span>
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 生成 metrics 查询名称，即 inputName+ins.Field, 如 linux_exec_hostname
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#a6e22e">fields</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">map</span>[<span style="color:#66d9ef">string</span>]<span style="color:#66d9ef">interface</span>{}{
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ins</span>.<span style="color:#a6e22e">Field</span>: <span style="color:#ae81ff">1</span>,
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 制作 tags
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#a6e22e">tags</span> <span style="color:#f92672">:=</span> <span style="color:#66d9ef">map</span>[<span style="color:#66d9ef">string</span>]<span style="color:#66d9ef">string</span>{
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;name&#34;</span>:    <span style="color:#a6e22e">ins</span>.<span style="color:#a6e22e">Field</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;linux_exec&#34;</span>: string(<span style="color:#a6e22e">result</span>),
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// 将数据推入 slist
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#a6e22e">slist</span>.<span style="color:#a6e22e">PushSamples</span>(<span style="color:#a6e22e">inputName</span>, <span style="color:#a6e22e">fields</span>, <span style="color:#a6e22e">tags</span>)
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><h4 id="423-注册-插件">4.2.3. 注册 插件</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>vim agent/metrics_agent.go
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-golang" data-lang="golang"><span style="display:flex;"><span><span style="color:#f92672">import</span> (
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// ...
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>  <span style="color:#a6e22e">_</span> <span style="color:#e6db74">&#34;flashcat.cloud/categraf/inputs/linux-exec&#34;</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e">// ...
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>)
+</span></span></code></pre></div><h4 id="424-编译源码">4.2.4. 编译源码</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 会生成一个 categraf 二进制文件 </span>
+</span></span><span style="display:flex;"><span>make
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 测试 </span>
+</span></span><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># ./categraf -debug -test -inputs linux-exec                          </span>
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 I! tracing disabled
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 main.go:128: I! runner.binarydir: /opt/src/categraf
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 main.go:129: I! runner.hostname: sgfoot
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 main.go:130: I! runner.fd_limits: <span style="color:#f92672">(</span>soft<span style="color:#f92672">=</span>4096, hard<span style="color:#f92672">=</span>4096<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 main.go:131: I! runner.vm_limits: <span style="color:#f92672">(</span>soft<span style="color:#f92672">=</span>unlimited, hard<span style="color:#f92672">=</span>unlimited<span style="color:#f92672">)</span>
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 provider_manager.go:61: I! use input provider: <span style="color:#f92672">[</span>local<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 traces_agent.go:19: I! traces agent disabled!
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 prometheus_agent.go:19: I! prometheus scraping disabled!
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 ibex_agent.go:19: I! ibex agent disabled!
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 agent.go:39: I! agent starting
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 metrics_agent.go:272: I! input: local.linux-exec started
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 agent.go:47: I! <span style="color:#f92672">[</span>*agent.MetricsAgent<span style="color:#f92672">]</span> started
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 agent.go:50: I! agent started
+</span></span><span style="display:flex;"><span>2024/07/25 10:49:59 metrics_reader.go:54: D! local.linux-exec : before gather once
+</span></span><span style="display:flex;"><span>10:49:59 linux_exec_hostname agent_hostname<span style="color:#f92672">=</span>sgfoot name<span style="color:#f92672">=</span>hostname query_type<span style="color:#f92672">=</span>system linux_exec<span style="color:#f92672">=</span>sgfoot
+</span></span><span style="display:flex;"><span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 打包 categraf</span>
+</span></span><span style="display:flex;"><span>tar -zcvf categraf-0.1.0-dev.tar.gz categraf conf
+</span></span></code></pre></div><h2 id="5-推送至-prometheus">5. 推送至 prometheus</h2>
+<h3 id="51-安装-prometheus">5.1. 安装 prometheus</h3>
+<ul>
+<li><a href="https://prometheus.io/download/" target="_blank">https://prometheus.io/download/</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cd /opt/src
+</span></span><span style="display:flex;"><span>wget https://github.com/prometheus/prometheus/releases/download/v2.45.6/prometheus-2.45.6.linux-amd64.tar.gz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tar -zxvf prometheus-2.53.1.linux-amd64.tar.gz -C /opt
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>mv /opt/prometheus-2.53.1.linux-amd64 /opt/prometheus
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>cd /opt/prometheus <span style="color:#f92672">&amp;&amp;</span> ls -l
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>drwxr-xr-x.  <span style="color:#ae81ff">2</span> <span style="color:#ae81ff">1001</span> docker   <span style="color:#ae81ff">38</span> Jul <span style="color:#ae81ff">10</span> 18:31 console_libraries
+</span></span><span style="display:flex;"><span>drwxr-xr-x.  <span style="color:#ae81ff">2</span> <span style="color:#ae81ff">1001</span> docker  <span style="color:#ae81ff">173</span> Jul <span style="color:#ae81ff">10</span> 18:31 consoles
+</span></span><span style="display:flex;"><span>drwxr-xr-x. <span style="color:#ae81ff">14</span> root root   4.0K Jul <span style="color:#ae81ff">25</span> 11:18 data
+</span></span><span style="display:flex;"><span>-rw-r--r--.  <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">1001</span> docker  12K Jul <span style="color:#ae81ff">10</span> 18:31 LICENSE
+</span></span><span style="display:flex;"><span>-rw-r--r--.  <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">1001</span> docker 3.7K Jul <span style="color:#ae81ff">10</span> 18:31 NOTICE
+</span></span><span style="display:flex;"><span>-rwxr-xr-x.  <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">1001</span> docker 132M Jul <span style="color:#ae81ff">10</span> 18:18 prometheus
+</span></span><span style="display:flex;"><span>-rw-r--r--.  <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">1001</span> docker  <span style="color:#ae81ff">934</span> Jul <span style="color:#ae81ff">10</span> 18:31 prometheus.yml
+</span></span><span style="display:flex;"><span>-rwxr-xr-x.  <span style="color:#ae81ff">1</span> <span style="color:#ae81ff">1001</span> docker 124M Jul <span style="color:#ae81ff">10</span> 18:18 promtool
+</span></span></code></pre></div><h3 id="52-prometheus-配置-systemd">5.2. prometheus 配置 systemd</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>cat &gt; /etc/systemd/system/prometheus.service &lt; EOF
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>Unit<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>Description<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;prometheus&#34;</span>
+</span></span><span style="display:flex;"><span>Documentation<span style="color:#f92672">=</span>https://prometheus.io/
+</span></span><span style="display:flex;"><span>After<span style="color:#f92672">=</span>network.target
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>Service<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>Type<span style="color:#f92672">=</span>simple
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ExecStart<span style="color:#f92672">=</span>/opt/prometheus/prometheus  --config.file<span style="color:#f92672">=</span>/opt/prometheus/prometheus.yml --storage.tsdb.path<span style="color:#f92672">=</span>/opt/prometheus/data --web.enable-lifecycle --enable-feature<span style="color:#f92672">=</span>remote-write-receiver --query.lookback-delta<span style="color:#f92672">=</span>2m 
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>Restart<span style="color:#f92672">=</span>on-failure
+</span></span><span style="display:flex;"><span>SuccessExitStatus<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>
+</span></span><span style="display:flex;"><span>LimitNOFILE<span style="color:#f92672">=</span><span style="color:#ae81ff">65536</span>
+</span></span><span style="display:flex;"><span>StandardOutput<span style="color:#f92672">=</span>syslog
+</span></span><span style="display:flex;"><span>StandardError<span style="color:#f92672">=</span>syslog
+</span></span><span style="display:flex;"><span>SyslogIdentifier<span style="color:#f92672">=</span>prometheus
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">[</span>Install<span style="color:#f92672">]</span>
+</span></span><span style="display:flex;"><span>WantedBy<span style="color:#f92672">=</span>multi-user.target
+</span></span><span style="display:flex;"><span>EOF
+</span></span></code></pre></div><h3 id="53-启动-prometheus">5.3. 启动 prometheus</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>systemctl daemon-reload
+</span></span><span style="display:flex;"><span>systemctl start prometheus
+</span></span><span style="display:flex;"><span>systemctl enable prometheus
+</span></span></code></pre></div><h3 id="54-categraf-配置-prometheus">5.4. categraf 配置 prometheus</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>tar -zxvf categraf-0.1.0-dev.tar.gz
+</span></span><span style="display:flex;"><span>vim conf/config.toml
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-toml" data-lang="toml"><span style="display:flex;"><span>[[<span style="color:#a6e22e">writers</span>]]
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># url = &#34;http://127.0.0.1:17000/prometheus/v1/write&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">url</span> = <span style="color:#e6db74">&#34;http://127.0.0.1:9090/api/v1/write&#34;</span> <span style="color:#75715e"># 这是 prometheus 的 write API 地址</span>
+</span></span></code></pre></div><h3 id="55-prometheus-查看-categraf-上报的数据">5.5. prometheus 查看 categraf 上报的数据</h3>
+<ul>
+<li><a href="http://127.0.0.1:9090/graph" target="_blank">http://127.0.0.1:9090/graph</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>linux_exec_hostname
+</span></span><span style="display:flex;"><span>linux_exec_hostname<span style="color:#f92672">{</span>agent_hostname<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;192.168.1.100&#34;</span>, name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;hostname&#34;</span>, query_type<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;system&#34;</span>, linux_exec<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;sgfoot&#34;</span><span style="color:#f92672">}</span>
+</span></span></code></pre></div><h2 id="6-参考">6. 参考</h2>
+<ul>
+<li><a href="https://flashcat.cloud/docs/content/flashcat-monitor/categraf/1-introduction/" target="_blank">https://flashcat.cloud/docs/content/flashcat-monitor/categraf/1-introduction/</a></li>
+<li><a href="https://github.com/flashcatcloud/categraf" target="_blank">https://github.com/flashcatcloud/categraf</a></li>
+<li><a href="https://juejin.cn/post/7236591682630959162" target="_blank">https://juejin.cn/post/7236591682630959162</a></li>
+</ul>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/es-helm-install/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Helm 部署 elasticsearch 集群
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/virtual-machine-init/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Vmware Linux 虚拟机初始化
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-目录">1. 目录</a></li>
+    <li><a href="#2-categraf-介绍">2. Categraf 介绍</a></li>
+    <li><a href="#3-小试牛刀">3. 小试牛刀</a>
+      <ul>
+        <li><a href="#31-categraf-下载源码">3.1. Categraf 下载源码</a></li>
+        <li><a href="#32-配置-golang-环境">3.2. 配置 golang 环境</a></li>
+        <li><a href="#33-categraf-编译">3.3. Categraf 编译</a></li>
+        <li><a href="#34-运行-categraf">3.4. 运行 categraf</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-二次开发">4. 二次开发</a>
+      <ul>
+        <li><a href="#41-目录说明">4.1. 目录说明</a></li>
+        <li><a href="#42-插件开发">4.2. 插件开发</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-推送至-prometheus">5. 推送至 prometheus</a>
+      <ul>
+        <li><a href="#51-安装-prometheus">5.1. 安装 prometheus</a></li>
+        <li><a href="#52-prometheus-配置-systemd">5.2. prometheus 配置 systemd</a></li>
+        <li><a href="#53-启动-prometheus">5.3. 启动 prometheus</a></li>
+        <li><a href="#54-categraf-配置-prometheus">5.4. categraf 配置 prometheus</a></li>
+        <li><a href="#55-prometheus-查看-categraf-上报的数据">5.5. prometheus 查看 categraf 上报的数据</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-参考">6. 参考</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ejemplo on Kong-Htop Example</title>
+    <link>https://example.com/tags/ejemplo/</link>
+    <description>Recent content in ejemplo on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 15 Jan 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://example.com/tags/ejemplo/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bienvenido al tema Kong-Htop</title>
+      <link>https://example.com/posts/welcome-es/</link>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
+      
+      <guid>https://example.com/posts/welcome-es/</guid>
+      <description>👋 Bienvenido ¡Bienvenido al tema Kong-Htop! Este es un tema Hugo moderno y elegante con estilo de diseño glassmorfismo.
+✨ Características del Tema Este tema ofrece muchas características poderosas:
+🎨 Diseño Glassmorfismo Moderno - Estilo de diseño UI con efecto de vidrio 🌓 Soporte Completo de Modo Oscuro - Detección automática de preferencias del tema del sistema 📱 Diseño Responsivo - Soporte perfecto para escritorio, tableta y dispositivos móviles 🏷️ Nube de Etiquetas Moderna - Tamaño de fuente dinámico y animaciones al pasar el ratón 📝 Línea de Tiempo de Artículos - Vista de lista compacta agrupada por año 🔍 Función de Búsqueda Local - Búsqueda local de texto completo basada en JSON 📚 Tabla de Contenidos de Artículos - Navegación de barra lateral generada automáticamente ⚡ Alto Rendimiento - Animaciones aceleradas por GPU y CSS optimizado 🚀 Inicio Rápido 1.</description>
+    </item>
+    
+  </channel>
+</rss>

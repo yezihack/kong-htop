@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>代理 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E4%BB%A3%E7%90%86/</link>
+    <description>Recent content in 代理 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 09 Feb 2021 10:51:23 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E4%BB%A3%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Proxy</title>
+      <link>https://example.com/posts/proxy/</link>
+      <pubDate>Tue, 09 Feb 2021 10:51:23 +0800</pubDate>
+      
+      <guid>https://example.com/posts/proxy/</guid>
+      <description>设置GIT代理 // 查看当前代理设置 git config --global http.proxy git config --global https.proxy // 设置当前代理为 http://127.0.0.1:1080 或 socket5://127.0.0.1:1080 git config --global http.proxy &amp;#39;http://127.0.0.1:1080&amp;#39; git config --global https.proxy &amp;#39;http://127.0.0.1:1080&amp;#39; git config --global http.proxy &amp;#39;socks5://127.0.0.1:1080&amp;#39; git config --global https.proxy &amp;#39;socks5://127.0.0.1:1080&amp;#39; // 删除 proxy git config --global --unset http.proxy git config --global --unset https.proxy </description>
+    </item>
+    
+  </channel>
+</rss>

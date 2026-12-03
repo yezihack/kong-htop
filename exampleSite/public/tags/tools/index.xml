@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tools on Kong-Htop Example</title>
+    <link>https://example.com/tags/tools/</link>
+    <description>Recent content in tools on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 21 Jan 2024 17:50:55 +0800</lastBuildDate><atom:link href="https://example.com/tags/tools/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Linux Ccze 彩色化日志文件输出的工具</title>
+      <link>https://example.com/posts/linux-ccze/</link>
+      <pubDate>Sun, 21 Jan 2024 17:50:55 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-ccze/</guid>
+      <description>.1. 什么是 ccze ccze 是 Linux 一个用于彩色化日志文件输出的工具。它可以将文本文件中的日志内容进行颜色标记，以提高可读性。
+.2. 安装 # 对于Debian/Ubuntu系统 sudo apt-get install ccze # 对于CentOS/RHEL系统 sudo yum install ccze .3. 使用 -A 选项用于启用ANSI颜色代码 cat nginx.log |ccze -A cat nginx.log |ccze -A | more journalctl -xeu docker|ccze -A|more docker logs xxx |ccze 导出 HTML
+cat /var/log/messages |ccze -h &amp;gt; ~/messages.html .4. 参考 https://www.cnblogs.com/flashfish/p/11230141.html https://lintut.com/colorize-log-files-on-linux-using-ccze-tool/ </description>
+    </item>
+    
+  </channel>
+</rss>

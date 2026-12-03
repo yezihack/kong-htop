@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>面试 on Kong-Htop Example</title>
+    <link>https://example.com/tags/%E9%9D%A2%E8%AF%95/</link>
+    <description>Recent content in 面试 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 06 Aug 2025 14:25:34 +0800</lastBuildDate><atom:link href="https://example.com/tags/%E9%9D%A2%E8%AF%95/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL Buffer Pool 面试问答</title>
+      <link>https://example.com/posts/mysql-innodb-interview/</link>
+      <pubDate>Wed, 06 Aug 2025 14:25:34 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-innodb-interview/</guid>
+      <description>1. 第一部分：基础概念 1.1. Q1: 什么是InnoDB Buffer Pool？它的作用是什么？ 回答： Buffer Pool是InnoDB存储引擎在内存中维护的一个缓存区域，主要作用包括：
+数据缓存：缓存从磁盘读取的数据页和索引页 减少磁盘I/O：热数据保持在内存中，避免频繁磁盘访问 提升性能：内存访问速度比磁盘快几个数量级 缓冲写操作：通过脏页机制，批量写入磁盘 面试官点评：✅ 回答全面，涵盖了主要功能点
+1.2. Q2: Buffer Pool的内部结构是怎样的？ 回答： Buffer Pool采用链表和哈希表的混合结构：
+Buffer Pool 结构： ┌─────────────────┐ │ Hash Table │ ← 快速定位页面 ├─────────────────┤ │ LRU List │ ← 页面置换算法 │ ┌─ Young ────┐ │ │ │ (新/热数据) │ │ │ └─────────────┘ │ │ ┌─ Old ─────┐ │ │ │ (旧数据) │ │ │ └─────────────┘ │ ├─────────────────┤ │ Flush List │ ← 脏页管理 ├─────────────────┤ │ Free List │ ← 空闲页面 └─────────────────┘ 关键组件：</description>
+    </item>
+    
+    <item>
+      <title>MySQL 一个连接占多少内存？为什么你总是被 OOM Kill？</title>
+      <link>https://example.com/posts/mysql-connection-memory/</link>
+      <pubDate>Tue, 05 Aug 2025 17:40:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-connection-memory/</guid>
+      <description>1. 你遇到过这样的坑吗？ 某天你打开监控，看见：
+Pod：mysql-prod-xxxx 内存使用率：96.25% 容器资源限制：8Gi innodb_buffer_pool_size：6Gi 你心想：6G + 一点点堆栈，不就够了？怎么可能用掉 96%？ 再一看：
+SHOW PROCESSLIST; -- 200+ 个连接，全部 Sleep 状态，持续几千秒未释放 ✅ Bingo：连接相关的内存拖垮了你的数据库。
+2. MySQL 总内存使用结构图 MySQL 启动后，内存分为两大部分：
+MySQL 总内存 ≈ 全局共享内存（Global memory） + 每连接私有内存（Per-connection memory） 2.1. ️全局共享内存（常驻不变） 参数 功能 说明 innodb_buffer_pool_size 缓存数据页、索引页 5.7 和 8.0 核心参数 innodb_log_buffer_size redo log 写入缓冲 较小，一般 16~64MB key_buffer_size MyISAM 缓冲 只用于 MyISAM，InnoDB 忽略 query_cache_size 查询缓存 8.0 已移除，5.7 建议禁用 table_open_cache 打开表的缓存 每张表 8K~16K 内存不等 2.2. ️每连接私有内存（连接越多越恐怖） 每个连接都会分配一块独立的内存空间，用于执行语句的临时运算。</description>
+    </item>
+    
+  </channel>
+</rss>

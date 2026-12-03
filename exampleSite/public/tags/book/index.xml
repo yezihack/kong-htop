@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>book on Kong-Htop Example</title>
+    <link>https://example.com/tags/book/</link>
+    <description>Recent content in book on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 19 Oct 2020 17:33:12 +0800</lastBuildDate><atom:link href="https://example.com/tags/book/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>书籍 BOOK</title>
+      <link>https://example.com/posts/book/</link>
+      <pubDate>Mon, 19 Oct 2020 17:33:12 +0800</pubDate>
+      
+      <guid>https://example.com/posts/book/</guid>
+      <description> 拒绝某度盘，支持蓝凑盘, 欢迎留言，提供资源。只提供最优质的资源。
+序列 书名 备注 1 高性能MySQL（第3版） 带目录 2 设计模式之禅 带目录，第1版本 </description>
+    </item>
+    
+  </channel>
+</rss>

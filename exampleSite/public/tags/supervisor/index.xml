@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>supervisor on Kong-Htop Example</title>
+    <link>https://example.com/tags/supervisor/</link>
+    <description>Recent content in supervisor on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 27 May 2020 14:46:37 +0800</lastBuildDate><atom:link href="https://example.com/tags/supervisor/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Supervisor进程守护工具</title>
+      <link>https://example.com/posts/supervisor/</link>
+      <pubDate>Wed, 27 May 2020 14:46:37 +0800</pubDate>
+      
+      <guid>https://example.com/posts/supervisor/</guid>
+      <description>介绍 supervisor是python写的一个进程守护工具,非常实用,时时监听你的进程是否正常, 发现异常自动启动, 生产环境必备软件.
+安装 CentOS Yum安装 #!/bin/bashyum install -y epel-release # 依赖yum install -y supervisor # 安装systemctl enable supervisord # 开机自启动systemctl start supervisord # 启动supervisord服务systemctl status supervisord # 查看supervisord服务状态ps -ef|grep supervisord # 查看是否存在supervisord进程 离线安装 参考: https://segmentfault.com/a/1190000011696023 基础 supervisord 启动工具 echo_supervisord_conf 生成配置工具 supervisorctl 管理进程工具 /etc/supervisor.conf 默认配置工具路径 /etc/supervisord.d/ 配置工具目录 supervisorctl 命令使用 status 查看状态 reload 重启所有服务 update 更新 stop [进程名] start [进程名] restart [进程名] supervisor.conf配置 vim /etc/supervisor.</description>
+    </item>
+    
+  </channel>
+</rss>

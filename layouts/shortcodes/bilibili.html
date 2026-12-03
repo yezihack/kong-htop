@@ -1,0 +1,77 @@
+<!-- Embed a Bilibili video anywhere in the Markdown body -->
+{{- $raw := .Get 0 -}}
+{{- if not $raw -}}{{- $raw = .Get "id" -}}{{- end -}}
+{{- if not $raw -}}{{- $raw = .Get "url" -}}{{- end -}}
+{{- if not $raw -}}
+  {{- warnf "bilibili shortcode: missing video ID or URL in %s" .Page.RelPermalink -}}
+  <div class="video-embed video-embed--error" role="alert">
+    <p><strong>Video embed error:</strong> no Bilibili video ID or URL was supplied.</p>
+    <p>Pass a BV ID, an av ID, or a standard bilibili.com/video URL. Short links are not supported.</p>
+  </div>
+{{- else -}}
+  {{- $clean := trim (printf "%v" $raw) " \t\r\n" -}}
+  {{- $id := "" -}}
+  {{- if findRE `(?i)^b23\.tv/` $clean -}}
+    {{- warnf "bilibili shortcode: b23.tv short links cannot be resolved at build time (%s)" .Page.RelPermalink -}}
+    <div class="video-embed video-embed--error" role="alert">
+      <p><strong>Video embed error:</strong> <code>b23.tv</code> short links are not supported.</p>
+      <p>Open the short link first and paste the full <code>bilibili.com/video/...</code> URL or its BV ID.</p>
+    </div>
+  {{- else -}}
+    {{- if findRE `(?i)^BV[0-9A-Za-z]{10}$` $clean -}}
+      {{- $id = $clean -}}
+    {{- else if findRE `(?i)^(?:av)?\d+$` $clean -}}
+      {{- $id = $clean -}}
+    {{- else -}}
+      {{- $matches := findRESubmatch `(?i)bilibili\.com/video/(BV[0-9A-Za-z]{10}|(?:av)?\d+)` $clean -}}
+      {{- if $matches -}}
+        {{- $id = index (index $matches 0) 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $id -}}
+      {{- warnf "bilibili shortcode: unsupported video reference %q in %s" $clean .Page.RelPermalink -}}
+      <div class="video-embed video-embed--error" role="alert">
+        <p><strong>Video embed error:</strong> could not read a Bilibili video ID from <code>{{ $clean }}</code>.</p>
+        <p>Supported: BV ID, av ID, <code>bilibili.com/video/BV...</code>. Expand <code>b23.tv</code> links first.</p>
+      </div>
+    {{- else -}}
+      {{- $bvid := "" -}}
+      {{- $aid := "" -}}
+      {{- if findRE `(?i)^BV` $id -}}
+        {{- $bvid = $id -}}
+      {{- else -}}
+        {{- $aid = replaceRE `(?i)^av` "" $id -}}
+      {{- end -}}
+      {{- $page := .Get "page" -}}
+      {{- if not $page -}}
+        {{- $pages := findRESubmatch `[?&]p=(\d+)` $clean -}}
+        {{- if $pages -}}
+          {{- $page = index (index $pages 0) 1 -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if not $page -}}
+        {{- $page = "1" -}}
+      {{- end -}}
+      {{- $page = printf "%v" $page -}}
+      {{- if not (findRE `^\d+$` $page) -}}
+        {{- $page = "1" -}}
+      {{- end -}}
+      {{- if lt (int $page) 1 -}}
+        {{- $page = "1" -}}
+      {{- end -}}
+      {{- $page = printf "%d" (int $page) -}}
+      {{- $title := .Get "title" -}}
+      {{- if not $title -}}
+        {{- $title = printf "Bilibili video %s" $id -}}
+      {{- end -}}
+      <div class="video-embed">
+        <iframe src="https://player.bilibili.com/player.html?{{ if $bvid }}bvid={{ $bvid }}{{ else }}aid={{ $aid }}{{ end }}&page={{ $page }}&high_quality=1"
+                title="{{ $title }}"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+                loading="lazy"></iframe>
+      </div>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

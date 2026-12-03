@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>docker on Kong-Htop Example</title>
+    <link>https://example.com/tags/docker/</link>
+    <description>Recent content in docker on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 28 Nov 2025 19:51:27 +0800</lastBuildDate><atom:link href="https://example.com/tags/docker/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</title>
+      <link>https://example.com/posts/docker-buildx/</link>
+      <pubDate>Fri, 28 Nov 2025 19:51:27 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-buildx/</guid>
+      <description>容器世界日新月异，而镜像构建也在不断进化。从 Classic Builder 到 BuildKit，再到 Buildx，Docker 的构建体系已经彻底迈入现代时代。 Buildx v0.30.1 是当前官方最新稳定版，它为镜像构建带来了跨平台、加速、缓存、并行等“现代构建能力”。
+本文将从 安装、启用、验证 到多平台构建 全面梳理 Buildx 的最佳实践。
+🌟 1. 什么是 Docker Buildx？ Docker Buildx 是 Docker 官方基于 BuildKit 的新一代构建工具。相比传统 docker build，它拥有：
+✅ 多平台构建（AMD64 / ARM64 / ARMv7 / PPC64） ✅ 完整的 BuildKit 支持 ✅ 构建缓存（local/registry/inline） ✅ 分布式构建驱动（container / kubernetes） ✅ 并行构建与更快速度 ✅ 导出 OCI 镜像格式 ✅ CI/CD 完整支持 一句话： buildx 是以后构建 Docker 镜像的唯一正确方式。
+目前最新版本为 v0.30.1（2025）。
+🌟 2. 检查你的 Docker 是否已内置 buildx Docker Desktop（Windows/macOS）自带 Buildx，你可以先试：</description>
+    </item>
+    
+    <item>
+      <title>Docker Daemon 配置代理完整指南</title>
+      <link>https://example.com/posts/docker-proxy/</link>
+      <pubDate>Fri, 28 Nov 2025 19:29:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-proxy/</guid>
+      <description>1. 问题背景 当 Docker daemon 需要访问外网资源（如 Docker Hub）时，但本地只能通过代理访问，直接运行 docker login 或 docker pull 会出现连接超时错误。这是因为设置在 shell 中的代理环境变量对 Docker daemon 服务无效。
+Error response from daemon: Get &amp;#34;https://registry-1.docker.io/v2/&amp;#34;: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers) 2. 解决方案 2.1. 第一步：创建 Docker daemon 配置目录 sudo mkdir -p /etc/systemd/system/docker.service.d 2.2. 第二步：编辑代理配置文件 sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf 在文件中添加以下内容：
+[Service] Environment=&amp;#34;HTTP_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;HTTPS_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;NO_PROXY=localhost,127.0.0.1&amp;#34; 参数说明：
+HTTP_PROXY - HTTP 连接代理地址 HTTPS_PROXY - HTTPS 连接代理地址 NO_PROXY - 不经过代理的地址列表（本地地址无需代理） 2.</description>
+    </item>
+    
+    <item>
+      <title>深入理解 Linux conntrack：原理、用途、调优与生产实践</title>
+      <link>https://example.com/posts/linux-conntrack/</link>
+      <pubDate>Wed, 26 Nov 2025 19:53:07 +0800</pubDate>
+      
+      <guid>https://example.com/posts/linux-conntrack/</guid>
+      <description>一、什么是 conntrack？ conntrack（全称 Connection Tracking，连接跟踪）是 Linux 内核 Netfilter 框架中的一个核心子系统，用于跟踪和记录主机上所有网络连接的状态信息。
+它不是用户态程序，而是内核模块（nf_conntrack），为有状态防火墙、NAT（网络地址转换）、负载均衡等高级网络功能提供基础支持。
+简单来说：
+conntrack 让 Linux 能“记住”每一个网络连接，而不仅仅处理孤立的数据包。
+二、conntrack 能做什么？有什么用？ ✅ 核心能力 功能 说明 有状态包过滤 允许 iptables 基于连接状态（如 ESTABLISHED, NEW）做策略，例如：“只放行已建立连接的返回流量”。 NAT 支持 实现 SNAT（源地址转换）和 DNAT（目标地址转换）的关键。没有 conntrack，NAT 无法知道如何将返回包正确转发回原始客户端。 连接状态管理 跟踪 TCP/UDP/ICMP 等协议的连接生命周期，自动清理超时连接。 安全防护 拦截不符合连接状态的异常包（如伪造的 RST 包）。 🌐 典型应用场景 Docker / Kubernetes 网络：容器端口映射（-p 8080:8080）依赖 DNAT + conntrack。 云服务器 NAT 网关：私有网络访问公网需 SNAT。 Web 服务器防火墙：仅允许 80/443 入站，但放行所有出站响应。 透明代理、LVS 负载均衡：依赖连接状态做流量调度。 三、如何安装和使用 conntrack 工具？ 虽然 conntrack 内核模块默认随系统加载，但用户态工具需单独安装。
+🔧 安装（以主流 Linux 发行版为例） # Ubuntu / Debian sudo apt install conntrack # CentOS / Rocky / AlmaLinux sudo yum install conntrack-tools # 或 sudo dnf install conntrack-tools 🛠️ 常用命令 命令 作用 conntrack -L 列出当前所有被跟踪的连接 conntrack -E 实时监控连接事件（新建、更新、销毁） conntrack -S 显示各 CPU 的 conntrack 统计信息 conntrack -C 显示当前 conntrack 表中的连接总数 conntrack -D -s 192.</description>
+    </item>
+    
+    <item>
+      <title>Containerd 容器安装</title>
+      <link>https://example.com/posts/containerd/</link>
+      <pubDate>Fri, 27 Sep 2024 16:59:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/containerd/</guid>
+      <description>1. Containerd 软件安装 1.1. Containerd 组件介绍 2. runc 安装 3. crictl 安装 3.1. crictl 配置 4. containerd 配置 4.1. 修改配置 4.2. 配置镜像加速 5. 添加 containerd 到 systemd 6. Containerd 使用说明 6.1. crictl 命令 6.2. cri 命令 1. Containerd 软件安装 https://github.com/containerd/containerd/releases # 下载 wget https://github.com/containerd/containerd/releases/download/v1.7.22/containerd-1.7.22-linux-amd64.tar.gz # 解压 tar -zxvf containerd-1.7.22-linux-amd64.tar.gz # 移动 mv bin/* /usr/local/bin/ -&amp;gt; # ctr version Client: Version: v1.7.22 Revision: 7f7fdf5fed64eb6a7caf99b3e12efcf9d60e311c Go version: go1.22.7 1.1. Containerd 组件介绍 序列 名称 介绍 1 containerd-shim-runc-v1 containerd 的旧版本 shim 进程，用于管理单个容器的生命周期。 2 containerd-shim-runc-v2 containerd 的更新版本 shim 进程，用于管理单个容器的生命周期。 3 containerd-stress 用于压力测试 containerd 的工具。 4 containerd containerd 的主要守护进程，负责管理容器的生命周期和镜像存储。 5 containerd-shim containerd 的 shim 进程，用于在容器和 containerd 守护进程之间建立通信。 6 ctr containerd 的命令行界面（CLI）工具，允许直接与 containerd 守护进程交互。 2.</description>
+    </item>
+    
+    <item>
+      <title>K8S 版本</title>
+      <link>https://example.com/posts/k8s-version/</link>
+      <pubDate>Thu, 01 Aug 2024 15:31:43 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-version/</guid>
+      <description>Docker 版本 https://github.com/kubernetes/kubernetes/blob/release-1.20/build/dependencies.yaml k8s 不同版本，支持的 docker 版本不同，导致安装和升级，版本冲突，需要提前了解。
+版本对应关系 Kubernetes 版本 支持的 Docker 版本 1.20.x 18.09, 19.03, 20.10 1.19.x 18.09, 19.03, 20.10 1.18.x 18.09, 19.03, 19.03 flanned 选择版本：https://github.com/flannel-io/flannel/blob/v0.24.4/Documentation/kube-flannel.yml
+ingress-nginx 选择版本：https://github.com/kubernetes/ingress-nginx?tab=readme-ov-file#changelog</description>
+    </item>
+    
+    <item>
+      <title>MySQL 多种部署方式</title>
+      <link>https://example.com/posts/mysql-multi-deploy/</link>
+      <pubDate>Wed, 10 Apr 2024 15:44:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-multi-deploy/</guid>
+      <description>1. MySQL 介绍 2. 常用 MySQL 命令 3. 环境变量 3.1. 可自定义的环境变量 3.1.1. 只读环境变量 4. 快速部署单实例 5. 主从群集 5.1. 步骤 1：创建复制主服务器 5.2. 步骤 2：创建复制从属 5.3. docker-compose 部署 5.4. 主从常用命令 6. mysql 权限问题 7. 参考文档 基于 bitnami/mysql 的文档
+1. MySQL 介绍 MySQL是一个快速、可靠、可扩展且易于使用的开源关系数据库系统。专为处理任务关键型重载生产应用而设计。
+2. 常用 MySQL 命令 # 查看 MySQL 版本信息 SELECT VERSION(); # 查看当前连接的用户和主机信息 SELECT USER(), CURRENT_USER(), @@hostname; # 查看 MySQL 服务器启动时间 SHOW GLOBAL STATUS LIKE &amp;#39;Uptime&amp;#39;; # 查看 MySQL 服务器当前运行的线程数 SHOW GLOBAL STATUS LIKE &amp;#39;Threads_running&amp;#39;; # 查看 MySQL 数据库中当前可用的存储引擎 SHOW ENGINES; # 查看 MySQL 数据库中当前正在运行的进程 SHOW PROCESSLIST; # # 查看帐号列表 SELECT User, Host FROM mysql.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) Docker Daemon 配置</title>
+      <link>https://example.com/posts/docker-daemon/</link>
+      <pubDate>Sat, 15 Oct 2022 13:37:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-daemon/</guid>
+      <description>.1. 参数说明 .1.1. daemon.json 文件位置 .1.2. graph 数据存储 .1.3. storage-driver 存储驱动 .1.4. registry-mirrors 镜像注册 .1.5. insecure-registries 无权限注册 .1.6. exec-opts .1.7. live-restore 实时还原 .1.8. log-driver 日志驱动 .1.9. log-opts 日志参数 .1.10. default-runtime 运行时 .1.11. runtimes 运行时参数设置 .2. daemon.json 配置参考 .2.1. CPU 机器使用 daemon.json .2.2. GPU 机器使用 daemon.json .3. 关于作者 云原生中 docker 有着重要的地位，我们有必要学习下 Docker 几个重要的启动参数，也适合生产。
+.1. 参数说明 .1.1. daemon.json 文件位置 JSON 文件形式默认存储位置: /etc/docker/daemon.json。 dockerd 通过 --config-file 参数指定配置文件位置。 .1.2. graph 数据存储 19.x 版本后官方建议使用：data-root 替代</description>
+    </item>
+    
+    <item>
+      <title>Docker busybox 镜像工具</title>
+      <link>https://example.com/posts/docker-tools/</link>
+      <pubDate>Thu, 31 Mar 2022 14:20:11 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-tools/</guid>
+      <description>.1. busybox .2. progrium/busybox .3. Alpine .3.1. Alpine 替换国内源 .3.2. Dockerfile .3.3. 升级&amp;amp;安装软件 .4. sgfoot/busybox .4.1. 支持常用命令 .4.2. 更加详情的命令列表 busybox 本身集成了300多个常用工具命令. 用于日常开发,维护.也是体积比较小. 但是 busybox 本身不支持 curl,很遗憾,所以有了衍生品.
+.1. busybox 原生的 busybox, 大小718K左右,不及1M大小.
+本身采用 apt-get install 安装工具
+.2. progrium/busybox 官方地址: https://hub.docker.com/r/progrium/busybox
+支持创建自己的镜像,安装,采用 opkg-install 安装软件.
+FROM progrium/busybox RUN opkg-install curl bash git CMD [&amp;#34;/bin/bash&amp;#34;] .3. Alpine .3.1. Alpine 替换国内源 # 查看镜像源 cat /etc/apk/repositories http://dl-cdn.alpinelinux.org/alpine/v3.11/main http://dl-cdn.alpinelinux.org/alpine/v3.11/community # 替换阿里云 sed -i &amp;#39;s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g&amp;#39; /etc/apk/repositories # 替换科技大学 sed -i &amp;#39;s/dl-cdn.</description>
+    </item>
+    
+    <item>
+      <title>Docker 安装 php 环境</title>
+      <link>https://example.com/posts/docker-php/</link>
+      <pubDate>Tue, 06 Apr 2021 11:38:33 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-php/</guid>
+      <description>php 环境需要与 nginx 配合安装，共享 nginx 解析的目录(www)
+基本参数 -d 后台启动 --name 定义一个别名 -v 挂载目录 --link 链接其它 docker 容器名称 安装 php 即安装 php-fpm 环境
+docker search php
+docker run --name dev-phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
+docker run --name dev-nginx-php -p 8080:80 -d -v /d/local/nginx/www:/usr/share/nginx/html:ro -v /d/local/nginx/conf.d:/etc/nginx/conf.d:ro --link dev-phpfpm:php nginx /d/local/nginx/www , /d/local/nginx/conf.d是宿主机的目录，可以自定义。 /usr/share/nginx/html, /etc/nginx/conf.d 是 nginx 里的固定目录，不能更改。 --link dev-phpfpm:php 是链接上面的 php 容器，dev-phpfpm是别名，php 是php容器 修改nginx配置文件 /d/local/nginx/conf.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) 安装 Redis</title>
+      <link>https://example.com/posts/docker-redis/</link>
+      <pubDate>Tue, 23 Mar 2021 11:49:46 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-redis/</guid>
+      <description>下载镜像 docker search redis docker pull redis # 下载最新的 redis 安装脚本 #!/bin/bash ################ # DOCKER 创建 Redis 实例 # ################ name=$1 # Docker 名称 home=$2 # 安装目录 port=6379 # 端口号 host=&amp;#34;0.0.0.0&amp;#34; # 绑定HOST password=&amp;#34;123456&amp;#34; # 密码 # docker 名称必须输入 if test -z $name; then echo &amp;#34;docker name is null&amp;#34; exit 0 fi # 未设置安装目录则默认 /data/docker if test -z $home;then home=/data/docker/ fi # redis 存储目录 redis_home=&amp;#34;${home}redis/&amp;#34; # 持久化存储目录 append_home=&amp;#34;${redis_home}data/&amp;#34; # 配置存储目录 conf_home=&amp;#34;${redis_home}conf/&amp;#34; # 配置文件名 conf_filename=&amp;#34;${conf_home}redis.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(六) 安装 PHPMyAdmin</title>
+      <link>https://example.com/posts/docker-phpmyadmin/</link>
+      <pubDate>Wed, 03 Feb 2021 14:47:10 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-phpmyadmin/</guid>
+      <description>开发项目涉及到 MySQL时就需要MySQL管理工具, phpmyadmin 是一款网页功能强大的免费软件。
+安装 MySQL 命令方式：
+docker run -itd --name dev_mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 mysql docker-compose.yml 方式：
+version: &amp;#39;3&amp;#39; services: mysql: image: &amp;#34;mysql&amp;#34; restart: always container_name: &amp;#34;mysqld&amp;#34; environment: MYSQL_ROOT_PASSWORD: &amp;#34;123456&amp;#34; ports: - &amp;#34;3306:3306&amp;#34; 安装 phpmyadmin 管理 MySQL 的软件
+修改 MySQL 配置 docker exec -it &amp;lt;dockerID&amp;gt; /bin/bash # 进入容器 mysql -u root -p # 进入 mysql # 将root账号（可替换成其他）的host修改为% update mysql.user set host = &amp;#39;%&amp;#39; where user = &amp;#39;root&amp;#39;; # 查看修改结果 select host, user from user; # 刷新加密方式 flush privileges; 安装 phpmyadmin 命令行方式：</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(五) 镜像管理</title>
+      <link>https://example.com/posts/docker-image/</link>
+      <pubDate>Thu, 17 Dec 2020 13:12:31 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-image/</guid>
+      <description>镜像是 Docker 三大核心概念中最重要的 Docker 三大核心:
+镜像 容器 仓库 1. 镜像介绍 Docker 运行容器前需要本地存在对应的镜像, 如果镜像不存在, Docker 会尝试远程仓库里拉取. 默认为 Docker Hub 仓库.用户也可以自定义镜像仓库.
+1.1. 获取镜像 docker pull ubuntu:18.04
+如果不指定TAG标签, 则拉取 latest标签, 如上面使用tag: 18.04 镜像文件一般由若干层(layer)组成, 每一层由唯一的ID标记 : 63ca9dsd732a1 (实际完整ID包括 256比特, 64个十六进制字符组成) 当不同镜像包括相同的层, 本地仅存储一份内容. 减少存储空间. 以上ubuntu:18.04 相当于 docker pull registry.hub.docker.com/ubuntu:18.04. 默认注册服务器为 Docker Hub. 有时需要代理服务来加速Docker镜像获取过程. 可能在docker 服务启时配置中增加--registry-mirror=proxy_URL, 如国内: https://registry.docker-cn.com 1.2. 查看镜像 列出本地镜像
+docker images
+-&amp;gt; # docker images REPOSITORY TAG IMAGE ID CREATED SIZE mysql latest ab2f358b8612 5 days ago 545MB redis 5.</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(四) 容器管理</title>
+      <link>https://example.com/posts/docker-container/</link>
+      <pubDate>Thu, 05 Nov 2020 15:28:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-container/</guid>
+      <description>.1. 容器管理 .1.1. 容器运行 .1.2. 查看容器 .1.3. 查看容器日志 .1.4. 容器删除 .1.5. 查看容器系统资源信息 .1.6. 容器内部命令 .1.7. 复制文件相互 .2. 导入导出容器 .2.1. 导出容器 .2.2. 导入容器 .3. 重启启动 .3.1. 系统开机启动 .3.2. 容器开机启动 .4. 多容器管理 .4.1. Docker Compose .4.2. docker-compose 安装 .4.2.1. 启动/停止 .4.2.2. 操作指定文件yml的容器 .5. 参考 Docker 倡导的理念是: “一个容器一个进程”
+容器是镜像运行的一个实例
+它们的区别是镜像是一个静态只读文件, 而容器是一个运行时可写的文件层.
+.1. 容器管理 dockerID 是由128位组成, 前16位保证唯一. docker ps --no-trunc
+.1.1. 容器运行 基本命令: docker run
+例docker run --name db --env MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mariadb</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(三) 基础知识</title>
+      <link>https://example.com/posts/docker-base/</link>
+      <pubDate>Wed, 04 Nov 2020 15:20:11 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-base/</guid>
+      <description>.1. Docker 三大基础组件 .2. Docker 指令 Docker 三大基础组件 三个重要的概念
+仓库(Repository) 镜像(Image) 容器(Container) 实例命令:　docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
+先在本机查找有没有 mariadb 镜像, 如果没有,就到 docker 的仓库查找 mariadb 镜像, 然后下载到本机 基本 mariadb 镜像创建容器 db, 提供 mysql 服务 然后通过 docker ps 查看正在运行的容器. Docker 指令 基本命令格式如下: docker + command(如run, ps) + 一系列参数(args...) 如: docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
+命令帮助 docker command --help
+如: docker run --help
+命令分四大类 系统资源设置和全局信息获取: docker info, docker system df Docker 仓库查询, 下载操作:docker search, docker pull Docker 镜像查询,创建,删除操作: docker images, docker build, docker rmi Docker 容器查询,创建,开启,停止,删除,详情操作:docker ps, docker run, docker start, docker stop, docker rm, docker inspect Docker 调试: docker logs(日志), docker stats(运行状态) 其它: 删除所有停止运行的容器 docker rm $(docker ps -a -q) (危险操作)</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(七) 命令</title>
+      <link>https://example.com/posts/docker-command/</link>
+      <pubDate>Tue, 03 Nov 2020 19:49:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-command/</guid>
+      <description>前面教程介绍过 docker 是 c/s 模式, 通过 client 命令 与 server 端进行交互, docker 有着强大的命令系统, 我们需要系统学习下.
+基础的命令 查看版本 docker version
+查看 docker 信息 会显示多少镜像,容器, 运行中,暂停中, 停止的容器数量, cpu, memory, system等信息
+docker info
+容器操作 下载仓库 docker pull centos
+运行容器 docker run -it centos /bin/bash
+docker run -it
+-i 交互式操作 -t 终端 centos 镜像 /bin/bash 交互使用/bin/bash模式 查看容器 docker ps 查看正在运行的容器
+docker ps -a 查看所有容器,包括运行中,停止和暂停的容器
+启动指定ID的容器 docker start ID 支持3位数操作.
+停止容器 docker stop ID
+暂停容器 docker pause ID</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(二) 安装</title>
+      <link>https://example.com/posts/docker-install/</link>
+      <pubDate>Thu, 15 Oct 2020 17:12:16 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-install/</guid>
+      <description>适合于 CentOS 系统
+docker 一键安装 curl -sSL https://cdn.jsdelivr.net/gh/yezihack/assets/sh/docker-install.sh |sudo sh #!/bin/bash ################ # CentOS 一键安装 # From: sgfoot.com ################# # 卸载旧版本 sudo yum remove docker \ docker-client \ docker-client-latest \ docker-common \ docker-latest \ docker-latest-logrotate \ docker-logrotate \ docker-engine # 设置仓库 sudo yum install -y yum-utils \ device-mapper-persistent-data \ lvm2 # 使用阿里源地址 sudo yum-config-manager \ --add-repo \ http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo # 安装 Docker Engine sudo yum install docker-ce docker-ce-cli containerd.io -y # 启动 systemctl start docker # 测试一下 sudo docker run hello-world echo &amp;#34;安装完毕&amp;#34; docker-compose 安装 docker-compose 是负责 docker 编排使用的</description>
+    </item>
+    
+    <item>
+      <title>Docker笔记(一) 原理</title>
+      <link>https://example.com/posts/docker-theory/</link>
+      <pubDate>Wed, 14 Oct 2020 18:11:18 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-theory/</guid>
+      <description>
+什么是docker Docker 是 dotCloud 公司开源的一款产品，2013年开源(基于golang开发)。
+Docker 英文意思是“搬运工&amp;quot;, 是一种容器化技术，将您的运行软件封到一个沙盒里，随意搬运的应用容器引擎。
+容器技术是所有云应用的基石，也把互联网升到到下一代。足以说明 docker 的强大之处。
+Google 自2004年开始使用容器技术，对Docker的贡献之大，开源了Cgroup和Imctfy项目，还开源了容器管理系统 Kubernetes.
+向开源致敬！
+Docker 架构 采用 c/s 模式体系架构， Docker 客户端与 Docker Daemon 守护进程通信。
+Docker Daemon: 是Docker服务端的守护进程， 用来监听 Docker API 的请求和管理 Docker 对象，比如镜像、容器、网络和 Volume。 Docker Client: docker client 是我们和 Docker 进行交互的最主要的方式方法 Docker Registry：用来存储 Docker 镜像的仓库 Images：镜像，镜像是一个只读模板 Containers：容器，容器是一个镜像的可运行的实例,容器可以拥有自己的 root 文件系统、自己的网络配置、自己的进程空间，甚至自己的用户 ID 空间 底层技术支持：Namespaces（做隔离）、CGroups（做资源限制）、UnionFS（镜像和容器的分层） Docker 核心技术 Docker 的基础是 Linux 容器(LXC) 等技术
+三大底层技术实现 Docker 的关键技术
+Namespaces 解决了进程，网络及文件系统的隔离 命名空间（namespaces）是 Linux 为我们提供的用于分离进程树、网络接口、挂载点以及进程间通信等资源的方法 CGroups 解决了CPU,内存等资源隔离 Namespaces 并不能够为我们提供物理资源上的隔离。比如CPU，内存等。这样会导致多个Docker抢占物理资源。 Control Groups（简称 CGroups）就是能够隔离宿主机器上的物理资源，例如 CPU、内存、磁盘 I/O 和网络带宽。 UnionFS 解决了镜像隔离 Union File System，联合文件系统 将多个不同位置的目录联合挂载到同一个目录，将相同的部分合并 </description>
+    </item>
+    
+    <item>
+      <title>Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</title>
+      <link>https://example.com/posts/es-install-docker/</link>
+      <pubDate>Tue, 15 Sep 2020 12:00:27 +0800</pubDate>
+      
+      <guid>https://example.com/posts/es-install-docker/</guid>
+      <description>docker 的优点，就是简化所有的安装流程。移植性好，安装快捷。
+在安装之前，Elasticsearch 与 Kibana 需要注意版本一致。
+当前IK分词器也需要一致。见 github release
+dockerhub es dockerhub kibana github ik analysis Docker 创建网络栈 后面创建 elaticsearch, kibana 需要用到。
+docker network create es-network Elasticsearch 安装 docker pull elasticsearch:7.14.1 docker run -d --name elasticsearch --net es-network -p 9200:9200 -p 9300:9300 -e &amp;#34;discovery.type=single-node&amp;#34; elasticsearch:7.14.1 --net es-network 使用刚创建的网络栈 -e &amp;quot;discovery.type=single-node&amp;quot; 设置配置参数为单结点集群 --name elasticsearch 设置容器名称 -p 9200:9200 设置端口映射，前为宿主机端口，后为容器里的端口。 -d 后台运行模式 elasticsearch:7.14.1 镜像名称，通过docker images 查看，若没有会自动下载 查看日志，发现一处警告： docker logs elasticsearch
+{ &amp;#34;type&amp;#34;:&amp;#34;deprecation.elasticsearch&amp;#34;, &amp;#34;timestamp&amp;#34;:&amp;#34;2021-09-15T03:55:39,835Z&amp;#34;, &amp;#34;level&amp;#34;:&amp;#34;DEPRECATION&amp;#34;, &amp;#34;component&amp;#34;:&amp;#34;o.</description>
+    </item>
+    
+    <item>
+      <title>Docker 问题集</title>
+      <link>https://example.com/posts/docker-issue/</link>
+      <pubDate>Wed, 26 Aug 2020 11:00:28 +0800</pubDate>
+      
+      <guid>https://example.com/posts/docker-issue/</guid>
+      <description>Docker映射端口时仅有IPv6无法到IPv4解决方法 启动 docker 某服务，只显示 ipv6 的端口信息。ipv4 无端口信息，导致外部无法通过 ipv4 访问服务，报 Connection refused 错误
+解决方法
+在服务器上禁用 ipv6
+vim /etc/default/grub 在第6行中增加 ipv6.disable=1
+GRUB_CMDLINE_LINUX=&amp;#34;ipv6.disable=1 crashkernel=auto spectre_v2=retpoline rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet&amp;#34; 重新配置grub并重启服务器
+grub2-mkconfig -o /boot/grub2/grub.cfg reboot WARNING: bridge-nf-call-iptables is disabled WARNING: bridge-nf-call-iptables is disabledWARNING: bridge-nf-call-ip6tables is disabled 解决方法
+vim /etc/sysctl.conf # 添加以下二行内容 net.bridge.bridge-nf-call-ip6tables = 1 net.bridge.bridge-nf-call-iptables = 1 # 然后使其生效 sysctl -p /etc/sysctl.conf # 验证 docker info docker 磁盘不足 第一步： 查看服务的磁盘情况
+df -h
+第二步：查看 docker 使用的磁盘路径</description>
+    </item>
+    
+  </channel>
+</rss>

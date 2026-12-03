@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Asciinema 搭配 asciicast2gif 终端录屏专家</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Asciinema&#32;搭配&#32;asciicast2gif&#32;终端录屏专家 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Asciinema&#32;搭配&#32;asciicast2gif&#32;终端录屏专家 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Asciinema&#32;搭配&#32;asciicast2gif&#32;终端录屏专家 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Asciinema&#32;搭配&#32;asciicast2gif&#32;终端录屏专家 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/asciinema/" />
+<link rel="canonical" href="https://example.com/posts/asciinema/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/asciinema/" />
+<meta name="twitter:url" content="https://example.com/posts/asciinema/" />
+<meta property="og:url" content="https://example.com/posts/asciinema/" />
+
+
+
+
+
+<meta property="og:updated_time" content=29011-29-05T1140:13:22&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=29011-29-05T1140:13:22&#43;0800 />
+<meta property="article:published_time" content=29011-29-05T1140:13:22&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Asciinema 搭配 asciicast2gif 终端录屏专家",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2022-11-29",
+    "description": "",
+    "wordCount": "299",
+    "mainEntityOfPage": "True",
+    "dateModified": "2022-11-29",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/asciinema/">Asciinema 搭配 asciicast2gif 终端录屏专家</a>
+    </h1>
+    
+        <time datetime="2022-11-29T17:40:13&#43;0800" class="post-date">
+            November 29, 2022
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">299</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">2 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+        <li class="tag-工具">
+            <a href="https://example.com/tags/%E5%B7%A5%E5%85%B7">工具</a>
+        </li>
+        
+        <li class="tag-asciinema">
+            <a href="https://example.com/tags/asciinema">asciinema</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="1-一点点">.1. 一点点</h2>
+<p>喜欢写博客的你，曾几何时开启录屏软件进行你的命令行录制，然后再转成 gif 动画图片。</p>
+<p>此刻你看着几兆大小的gif或几十兆大小的gif，是不是有种别无办法的选择了。</p>
+<p>现在告诉你有一种不行帧录制，而是文本录制，大小在 10 kb左右。神器就是：<a href="https://asciinema.org/" target="_blank">https://asciinema.org/</a></p>
+<p>如同它的名称，ascii + nema，存储文件里是字符，自然轻盈。</p>
+<h2 id="2-介绍">.2. 介绍</h2>
+<ul>
+<li><a href="https://github.com/asciinema/asciinema" target="_blank">asciinema</a> 录制成文本文件,需要跳转到官方才能播放。</li>
+<li><a href="https://github.com/asciinema/asciicast2gif" target="_blank">asciicast2gif</a> 将录制的文本文件转成 gif</li>
+</ul>
+<h2 id="3-安装-asciinema">.3. 安装 asciinema</h2>
+<blockquote>
+<p>由 python 编写</p>
+</blockquote>
+<p><strong>CentOS：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>sudo yum install asciinema
+</span></span></code></pre></div><p><strong>Ubuntu：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>sudo apt-get install asciinema
+</span></span></code></pre></div><p><strong>MacOS：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>brew install asciinema
+</span></span></code></pre></div><h2 id="4-asciinema-使用">.4. Asciinema 使用</h2>
+<h3 id="41-登陆">.4.1. 登陆</h3>
+<p><strong>登陆逻辑：</strong></p>
+<p>asciinema 的登陆有别于传统的帐号密码，只需要一个邮箱即可实现个人登陆。</p>
+<ul>
+<li>使用：<code>asciinema auth</code> 生成一个URL，后面是一串 UUID，做为唯一码。</li>
+<li>复制 URL 浏览器上，输入您的邮件地址，系统会发一封认证 URL。</li>
+<li>打开邮件点击 URL，采用 Token <a href="https://jwt.io/" target="_blank">JWT</a> 实现的。</li>
+<li>命令行上传文件时会携带 UUID 到服务器上验证，从而实现登陆功能。</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>-&gt; <span style="color:#75715e"># asciinema auth          </span>
+</span></span><span style="display:flex;"><span>Open the following URL in a browser to register your API token and assign any recorded asciicasts to your profile:
+</span></span><span style="display:flex;"><span>https://asciinema.org/connect/4cd5756a-fdfc-4bfc-ad91-f0da88e66fe4
+</span></span></code></pre></div><h3 id="42-开始录制">.4.2. 开始录制</h3>
+<p><strong>两种模式上传：</strong></p>
+<ul>
+<li>asciinema rec 回车上传</li>
+<li>asciinema upload 文件上传</li>
+</ul>
+<h4 id="421-回车上传">.4.2.1. 回车上传</h4>
+<ul>
+<li><code>asciinema rec</code> 开始录制</li>
+<li>使用 <code>ctrl + d</code> 或 exit 退出录屏</li>
+<li>按回车键则上传文件</li>
+<li>按 <code>ctrl + c</code> 则保存在本地</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 开始录制 rec</span>
+</span></span><span style="display:flex;"><span>-&gt; % asciinema rec
+</span></span><span style="display:flex;"><span>asciinema: recording asciicast to /tmp/tmp3v37640p-ascii.cast <span style="color:#75715e"># 临时保存文件</span>
+</span></span><span style="display:flex;"><span>asciinema: press &lt;ctrl-d&gt; or type <span style="color:#e6db74">&#34;exit&#34;</span> when you<span style="color:#960050;background-color:#1e0010">&#39;</span>re <span style="color:#66d9ef">done</span>        <span style="color:#75715e"># 使用 &lt;ctrl-d&gt; 或 exit 退出录屏</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>......
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>asciinema: recording finished
+</span></span><span style="display:flex;"><span>asciinema: press &lt;enter&gt; to upload to asciinema.org, &lt;ctrl-c&gt; to save locally
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 按回车键则上传文件，如果按 &lt;ctrl-c&gt; 则保存在本地</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>View the recording at:
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    https://asciinema.org/a/CrII4W93tKIJt9wsveo8XwDjk
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 上传文件的URL</span>
+</span></span></code></pre></div><h4 id="422-upload-上传">.4.2.2. upload 上传</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>asciinema upload first.json
+</span></span></code></pre></div><h3 id="43-本地操作">.4.3. 本地操作</h3>
+<ul>
+<li>保存本地文件</li>
+<li>播放文件</li>
+<li>上传文件</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 开始录屏</span>
+</span></span><span style="display:flex;"><span>asciinema rec first.json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 按 ctrl + d 停止录屏，自动保存文件当前目录。</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 播放文件 </span>
+</span></span><span style="display:flex;"><span>asciinema play first.json
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 上传文件</span>
+</span></span><span style="display:flex;"><span>asciinema upload first.json
+</span></span></code></pre></div><p><strong>效果图：</strong></p>
+<p><a href="https://asciinema.org/a/1nqoVzhdVYNaJsanBxMVT5FEh" target="_blank"><img src="https://asciinema.org/a/1nqoVzhdVYNaJsanBxMVT5FEh.svg" alt="asciicast"></a></p>
+<h2 id="5-asciicast2gif">.5. asciicast2gif</h2>
+<p>asciinema 录制成文本，并不能在 HTML 播放，必须在官方网站上插放，并不是很友好。</p>
+<p>官方又开发了转换成 gif 插件，嵌入播客更友好。</p>
+<h3 id="51-安装-asciicast2gif">.5.1. 安装 asciicast2gif</h3>
+<p>采用 docker 方式部署</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>docker pull asciinema/asciicast2gif
+</span></span></code></pre></div><h3 id="52-组合使用">.5.2. 组合使用</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e"># 开始录制</span>
+</span></span><span style="display:flex;"><span>asciinema rec demo.json
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 按 ctrl + d</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># ~ Asciicast recording finished</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 转换成 gif</span>
+</span></span><span style="display:flex;"><span>docker run --rm -v $PWD:/data asciinema/asciicast2gif -S demo.json demo.gif
+</span></span></code></pre></div><h2 id="6-制作快捷脚本">.6. 制作快捷脚本</h2>
+<p>脚本名称：<code>/opt/sh/asciicast2gif.sh</code></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span>rec_name<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>date +%Y%m%d%H%M%S<span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>rec_name<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;asciinema-</span><span style="color:#e6db74">${</span>rec_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#34;正在录制: </span><span style="color:#e6db74">${</span>rec_name<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>asciinema rec <span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>rec_name<span style="color:#e6db74">}</span><span style="color:#e6db74">.cast&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 转换 gif</span>
+</span></span><span style="display:flex;"><span>docker run --rm -e <span style="color:#e6db74">&#34;GIFSICLE_OPTS=--lossy=80&#34;</span> -e <span style="color:#e6db74">&#34;NODE_OPTS=--max-old-space-size=12288&#34;</span> -e <span style="color:#e6db74">&#34;MAGICK_MEMORY_LIMIT=6gb&#34;</span> -e <span style="color:#e6db74">&#34;MAGICK_MAP_LIMIT=12gb&#34;</span> -v $PWD:/data asciinema/asciicast2gif -S <span style="color:#ae81ff">1</span> -s <span style="color:#ae81ff">2</span> <span style="color:#e6db74">${</span>rec_name<span style="color:#e6db74">}</span>.cast <span style="color:#e6db74">${</span>rec_name<span style="color:#e6db74">}</span>.gif
+</span></span></code></pre></div><p>添加到 <code>~/.bashrc</code> 或 <code>~/.zshrc</code> 文件中：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>vim ~/.zshrc
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>alias rec<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;/bin/bash /opt/sh/asciicast2gif.sh&#39;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>source ~/.zshrc
+</span></span></code></pre></div><p><em>效果图：</em></p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/asciinema-asciinema-20221129205943" alt="asciinema-asciinema-20221129205943"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/k8s-gpu/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    云运维笔记(5) Kubernetes GPU 支持与驱动安装
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/k1s/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    云运维笔记(6) k1s 工具使用教程
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-一点点">.1. 一点点</a></li>
+    <li><a href="#2-介绍">.2. 介绍</a></li>
+    <li><a href="#3-安装-asciinema">.3. 安装 asciinema</a></li>
+    <li><a href="#4-asciinema-使用">.4. Asciinema 使用</a>
+      <ul>
+        <li><a href="#41-登陆">.4.1. 登陆</a></li>
+        <li><a href="#42-开始录制">.4.2. 开始录制</a></li>
+        <li><a href="#43-本地操作">.4.3. 本地操作</a></li>
+      </ul>
+    </li>
+    <li><a href="#5-asciicast2gif">.5. asciicast2gif</a>
+      <ul>
+        <li><a href="#51-安装-asciicast2gif">.5.1. 安装 asciicast2gif</a></li>
+        <li><a href="#52-组合使用">.5.2. 组合使用</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-制作快捷脚本">.6. 制作快捷脚本</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

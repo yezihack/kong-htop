@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Grafana&#32;Loki&#32;完全指南：架构、组件、安装与&#32;Kubernetes&#32;实践 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Grafana&#32;Loki&#32;完全指南：架构、组件、安装与&#32;Kubernetes&#32;实践 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Grafana&#32;Loki&#32;完全指南：架构、组件、安装与&#32;Kubernetes&#32;实践 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Grafana&#32;Loki&#32;完全指南：架构、组件、安装与&#32;Kubernetes&#32;实践 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/grafana-loki-complete-guide/" />
+<link rel="canonical" href="https://example.com/posts/grafana-loki-complete-guide/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/grafana-loki-complete-guide/" />
+<meta name="twitter:url" content="https://example.com/posts/grafana-loki-complete-guide/" />
+<meta property="og:url" content="https://example.com/posts/grafana-loki-complete-guide/" />
+
+
+
+
+
+<meta property="og:updated_time" content=14010-14-05T1051:52:26&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=14010-14-05T1051:52:26&#43;0800 />
+<meta property="article:published_time" content=14010-14-05T1051:52:26&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2026-10-14",
+    "description": "",
+    "wordCount": "1095",
+    "mainEntityOfPage": "True",
+    "dateModified": "2026-10-14",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+    </h1>
+    
+        <time datetime="2026-10-14T17:51:52&#43;0800" class="post-date">
+            October 14, 2026
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1095</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">6 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-grafana">
+            <a href="https://example.com/tags/grafana">grafana</a>
+        </li>
+        
+        <li class="tag-loki">
+            <a href="https://example.com/tags/loki">loki</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <blockquote>
+<p>版本说明：Loki 3.x 迭代较快，尤其是 Helm Chart 的部署模式和实验性组件（如 Bloom）。本文以 3.x 为准，落地前请对照官方文档核对 values 字段。</p>
+<p>采集器说明：Promtail 已进入 EOL，官方推荐迁移到 Grafana Alloy，本文采集端统一使用 Alloy。</p>
+</blockquote>
+<hr>
+<h2 id="一loki-是什么">一、Loki 是什么</h2>
+<p>Loki 是 Grafana Labs 开源的<strong>水平可扩展、多租户的日志聚合系统</strong>，口号是 &ldquo;Like Prometheus, but for logs&rdquo;。</p>
+<p>和 Elasticsearch 的核心区别：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Loki</th>
+<th>Elasticsearch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>索引内容</td>
+<td>只索引<strong>标签</strong>（元数据）</td>
+<td>对日志<strong>全文</strong>建倒排索引</td>
+</tr>
+<tr>
+<td>存储成本</td>
+<td>低（压缩块存对象存储）</td>
+<td>高（索引体积常与原文相当）</td>
+</tr>
+<tr>
+<td>查询方式</td>
+<td>标签筛选 + 分布式 grep（LogQL）</td>
+<td>全文检索 DSL</td>
+</tr>
+<tr>
+<td>运维复杂度</td>
+<td>较低</td>
+<td>较高</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>运维排障、应用日志、与 Metrics/Trace 联动</td>
+<td>复杂全文检索、日志分析</td>
+</tr>
+</tbody>
+</table>
+<p>因此 Loki 的使用关键在于：<strong>标签设计要克制，正文靠 LogQL 过滤</strong>。</p>
+<hr>
+<h2 id="二整体架构与数据流">二、整体架构与数据流</h2>
+<pre tabindex="0"><code>应用日志 → 采集器（Alloy / Promtail / Fluent Bit …）
+              │ HTTP push
+              ▼
+        ┌─ Distributor ─┐         写路径
+        │  （校验/分片）  │
+        └──────┬────────┘
+               ▼  一致性哈希环 + 副本
+          Ingester ×N  （内存 + WAL → 压缩成 chunk）
+               │ flush
+               ▼
+     对象存储（chunks） + TSDB 索引
+
+Grafana ──► Query Frontend ──► Query Scheduler ──► Querier ×N     读路径
+                （拆分/缓存）      （队列）         ├─ 查 Ingester（近期数据）
+                                                    └─ 查对象存储（历史数据，经 Index Gateway）
+</code></pre><p><strong>写路径</strong>：采集器推送 → Distributor 校验并按 stream 哈希 → 写入多个 Ingester（默认 3 副本）→ Ingester 在内存中攒 chunk 并写 WAL → 满足大小/时间条件后刷到对象存储。</p>
+<p><strong>读路径</strong>：Query Frontend 把大查询按时间拆成小查询并缓存结果 → Querier 同时查 Ingester（未刷盘的新数据）和对象存储（历史数据）→ 合并去重返回。</p>
+<hr>
+<h2 id="三loki-全部组件详解">三、Loki 全部组件详解</h2>
+<p>Loki 是<strong>单一二进制</strong>，通过 <code>-target</code> 参数决定运行哪些组件，所以同一个镜像可以按不同模式部署。</p>
+<h3 id="31-写路径组件">3.1 写路径组件</h3>
+<p><strong>Distributor（分发器）</strong></p>
+<ul>
+<li>入口，接收采集器的 push 请求。</li>
+<li>校验标签数量、日志行长度、时间戳、租户限速。</li>
+<li>对 stream 做一致性哈希，转发给 N 个 Ingester。</li>
+<li><strong>无状态</strong>，可随意横向扩容。</li>
+</ul>
+<p><strong>Ingester（摄取器）</strong></p>
+<ul>
+<li>有状态组件，把日志按 stream 在内存中构建 chunk。</li>
+<li>写 <strong>WAL</strong>（预写日志），宕机重启可回放，避免丢数据。</li>
+<li>chunk 达到大小或空闲超时后 flush 到对象存储。</li>
+<li>也负责响应近期数据的查询，所以内存是它的关键资源。</li>
+<li>通过 <strong>Ring</strong>（基于 memberlist / etcd / consul）管理成员。</li>
+</ul>
+<h3 id="32-读路径组件">3.2 读路径组件</h3>
+<p><strong>Query Frontend（查询前端）</strong></p>
+<ul>
+<li>查询的入口，无状态。</li>
+<li>按时间间隔拆分查询、并行执行、结果缓存、失败重试。</li>
+<li>把拆分后的子查询放入队列。</li>
+</ul>
+<p><strong>Query Scheduler（查询调度器，可选）</strong></p>
+<ul>
+<li>在 Frontend 与 Querier 之间维护队列，实现按租户的公平调度。</li>
+<li>让 Frontend 和 Querier 可以独立扩缩容，大规模集群建议启用。</li>
+</ul>
+<p><strong>Querier（查询器）</strong></p>
+<ul>
+<li>真正执行 LogQL 的组件。</li>
+<li>从 Ingester 拉近期数据，从对象存储拉历史数据，做合并与去重。</li>
+</ul>
+<p><strong>Index Gateway（索引网关，可选）</strong></p>
+<ul>
+<li>对 Querier 提供索引查询服务，避免每个 Querier 都下载本地索引副本。</li>
+<li>降低 Querier 的磁盘和启动开销，生产环境推荐。</li>
+</ul>
+<h3 id="33-后台与管理组件">3.3 后台与管理组件</h3>
+<p><strong>Compactor（压缩器）</strong></p>
+<ul>
+<li>合并小的索引文件。</li>
+<li><strong>负责日志保留（retention）和按条件删除</strong>，是实现&quot;日志保留 N 天&quot;的关键组件。</li>
+<li>通常只运行一个实例。</li>
+</ul>
+<p><strong>Ruler（规则引擎）</strong></p>
+<ul>
+<li>周期性执行 LogQL 规则。</li>
+<li>支持<strong>告警规则</strong>（对接 Alertmanager）和<strong>记录规则</strong>（把日志转成 Metrics，通过 remote write 写入 Prometheus 兼容存储）。</li>
+</ul>
+<p><strong>Pattern Ingester（3.x）</strong></p>
+<ul>
+<li>从日志中自动提取模式（pattern），支撑 Grafana 的 Explore Logs 等功能。</li>
+</ul>
+<p><strong>Bloom Planner / Builder / Gateway（实验性）</strong></p>
+<ul>
+<li>基于布隆过滤器加速&quot;大范围、低命中率&quot;的文本过滤查询。</li>
+<li>3.x 引入，仍属实验性质，生产使用要谨慎评估。</li>
+</ul>
+<p><strong>Overrides Exporter（可选）</strong></p>
+<ul>
+<li>把各租户的限额配置以 Metrics 形式导出，方便监控和告警。</li>
+</ul>
+<h3 id="34-缓存与配套组件">3.4 缓存与配套组件</h3>
+<p><strong>Memcached 缓存（外部）</strong></p>
+<ul>
+<li>常见三类：<strong>chunks cache</strong>、<strong>results cache</strong>（查询结果）、<strong>index 及其他缓存</strong>。</li>
+<li>显著降低对象存储的读取压力和查询延迟。</li>
+</ul>
+<p><strong>Gateway（nginx，Helm 内置）</strong></p>
+<ul>
+<li>Helm 部署时前置的反向代理，统一对外提供 push / query 入口，并可做租户鉴权。</li>
+</ul>
+<p><strong>Loki Canary</strong></p>
+<ul>
+<li>金丝雀：持续写入带时间戳的日志再回查，用来<strong>验证端到端是否丢日志、延迟多少</strong>。</li>
+</ul>
+<p><strong>Ring / Memberlist</strong></p>
+<ul>
+<li>Distributor、Ingester、Compactor 等通过 Ring 做成员发现与分片，默认用 memberlist（gossip），无需外部 KV。</li>
+</ul>
+<h3 id="35-存储">3.5 存储</h3>
+<ul>
+<li><strong>Chunks（日志正文）</strong>：压缩后存对象存储（S3、GCS、Azure Blob、MinIO、OSS / COS 等）。</li>
+<li><strong>Index（索引）</strong>：推荐 <strong>TSDB</strong> 格式，配合 <strong>schema v13</strong>；旧的 boltdb-shipper 属于历史方案。</li>
+<li>本地 <code>filesystem</code> 仅适合测试，不要用于生产。</li>
+</ul>
+<h3 id="36-组件速查表">3.6 组件速查表</h3>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>路径</th>
+<th>有状态</th>
+<th>是否必须</th>
+<th>一句话职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distributor</td>
+<td>写</td>
+<td>否</td>
+<td>是</td>
+<td>校验、限流、哈希分发</td>
+</tr>
+<tr>
+<td>Ingester</td>
+<td>写/读</td>
+<td>是</td>
+<td>是</td>
+<td>内存 chunk、WAL、刷盘、近期查询</td>
+</tr>
+<tr>
+<td>Query Frontend</td>
+<td>读</td>
+<td>否</td>
+<td>推荐</td>
+<td>拆分、缓存、重试</td>
+</tr>
+<tr>
+<td>Query Scheduler</td>
+<td>读</td>
+<td>否</td>
+<td>可选</td>
+<td>租户公平队列</td>
+</tr>
+<tr>
+<td>Querier</td>
+<td>读</td>
+<td>否</td>
+<td>是</td>
+<td>执行 LogQL</td>
+</tr>
+<tr>
+<td>Index Gateway</td>
+<td>读</td>
+<td>轻</td>
+<td>可选</td>
+<td>集中提供索引查询</td>
+</tr>
+<tr>
+<td>Compactor</td>
+<td>后台</td>
+<td>轻</td>
+<td>推荐</td>
+<td>索引合并、保留、删除</td>
+</tr>
+<tr>
+<td>Ruler</td>
+<td>后台</td>
+<td>轻</td>
+<td>可选</td>
+<td>告警与记录规则</td>
+</tr>
+<tr>
+<td>Pattern Ingester</td>
+<td>读</td>
+<td>是</td>
+<td>可选</td>
+<td>日志模式提取</td>
+</tr>
+<tr>
+<td>Bloom 系列</td>
+<td>读</td>
+<td>-</td>
+<td>实验性</td>
+<td>布隆过滤加速</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="四部署模式">四、部署模式</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>说明</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单体（Monolithic，<code>-target=all</code>）</strong></td>
+<td>所有组件一个进程，可多副本</td>
+<td>测试、小规模</td>
+</tr>
+<tr>
+<td><strong>简单可扩展（SSD）</strong></td>
+<td>拆成 read / write / backend 三个目标</td>
+<td>中等规模；3.x 中官方在逐步弱化此模式，请查看最新文档</td>
+</tr>
+<tr>
+<td><strong>微服务（Distributed）</strong></td>
+<td>每个组件独立部署、独立扩缩</td>
+<td>大规模、生产重度使用</td>
+</tr>
+</tbody>
+</table>
+<p>选型建议：先单体验证，日志量上来后迁移到微服务。对象存储和 schema 是共用的，迁移主要是调整部署形态，数据可以保留。</p>
+<hr>
+<h2 id="五安装">五、安装</h2>
+<h3 id="51-docker-compose本地体验">5.1 Docker Compose（本地体验）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">services</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">loki</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">grafana/loki:latest</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: [<span style="color:#e6db74">&#34;3100:3100&#34;</span>]
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: -<span style="color:#ae81ff">config.file=/etc/loki/local-config.yaml</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">grafana</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">grafana/grafana:latest</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">ports</span>: [<span style="color:#e6db74">&#34;3000:3000&#34;</span>]
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">alloy</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">image</span>: <span style="color:#ae81ff">grafana/alloy:latest</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">volumes</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">./config.alloy:/etc/alloy/config.alloy</span>
+</span></span><span style="display:flex;"><span>      - <span style="color:#ae81ff">/var/log:/var/log:ro</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">command</span>: <span style="color:#ae81ff">run /etc/alloy/config.alloy</span>
+</span></span></code></pre></div><p>启动后在 Grafana 添加 Loki 数据源（<code>http://loki:3100</code>）即可查询。</p>
+<h3 id="52-二进制--systemd">5.2 二进制 + systemd</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>wget https://github.com/grafana/loki/releases/download/&lt;version&gt;/loki-linux-amd64.zip
+</span></span><span style="display:flex;"><span>unzip loki-linux-amd64.zip <span style="color:#f92672">&amp;&amp;</span> chmod +x loki-linux-amd64
+</span></span><span style="display:flex;"><span>./loki-linux-amd64 -config.file<span style="color:#f92672">=</span>loki.yaml
+</span></span></code></pre></div><p>最小配置（单机测试）：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">auth_enabled</span>: <span style="color:#66d9ef">false</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">server</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">http_listen_port</span>: <span style="color:#ae81ff">3100</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">common</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">path_prefix</span>: <span style="color:#ae81ff">/var/lib/loki</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replication_factor</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">ring</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">kvstore</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">store</span>: <span style="color:#ae81ff">inmemory</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">storage</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">filesystem</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">chunks_directory</span>: <span style="color:#ae81ff">/var/lib/loki/chunks</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">rules_directory</span>: <span style="color:#ae81ff">/var/lib/loki/rules</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">schema_config</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">configs</span>:
+</span></span><span style="display:flex;"><span>    - <span style="color:#f92672">from</span>: <span style="color:#e6db74">2024-04-01</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">store</span>: <span style="color:#ae81ff">tsdb</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">object_store</span>: <span style="color:#ae81ff">filesystem</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">schema</span>: <span style="color:#ae81ff">v13</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">index</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">prefix</span>: <span style="color:#ae81ff">index_</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">period</span>: <span style="color:#ae81ff">24h</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">limits_config</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">allow_structured_metadata</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">retention_period</span>: <span style="color:#ae81ff">168h</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">compactor</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">working_directory</span>: <span style="color:#ae81ff">/var/lib/loki/compactor</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">retention_enabled</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">delete_request_store</span>: <span style="color:#ae81ff">filesystem</span>
+</span></span></code></pre></div><p>systemd 单元：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-ini" data-lang="ini"><span style="display:flex;"><span><span style="color:#66d9ef">[Unit]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Description</span><span style="color:#f92672">=</span><span style="color:#e6db74">Loki</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">After</span><span style="color:#f92672">=</span><span style="color:#e6db74">network.target</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Service]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">ExecStart</span><span style="color:#f92672">=</span><span style="color:#e6db74">/usr/local/bin/loki -config.file=/etc/loki/loki.yaml</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">Restart</span><span style="color:#f92672">=</span><span style="color:#e6db74">always</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">User</span><span style="color:#f92672">=</span><span style="color:#e6db74">loki</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">[Install]</span>
+</span></span><span style="display:flex;"><span><span style="color:#a6e22e">WantedBy</span><span style="color:#f92672">=</span><span style="color:#e6db74">multi-user.target</span>
+</span></span></code></pre></div><hr>
+<h2 id="六kubernetes-中使用">六、Kubernetes 中使用</h2>
+<h3 id="61-用-helm-部署-loki">6.1 用 Helm 部署 Loki</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>helm repo add grafana https://grafana.github.io/helm-charts
+</span></span><span style="display:flex;"><span>helm repo update
+</span></span><span style="display:flex;"><span>kubectl create namespace logging
+</span></span></code></pre></div><h4 id="场景-a单体模式--对象存储中小规模推荐起步">场景 A：单体模式 + 对象存储（中小规模推荐起步）</h4>
+<p><code>loki-values.yaml</code>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">deploymentMode</span>: <span style="color:#ae81ff">SingleBinary</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">loki</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">auth_enabled</span>: <span style="color:#66d9ef">false</span>           <span style="color:#75715e"># 多租户场景改为 true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">commonConfig</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">replication_factor</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">schemaConfig</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">configs</span>:
+</span></span><span style="display:flex;"><span>      - <span style="color:#f92672">from</span>: <span style="color:#e6db74">&#34;2024-04-01&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">store</span>: <span style="color:#ae81ff">tsdb</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">object_store</span>: <span style="color:#ae81ff">s3</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">schema</span>: <span style="color:#ae81ff">v13</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#f92672">index</span>:
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">prefix</span>: <span style="color:#ae81ff">loki_index_</span>
+</span></span><span style="display:flex;"><span>          <span style="color:#f92672">period</span>: <span style="color:#ae81ff">24h</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">storage</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">type</span>: <span style="color:#ae81ff">s3</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">bucketNames</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">chunks</span>: <span style="color:#ae81ff">loki-chunks</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">ruler</span>: <span style="color:#ae81ff">loki-ruler</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">admin</span>: <span style="color:#ae81ff">loki-admin</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">s3</span>:
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">endpoint</span>: <span style="color:#ae81ff">http://minio.logging.svc:9000  </span> <span style="color:#75715e"># 公有云 S3 则填 region 即可</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">region</span>: <span style="color:#ae81ff">us-east-1</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">accessKeyId</span>: <span style="color:#ae81ff">&lt;ACCESS_KEY&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">secretAccessKey</span>: <span style="color:#ae81ff">&lt;SECRET_KEY&gt;</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">s3ForcePathStyle</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>      <span style="color:#f92672">insecure</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">limits_config</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">retention_period</span>: <span style="color:#ae81ff">168h</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">allow_structured_metadata</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">volume_enabled</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">compactor</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">retention_enabled</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">delete_request_store</span>: <span style="color:#ae81ff">s3</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">pattern_ingester</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">enabled</span>: <span style="color:#66d9ef">true</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">singleBinary</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">persistence</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">size</span>: <span style="color:#ae81ff">20Gi</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 关闭其他模式的副本</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">read</span>:    { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">write</span>:   { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">backend</span>: { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span></code></pre></div><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>helm upgrade --install loki grafana/loki -n logging -f loki-values.yaml
+</span></span></code></pre></div><blockquote>
+<p>密钥不要明文写在 values 里，改用 Secret + <code>extraEnvFrom</code>，或用云厂商的 IRSA / Workload Identity 等无密钥方式。</p>
+</blockquote>
+<h4 id="场景-b微服务模式大规模">场景 B：微服务模式（大规模）</h4>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">deploymentMode</span>: <span style="color:#ae81ff">Distributed</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">loki</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># schemaConfig / storage 同上</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#ae81ff">...</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">distributor</span>:    { <span style="color:#f92672">replicas: 3, maxUnavailable</span>: <span style="color:#ae81ff">1</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">ingester</span>:       { <span style="color:#f92672">replicas: 3, zoneAwareReplication</span>: { <span style="color:#f92672">enabled</span>: <span style="color:#66d9ef">true</span> } }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">querier</span>:        { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">3</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">queryFrontend</span>:  { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">2</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">queryScheduler</span>: { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">2</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">indexGateway</span>:   { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">2</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">compactor</span>:      { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">1</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">ruler</span>:          { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">1</span> }
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 单体 / SSD 组件关闭</span>
+</span></span><span style="display:flex;"><span><span style="color:#f92672">singleBinary</span>: { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">read</span>:         { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">write</span>:        { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span><span style="display:flex;"><span><span style="color:#f92672">backend</span>:      { <span style="color:#f92672">replicas</span>: <span style="color:#ae81ff">0</span> }
+</span></span></code></pre></div><p>微服务模式下务必为 Ingester 配置<strong>持久卷</strong>（WAL）和充足内存，并启用 <strong>zone-aware replication</strong>，避免一个可用区故障导致写入失败。</p>
+<h3 id="62-部署采集器推荐-alloy">6.2 部署采集器（推荐 Alloy）</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>helm upgrade --install alloy grafana/alloy -n logging -f alloy-values.yaml
+</span></span></code></pre></div><p><code>alloy-values.yaml</code>：</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">alloy</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">configMap</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">content</span>: |<span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      discovery.kubernetes &#34;pods&#34; {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        role = &#34;pod&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      discovery.relabel &#34;pods&#34; {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        targets = discovery.kubernetes.pods.targets
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        rule {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          source_labels = [&#34;__meta_kubernetes_namespace&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          target_label  = &#34;namespace&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        rule {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          source_labels = [&#34;__meta_kubernetes_pod_name&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          target_label  = &#34;pod&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        rule {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          source_labels = [&#34;__meta_kubernetes_pod_container_name&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          target_label  = &#34;container&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        rule {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          source_labels = [&#34;__meta_kubernetes_pod_label_app_kubernetes_io_name&#34;]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          target_label  = &#34;app&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      loki.source.kubernetes &#34;pods&#34; {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        targets    = discovery.relabel.pods.output
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        forward_to = [loki.write.default.receiver]
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      loki.write &#34;default&#34; {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        endpoint {
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          url = &#34;http://loki-gateway.logging.svc/loki/api/v1/push&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">          // 多租户时: tenant_id = &#34;team-a&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">        }
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">      }</span>      
+</span></span><span style="display:flex;"><span><span style="color:#f92672">controller</span>:
+</span></span><span style="display:flex;"><span>  <span style="color:#f92672">type</span>: <span style="color:#ae81ff">daemonset</span>
+</span></span></code></pre></div><p>要点：</p>
+<ul>
+<li><code>loki.source.kubernetes</code> 通过 Kubernetes API 读取日志，不需要挂载 hostPath，部署更简单。</li>
+<li>也可以用 <code>loki.source.file</code> 配合 <code>local.file_match</code> 读取节点文件，对应 Promtail 的原有方式。</li>
+<li>从 Promtail 迁移可使用 <code>alloy convert --source-format=promtail</code> 自动转换配置。</li>
+</ul>
+<h3 id="63-对接-grafana">6.3 对接 Grafana</h3>
+<p>在 Grafana 数据源里添加 Loki，URL 填 <code>http://loki-gateway.logging.svc</code>（如果开启多租户，需加请求头 <code>X-Scope-OrgID</code>）。</p>
+<h3 id="64-验证">6.4 验证</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>kubectl -n logging get pods
+</span></span><span style="display:flex;"><span>kubectl -n logging port-forward svc/loki-gateway 3100:80
+</span></span><span style="display:flex;"><span>curl -G http://localhost:3100/loki/api/v1/query <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>  --data-urlencode <span style="color:#e6db74">&#39;query={namespace=&#34;logging&#34;}&#39;</span> --data-urlencode <span style="color:#e6db74">&#39;limit=5&#39;</span>
+</span></span></code></pre></div><h3 id="65-常用-logql">6.5 常用 LogQL</h3>
+<pre tabindex="0"><code class="language-logql" data-lang="logql">{namespace=&#34;prod&#34;, app=&#34;order&#34;} |= &#34;error&#34;
+{app=&#34;order&#34;} | json | status &gt;= 500
+sum by (app) (rate({namespace=&#34;prod&#34;} |= &#34;error&#34; [5m]))
+topk(5, sum by (pod) (count_over_time({namespace=&#34;prod&#34;}[1h])))
+</code></pre><hr>
+<h2 id="七生产环境最佳实践">七、生产环境最佳实践</h2>
+<h3 id="71-标签设计重中之重">7.1 标签设计（重中之重）</h3>
+<ul>
+<li>只用低基数标签：<code>namespace</code>、<code>app</code>、<code>env</code>、<code>cluster</code>、<code>level</code>。</li>
+<li><code>trace_id</code>、<code>user_id</code>、<code>ip</code>、<code>url</code> 不要做标签。3.x 可以放进 <strong>Structured Metadata</strong>，既能过滤又不增加 stream 数量。</li>
+<li>单租户 stream 数量尽量控制在合理范围，出现 <code>max streams</code> 限制多半是标签基数过高。</li>
+</ul>
+<h3 id="72-存储与保留">7.2 存储与保留</h3>
+<ul>
+<li>必须使用对象存储，TSDB + schema v13。</li>
+<li>保留策略在 <code>compactor</code> 中开启 <code>retention_enabled</code>，并配合 <code>limits_config.retention_period</code>（可按租户或 stream 单独设置）。</li>
+<li>对象存储侧再配生命周期规则作兜底。</li>
+</ul>
+<h3 id="73-性能与缓存">7.3 性能与缓存</h3>
+<ul>
+<li>部署 Memcached 的 chunks cache 与 results cache，对查询速度提升明显。</li>
+<li>启用 Query Frontend 的查询拆分和结果缓存。</li>
+<li>大集群启用 Query Scheduler 与 Index Gateway。</li>
+<li>限制单次查询范围：<code>max_query_length</code>、<code>max_entries_limit_per_query</code>、<code>max_query_parallelism</code>。</li>
+</ul>
+<h3 id="74-写入限流">7.4 写入限流</h3>
+<ul>
+<li>设置 <code>ingestion_rate_mb</code>、<code>ingestion_burst_size_mb</code>、<code>per_stream_rate_limit</code>，防止单个应用刷爆集群。</li>
+<li>日志行过长的设置 <code>max_line_size</code>，必要时在采集端用 <code>drop</code> / <code>limit</code> 过滤低价值日志。</li>
+</ul>
+<h3 id="75-可靠性">7.5 可靠性</h3>
+<ul>
+<li>Ingester 开启 WAL 并挂持久卷，<code>replication_factor</code> 至少 3。</li>
+<li>多可用区部署，启用 zone-aware replication。</li>
+<li>为各组件配置 requests / limits、PodDisruptionBudget、反亲和。</li>
+<li>Ingester 滚动更新务必慢，避免多个副本同时重启。</li>
+</ul>
+<h3 id="76-多租户与安全">7.6 多租户与安全</h3>
+<ul>
+<li><code>auth_enabled: true</code> 后通过 <code>X-Scope-OrgID</code> 区分租户。Loki 本身不做鉴权，需要在网关层（nginx / oauth2-proxy / API Gateway）加认证。</li>
+<li>采集器到 Loki 启用 TLS；对象存储凭证走 IAM 角色。</li>
+</ul>
+<h3 id="77-可观测与告警">7.7 可观测与告警</h3>
+<ul>
+<li>部署 <strong>loki-mixin</strong> 提供的 Dashboard 与告警规则。</li>
+<li>部署 <strong>Loki Canary</strong>，监控丢日志与延迟。</li>
+<li>重点关注：<code>loki_ingester_memory_streams</code>、<code>loki_distributor_bytes_received_total</code>、分发 429 错误、Ingester flush 失败、Compactor 是否正常运行。</li>
+</ul>
+<h3 id="78-容量规划经验值">7.8 容量规划（经验值）</h3>
+<ul>
+<li>日志量（GB/天）决定对象存储和 Ingester 内存；压缩比一般在 5~10 倍左右，具体看日志内容。</li>
+<li>查询慢先排查：标签筛选不够精确、时间范围过大、缓存没开。</li>
+</ul>
+<hr>
+<h2 id="八常见问题">八、常见问题</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>常见原因与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entry out of order</code> / 时间乱序</td>
+<td>3.x 已默认允许一定乱序；检查多个采集器是否重复推送同一个 stream</td>
+</tr>
+<tr>
+<td><code>maximum active stream limit exceeded</code></td>
+<td>标签基数过高，检查是否把 pod IP、请求路径等做了标签</td>
+</tr>
+<tr>
+<td><code>429 Too Many Requests</code></td>
+<td>触发租户限流，调高 <code>ingestion_rate_mb</code> 或在源头过滤</td>
+</tr>
+<tr>
+<td>查询超时</td>
+<td>缩小时间范围，增加标签条件，开启缓存与查询拆分</td>
+</tr>
+<tr>
+<td>重启后数据&quot;丢失&quot;</td>
+<td>Ingester 未挂持久卷或 WAL 未启用</td>
+</tr>
+<tr>
+<td>日志没有被清理</td>
+<td>未开启 <code>compactor.retention_enabled</code>，或 Compactor 没运行</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="九选型对比与结语">九、选型对比与结语</h2>
+<ul>
+<li>预算有限、以排障为主、已经在用 Prometheus / Grafana → <strong>Loki 是首选</strong>。</li>
+<li>需要复杂全文检索、聚合分析、安全审计 → 考虑 Elasticsearch / OpenSearch，或与 Loki 搭配。</li>
+<li>Kubernetes 场景下推荐组合：<strong>Alloy（采集）+ Loki（存储与查询）+ Grafana（展示）+ 对象存储（低成本持久化）</strong>。</li>
+</ul>
+<p>建议的落地路径：单体模式 + 对象存储跑通 → 规范标签与保留策略 → 加缓存和监控 → 日志量增长后迁移到微服务模式。</p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/golang-lru/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/taste-skill/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Taste Skill 上手指南：让 AI 写出不像 AI 写的前端
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#一loki-是什么">一、Loki 是什么</a></li>
+    <li><a href="#二整体架构与数据流">二、整体架构与数据流</a></li>
+    <li><a href="#三loki-全部组件详解">三、Loki 全部组件详解</a>
+      <ul>
+        <li><a href="#31-写路径组件">3.1 写路径组件</a></li>
+        <li><a href="#32-读路径组件">3.2 读路径组件</a></li>
+        <li><a href="#33-后台与管理组件">3.3 后台与管理组件</a></li>
+        <li><a href="#34-缓存与配套组件">3.4 缓存与配套组件</a></li>
+        <li><a href="#35-存储">3.5 存储</a></li>
+        <li><a href="#36-组件速查表">3.6 组件速查表</a></li>
+      </ul>
+    </li>
+    <li><a href="#四部署模式">四、部署模式</a></li>
+    <li><a href="#五安装">五、安装</a>
+      <ul>
+        <li><a href="#51-docker-compose本地体验">5.1 Docker Compose（本地体验）</a></li>
+        <li><a href="#52-二进制--systemd">5.2 二进制 + systemd</a></li>
+      </ul>
+    </li>
+    <li><a href="#六kubernetes-中使用">六、Kubernetes 中使用</a>
+      <ul>
+        <li><a href="#61-用-helm-部署-loki">6.1 用 Helm 部署 Loki</a></li>
+        <li><a href="#62-部署采集器推荐-alloy">6.2 部署采集器（推荐 Alloy）</a></li>
+        <li><a href="#63-对接-grafana">6.3 对接 Grafana</a></li>
+        <li><a href="#64-验证">6.4 验证</a></li>
+        <li><a href="#65-常用-logql">6.5 常用 LogQL</a></li>
+      </ul>
+    </li>
+    <li><a href="#七生产环境最佳实践">七、生产环境最佳实践</a>
+      <ul>
+        <li><a href="#71-标签设计重中之重">7.1 标签设计（重中之重）</a></li>
+        <li><a href="#72-存储与保留">7.2 存储与保留</a></li>
+        <li><a href="#73-性能与缓存">7.3 性能与缓存</a></li>
+        <li><a href="#74-写入限流">7.4 写入限流</a></li>
+        <li><a href="#75-可靠性">7.5 可靠性</a></li>
+        <li><a href="#76-多租户与安全">7.6 多租户与安全</a></li>
+        <li><a href="#77-可观测与告警">7.7 可观测与告警</a></li>
+        <li><a href="#78-容量规划经验值">7.8 容量规划（经验值）</a></li>
+      </ul>
+    </li>
+    <li><a href="#八常见问题">八、常见问题</a></li>
+    <li><a href="#九选型对比与结语">九、选型对比与结语</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

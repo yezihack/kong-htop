@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>top on Kong-Htop Example</title>
+    <link>https://example.com/tags/top/</link>
+    <description>Recent content in top on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Jun 2020 10:21:47 +0800</lastBuildDate><atom:link href="https://example.com/tags/top/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Top</title>
+      <link>https://example.com/posts/top/</link>
+      <pubDate>Mon, 22 Jun 2020 10:21:47 +0800</pubDate>
+      
+      <guid>https://example.com/posts/top/</guid>
+      <description>top 是 linux 最常用的命令, 包括很多少直观的信息, 有利于我们对系统运行状态的把握.
+top 使用 top 系统自带命令,可以直接使用.
+top top 详情 a. 如图编号(1)
+top - 10:34:07 up 16 min, 1 user, load average: 0.00, 0.01, 0.05 10:34:07 当前时间 up 16 min 系统运行时间, 如 16 分钟 1 user 当前登陆用户数 load average: 0.00, 0.01, 0.05 系统负载. 三个数值分别为 1分钟、5分钟、15分钟前到现在的平均值。 b. 如图编号(2)
+Tasks: 206 total, 1 running, 205 sleeping, 0 stopped, 0 zombie Tasks: 206 total 进程总数 1 running 正在运行的进程数 205 sleeping 睡眠进程数 0 stopped 停止进程数 0 zombie 僵尸进程数 c.</description>
+    </item>
+    
+  </channel>
+</rss>

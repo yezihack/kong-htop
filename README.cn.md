@@ -1,4 +1,4 @@
-# Kong-Htop
+# 1. Kong-Htop
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
@@ -9,7 +9,7 @@
 
 ![Kong-Htop Theme](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20251022154715.png)
 
-## ✨ 特性
+## 1.1. ✨ 特性
 
 - 🎨 **毛玻璃设计** - 现代化的玻璃质感 UI 风格
 - 🌓 **深色模式** - 自动切换主题，深度适配
@@ -21,25 +21,33 @@
 - ⚡ **高性能** - GPU 加速动画，优化的 CSS
 - 📖 **KaTeX 支持** - 精美的数学公式
 - 💬 **代码增强** - 一键复制，行号显示
+- 🎬 **视频嵌入** - 在文章任意位置插入 YouTube / Bilibili 视频
+- 🔘 **悬浮菜单** - 常驻快捷导航与返回顶部按钮
 
-## 🚀 快速开始
+## 1.2. 🚀 快速开始
 
-### 1. 安装主题
+### 1.2.1. 创建站点
+
+```sh
+hugo new site myblog.cc
+```
+
+### 1.2.2. 安装主题
 
 ```bash
 # 作为 Git 子模块添加（推荐）
-git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
+git submodule add https://github.com/yezihack/kong-htop.git myblog.cc/themes/kong-htop
 
 # 或直接克隆
-git clone https://github.com/yezihack/kong-htop.git themes/kong-htop
+git clone https://github.com/yezihack/kong-htop.git myblog.cc/themes/kong-htop
 ```
 
-### 2. 配置
+### 1.2.3. 配置
 
 复制示例配置：
 
 ```bash
-cp themes/kong-htop/exampleSite/hugo.toml ./
+cp myblog.cc/themes/kong-htop/exampleSite/hugo.toml ./
 ```
 
 编辑 `hugo.toml`，填写您的站点信息：
@@ -57,7 +65,7 @@ name = "您的名字"
     description = "博客描述"
 ```
 
-### 3. 创建内容
+### 1.2.4. 创建内容
 
 ```bash
 # 创建第一篇文章
@@ -67,7 +75,7 @@ hugo new posts/hello-world.md
 hugo new about/_index.md
 ```
 
-### 4. 预览
+### 1.2.5. 预览
 
 ```bash
 hugo server
@@ -75,7 +83,7 @@ hugo server
 
 访问 `http://localhost:1313` 🎉
 
-## 📝 撰写文章
+## 1.3. 📝 撰写文章
 
 创建文章：
 
@@ -97,9 +105,40 @@ categories: ["分类"]
 您的内容...
 ```
 
-## 🎨 自定义
+### 1.3.1. 插入视频（3 步搞定）
 
-### 颜色
+播放器可以放在文章的任何位置——段落之间、列表里、标签页里都可以。
+
+1. 打开视频页面，复制浏览器地址栏里的完整链接。
+2. 在文章的 `.md` 文件里，想让视频出现的位置写一行：
+
+   ```markdown
+   {{< youtube "https://www.youtube.com/watch?v=aqz-KE-bpKQ" >}}
+   ```
+
+   B 站视频只需把 `youtube` 换成 `bilibili`：
+
+   ```markdown
+   {{< bilibili "https://www.bilibili.com/video/BV1xx411c7mD" >}}
+   ```
+
+3. 保存文件，运行 `hugo server`，页面上就会出现播放器。
+
+已经知道视频 ID？可以不用复制完整链接（不用加引号）：
+
+```markdown
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
+```
+
+新手常踩的坑：
+- 完整链接必须用英文双引号包起来；写成 `{{< youtube https://... >}}` 会导致构建失败。
+- 要加 `start` / `page` 参数时，视频要写成 `id="..."`，不能和位置参数混用。
+- 不支持 `b23.tv` 短链，请先打开短链再复制展开后的完整地址。
+
+## 1.4. 🎨 自定义
+
+### 1.4.1. 颜色
 
 编辑 `hugo.toml`：
 
@@ -114,7 +153,7 @@ categories: ["分类"]
     text_color_dark = "#eee"
 ```
 
-### 菜单
+### 1.4.2. 菜单
 
 ```toml
 [params]
@@ -125,7 +164,7 @@ categories: ["分类"]
     ]
 ```
 
-### 社交链接
+### 1.4.3. 社交链接
 
 ```toml
 [params]
@@ -133,7 +172,7 @@ categories: ["分类"]
     twitter_url = "https://twitter.com/handle"
 ```
 
-### 访客统计（可选）
+### 1.4.4. 访客统计（可选）
 
 启用不蒜子访客统计（默认关闭）：
 
@@ -142,7 +181,7 @@ categories: ["分类"]
     busuanzi_enable = true  # 启用页面访问量和访客数统计
 ```
 
-## 📁 项目结构
+## 1.5. 📁 项目结构
 
 ```
 your-site/
@@ -156,7 +195,7 @@ your-site/
 └── hugo.toml           # 配置文件
 ```
 
-## 🌍 多语言支持
+## 1.6. 🌍 多语言支持
 
 示例站点包含 7 种语言的文章：
 
@@ -165,9 +204,9 @@ your-site/
 
 查看 `exampleSite/content/posts/` 获取示例。
 
-## 🔧 高级功能
+## 1.7. 🔧 高级功能
 
-### 搜索功能
+### 1.7.1. 搜索功能
 
 搜索自动启用。只需创建：
 
@@ -181,7 +220,7 @@ outputs: ["html", "json"]
 
 保存为 `content/search/_index.md`。
 
-### 数学公式
+### 1.7.2. 数学公式
 
 使用 KaTeX 渲染数学公式:
 
@@ -194,7 +233,7 @@ $$
 $$
 ```
 
-### 代码块
+### 1.7.3. 代码块
 
 语法高亮带复制按钮：
 
@@ -208,7 +247,21 @@ func main() {
 ```
 ````
 
-## 🚢 部署
+### 1.7.4. 视频嵌入
+
+新手请先看上面「撰写文章 → 插入视频」的 3 步教程。这里是用法速查表：
+
+| 想做的事 | 在文章里写 |
+| --- | --- |
+| 插入 YouTube 视频 | `{{< youtube "完整视频链接" >}}` |
+| 插入 B 站视频 | `{{< bilibili "完整视频链接" >}}` |
+| 只用视频 ID | `{{< youtube aqz-KE-bpKQ >}}` / `{{< bilibili av170001 >}}` |
+| 从 30 秒开始播放 | `{{< youtube id="视频ID" start=30 >}}` |
+| 播放 B 站第 2 P | `{{< bilibili id="视频ID" page=2 >}}` |
+
+可选参数：`title`（播放器标题）、`start`（YouTube 起始秒数）、`page`（B 站分 P）。使用命名参数时，视频必须用 `id=` 或 `url=` 传入，不要与位置参数混用。
+
+## 1.8. 🚢 部署
 
 构建站点：
 
@@ -222,27 +275,27 @@ hugo --minify
 - **Vercel**
 - **您的服务器**
 
-## 📖 文档
+## 1.9. 📖 文档
 
 - 📚 [示例站点](exampleSite/) - 实时演示配置
 - 🌐 [多语言文章](exampleSite/content/posts/) - 7 种语言示例
 - ⚙️ [完整配置](exampleSite/hugo.toml) - 所有可用选项
 
-## 🤝 贡献
+## 1.10. 🤝 贡献
 
 欢迎提交问题和拉取请求！
 
-## 📄 许可证
+## 1.11. 📄 许可证
 
 GPL-3.0 许可证。基于 [Poison](https://github.com/lukeorth/poison) 主题。
 
-## 🙏 致谢
+## 1.12. 🙏 致谢
 
 - [Poison 主题](https://github.com/lukeorth/poison) 作者 Luke Orth
 - [Hyde](https://github.com/mdo/hyde) 设计灵感
 - Hugo 社区
 
-## 💬 支持
+## 1.13. 💬 支持
 
 - 📖 [Hugo 文档](https://gohugo.io/documentation/)
 - 🐛 [GitHub Issues](https://github.com/yezihack/kong-htop/issues)

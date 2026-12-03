@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>数据库 on Kong-Htop Example</title>
+    <link>https://example.com/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/</link>
+    <description>Recent content in 数据库 on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 22 Sep 2025 10:13:09 +0800</lastBuildDate><atom:link href="https://example.com/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>MySQL 开启 Binlog 与误删除后的数据库恢复实战</title>
+      <link>https://example.com/posts/mysql-binlog-use/</link>
+      <pubDate>Mon, 22 Sep 2025 10:13:09 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-binlog-use/</guid>
+      <description>在日常运维工作中，MySQL 的 binlog（二进制日志） 往往是最后一道“后悔药”。 很多新手 DBA 或开发者认为 单实例不需要 binlog，直到哪一天手滑执行了 DROP DATABASE，才发现： ——没有 binlog，数据只能恢复到最近一次全量备份； ——有了 binlog，我们就能基于 时间点恢复（PITR） 把数据救回来。
+这篇文章将从 开启 binlog、误删除恢复演练 到 生产环境最佳实践，带你完整走一遍。
+一、为什么要开启 binlog？ binlog 的作用主要有三点：
+数据恢复：结合全量备份，支持时间点恢复（Point-In-Time Recovery，PITR）。 主从复制：MySQL 主从架构依赖 binlog。 审计与排查：可以追溯数据修改的来源与内容。 不开启 binlog，你的恢复手段就只能依赖全量备份，而全量备份通常是 T+1 或每周一次，数据丢失窗口巨大。
+二、如何开启 binlog 1. 修改 MySQL 配置 在 /etc/my.cnf（或 /etc/mysql/my.cnf）中，[mysqld] 段添加：
+[mysqld] # 开启 binlog log_bin = /var/lib/mysql/mysql-bin # server-id 必须非0（即使单机也要设置） server-id = 1 # binlog 格式：ROW 更安全（记录行级别变化） binlog_format = ROW # binlog 过期清理天数, 5.7 expire_logs_days = 7 # binlog 过期清理天数, 8.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 主从同步修复完整指南</title>
+      <link>https://example.com/posts/mysql-fix-replica/</link>
+      <pubDate>Thu, 04 Sep 2025 18:30:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-fix-replica/</guid>
+      <description>MySQL 主从同步是保证数据高可用性的重要技术。当主从同步出现问题时，需要通过重新同步来修复。本文将详细介绍修复流程，明确标注每个命令的执行位置。
+环境说明 主库服务器：10.244.1.10（Master） 从库服务器：从库IP（Slave） 数据库：mybook 同步方式：基于 GTID 的主从同步 第一步：主库操作 - 备份数据 1.1 登录主库服务器并执行备份 执行位置：主库服务器（10.244.1.10）
+# 1. SSH 登录主库服务器 ssh root@10.244.1.10 # 2. 执行 mysqldump 备份命令 mysqldump --single-transaction \ --routines \ --triggers \ --master-data=2 \ --set-gtid-purged=ON \ --databases mybook \ -u root -p &amp;gt; /tmp/mybook_backup_$(date +%Y%m%d_%H%M%S).sql # 输入 MySQL root 密码后等待备份完成... 参数说明：
+参数 说明 --single-transaction 保证备份的一致性，适用于 InnoDB 表 --routines 备份存储过程和函数 --triggers 备份触发器 --master-data=2 在备份文件中记录二进制日志位置信息（注释形式） --set-gtid-purged=ON 在备份文件中包含 GTID 信息 --databases mybook 指定要备份的数据库名称 -u root -p 使用 root 用户连接，提示输入密码 1.</description>
+    </item>
+    
+    <item>
+      <title>MongoDB完整学习指南 - 从入门到精通</title>
+      <link>https://example.com/posts/mongodb-quick-start/</link>
+      <pubDate>Thu, 07 Aug 2025 10:31:57 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mongodb-quick-start/</guid>
+      <description>1. MongoDB简介 1.1. 什么是MongoDB？ MongoDB是一个基于分布式文件存储的NoSQL数据库，由C++编写，旨在为WEB应用提供可扩展的高性能数据存储解决方案。
+MongoDB的特点：
+面向文档存储（Document-Oriented） 模式自由（Schema-Free） 支持动态查询 支持完全索引 支持复制和故障恢复 使用高效的二进制数据存储，包括大型对象（如视频等） 自动处理负载均衡 支持Python、PHP、Ruby、Java、C、C#、Javascript、Perl及C++语言的驱动程序 1.2. MongoDB vs 关系型数据库 特性 MongoDB 关系型数据库 数据模型 文档模型 关系模型 表结构 灵活的Schema 固定的Schema 查询语言 MongoDB查询语法 SQL 事务支持 支持ACID事务 强ACID事务 扩展方式 水平扩展 主要垂直扩展 存储格式 BSON 行列存储 2. 核心概念 2.1. 基本术语对比 关系型数据库 MongoDB 数据库 数据库(Database) 表(Table) 集合(Collection) 行(Row) 文档(Document) 列(Column) 字段(Field) 索引 索引 表连接 嵌入文档或引用 主键 主键（MongoDB提供了默认的_id字段） 2.2. BSON数据类型 MongoDB使用BSON（Binary JSON）格式存储数据，支持以下数据类型：
+// 基本数据类型示例 { &amp;#34;name&amp;#34;: &amp;#34;张三&amp;#34;, // String &amp;#34;age&amp;#34;: 25, // Number (Int32) &amp;#34;salary&amp;#34;: 8500.</description>
+    </item>
+    
+    <item>
+      <title>MySQL Buffer Pool 面试问答</title>
+      <link>https://example.com/posts/mysql-innodb-interview/</link>
+      <pubDate>Wed, 06 Aug 2025 14:25:34 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-innodb-interview/</guid>
+      <description>1. 第一部分：基础概念 1.1. Q1: 什么是InnoDB Buffer Pool？它的作用是什么？ 回答： Buffer Pool是InnoDB存储引擎在内存中维护的一个缓存区域，主要作用包括：
+数据缓存：缓存从磁盘读取的数据页和索引页 减少磁盘I/O：热数据保持在内存中，避免频繁磁盘访问 提升性能：内存访问速度比磁盘快几个数量级 缓冲写操作：通过脏页机制，批量写入磁盘 面试官点评：✅ 回答全面，涵盖了主要功能点
+1.2. Q2: Buffer Pool的内部结构是怎样的？ 回答： Buffer Pool采用链表和哈希表的混合结构：
+Buffer Pool 结构： ┌─────────────────┐ │ Hash Table │ ← 快速定位页面 ├─────────────────┤ │ LRU List │ ← 页面置换算法 │ ┌─ Young ────┐ │ │ │ (新/热数据) │ │ │ └─────────────┘ │ │ ┌─ Old ─────┐ │ │ │ (旧数据) │ │ │ └─────────────┘ │ ├─────────────────┤ │ Flush List │ ← 脏页管理 ├─────────────────┤ │ Free List │ ← 空闲页面 └─────────────────┘ 关键组件：</description>
+    </item>
+    
+    <item>
+      <title>MySQL InnoDB Buffer Pool Size 优化完全指南</title>
+      <link>https://example.com/posts/mysql-innodb/</link>
+      <pubDate>Tue, 05 Aug 2025 19:08:41 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-innodb/</guid>
+      <description>1. 前言 InnoDB Buffer Pool 是 MySQL 性能优化中最关键的参数之一。设置得当，可以大幅提升数据库性能；设置不当，反而会拖累系统。本文将深入解析如何科学地设置 innodb_buffer_pool_size。
+2. 什么是 Buffer Pool？ Buffer Pool 是 InnoDB 存储引擎在内存中维护的一个缓存区域，用于缓存：
+数据页面：表中的行数据 索引页面：B+树索引结构 插入缓冲：辅助索引的插入操作 锁信息：行锁和表锁信息 3. 核心设置原则 3.1. 基础计算公式 # 通用公式 Buffer Pool Size = (Working Set Size × 1.2~1.5) + Growth Buffer # 详细计算 Working Set Size = 热数据大小 + 热索引大小 Growth Buffer = 预期1-2年的数据增长量 3.2. 系统内存分配规则 # 专用数据库服务器 Buffer Pool = 总内存 × 70%~80% # 混合应用服务器 Buffer Pool = 总内存 × 50%~60% # 容器化环境 Buffer Pool = 容器内存 × 60%~70% 4.</description>
+    </item>
+    
+    <item>
+      <title>MySQL 一个连接占多少内存？为什么你总是被 OOM Kill？</title>
+      <link>https://example.com/posts/mysql-connection-memory/</link>
+      <pubDate>Tue, 05 Aug 2025 17:40:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/mysql-connection-memory/</guid>
+      <description>1. 你遇到过这样的坑吗？ 某天你打开监控，看见：
+Pod：mysql-prod-xxxx 内存使用率：96.25% 容器资源限制：8Gi innodb_buffer_pool_size：6Gi 你心想：6G + 一点点堆栈，不就够了？怎么可能用掉 96%？ 再一看：
+SHOW PROCESSLIST; -- 200+ 个连接，全部 Sleep 状态，持续几千秒未释放 ✅ Bingo：连接相关的内存拖垮了你的数据库。
+2. MySQL 总内存使用结构图 MySQL 启动后，内存分为两大部分：
+MySQL 总内存 ≈ 全局共享内存（Global memory） + 每连接私有内存（Per-connection memory） 2.1. ️全局共享内存（常驻不变） 参数 功能 说明 innodb_buffer_pool_size 缓存数据页、索引页 5.7 和 8.0 核心参数 innodb_log_buffer_size redo log 写入缓冲 较小，一般 16~64MB key_buffer_size MyISAM 缓冲 只用于 MyISAM，InnoDB 忽略 query_cache_size 查询缓存 8.0 已移除，5.7 建议禁用 table_open_cache 打开表的缓存 每张表 8K~16K 内存不等 2.2. ️每连接私有内存（连接越多越恐怖） 每个连接都会分配一块独立的内存空间，用于执行语句的临时运算。</description>
+    </item>
+    
+  </channel>
+</rss>

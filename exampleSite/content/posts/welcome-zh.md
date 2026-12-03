@@ -109,6 +109,16 @@ func main() {
 
 $$E = mc^2$$
 
+#### 视频嵌入
+
+YouTube 和 Bilibili 播放器可以放在正文任意位置：
+
+{{< youtube id="aqz-KE-bpKQ" title="Big Buck Bunny" >}}
+
+{{< bilibili id="av170001" page=1 >}}
+
+两个短代码也都接受完整视频 URL 代替裸 ID。
+
 ## 🎨 自定义主题
 
 ### 更改颜色

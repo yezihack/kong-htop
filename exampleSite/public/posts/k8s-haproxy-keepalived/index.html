@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - Haproxy &#43; Keepalived 实现 k8s 集群高可用</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Haproxy&#32;&#43;&#32;Keepalived&#32;实现&#32;k8s&#32;集群高可用 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Haproxy&#32;&#43;&#32;Keepalived&#32;实现&#32;k8s&#32;集群高可用 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Haproxy&#32;&#43;&#32;Keepalived&#32;实现&#32;k8s&#32;集群高可用 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Haproxy&#32;&#43;&#32;Keepalived&#32;实现&#32;k8s&#32;集群高可用 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="" />
+<meta itemprop="description" content="" />
+<meta property="og:description" content="" />
+<meta name="twitter:description" content="" />
+
+
+<base href="https://example.com/posts/k8s-haproxy-keepalived/" />
+<link rel="canonical" href="https://example.com/posts/k8s-haproxy-keepalived/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/k8s-haproxy-keepalived/" />
+<meta name="twitter:url" content="https://example.com/posts/k8s-haproxy-keepalived/" />
+<meta property="og:url" content="https://example.com/posts/k8s-haproxy-keepalived/" />
+
+
+
+
+
+<meta property="og:updated_time" content=5007-05-11T741:00:23&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=5007-05-11T741:00:23&#43;0800 />
+<meta property="article:published_time" content=5007-05-11T741:00:23&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "Haproxy \u002b Keepalived 实现 k8s 集群高可用",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2023-07-05",
+    "description": "",
+    "wordCount": "207",
+    "mainEntityOfPage": "True",
+    "dateModified": "2023-07-05",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/k8s-haproxy-keepalived/">Haproxy &#43; Keepalived 实现 k8s 集群高可用</a>
+    </h1>
+    
+        <time datetime="2023-07-05T11:41:00&#43;0800" class="post-date">
+            July 5, 2023
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">207</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">1 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-k8s">
+            <a href="https://example.com/tags/k8s">k8s</a>
+        </li>
+        
+        <li class="tag-云原生">
+            <a href="https://example.com/tags/%E4%BA%91%E5%8E%9F%E7%94%9F">云原生</a>
+        </li>
+        
+        <li class="tag-kubernetes">
+            <a href="https://example.com/tags/kubernetes">kubernetes</a>
+        </li>
+        
+        <li class="tag-keepalived">
+            <a href="https://example.com/tags/keepalived">keepalived</a>
+        </li>
+        
+        <li class="tag-haproxy">
+            <a href="https://example.com/tags/haproxy">haproxy</a>
+        </li>
+        
+        <li class="tag-云运维笔记">
+            <a href="https://example.com/tags/%E4%BA%91%E8%BF%90%E7%BB%B4%E7%AC%94%E8%AE%B0">云运维笔记</a>
+        </li>
+        
+        <li class="tag-linux">
+            <a href="https://example.com/tags/linux">linux</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <h2 id="1-目录">1. 目录</h2>
+<!-- raw HTML omitted -->
+<ul>
+<li><a href="#1-%e7%9b%ae%e5%bd%95">1. 目录</a></li>
+<li><a href="#2-%e4%bb%80%e4%b9%88%e6%98%af-kubernetes-%e7%9a%84%e9%ab%98%e5%8f%af%e7%94%a8">2. 什么是 Kubernetes 的高可用</a></li>
+<li><a href="#3-haproxy--keepalived-%e4%bc%98%e7%bc%ba%e7%82%b9">3. Haproxy + Keepalived 优缺点</a>
+<ul>
+<li><a href="#31-haproxy">3.1. Haproxy</a></li>
+<li><a href="#32-keepalived">3.2. Keepalived</a></li>
+</ul>
+</li>
+<li><a href="#4-%e6%9e%b6%e6%9e%84%e5%9b%be">4. 架构图</a></li>
+<li><a href="#5-haproxy">5. Haproxy</a>
+<ul>
+<li><a href="#51-%e5%ba%95%e5%b1%82%e5%8e%9f%e7%90%86">5.1. 底层原理</a></li>
+<li><a href="#52-vrrp-%e5%ba%95%e5%b1%82%e5%8e%9f%e7%90%86">5.2. VRRP 底层原理</a></li>
+<li><a href="#54-%e5%ae%89%e8%a3%85%e4%ba%8c%e8%bf%9b%e5%88%b6%e6%96%b9%e5%bc%8f">5.4. 安装(二进制方式)</a></li>
+</ul>
+</li>
+<li><a href="#6-keepalived">6. KeepAlived</a>
+<ul>
+<li><a href="#61-%e5%ba%95%e5%b1%82%e5%8e%9f%e7%90%86">6.1. 底层原理</a></li>
+<li><a href="#63-%e5%ae%89%e8%a3%85">6.3. 安装</a></li>
+</ul>
+</li>
+<li><a href="#7-%e5%8f%82%e8%80%83">7. 参考</a></li>
+<li><a href="#8-%e5%85%b3%e4%ba%8e%e4%bd%9c%e8%80%85">8. 关于作者</a></li>
+</ul>
+<!-- raw HTML omitted -->
+<h2 id="2-什么是-kubernetes-的高可用">2. 什么是 Kubernetes 的高可用</h2>
+<p>高可用性是指系统或应用程序在面对故障或异常情况时能够保持持续运行和提供服务的能力。在构建高可用的Kubernetes集群时，可以采取以下一些高级方法和策略：</p>
+<ul>
+<li>
+<p>多节点部署：使用多个节点来部署Kubernetes集群，确保即使某个节点发生故障，其他节点仍然可以继续提供服务。</p>
+</li>
+<li>
+<p>负载均衡：通过在集群前端引入负载均衡器，将流量分发到多个节点上，实现负载均衡和故障转移。这样即使某个节点发生故障，负载均衡器可以将流量重新路由到其他健康的节点上。</p>
+</li>
+<li>
+<p>自动伸缩：利用Kubernetes的自动伸缩功能，根据实际负载情况自动调整集群的节点数量，以满足应用程序的需求。这样可以在高负载时增加节点数量，保证性能，而在低负载时减少节点数量，节省资源。</p>
+</li>
+<li>
+<p>容器健康检查：通过定义容器的健康检查机制，Kubernetes可以监控容器的运行状态，并在容器出现故障或异常时自动重启或替换容器，确保应用程序的持续可用性。</p>
+</li>
+<li>
+<p>数据备份和恢复：定期对关键数据进行备份，并建立可靠的数据恢复机制，以防止数据丢失或损坏。这可以通过使用Kubernetes的持久化存储卷（Persistent Volume）和备份工具来实现。</p>
+</li>
+<li>
+<p>故障切换和容错：通过使用Kubernetes的故障切换功能，可以在节点或容器发生故障时自动将服务切换到备用节点或容器上，确保应用程序的连续性和可用性。</p>
+</li>
+<li>
+<p>监控和告警：建立全面的监控系统，实时监测集群和应用程序的运行状态，并设置告警机制，及时发现和处理潜在的故障或异常情况。</p>
+</li>
+</ul>
+<p>通过采取这些高级方法和策略，可以有效地提高Kubernetes集群的可用性和稳定性，确保应用程序在运行时不会出现服务中断。</p>
+<h2 id="3-haproxy--keepalived-优缺点">3. Haproxy + Keepalived 优缺点</h2>
+<p>Haproxy和Keepalived是常用的组合，用于实现负载均衡和高可用性的解决方案。下面是它们的优缺点：</p>
+<h3 id="31-haproxy">3.1. Haproxy</h3>
+<p><strong>Haproxy的优点：</strong></p>
+<ul>
+<li>高性能：Haproxy是一个高性能的负载均衡器，能够处理大量的并发连接和请求。</li>
+<li>灵活的配置：Haproxy提供了丰富的配置选项，可以根据需求进行灵活的负载均衡策略和规则配置。</li>
+<li>健康检查：Haproxy支持对后端服务器进行健康检查，可以自动排除故障的服务器，确保只将请求转发到健康的服务器上。</li>
+<li>SSL终止：Haproxy可以作为SSL终止器，将SSL/TLS连接解密后再转发给后端服务器，减轻服务器的负担。</li>
+</ul>
+<p><strong>Haproxy 的缺点：</strong></p>
+<ul>
+<li>单点故障：Haproxy本身是单点，如果Haproxy节点发生故障，可能会导致服务中断。</li>
+<li>配置复杂：Haproxy的配置相对复杂，需要一定的学习和经验来正确配置和管理。</li>
+</ul>
+<h3 id="32-keepalived">3.2. Keepalived</h3>
+<p><strong>Keepalived 的优点：</strong></p>
+<ul>
+<li>高可用性：Keepalived可以将多个Haproxy节点组成一个高可用集群，通过VRRP协议实现故障切换，确保服务的连续性和可用性。</li>
+<li>快速故障切换：Keepalived能够快速检测到主节点的故障，并将VIP（虚拟IP）迅速切换到备用节点上，减少服务中断时间。</li>
+<li>简单配置：Keepalived的配置相对简单，可以快速部署和管理。</li>
+</ul>
+<p><strong>Keepalived的缺点：</strong></p>
+<ul>
+<li>配置同步：Keepalived需要确保配置文件的同步，以保证所有节点的配置一致性，这可能需要额外的配置和管理工作。</li>
+<li>依赖性：Keepalived依赖于底层网络和操作系统的支持，可能受限于特定的网络环境和操作系统版本。</li>
+</ul>
+<h2 id="4-架构图">4. 架构图</h2>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20240801162151.png" alt="20240801162151"></p>
+<h2 id="5-haproxy">5. Haproxy</h2>
+<h3 id="51-底层原理">5.1. 底层原理</h3>
+<p>Keepalived 是一种用于实现高可用性的软件，其底层原理主要包括以下几个方面：</p>
+<ol>
+<li>
+<p>VRRP 协议：Keepalived 使用 VRRP（Virtual Router Redundancy Protocol）协议来实现高可用性。VRRP 协议通过将多个服务器组成一个虚拟路由器组，共同提供相同的虚拟 IP 地址，实现了服务器的冗余备份和故障切换。</p>
+</li>
+<li>
+<p>虚拟路由器组：多个服务器通过 Keepalived 组成一个虚拟路由器组，共同提供相同的虚拟 IP 地址。其中一个服务器被选举为主服务器（Master），其他服务器为备份服务器（Backup）。</p>
+</li>
+<li>
+<p>心跳检测：主备服务器之间通过周期性的心跳消息进行通信，以检测主服务器的可用性。如果备份服务器在一定时间内没有收到主服务器的心跳消息，就会触发主备切换。</p>
+</li>
+<li>
+<p>健康检查：Keepalived 支持对服务的健康检查，通过定期检查服务的可用性和性能，及时剔除故障或不可用的服务器，保证了服务的高可用性和稳定性。</p>
+</li>
+<li>
+<p>路由表更新：当主服务器发生故障或不可用时，备份服务器中的一台将会被选举为新的主服务器，接管虚拟 IP 地址的转发功能。同时，Keepalived 会更新路由表，将虚拟 IP 地址指向新的主服务器。</p>
+</li>
+<li>
+<p>通信协议：Keepalived 使用 IP 多播或单播的方式进行主备服务器之间的通信，以及与客户端之间的通信。</p>
+</li>
+</ol>
+<p>通过以上机制，Keepalived 实现了服务器的冗余备份和故障切换，提供了高可用性的服务。当主服务器发生故障或不可用时，备份服务器可以快速接管虚拟 IP 地址，确保服务的连续性和可靠性。同时，Keepalived 还支持健康检查和路由表更新等功能，提供了更全面的高可用性解决方案。</p>
+<h3 id="52-vrrp-底层原理">5.2. VRRP 底层原理</h3>
+<p>VRRP（Virtual Router Redundancy Protocol）是一种网络协议，用于提供网络设备的冗余和高可用性。VRRP协议通过将多个路由器组成一个虚拟路由器组（VRID），共同提供相同的虚拟IP地址，实现了路由器的冗余备份和故障切换。</p>
+<p>VRRP协议的原理如下：</p>
+<ol>
+<li>
+<p>虚拟路由器组：多个路由器通过VRRP协议组成一个虚拟路由器组，共同提供相同的虚拟IP地址。其中一个路由器被选举为主路由器（Master），其他路由器为备份路由器（Backup）。</p>
+</li>
+<li>
+<p>虚拟路由器标识（VRID）：每个虚拟路由器组都有一个唯一的虚拟路由器标识（VRID），用于区分不同的虚拟路由器组。</p>
+</li>
+<li>
+<p>主备切换：主路由器负责处理所有的数据流量，备份路由器处于备份状态，监控主路由器的状态。当主路由器发生故障或不可用时，备份路由器中的一台将会被选举为新的主路由器，接管虚拟IP地址的转发功能。</p>
+</li>
+<li>
+<p>心跳检测：主备路由器之间通过周期性的心跳消息进行通信，以检测主路由器的可用性。如果备份路由器在一定时间内没有收到主路由器的心跳消息，就会触发主备切换。</p>
+</li>
+<li>
+<p>路由器优先级：每个路由器都有一个优先级值，用于决定主备路由器的选举。优先级高的路由器更有可能被选举为主路由器。当主备路由器的优先级相同时，使用路由器的IP地址作为决策因素。</p>
+</li>
+</ol>
+<p>通过VRRP协议，可以实现路由器的冗余备份和故障切换，提高网络的可用性和可靠性。当主路由器发生故障或不可用时，备份路由器可以快速接管虚拟IP地址，确保网络的正常运行。</p>
+<h3 id="54-安装二进制方式">5.4. 安装(二进制方式)</h3>
+<ul>
+<li><a href="https://github.com/haproxy/haproxy" target="_blank">https://github.com/haproxy/haproxy</a></li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>wget https://www.haproxy.org/download/2.6/src/haproxy-2.6.2.tar.gz
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>yum -y install epel-release gcc systemd-devel
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>tar zxf haproxy-2.6.2.tar.gz 
+</span></span><span style="display:flex;"><span>cd haproxy-2.6.2 
+</span></span><span style="display:flex;"><span>make clean 
+</span></span><span style="display:flex;"><span>make -j <span style="color:#ae81ff">8</span> TARGET<span style="color:#f92672">=</span>linux-glibc USE_THREAD<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span> 
+</span></span><span style="display:flex;"><span>make PREFIX<span style="color:#f92672">=</span>/opt/haproxy SBINDIR<span style="color:#f92672">=</span>/opt/haproxy/bin install
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>vim ~/.bashrc
+</span></span><span style="display:flex;"><span>export PATH<span style="color:#f92672">=</span>$PATH:/opt/haproxy/bin
+</span></span><span style="display:flex;"><span>source ~/.bashrc
+</span></span></code></pre></div><h2 id="6-keepalived">6. KeepAlived</h2>
+<h3 id="61-底层原理">6.1. 底层原理</h3>
+<p>Haproxy 是一款高性能的负载均衡器和代理服务器，其高效性能主要得益于以下几个方面的底层原理：</p>
+<ol>
+<li>
+<p>事件驱动：Haproxy 使用事件驱动的方式处理网络连接和请求，采用单线程或少量线程处理大量并发连接，避免了线程切换和上下文切换的开销，提高了系统的并发处理能力。</p>
+</li>
+<li>
+<p>非阻塞 I/O：Haproxy 使用非阻塞 I/O 模型，通过使用系统调用如 epoll、kqueue 等，实现了高效的事件驱动和异步 I/O 操作，避免了传统阻塞 I/O 模型中的线程阻塞和等待，提高了系统的并发处理能力。</p>
+</li>
+<li>
+<p>内存管理：Haproxy 使用自己实现的内存池管理机制，减少了内存分配和释放的开销，提高了内存的利用率和系统的性能。</p>
+</li>
+<li>
+<p>负载均衡算法：Haproxy 支持多种负载均衡算法，如轮询、加权轮询、最少连接等，能够根据实际情况动态地选择合适的负载均衡算法，提高了系统的负载均衡能力。</p>
+</li>
+<li>
+<p>健康检查：Haproxy 支持对后端服务器进行健康检查，通过定期检查后端服务器的可用性和性能，及时剔除故障或不可用的服务器，保证了系统的高可用性和稳定性。</p>
+</li>
+</ol>
+<p>总的来说，Haproxy 在设计和实现上充分考虑了性能和效率的因素，通过事件驱动、非阻塞 I/O、内存管理、负载均衡算法和健康检查等机制，使得其能够高效地处理大量并发连接和请求，提供高性能的负载均衡和代理服务。</p>
+<h3 id="63-安装">6.3. 安装</h3>
+<ul>
+<li><a href="https://github.com/osixia/docker-keepalived" target="_blank">https://github.com/osixia/docker-keepalived</a></li>
+</ul>
+<h2 id="7-参考">7. 参考</h2>
+<ul>
+<li><a href="https://itnext.io/create-a-highly-available-kubernetes-cluster-using-keepalived-and-haproxy-37769d0a65ba" target="_blank">https://itnext.io/create-a-highly-available-kubernetes-cluster-using-keepalived-and-haproxy-37769d0a65ba</a></li>
+<li><a href="https://j3ffyang.medium.com/haproxy-and-keepalived-for-multiple-kubernetes-master-nodes-985e4efa45cc" target="_blank">https://j3ffyang.medium.com/haproxy-and-keepalived-for-multiple-kubernetes-master-nodes-985e4efa45cc</a></li>
+<li><a href="https://www.kubesphere.io/zh/docs/v3.3/installing-on-linux/high-availability-configurations/set-up-ha-cluster-using-keepalived-haproxy/" target="_blank">https://www.kubesphere.io/zh/docs/v3.3/installing-on-linux/high-availability-configurations/set-up-ha-cluster-using-keepalived-haproxy/</a></li>
+</ul>
+<h2 id="8-关于作者">8. 关于作者</h2>
+<p>我的博客：<a href="https://yezihack.github.io" target="_blank">https://yezihack.github.io</a></p>
+<p>欢迎关注我的微信公众号【空树之空】，一日不学则面目可憎也，吾学也。</p>
+<p><img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20210122112114.png?imageslim" alt="空树之空"></p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/istio-ratelimit/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    Istio 限流实现
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/helm-tutorial/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    Helm 入门学习
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-目录">1. 目录</a></li>
+    <li><a href="#2-什么是-kubernetes-的高可用">2. 什么是 Kubernetes 的高可用</a></li>
+    <li><a href="#3-haproxy--keepalived-优缺点">3. Haproxy + Keepalived 优缺点</a>
+      <ul>
+        <li><a href="#31-haproxy">3.1. Haproxy</a></li>
+        <li><a href="#32-keepalived">3.2. Keepalived</a></li>
+      </ul>
+    </li>
+    <li><a href="#4-架构图">4. 架构图</a></li>
+    <li><a href="#5-haproxy">5. Haproxy</a>
+      <ul>
+        <li><a href="#51-底层原理">5.1. 底层原理</a></li>
+        <li><a href="#52-vrrp-底层原理">5.2. VRRP 底层原理</a></li>
+        <li><a href="#54-安装二进制方式">5.4. 安装(二进制方式)</a></li>
+      </ul>
+    </li>
+    <li><a href="#6-keepalived">6. KeepAlived</a>
+      <ul>
+        <li><a href="#61-底层原理">6.1. 底层原理</a></li>
+        <li><a href="#63-安装">6.3. 安装</a></li>
+      </ul>
+    </li>
+    <li><a href="#7-参考">7. 参考</a></li>
+    <li><a href="#8-关于作者">8. 关于作者</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+

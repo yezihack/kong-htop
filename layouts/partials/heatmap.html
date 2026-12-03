@@ -1,0 +1,60 @@
+{{- $enable := default true .Site.Params.heatmap_enable -}}
+{{- if $enable -}}
+{{- $pages := where .Site.RegularPages "Type" "in" (default (slice "posts") .Site.Params.mainSections) -}}
+{{- if $pages -}}
+{{/* 文章日期数据：内联供 JS 按年份/最近12个月动态生成格子 */}}
+{{- $dates := slice -}}
+{{- $max := 0 -}}
+{{- $daily := newScratch -}}
+{{- range $pages -}}
+    {{- $key := .Date.Format "2006-01-02" -}}
+    {{- $count := add (default 0 ($daily.Get $key)) 1 -}}
+    {{- $daily.Set $key $count -}}
+    {{- if gt $count $max }}{{ $max = $count }}{{ end -}}
+    {{- $dates = $dates | append $key -}}
+{{- end -}}
+
+<section class="heatmap" aria-labelledby="heatmap-title">
+    <header class="heatmap-head">
+        <div>
+            <h2 class="heatmap-title" id="heatmap-title">
+                <span class="heatmap-count" id="heatmap-count">—</span>
+                <span class="heatmap-unit">contributions</span>
+            </h2>
+            <p class="heatmap-sub">每一格是一天，颜色越深，那天写的文章越多。</p>
+        </div>
+        <div class="heatmap-controls">
+            <label class="heatmap-select-wrap">
+                <span class="heatmap-select-label">时间范围</span>
+                <select class="heatmap-select" id="heatmap-select" aria-label="选择热力图时间范围"></select>
+            </label>
+        </div>
+    </header>
+
+    <div class="heatmap-plot" role="img" aria-label="文章发布热力图" id="heatmap-plot">
+        <div class="heatmap-grid" id="heatmap-grid">
+            <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
+            <div class="heatmap-days" aria-hidden="true">
+                <span style="grid-row: 2">Mon</span>
+                <span style="grid-row: 4">Wed</span>
+                <span style="grid-row: 6">Fri</span>
+            </div>
+            <div class="heatmap-cells" id="heatmap-cells"></div>
+        </div>
+    </div>
+
+    <footer class="heatmap-foot">
+        <span class="heatmap-note">共 {{ len $pages }} 篇文章 · 单日最多 {{ $max }} 篇</span>
+        <span class="heatmap-legend">
+            <span class="heatmap-legend-label">Less</span>
+            {{- range $n := seq 0 4 -}}
+            <span class="heatmap-cell heatmap-level-{{ $n }}"></span>
+            {{- end -}}
+            <span class="heatmap-legend-label">More</span>
+        </span>
+    </footer>
+</section>
+
+<script id="heatmap-data" type="application/json">{{ $dates | jsonify | safeJS }}</script>
+{{- end -}}
+{{- end -}}

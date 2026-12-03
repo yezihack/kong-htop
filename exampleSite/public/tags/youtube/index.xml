@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>youtube on Kong-Htop Example</title>
+    <link>https://example.com/tags/youtube/</link>
+    <description>Recent content in youtube on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 06 Feb 2026 14:30:00 +0800</lastBuildDate><atom:link href="https://example.com/tags/youtube/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>FreeTube - 私密安全的 YouTube 客户端完全指南</title>
+      <link>https://example.com/posts/freetube/</link>
+      <pubDate>Fri, 06 Feb 2026 14:30:00 +0800</pubDate>
+      
+      <guid>https://example.com/posts/freetube/</guid>
+      <description>简介 在数字时代，隐私保护变得越来越重要。大多数人每天都在使用 YouTube，但很少有人意识到 YouTube 在跟踪我们的观看习惯。FreeTube 是一个开源的 YouTube 客户端，让你能够在桌面上私密地观看 YouTube，而不用担心被跟踪。
+官网地址：https://freetubeapp.io/
+B站视频介绍：https://www.bilibili.com/video/BV1m19WB7EVb/
+什么是 FreeTube？ FreeTube 是一款面向 Windows、macOS 和 Linux 的开源 YouTube 客户端，专注于隐私保护。它的核心理念是：用户可以享受自己喜欢的内容和创作者，但不会被追踪习惯。
+核心特点 完全私密：你的观看习惯不会被 YouTube 或 FreeTube 追踪 本地存储：所有数据（订阅、播放列表、历史记录）都存储在本地，不会上网 开源免费：遵循 AGPLv3 开源协议，代码完全透明 无广告体验：彻底告别视频广告 跨平台支持：Windows、macOS、Linux 全覆盖 易于迁移：支持从 YouTube 导入订阅，快速建立你的订阅列表 熟悉的界面：设计风格接近 YouTube，易于上手 FreeTube vs YouTube 的优势 特性 YouTube FreeTube 隐私保护 ❌ 追踪用户行为 ✅ 完全私密 广告 ❌ 需要看广告 ✅ 无广告 本地数据 ❌ 云端存储 ✅ 本地存储 开源 ❌ 闭源 ✅ 开源代码 成本 💰 需要付费会员 ✅ 完全免费 跨平台 ✅ 网页版 ✅ 桌面应用 系统要求 Windows Windows 10 及更高版本 支持 x64 和 ARM64 架构 macOS macOS 12 及更高版本 支持 Intel 和 Apple Silicon（ARM64） Linux Ubuntu / Debian Fedora / RedHat Arch Linux 其他 Linux 发行版（AppImage、Flatpak、Snap） 安装指南 Windows 安装 国内下载：https://freemt.</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>network on Kong-Htop Example</title>
+    <link>https://example.com/tags/network/</link>
+    <description>Recent content in network on Kong-Htop Example</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 03 Nov 2025 10:35:01 +0800</lastBuildDate><atom:link href="https://example.com/tags/network/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kubernetes 网络深度解析：从入门到实战</title>
+      <link>https://example.com/posts/k8s-net/</link>
+      <pubDate>Mon, 03 Nov 2025 10:35:01 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-net/</guid>
+      <description>从零开始理解 K8s 网络模型，深入 Flannel 和 Calico 原理，掌握网络故障排查与解决方案
+目录 Kubernetes 网络基础 Pod 间通信原理 Service 与 DNAT 机制 Flannel 网络方案详解 Calico 网络方案详解 网络故障排查实战 复杂场景解决方案 1. Kubernetes 网络基础 1.1 K8s 网络模型的三大原则 Kubernetes 采用扁平网络模型（Flat Network Model），核心原则：
+✅ 原则 1：所有 Pod 可以在不使用 NAT 的情况下与其他 Pod 通信✅ 原则 2：所有节点可以在不使用 NAT 的情况下与所有 Pod 通信 ✅ 原则 3：Pod 看到的自己的 IP 和其他 Pod 看到的 IP 是同一个 这意味着：
+Pod 之间是&amp;quot;直连&amp;quot;的（IP 层面） 没有复杂的 NAT 转换 网络拓扑清晰简单 1.2 网络组件架构 ┌─────────────────────────────────────────────────────┐│ Application ││ (你的应用) │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Service (ClusterIP) ││ 虚拟 IP + 负载均衡 (kube-proxy) │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Pod Network (CNI) ││ Flannel / Calico / Cilium 等 │└──────────────────┬──────────────────────────────────┘│┌──────────────────▼──────────────────────────────────┐│ Node Network ││ 物理网络 / 云厂商 VPC │└─────────────────────────────────────────────────────┘ 1.</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes 集群 DNS 解析与网络问题排查完整指南</title>
+      <link>https://example.com/posts/k8s-dns-diagnosis/</link>
+      <pubDate>Tue, 28 Oct 2025 19:10:51 +0800</pubDate>
+      
+      <guid>https://example.com/posts/k8s-dns-diagnosis/</guid>
+      <description>文章概述 本文记录了一次完整的 Kubernetes 集群网络问题排查过程，从容器内 DNS 解析失败，到发现 RBAC 权限缺失，再到解决跨节点 Pod 网络不通的完整历程。适用于 Kubernetes 1.29 版本，使用 Flannel 作为 CNI 插件。
+目录 问题现象 排查思路 问题一：kube-proxy RBAC 权限缺失 问题二：flannel RBAC 权限缺失 问题三：双 Pod CIDR 共存导致路由问题 故障总结与预防 DNS 问题排查通用方法论 问题现象 环境信息 Kubernetes 版本: 1.29 网络插件: Flannel (VXLAN 模式) 集群规模: 5 节点（3 master + 2 GPU worker） 故障时间: 已运行 n 天后突然出现 初始症状 容器内无法进行 DNS 解析和服务访问：
+# 在容器内测试 $ ping coredns.kube-system ping: bad address &amp;#39;coredns.kube-system&amp;#39; $ nc -zv coredns.</description>
+    </item>
+    
+    <item>
+      <title>Kubernetes NetworkPolicy 完全指南：从入门到实战</title>
+      <link>https://example.com/posts/networkpolicy/</link>
+      <pubDate>Mon, 04 Aug 2025 17:53:05 +0800</pubDate>
+      
+      <guid>https://example.com/posts/networkpolicy/</guid>
+      <description>前言 在 Kubernetes 集群中，默认情况下所有 Pod 之间都可以自由通信。但在生产环境中，我们往往需要对网络流量进行精细化控制，这时就需要用到 NetworkPolicy。本文将从基础概念到实际应用，全面介绍 NetworkPolicy 的使用方法。
+什么是 NetworkPolicy？ NetworkPolicy 是 Kubernetes 的一种资源对象，用于定义 Pod 之间的网络访问规则。它类似于传统网络中的防火墙规则，可以控制：
+入站流量（Ingress）：哪些来源可以访问目标 Pod 出站流量（Egress）：目标 Pod 可以访问哪些目的地 前置条件 在开始之前，确保您的集群满足以下条件：
+1. CNI 插件支持 NetworkPolicy 需要 CNI 插件的支持，常见支持的插件包括：
+Calico（推荐） Cilium Weave Net Antrea ⚠️ 注意：Flannel 默认不支持 NetworkPolicy
+2. 验证支持情况 # 检查当前 CNI 插件 kubectl get pods -n kube-system | grep -E &amp;#34;(calico|cilium|weave|antrea)&amp;#34; # 创建测试策略验证支持 kubectl apply -f - &amp;lt;&amp;lt;EOF apiVersion: networking.k8s.io/v1 kind: NetworkPolicy metadata: name: test-policy namespace: default spec: podSelector: {} policyTypes: [] EOF # 如果支持，会输出 &amp;#34;networkpolicy/test-policy created&amp;#34; kubectl get networkpolicies -n default NetworkPolicy 基础语法 完整结构示例 apiVersion: networking.</description>
+    </item>
+    
+  </channel>
+</rss>

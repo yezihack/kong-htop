@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<head>
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+
+
+
+
+
+
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+    <link rel="icon" href=/images/favicon.png>
+
+    
+    
+
+
+
+
+
+  
+
+
+
+
+
+  
+  
+  
+
+
+
+
+  
+  
+    
+  
+  
+    
+  
+
+
+
+
+<title itemprop="name">Kong Htop这个 - MySQL 主从同步修复完整指南</title>
+<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;主从同步修复完整指南 />
+<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;主从同步修复完整指南 />
+<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;主从同步修复完整指南 />
+<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;MySQL&#32;主从同步修复完整指南 />
+<meta property="og:site_name" content="Kong-Htop Example" />
+
+
+<meta name="description" content="详细介绍 MySQL 主从同步修复的完整流程，包含每个命令的执行位置和参数说明" />
+<meta itemprop="description" content="详细介绍 MySQL 主从同步修复的完整流程，包含每个命令的执行位置和参数说明" />
+<meta property="og:description" content="详细介绍 MySQL 主从同步修复的完整流程，包含每个命令的执行位置和参数说明" />
+<meta name="twitter:description" content="详细介绍 MySQL 主从同步修复的完整流程，包含每个命令的执行位置和参数说明" />
+
+
+<base href="https://example.com/posts/mysql-fix-replica/" />
+<link rel="canonical" href="https://example.com/posts/mysql-fix-replica/" itemprop="url" />
+<meta name="url" content="https://example.com/posts/mysql-fix-replica/" />
+<meta name="twitter:url" content="https://example.com/posts/mysql-fix-replica/" />
+<meta property="og:url" content="https://example.com/posts/mysql-fix-replica/" />
+
+
+
+
+
+<meta property="og:updated_time" content=5009-05-10T918:41:25&#43;0800 />
+
+
+<link rel="sitemap" type="application/xml" title="Sitemap" href='https://example.com/sitemap.xml' />
+
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+
+
+<meta name="twitter:site" content="" />
+<meta name="twitter:creator" content="" />
+<meta property="fb:admins" content="" />
+
+
+<meta name="apple-mobile-web-app-title" content="Kong-Htop Example" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+
+
+
+
+
+
+
+<meta property="og:type" content="article" />
+<meta property="article:publisher" content="" />
+<meta property="og:article:published_time" content=4009-04-06T930:05:25&#43;0800 />
+<meta property="article:published_time" content=4009-04-06T930:05:25&#43;0800 />
+
+
+  <meta property="og:article:author" content="百里" />
+  <meta property="article:author" content="百里" />
+  <meta name="author" content="百里" />
+
+
+
+
+<script defer type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "headline": "MySQL 主从同步修复完整指南",
+    "author": {
+      "@type": "Person",
+      "name": ""
+    },
+    "datePublished": "2025-09-04",
+    "description": "详细介绍 MySQL 主从同步修复的完整流程，包含每个命令的执行位置和参数说明",
+    "wordCount": "1036",
+    "mainEntityOfPage": "True",
+    "dateModified": "2025-09-05",
+    "image": {
+      "@type": "imageObject",
+      "url": ""
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Kong-Htop Example",
+      "logo": {
+        "@type": "imageObject",
+        "url": "\/images\/favicon.png"
+      }
+    }
+  }
+</script>
+
+
+
+<meta name="generator" content="Hugo 0.114.0">
+
+
+    
+    
+
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+
+
+    
+    <style>
+    body {
+        --sidebar-bg-color: #202020;
+        --sidebar-img-border-color: #515151;
+        --sidebar-p-color: #909090;
+        --sidebar-h1-color: #FFF;
+        --sidebar-a-color: #FFF;
+        --sidebar-socials-color: #FFF;
+        --text-color: #222;
+        --bkg-color: #FAF9F6;
+        --post-title-color: #303030;
+        --list-color: #5a5a5a;
+        --link-color: #268bd2;
+        --date-color: #515151;
+        --table-border-color: #E5E5E5;
+        --table-stripe-color: #F9F9F9;
+        --code-color: #bf616a;
+        --code-background-color: #E5E5E5;
+        --moon-sun-color: #FFF;
+        --moon-sun-background-color: #515151;
+    }
+    body.dark-theme {
+        --text-color: #eee;
+        --bkg-color: #121212;
+        --post-title-color: #DBE2E9;
+        --list-color: #9d9d9d;
+        --link-color: #268bd2;
+        --date-color: #9a9a9a;
+        --table-border-color: #515151;
+        --table-stripe-color: #202020;
+        --code-color: #ff7f7f;
+        --code-background-color: #393D47;
+    }
+    body {
+        background-color: var(--bkg-color);
+    }
+</style>
+
+</head>
+
+    <body class="dark-theme">
+        <div class="wrapper">
+            <aside class="sidebar">
+    <div class="container sidebar-sticky">
+        <div class="light-dark" align="right">
+    <button class="btn-light-dark" title="Toggle light/dark mode">
+        <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+        </svg>
+        <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+            <path fill="currentColor" d="M8 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
+        </svg>
+    </button>
+</div>
+
+
+        <div class="sidebar-about">
+    <h1 class="brand">
+        
+            <a href="https://example.com/">
+                <img src="/images/logo.png" alt="brand image">
+            </a>
+        
+        
+            <a href="https://example.com/">
+                <h1>Kong-Htop这个</h1>
+            </a>
+        
+    </h1>
+    <p class="lead">
+    A beautiful blog powered by Kong-Htop theme
+    </p>
+</div>
+
+        <nav>
+    
+    <div class="sidebar-search-container">
+        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+            <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <span class="search-text">Search Articles</span>
+            <span class="search-shortcut">Ctrl+K</span>
+        </a>
+    </div>
+
+    
+    <div class="sidebar-random-container">
+        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+            <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+            </svg>
+            <span class="random-text">Random Article</span>
+        </button>
+    </div>
+
+    
+    
+        
+            <a href="/about/">About</a>
+        
+    
+        
+            <p>Recent</p>
+            
+            
+                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
+            
+                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
+            
+                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
+            
+                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
+            
+                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
+            
+            <a href="/posts/">See All Posts →</a>
+        
+    
+        
+            <a href="/categories/">Categories</a>
+        
+    
+        
+            <a href="/tags/">Tags</a>
+        
+    
+</nav>
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <a target="_blank" class="social" title="RSS Feed" href="https://example.com//posts/index.xml">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1.2em" viewBox="0 0 1280.000000 1280.000000">
+            <g transform="translate(0.000000,1280.000000) scale(0.100000,-0.100000)" fill="currentColor">
+                <path d="M2295 11929 c-284 -12 -642 -45 -707 -65 -17 -5 -18 -63 -18 -1039 0 -569 4 -1036 8 -1039 5 -3 74 6 153 19 510 86 1168 95 1789 25 1348 -153 2602 -677 3670 -1531 385 -308 820 -744 1126 -1129 842 -1060 1362 -2313 1514 -3650 70 -621 61 -1279 -25 -1789 -13 -79 -22 -148 -19 -153 3 -4 471 -8 1039 -8 l1035 0 5 23 c51 225 85 942 67 1419 -23 605 -77 1044 -198 1617 -294 1400 -927 2734 -1823 3846 -1043 1295 -2364 2259 -3909 2854 -1158 447 -2451 656 -3707 600z"/>
+                <path d="M2255 7845 c-269 -25 -620 -81 -667 -106 -17 -9 -18 -55 -18 -899 0 -706 3 -890 13 -890 6 0 66 18 132 41 130 44 288 79 467 105 154 21 577 30 749 15 1207 -107 2267 -823 2814 -1902 166 -327 268 -637 330 -1001 38 -227 48 -384 42 -662 -8 -348 -44 -590 -126 -831 -23 -66 -41 -126 -41 -132 0 -10 184 -13 890 -13 844 0 890 1 899 18 27 50 88 452 110 725 14 162 14 624 1 782 -59 703 -233 1323 -545 1945 -481 956 -1313 1788 -2270 2268 -620 310 -1239 483 -1940 542 -165 14 -669 10 -840 -5z"/>
+                <path d="M2519 3815 c-391 -66 -725 -336 -868 -703 -79 -201 -96 -462 -45 -677 83 -344 338 -641 666 -774 116 -47 205 -69 330 -80 412 -39 811 153 1040 500 193 292 240 648 128 981 -135 403 -492 699 -914 757 -100 14 -241 12 -337 -4z"/>
+            </g>
+        </svg>
+    </a>
+
+
+
+        
+
+
+
+        <p class="footnote">
+powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+<br>
+&copy; 2026 百里. All rights reserved.
+</p>
+
+  </div>
+</aside>
+
+            <main class="content container">
+                <div class="post">
+  <div class="info">
+    <h1 class="post-title">
+        <a href="https://example.com/posts/mysql-fix-replica/">MySQL 主从同步修复完整指南</a>
+    </h1>
+    
+        <time datetime="2025-09-04T18:30:05&#43;0800" class="post-date">
+            September 4, 2025
+        </time>
+    
+
+    
+    <div class="post-stats">
+        <span class="stat-item">
+            <span class="stat-label">Words:</span>
+            <span class="stat-value">1036</span>
+        </span>
+        <span class="stat-separator">·</span>
+        <span class="stat-item">
+            <span class="stat-label">Reading:</span>
+            <span class="stat-value">5 min</span>
+        </span>
+        
+    </div>
+
+    
+    <div style="clear: both;"></div>
+
+    
+    <ul class="tags">
+        
+        <li class="tag-mysql">
+            <a href="https://example.com/tags/mysql">mysql</a>
+        </li>
+        
+        <li class="tag-主从同步">
+            <a href="https://example.com/tags/%E4%B8%BB%E4%BB%8E%E5%90%8C%E6%AD%A5">主从同步</a>
+        </li>
+        
+        <li class="tag-数据库运维">
+            <a href="https://example.com/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%90%E7%BB%B4">数据库运维</a>
+        </li>
+        
+    </ul>
+    
+
+    
+    
+
+    
+</div>
+
+  <p>MySQL 主从同步是保证数据高可用性的重要技术。当主从同步出现问题时，需要通过重新同步来修复。本文将详细介绍修复流程，明确标注每个命令的执行位置。</p>
+<h2 id="环境说明">环境说明</h2>
+<ul>
+<li><strong>主库服务器</strong>：10.244.1.10（Master）</li>
+<li><strong>从库服务器</strong>：从库IP（Slave）</li>
+<li><strong>数据库</strong>：mybook</li>
+<li><strong>同步方式</strong>：基于 GTID 的主从同步</li>
+</ul>
+<h2 id="第一步主库操作---备份数据">第一步：主库操作 - 备份数据</h2>
+<h3 id="11-登录主库服务器并执行备份">1.1 登录主库服务器并执行备份</h3>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 1. SSH 登录主库服务器</span>
+</span></span><span style="display:flex;"><span>ssh root@10.244.1.10
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 执行 mysqldump 备份命令</span>
+</span></span><span style="display:flex;"><span>mysqldump --single-transaction <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          --routines <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          --triggers <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          --master-data<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span> <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          --set-gtid-purged<span style="color:#f92672">=</span>ON <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          --databases mybook <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span><span style="color:#ae81ff"></span>          -u root -p &gt; /tmp/mybook_backup_<span style="color:#66d9ef">$(</span>date +%Y%m%d_%H%M%S<span style="color:#66d9ef">)</span>.sql
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输入 MySQL root 密码后等待备份完成...</span>
+</span></span></code></pre></div><p><strong>参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--single-transaction</code></td>
+<td>保证备份的一致性，适用于 InnoDB 表</td>
+</tr>
+<tr>
+<td><code>--routines</code></td>
+<td>备份存储过程和函数</td>
+</tr>
+<tr>
+<td><code>--triggers</code></td>
+<td>备份触发器</td>
+</tr>
+<tr>
+<td><code>--master-data=2</code></td>
+<td>在备份文件中记录二进制日志位置信息（注释形式）</td>
+</tr>
+<tr>
+<td><code>--set-gtid-purged=ON</code></td>
+<td>在备份文件中包含 GTID 信息</td>
+</tr>
+<tr>
+<td><code>--databases mybook</code></td>
+<td>指定要备份的数据库名称</td>
+</tr>
+<tr>
+<td><code>-u root -p</code></td>
+<td>使用 root 用户连接，提示输入密码</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-查看备份文件信息">1.2 查看备份文件信息</h3>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 查看备份文件中的 GTID 信息</span>
+</span></span><span style="display:flex;"><span>head -50 /tmp/mybook_backup_*.sql | grep -A5 -B5 <span style="color:#e6db74">&#34;GTID_PURGED&#34;</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输出示例：</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># -- GTID state at the beginning of the backup </span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># SET @@GLOBAL.GTID_PURGED=&#39;3e11fa47-71ca-11e1-9e33-c80aa9429562:1-12345&#39;;</span>
+</span></span></code></pre></div><p><strong>参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>head -50</code></td>
+<td>显示文件前 50 行</td>
+</tr>
+<tr>
+<td><code>grep -A5 -B5</code></td>
+<td>显示匹配行及前后各 5 行</td>
+</tr>
+<tr>
+<td><code>&quot;GTID_PURGED&quot;</code></td>
+<td>搜索 GTID 相关信息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-记录当前主库状态">1.3 记录当前主库状态</h3>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 登录主库 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看当前主库状态
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SHOW</span> MASTER STATUS;
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 输出示例：
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- +------------------+----------+--------------+------------------+-------------------------------------------+
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- | File             | Position | Binlog_Do_DB | Binlog_Ignore_DB | Executed_Gtid_Set                         |
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- +------------------+----------+--------------+------------------+-------------------------------------------+
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- | mysql-bin.000123 |     1234 |              |                  | 3e11fa47-71ca-11e1-9e33-c80aa9429562:1-12345 |
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- +------------------+----------+--------------+------------------+-------------------------------------------+
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 记录当前 GTID 执行集合
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">@@</span><span style="color:#66d9ef">GLOBAL</span>.gtid_executed;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 退出 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>exit;
+</span></span></code></pre></div><p><strong>SQL 命令说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOW MASTER STATUS</code></td>
+<td>显示主库当前二进制日志文件和位置信息</td>
+</tr>
+<tr>
+<td><code>@@GLOBAL.gtid_executed</code></td>
+<td>显示已执行的 GTID 集合</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第二步传输备份文件到从库">第二步：传输备份文件到从库</h2>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 方法1：使用 scp 传输备份文件到从库</span>
+</span></span><span style="display:flex;"><span>scp /tmp/mybook_backup_*.sql root@从库IP:/tmp/
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 方法2：如果从库可以直接访问主库文件系统，可以直接复制</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># cp /tmp/mybook_backup_*.sql /共享存储路径/</span>
+</span></span></code></pre></div><p><strong>参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scp</code></td>
+<td>安全复制协议，用于在服务器间传输文件</td>
+</tr>
+<tr>
+<td><code>/tmp/mybook_backup_*.sql</code></td>
+<td>源文件路径，* 为通配符</td>
+</tr>
+<tr>
+<td><code>root@从库IP:/tmp/</code></td>
+<td>目标服务器用户@IP:目标路径</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第三步从库操作---停止同步并清理">第三步：从库操作 - 停止同步并清理</h2>
+<h3 id="31-登录从库服务器">3.1 登录从库服务器</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># SSH 登录从库服务器</span>
+</span></span><span style="display:flex;"><span>ssh root@从库IP
+</span></span></code></pre></div><h3 id="32-停止从库同步">3.2 停止从库同步</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 登录从库 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看当前同步状态
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SHOW</span> SLAVE STATUS<span style="color:#960050;background-color:#1e0010">\</span><span style="color:#66d9ef">G</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 停止同步进程
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>STOP SLAVE;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 重置从库配置（清除主库连接信息）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">RESET</span> SLAVE <span style="color:#66d9ef">ALL</span>;
+</span></span></code></pre></div><p><strong>SQL 命令说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOW SLAVE STATUS\G</code></td>
+<td>显示从库同步状态详细信息，\G 表示垂直显示</td>
+</tr>
+<tr>
+<td><code>STOP SLAVE</code></td>
+<td>停止 IO 线程和 SQL 线程</td>
+</tr>
+<tr>
+<td><code>RESET SLAVE ALL</code></td>
+<td>重置所有从库配置，包括连接信息和中继日志</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-检查从库当前数据状态">3.3 检查从库当前数据状态</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 查看 mybook 数据库大小（可选）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> 
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#66d9ef">as</span> <span style="color:#e6db74">&#39;数据库&#39;</span>,
+</span></span><span style="display:flex;"><span>    ROUND(<span style="color:#66d9ef">SUM</span>(DATA_LENGTH <span style="color:#f92672">+</span> INDEX_LENGTH) <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span>, <span style="color:#ae81ff">2</span>) <span style="color:#66d9ef">as</span> <span style="color:#e6db74">&#39;DB大小(MB)&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> information_schema.SCHEMATA s
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">LEFT</span> <span style="color:#66d9ef">JOIN</span> information_schema.TABLES t <span style="color:#66d9ef">ON</span> s.<span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#f92672">=</span> t.TABLE_SCHEMA
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> s.<span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;mybook&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> <span style="color:#66d9ef">SCHEMA_NAME</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看当前 GTID 状态
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">@@</span><span style="color:#66d9ef">GLOBAL</span>.gtid_executed;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">@@</span><span style="color:#66d9ef">GLOBAL</span>.gtid_purged;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 退出 MySQL 准备恢复数据
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>exit;
+</span></span></code></pre></div><h2 id="第四步恢复备份数据">第四步：恢复备份数据</h2>
+<h3 id="41-恢复-mybook-数据库">4.1 恢复 mybook 数据库</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 恢复备份数据到 mybook 数据库</span>
+</span></span><span style="display:flex;"><span>mysql -u root -p mybook &lt; /tmp/mybook_backup_*.sql
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 输入 MySQL root 密码后等待恢复完成...</span>
+</span></span></code></pre></div><p><strong>参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mysql -u root -p</code></td>
+<td>使用 root 用户连接 MySQL</td>
+</tr>
+<tr>
+<td><code>mybook</code></td>
+<td>目标数据库名称</td>
+</tr>
+<tr>
+<td><code>&lt; /tmp/mybook_backup_*.sql</code></td>
+<td>从备份文件导入数据</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-验证恢复结果">4.2 验证恢复结果</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 重新登录 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 检查恢复的数据
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>USE mybook;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SHOW</span> TABLES;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 检查关键表的记录数（替换为实际表名）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">COUNT</span>(<span style="color:#f92672">*</span>) <span style="color:#66d9ef">FROM</span> your_table_name;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看恢复后的 GTID 状态
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">@@</span><span style="color:#66d9ef">GLOBAL</span>.gtid_executed;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">@@</span><span style="color:#66d9ef">GLOBAL</span>.gtid_purged;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看数据库大小确认恢复完整性
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> 
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#66d9ef">as</span> <span style="color:#e6db74">&#39;数据库&#39;</span>,
+</span></span><span style="display:flex;"><span>    ROUND(<span style="color:#66d9ef">SUM</span>(DATA_LENGTH <span style="color:#f92672">+</span> INDEX_LENGTH) <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">1024</span>, <span style="color:#ae81ff">2</span>) <span style="color:#66d9ef">as</span> <span style="color:#e6db74">&#39;DB大小(MB)&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> information_schema.SCHEMATA s
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">LEFT</span> <span style="color:#66d9ef">JOIN</span> information_schema.TABLES t <span style="color:#66d9ef">ON</span> s.<span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#f92672">=</span> t.TABLE_SCHEMA
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> s.<span style="color:#66d9ef">SCHEMA_NAME</span> <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;mybook&#39;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> <span style="color:#66d9ef">SCHEMA_NAME</span>;
+</span></span></code></pre></div><h2 id="第五步重新配置主从同步">第五步：重新配置主从同步</h2>
+<h3 id="51-设置-gtid-信息">5.1 设置 GTID 信息</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 重置主库信息（清除之前的二进制日志位置信息）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">RESET</span> MASTER;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 设置 GTID_PURGED 值（使用步骤 1.2 中记录的值）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- 注意：这里的值必须从备份文件中获取
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SET</span> <span style="color:#66d9ef">GLOBAL</span> gtid_purged<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;3e11fa47-71ca-11e1-9e33-c80aa9429562:1-12345&#39;</span>;
+</span></span></code></pre></div><p><strong>SQL 命令说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RESET MASTER</code></td>
+<td>清除从库的二进制日志，重置日志索引</td>
+</tr>
+<tr>
+<td><code>SET GLOBAL gtid_purged</code></td>
+<td>设置已清除的 GTID 集合，告诉从库哪些事务已经执行过</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52-重新建立主从连接">5.2 重新建立主从连接</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 配置主从连接参数
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>CHANGE MASTER <span style="color:#66d9ef">TO</span> 
+</span></span><span style="display:flex;"><span>    MASTER_HOST<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;10.244.1.10&#39;</span>,
+</span></span><span style="display:flex;"><span>    MASTER_PORT<span style="color:#f92672">=</span><span style="color:#ae81ff">3306</span>,
+</span></span><span style="display:flex;"><span>    MASTER_USER<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;repl&#39;</span>,
+</span></span><span style="display:flex;"><span>    MASTER_PASSWORD<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;xxx&#39;</span>,
+</span></span><span style="display:flex;"><span>    MASTER_AUTO_POSITION<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 启动主从同步
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">START</span> SLAVE;
+</span></span></code></pre></div><p><strong>参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MASTER_HOST</code></td>
+<td>主库服务器 IP 地址</td>
+</tr>
+<tr>
+<td><code>MASTER_PORT</code></td>
+<td>主库 MySQL 端口号（默认 3306）</td>
+</tr>
+<tr>
+<td><code>MASTER_USER</code></td>
+<td>用于复制的用户名</td>
+</tr>
+<tr>
+<td><code>MASTER_PASSWORD</code></td>
+<td>复制用户的密码</td>
+</tr>
+<tr>
+<td><code>MASTER_AUTO_POSITION=1</code></td>
+<td>启用基于 GTID 的自动定位</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-检查同步状态">5.3 检查同步状态</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 检查同步状态详细信息
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SHOW</span> SLAVE STATUS<span style="color:#960050;background-color:#1e0010">\</span><span style="color:#66d9ef">G</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 重点关注以下字段：
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Slave_IO_Running: Yes        (IO 线程运行状态)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Slave_SQL_Running: Yes       (SQL 线程运行状态)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Last_IO_Errno: 0             (IO 错误号，0 表示无错误)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Last_SQL_Errno: 0            (SQL 错误号，0 表示无错误)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Seconds_Behind_Master: 数字   (延迟秒数，应该逐渐减小)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Retrieved_Gtid_Set: GTID集合  (已接收的 GTID)
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- Executed_Gtid_Set: GTID集合   (已执行的 GTID)
+</span></span></span></code></pre></div><h2 id="第六步验证同步是否正常">第六步：验证同步是否正常</h2>
+<h3 id="61-在主库测试写入">6.1 在主库测试写入</h3>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 登录主库 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 使用 mybook 数据库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>USE mybook;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 创建测试表
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> sync_test (
+</span></span><span style="display:flex;"><span>    id INT AUTO_INCREMENT <span style="color:#66d9ef">PRIMARY</span> <span style="color:#66d9ef">KEY</span>,
+</span></span><span style="display:flex;"><span>    test_time <span style="color:#66d9ef">TIMESTAMP</span> <span style="color:#66d9ef">DEFAULT</span> <span style="color:#66d9ef">CURRENT_TIMESTAMP</span>,
+</span></span><span style="display:flex;"><span>    test_data VARCHAR(<span style="color:#ae81ff">100</span>)
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 插入测试数据
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">INSERT</span> <span style="color:#66d9ef">INTO</span> sync_test (test_data) <span style="color:#66d9ef">VALUES</span> (<span style="color:#e6db74">&#39;同步测试数据&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看插入的数据
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> sync_test;
+</span></span></code></pre></div><h3 id="62-在从库验证同步">6.2 在从库验证同步</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 登录从库 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 使用 mybook 数据库
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>USE mybook;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 等待几秒后查看数据是否同步
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> sync_test;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 如果能看到刚才插入的数据，说明同步正常
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e">-- 可以继续插入更多测试数据验证实时同步
+</span></span></span></code></pre></div><h2 id="第七步预防措施和监控配置">第七步：预防措施和监控配置</h2>
+<h3 id="71-调整主库日志保留时间">7.1 调整主库日志保留时间</h3>
+<p><strong>执行位置：主库服务器（10.244.1.10）</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 登录主库 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>mysql <span style="color:#f92672">-</span>u root <span style="color:#f92672">-</span>p
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 增加二进制日志保留时间（设置为30天）
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SET</span> <span style="color:#66d9ef">GLOBAL</span> expire_logs_days <span style="color:#f92672">=</span> <span style="color:#ae81ff">30</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 查看当前设置
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">SHOW</span> VARIABLES <span style="color:#66d9ef">LIKE</span> <span style="color:#e6db74">&#39;expire_logs_days&#39;</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- 退出 MySQL
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span>exit;
+</span></span></code></pre></div><p><strong>持久化配置：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 编辑 MySQL 配置文件</span>
+</span></span><span style="display:flex;"><span>vim /etc/my.cnf
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 在 [mysqld] 段添加：</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># expire_logs_days = 30</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 重启 MySQL 服务使配置生效</span>
+</span></span><span style="display:flex;"><span>systemctl restart mysql
+</span></span></code></pre></div><h3 id="72-设置从库监控脚本">7.2 设置从库监控脚本</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建监控脚本目录</span>
+</span></span><span style="display:flex;"><span>mkdir -p /usr/local/bin
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建监控脚本</span>
+</span></span><span style="display:flex;"><span>cat &gt; /usr/local/bin/check_slave.sh <span style="color:#e6db74">&lt;&lt; &#39;EOF&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># MySQL 连接参数
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">MYSQL_USER=&#34;root&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">MYSQL_PASS=&#34;your_password&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 获取同步状态
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">RESULT=$(mysql -u${MYSQL_USER} -p${MYSQL_PASS} -e &#34;SHOW SLAVE STATUS\G&#34; 2&gt;/dev/null | grep -E &#34;(Slave_IO_Running|Slave_SQL_Running|Seconds_Behind_Master)&#34;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 记录日志
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">echo &#34;$(date &#39;+%Y-%m-%d %H:%M:%S&#39;): $RESULT&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 检查延迟
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">LAG=$(mysql -u${MYSQL_USER} -p${MYSQL_PASS} -e &#34;SHOW SLAVE STATUS\G&#34; 2&gt;/dev/null | grep &#34;Seconds_Behind_Master&#34; | awk &#39;{print $2}&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 如果延迟超过300秒发送告警
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if [ &#34;$LAG&#34; != &#34;NULL&#34; ] &amp;&amp; [ &#34;$LAG&#34; -gt 300 ] 2&gt;/dev/null; then
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    echo &#34;$(date &#39;+%Y-%m-%d %H:%M:%S&#39;): WARNING - MySQL slave lag is $LAG seconds&#34; | logger -t mysql_slave
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    # 可以在这里添加邮件或短信告警
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fi
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 检查同步线程状态
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">IO_RUNNING=$(mysql -u${MYSQL_USER} -p${MYSQL_PASS} -e &#34;SHOW SLAVE STATUS\G&#34; 2&gt;/dev/null | grep &#34;Slave_IO_Running&#34; | awk &#39;{print $2}&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">SQL_RUNNING=$(mysql -u${MYSQL_USER} -p${MYSQL_PASS} -e &#34;SHOW SLAVE STATUS\G&#34; 2&gt;/dev/null | grep &#34;Slave_SQL_Running&#34; | awk &#39;{print $2}&#39;)
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">if [ &#34;$IO_RUNNING&#34; != &#34;Yes&#34; ] || [ &#34;$SQL_RUNNING&#34; != &#34;Yes&#34; ]; then
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    echo &#34;$(date &#39;+%Y-%m-%d %H:%M:%S&#39;): ERROR - Slave threads not running: IO=$IO_RUNNING, SQL=$SQL_RUNNING&#34; | logger -t mysql_slave
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">fi
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置脚本执行权限</span>
+</span></span><span style="display:flex;"><span>chmod +x /usr/local/bin/check_slave.sh
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 创建日志目录</span>
+</span></span><span style="display:flex;"><span>mkdir -p /var/log/mysql
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 设置定时任务（每5分钟检查一次）</span>
+</span></span><span style="display:flex;"><span>crontab -e
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 添加以下行：</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># */5 * * * * /usr/local/bin/check_slave.sh &gt;&gt; /var/log/mysql/slave_check.log 2&gt;&amp;1</span>
+</span></span></code></pre></div><p><strong>脚本参数说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MYSQL_USER</code></td>
+<td>MySQL 连接用户名</td>
+</tr>
+<tr>
+<td><code>MYSQL_PASS</code></td>
+<td>MySQL 连接密码</td>
+</tr>
+<tr>
+<td><code>LAG</code></td>
+<td>从库延迟秒数</td>
+</tr>
+<tr>
+<td><code>logger -t mysql_slave</code></td>
+<td>将消息写入系统日志，标签为 mysql_slave</td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-设置告警通知">7.3 设置告警通知</h3>
+<p><strong>执行位置：从库服务器</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 创建邮件告警脚本（可选）</span>
+</span></span><span style="display:flex;"><span>cat &gt; /usr/local/bin/mysql_alert.sh <span style="color:#e6db74">&lt;&lt; &#39;EOF&#39;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">#!/bin/bash
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">ALERT_EMAIL=&#34;admin@example.com&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">SUBJECT=&#34;MySQL Slave Alert&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">MESSAGE=&#34;$1&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 发送邮件告警
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">echo &#34;$MESSAGE&#34; | mail -s &#34;$SUBJECT&#34; &#34;$ALERT_EMAIL&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># 或者使用企业微信、钉钉等 API 发送告警
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74"># curl -X POST &#34;your_webhook_url&#34; -d &#34;{&#39;text&#39;:&#39;$MESSAGE&#39;}&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">EOF</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>chmod +x /usr/local/bin/mysql_alert.sh
+</span></span></code></pre></div><h2 id="常见问题排查">常见问题排查</h2>
+<h3 id="问题1gtid_purged-设置失败">问题1：GTID_PURGED 设置失败</h3>
+<p><strong>错误信息：</strong> <code>ERROR 1840 (HY000): @@GLOBAL.GTID_PURGED can only be set when @@GLOBAL.GTID_EXECUTED is empty</code></p>
+<p><strong>解决方法：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 执行位置：从库服务器
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">RESET</span> MASTER;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SET</span> <span style="color:#66d9ef">GLOBAL</span> gtid_purged<span style="color:#f92672">=</span><span style="color:#e6db74">&#39;your_gtid_set&#39;</span>;
+</span></span></code></pre></div><h3 id="问题2同步用户权限不足">问题2：同步用户权限不足</h3>
+<p><strong>错误信息：</strong> <code>Access denied for user 'repl'@'%'</code></p>
+<p><strong>解决方法：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- 执行位置：主库服务器
+</span></span></span><span style="display:flex;"><span><span style="color:#75715e"></span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">USER</span> <span style="color:#e6db74">&#39;repl&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span> IDENTIFIED <span style="color:#66d9ef">BY</span> <span style="color:#e6db74">&#39;password&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GRANT</span> REPLICATION SLAVE <span style="color:#66d9ef">ON</span> <span style="color:#f92672">*</span>.<span style="color:#f92672">*</span> <span style="color:#66d9ef">TO</span> <span style="color:#e6db74">&#39;repl&#39;</span><span style="color:#f92672">@</span><span style="color:#e6db74">&#39;%&#39;</span>;
+</span></span><span style="display:flex;"><span>FLUSH <span style="color:#66d9ef">PRIVILEGES</span>;
+</span></span></code></pre></div><h3 id="问题3网络连接问题">问题3：网络连接问题</h3>
+<p><strong>错误信息：</strong> <code>Can't connect to MySQL server on '10.244.1.10'</code></p>
+<p><strong>排查步骤：</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># 执行位置：从库服务器</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 1. 测试网络连通性</span>
+</span></span><span style="display:flex;"><span>ping 10.244.1.10
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 2. 测试端口连通性</span>
+</span></span><span style="display:flex;"><span>telnet 10.244.1.10 <span style="color:#ae81ff">3306</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># 3. 检查防火墙设置</span>
+</span></span><span style="display:flex;"><span>iptables -L | grep <span style="color:#ae81ff">3306</span>
+</span></span></code></pre></div><h2 id="操作时间估算">操作时间估算</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>预估时间</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1步（主库备份）</td>
+<td>5-30分钟</td>
+<td>主库性能略有下降</td>
+</tr>
+<tr>
+<td>第2步（文件传输）</td>
+<td>1-10分钟</td>
+<td>网络带宽占用</td>
+</tr>
+<tr>
+<td>第3-4步（从库恢复）</td>
+<td>5-30分钟</td>
+<td>从库暂停服务</td>
+</tr>
+<tr>
+<td>第5-6步（重建同步）</td>
+<td>1-5分钟</td>
+<td>从库追赶数据</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td><strong>15-75分钟</strong></td>
+<td><strong>从库停服时间</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="重要注意事项">重要注意事项</h2>
+<h3 id="操作前准备">操作前准备</h3>
+<ol>
+<li><strong>通知相关人员</strong>：提前通知应用团队从库维护时间</li>
+<li><strong>备份验证</strong>：确保主库备份文件完整性</li>
+<li><strong>网络检查</strong>：确保主从服务器网络连通正常</li>
+<li><strong>权限确认</strong>：验证复制用户权限正确</li>
+</ol>
+<h3 id="操作中监控">操作中监控</h3>
+<ol>
+<li><strong>主库性能</strong>：监控 CPU、内存、IO 使用率</li>
+<li><strong>网络状况</strong>：关注带宽使用情况</li>
+<li><strong>磁盘空间</strong>：确保备份文件存储空间充足</li>
+<li><strong>错误日志</strong>：实时查看 MySQL 错误日志</li>
+</ol>
+<h3 id="操作后验证">操作后验证</h3>
+<ol>
+<li><strong>数据一致性</strong>：对比主从库关键表数据</li>
+<li><strong>同步延迟</strong>：监控 <code>Seconds_Behind_Master</code> 指标</li>
+<li><strong>应用测试</strong>：验证读写分离功能正常</li>
+<li><strong>监控告警</strong>：确认监控脚本正常工作</li>
+</ol>
+<h2 id="总结">总结</h2>
+<p>MySQL 主从同步修复是一个需要谨慎操作的过程。通过本指南的详细步骤，可以安全有效地修复主从同步问题。关键要点：</p>
+<ol>
+<li><strong>明确执行位置</strong>：每个命令都标注了在主库还是从库执行</li>
+<li><strong>理解参数含义</strong>：详细说明了每个参数的作用</li>
+<li><strong>做好监控预防</strong>：设置完善的监控和告警机制</li>
+<li><strong>处理常见问题</strong>：提供了常见错误的解决方案</li>
+</ol>
+<p>定期检查主从同步状态，及时处理异常情况，能够有效保证数据库的高可用性。</p>
+
+  <hr>
+<div class="footer">
+    
+        
+            <div class="previous-post">
+                <a href="https://example.com/posts/mongodb-quick-start/?ref=footer">
+                    <span>« Previous</span>
+                    <br>
+                    MongoDB完整学习指南 - 从入门到精通
+                </a>
+            </div>
+        
+        
+            <div class="next-post">
+                <a href="https://example.com/posts/mysql-replica/?ref=footer">
+                    <span>Next »</span>
+                    <br>
+                    深入理解 MySQL 主从复制：从5.7到8.0的演进与实战优化
+                </a>
+            </div>
+        
+    
+</div>
+
+
+
+  
+</div>
+            </main>
+            
+  
+    <div class="article-toc ">
+    <div class="toc-wrapper">
+      <h4 id="contents"></h4>
+      <nav id="TableOfContents">
+  <ul>
+    <li><a href="#环境说明">环境说明</a></li>
+    <li><a href="#第一步主库操作---备份数据">第一步：主库操作 - 备份数据</a>
+      <ul>
+        <li><a href="#11-登录主库服务器并执行备份">1.1 登录主库服务器并执行备份</a></li>
+        <li><a href="#12-查看备份文件信息">1.2 查看备份文件信息</a></li>
+        <li><a href="#13-记录当前主库状态">1.3 记录当前主库状态</a></li>
+      </ul>
+    </li>
+    <li><a href="#第二步传输备份文件到从库">第二步：传输备份文件到从库</a></li>
+    <li><a href="#第三步从库操作---停止同步并清理">第三步：从库操作 - 停止同步并清理</a>
+      <ul>
+        <li><a href="#31-登录从库服务器">3.1 登录从库服务器</a></li>
+        <li><a href="#32-停止从库同步">3.2 停止从库同步</a></li>
+        <li><a href="#33-检查从库当前数据状态">3.3 检查从库当前数据状态</a></li>
+      </ul>
+    </li>
+    <li><a href="#第四步恢复备份数据">第四步：恢复备份数据</a>
+      <ul>
+        <li><a href="#41-恢复-mybook-数据库">4.1 恢复 mybook 数据库</a></li>
+        <li><a href="#42-验证恢复结果">4.2 验证恢复结果</a></li>
+      </ul>
+    </li>
+    <li><a href="#第五步重新配置主从同步">第五步：重新配置主从同步</a>
+      <ul>
+        <li><a href="#51-设置-gtid-信息">5.1 设置 GTID 信息</a></li>
+        <li><a href="#52-重新建立主从连接">5.2 重新建立主从连接</a></li>
+        <li><a href="#53-检查同步状态">5.3 检查同步状态</a></li>
+      </ul>
+    </li>
+    <li><a href="#第六步验证同步是否正常">第六步：验证同步是否正常</a>
+      <ul>
+        <li><a href="#61-在主库测试写入">6.1 在主库测试写入</a></li>
+        <li><a href="#62-在从库验证同步">6.2 在从库验证同步</a></li>
+      </ul>
+    </li>
+    <li><a href="#第七步预防措施和监控配置">第七步：预防措施和监控配置</a>
+      <ul>
+        <li><a href="#71-调整主库日志保留时间">7.1 调整主库日志保留时间</a></li>
+        <li><a href="#72-设置从库监控脚本">7.2 设置从库监控脚本</a></li>
+        <li><a href="#73-设置告警通知">7.3 设置告警通知</a></li>
+      </ul>
+    </li>
+    <li><a href="#常见问题排查">常见问题排查</a>
+      <ul>
+        <li><a href="#问题1gtid_purged-设置失败">问题1：GTID_PURGED 设置失败</a></li>
+        <li><a href="#问题2同步用户权限不足">问题2：同步用户权限不足</a></li>
+        <li><a href="#问题3网络连接问题">问题3：网络连接问题</a></li>
+      </ul>
+    </li>
+    <li><a href="#操作时间估算">操作时间估算</a></li>
+    <li><a href="#重要注意事项">重要注意事项</a>
+      <ul>
+        <li><a href="#操作前准备">操作前准备</a></li>
+        <li><a href="#操作中监控">操作中监控</a></li>
+        <li><a href="#操作后验证">操作后验证</a></li>
+      </ul>
+    </li>
+    <li><a href="#总结">总结</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+  
+
+        </div>
+        
+<div class="floating-menu-container">
+    <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="floating-menu-items" id="floatingMenuItems">
+        <a href="/" class="menu-item" title="首页">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>首页</span>
+        </a>
+        <a href="/posts/" class="menu-item" title="文章列表">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>文章</span>
+        </a>
+        <a href="/categories/" class="menu-item" title="分类">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>分类</span>
+        </a>
+        <a href="/tags/" class="menu-item" title="标签">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+            <span>标签</span>
+        </a>
+        <button class="menu-item scroll-top-btn" id="scrollTopBtn" title="返回顶部">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>顶部</span>
+        </button>
+    </div>
+</div>
+
+<script>
+(function() {
+    const floatingBtn = document.getElementById('floatingBtn');
+    const menuItems = document.getElementById('floatingMenuItems');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    let isMenuOpen = false;
+
+    floatingBtn.addEventListener('click', function() {
+        isMenuOpen = !isMenuOpen;
+        floatingBtn.classList.toggle('active', isMenuOpen);
+        menuItems.classList.toggle('active', isMenuOpen);
+        floatingBtn.setAttribute('aria-expanded', String(isMenuOpen));
+    });
+
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.floating-menu-container') && isMenuOpen) {
+            isMenuOpen = false;
+            floatingBtn.classList.remove('active');
+            menuItems.classList.remove('active');
+            floatingBtn.setAttribute('aria-expanded', 'false');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isMenuOpen = false;
+        floatingBtn.classList.remove('active');
+        menuItems.classList.remove('active');
+        floatingBtn.setAttribute('aria-expanded', 'false');
+    });
+})();
+</script>
+
+    </body>
+</html>
+
