@@ -16,8 +16,8 @@ title = "Kong-Htop Example"
 
 # 使用的主题名/路径。此处的 ../.. 仅在 exampleSite/ 目录内指向主题根目录；
 # 复制到你自己的站点时改成 "kong-htop"（主题放在 themes/kong-htop）
-theme = "../.."
-# theme = "kong-htop"
+# theme = "../.."
+theme = "kong-htop"
 
 # 列表页每页显示的文章数量
 paginate = 10
@@ -34,11 +34,11 @@ pluralizelisttitles = false
     title = "Kong-Htop Blog"
 
     # 侧边栏品牌名；首页标题与分类页标题也会用到
-    brand = "Kong-Htop"
+    brand = "空树之空"
 
     # 侧边栏品牌图片地址（相对于站点根目录）；留空则只显示文字 brand
     # brand_image = "/images/logo.png"
-    brand_image = "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261204210735.png"
+    brand_image = "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261204212330.png"
 
     # 社交分享（og:image / twitter:image）默认图片；文章有自己的 image 时优先用文章的
      og_image = "/images/og-image.png"
