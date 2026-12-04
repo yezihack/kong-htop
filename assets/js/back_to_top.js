@@ -1,24 +1,31 @@
 /**
  * 返回顶部按钮功能
- * - 滚动300px后显示按钮
- * - 点击平滑滚动到顶部
- * - 节流优化性能
+ * - 目录下方的图标按钮始终可用
+ * - 右下角浮动按钮滚动 300px 后显示
+ * - 点击平滑滚动到文章顶部
+ * - 兼容主题的内容区内部滚动
  */
 
 (function() {
     'use strict';
 
-    // 获取返回顶部按钮
-    const backToTopButton = document.getElementById('back-to-top');
+    const buttons = Array.from(document.querySelectorAll('#back-to-top, .toc-back-to-top'));
+    if (!buttons.length) return;
 
-    if (!backToTopButton) {
-        return;
+    const SHOW_THRESHOLD = 300;
+    const floatingButton = document.getElementById('back-to-top');
+
+    function getContentContainer() {
+        return document.querySelector('.content.container');
     }
 
-    // 显示/隐藏按钮的阈值（像素）
-    const SHOW_THRESHOLD = 300;
+    function getScrollTop() {
+        const contentContainer = getContentContainer();
+        return contentContainer
+            ? contentContainer.scrollTop
+            : window.pageYOffset || document.documentElement.scrollTop;
+    }
 
-    // 节流函数
     function throttle(func, wait) {
         let timeout;
         let lastRan;
@@ -42,71 +49,38 @@
         };
     }
 
-    // 检查滚动位置并显示/隐藏按钮
     function checkScrollPosition() {
-        // 获取当前滚动位置
-        // 需要同时检查content容器和window，因为Poison主题使用了自定义滚动容器
-        const contentContainer = document.querySelector('.content.container');
-        let scrollTop = 0;
-
-        if (contentContainer) {
-            scrollTop = contentContainer.scrollTop;
-        } else {
-            scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        }
-
-        // 根据滚动位置显示或隐藏按钮
-        if (scrollTop > SHOW_THRESHOLD) {
-            backToTopButton.classList.add('show');
-        } else {
-            backToTopButton.classList.remove('show');
-        }
+        if (!floatingButton) return;
+        floatingButton.classList.toggle('show', getScrollTop() > SHOW_THRESHOLD);
     }
 
-    // 平滑滚动到顶部
     function scrollToTop() {
-        const contentContainer = document.querySelector('.content.container');
+        const contentContainer = getContentContainer();
 
         if (contentContainer) {
-            // Poison主题使用自定义滚动容器
-            contentContainer.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            contentContainer.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-            // 降级方案：使用window滚动
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
 
-    // 使用节流优化滚动事件
     const throttledCheckScroll = throttle(checkScrollPosition, 100);
+    const scrollTarget = getContentContainer() || window;
+    scrollTarget.addEventListener('scroll', throttledCheckScroll, { passive: true });
 
-    // 监听滚动事件
-    const contentContainer = document.querySelector('.content.container');
-    if (contentContainer) {
-        contentContainer.addEventListener('scroll', throttledCheckScroll);
-    } else {
-        window.addEventListener('scroll', throttledCheckScroll);
-    }
+    buttons.forEach((button) => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            scrollToTop();
 
-    // 监听按钮点击事件
-    backToTopButton.addEventListener('click', function(e) {
-        e.preventDefault();
-        scrollToTop();
-
-        // 触发点击反馈
-        this.style.transform = 'translateY(-2px) scale(0.95)';
-        setTimeout(() => {
-            this.style.transform = '';
-        }, 200);
+            if (button.id === 'back-to-top') {
+                this.style.transform = 'translateY(-2px) scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            }
+        });
     });
 
-    // 页面加载时检查一次滚动位置
     checkScrollPosition();
-
 })();
-

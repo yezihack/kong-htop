@@ -1,48 +1,150 @@
 /*
-    Original Author: Bramus Van Damme
-    Link to original: https://www.bram.us/2020/01/10/smooth-scrolling-sticky-scrollspy-navigation/
+    Article table-of-contents scrollspy.
 
-    Most of this code comes courtesy of Bramus Van Damme, with some minor tweaks
-    to get it working for my use case.  Thanks, Bramus!
-
-    Modified: Added null check for post element to prevent errors on pages without .post class
+    Keeps the right sidebar in sync with the article: highlights the section
+    currently being read and scrolls the TOC panel so the active item stays visible.
 */
 
-let activeElement = null;
-window.addEventListener('DOMContentLoaded', () => {
-    const observer = new IntersectionObserver(entries => {
-        if (entries) {
-            const contents = document.getElementById("contents");
-            if (contents) {
-                contents.innerHTML = "Contents";
-            }
-        }
-        entries.forEach(entry => {
-            if (activeElement) {
-                document.querySelectorAll("nav[id='TableOfContents'] li").forEach((node) => {
-                    node.classList.add('inactive');
-                    node.classList.replace('active', 'inactive');
-                });
-            }
-            if (entry.intersectionRatio > 0) {
-                activeElement = entry.target.getAttribute('id');
-            }
-            if (activeElement) {
-                const activeLink = document.querySelector(`nav[id='TableOfContents'] li a[href="#${activeElement}"]`);
-                if (activeLink && activeLink.parentElement) {
-                    activeLink.parentElement.classList.replace('inactive', 'active');
-                }
-            }
-        });
+(() => {
+    const toc = document.querySelector("nav[id='TableOfContents']");
+    const post = document.querySelector(".post");
+    if (!toc || !post) return;
+
+    const wrapper = toc.closest(".toc-wrapper") || toc;
+    const contents = document.getElementById("contents");
+    if (contents && !contents.textContent.trim()) {
+        contents.textContent = "Contents";
+    }
+
+    const entries = [];
+    const seen = new Set();
+
+    toc.querySelectorAll('a[href^="#"]').forEach((link) => {
+        const id = decodeURIComponent(link.hash.slice(1));
+        if (!id || seen.has(id)) return;
+
+        const target = document.getElementById(id);
+        const item = link.closest("li");
+        if (!target || !item || !post.contains(target)) return;
+
+        seen.add(id);
+        entries.push({ link, item, target });
     });
 
-    // 修复: 检查 .post 元素是否存在,避免在搜索页等非文章页面报错
-    const post = document.querySelector(".post");
-    if (post) {
-        post.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]").forEach((section) => {
-            observer.observe(section);
+    if (!entries.length) return;
+
+    const findScrollRoot = () => {
+        let node = post.parentElement;
+        while (node && node !== document.documentElement) {
+            const overflowY = window.getComputedStyle(node).overflowY;
+            if (
+                (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") &&
+                node.scrollHeight > node.clientHeight + 1
+            ) {
+                return node;
+            }
+            node = node.parentElement;
+        }
+        return window;
+    };
+
+    const scrollRoot = findScrollRoot();
+    const items = Array.from(toc.querySelectorAll("li"));
+    let activeIndex = -1;
+    let ticking = false;
+
+    const revealLink = (link) => {
+        if (!link) return;
+
+        const linkRect = link.getBoundingClientRect();
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const linkTop = linkRect.top - wrapperRect.top + wrapper.scrollTop;
+        const linkBottom = linkTop + linkRect.height;
+        const viewTop = wrapper.scrollTop;
+        const viewBottom = viewTop + wrapper.clientHeight;
+        const margin = 8;
+
+        if (linkTop < viewTop + margin) {
+            wrapper.scrollTop = Math.max(0, linkTop - margin);
+        } else if (linkBottom > viewBottom - margin) {
+            wrapper.scrollTop = linkBottom - wrapper.clientHeight + margin;
+        }
+    };
+
+    const markActive = (index) => {
+        items.forEach((item) => {
+            item.classList.remove("active", "inactive", "has-active");
+            const link = item.querySelector("a");
+            if (link) link.removeAttribute("aria-current");
         });
+
+        const current = entries[index];
+        if (!current) return;
+
+        items.forEach((item) => {
+            if (item !== current.item) item.classList.add("inactive");
+        });
+
+        current.item.classList.add("active");
+        current.link.setAttribute("aria-current", "location");
+
+        let parent = current.item.parentElement && current.item.parentElement.closest("li");
+        while (parent) {
+            parent.classList.add("has-active");
+            parent = parent.parentElement && parent.parentElement.closest("li");
+        }
+
+        revealLink(current.link);
+    };
+
+    const update = () => {
+        ticking = false;
+
+        const isWindow = scrollRoot === window;
+        const scrollTop = isWindow
+            ? window.scrollY || document.documentElement.scrollTop || 0
+            : scrollRoot.scrollTop;
+        const viewportHeight = isWindow ? window.innerHeight : scrollRoot.clientHeight;
+        const rootTop = isWindow ? 0 : scrollRoot.getBoundingClientRect().top;
+        const scrollHeight = isWindow
+            ? document.documentElement.scrollHeight
+            : scrollRoot.scrollHeight;
+        const offset = scrollTop + Math.min(120, viewportHeight * 0.2);
+        let index = 0;
+
+        for (let i = 0; i < entries.length; i += 1) {
+            const headingTop =
+                entries[i].target.getBoundingClientRect().top - rootTop + scrollTop;
+            if (headingTop <= offset) {
+                index = i;
+            } else {
+                break;
+            }
+        }
+
+        if (scrollTop + viewportHeight >= scrollHeight - 2) {
+            index = entries.length - 1;
+        }
+
+        if (index !== activeIndex) {
+            activeIndex = index;
+            markActive(index);
+        }
+    };
+
+    const requestUpdate = () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+    };
+
+    scrollRoot.addEventListener("scroll", requestUpdate, { passive: true });
+    if (scrollRoot !== window) {
+        window.addEventListener("scroll", requestUpdate, { passive: true });
     }
-});
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("hashchange", () => window.setTimeout(requestUpdate, 0));
+    window.addEventListener("load", requestUpdate);
 
-
+    update();
+})();

@@ -251,7 +251,7 @@ div.highlight pre {
 }
 
 .article-toc .toc-wrapper {
-    position: fixed;
+    position: relative;
     max-height: 80vh;
     overflow-y: auto;
     scrollbar-width: thin;
@@ -3540,9 +3540,114 @@ body:not(.dark-theme) .search-result-item:hover {
     flex-shrink: 0;
 }
 
-.article-toc .toc-wrapper {
+.article-toc .toc-panel {
     position: fixed;
     width: 16em;
+}
+
+.article-toc .toc-wrapper {
+    width: 100%;
+}
+
+.article-toc .toc-back-to-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0.75rem auto 0;
+    padding: 0;
+
+    color: var(--list-color);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    cursor: pointer;
+
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.article-toc .toc-back-to-top:hover {
+    color: var(--link-color);
+    background: rgba(38, 139, 210, 0.14);
+    border-color: var(--link-color);
+    transform: translateY(-2px);
+}
+
+.article-toc .toc-back-to-top:active {
+    transform: translateY(0);
+}
+
+.article-toc .toc-back-to-top svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
+
+@media print {
+    .article-toc .toc-back-to-top {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   移动端侧栏顶部紧凑化
+   - 原顶部头像 / 标题 / 简介占用约半屏
+   - 缩小头像、标题和简介间距，让菜单更快进入视野
+   ========================================================================== */
+@media (max-width: 48em) {
+    .sidebar,
+    .sidebar-sticky {
+        padding: 0.4rem 0.9rem;
+    }
+
+    .sidebar .light-dark {
+        line-height: 0;
+    }
+
+    .sidebar .btn-light-dark {
+        width: 26px;
+        height: 26px;
+        margin: 0 0 0.1rem auto;
+    }
+
+    .sidebar .btn-light-dark svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .sidebar .sidebar-about img {
+        width: 36px;
+        height: 36px;
+        margin: 0 auto 0.15rem;
+    }
+
+    .sidebar .brand {
+        margin-bottom: 0.15rem;
+    }
+
+    .sidebar .brand h1 {
+        font-size: 1em;
+        line-height: 1.05;
+        margin: 0;
+    }
+
+    .sidebar .lead {
+        font-size: 0.68rem;
+        line-height: 1.1;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar nav {
+        margin: 0.25rem 0 0.75rem;
+    }
+
+    .sidebar nav a {
+        padding: 0.45rem 0.75rem;
+    }
 }
 
 
@@ -4545,6 +4650,238 @@ body:not(.dark-theme) .cat-index {
     .cat-focus-list li,
     .cat-focus-bar i {
         transition: none;
+    }
+}
+
+/* ==========================================================================
+   文章目录滚动同步
+   - active 只标记当前阅读的小节，has-active 标出其父级章节
+   - 高亮样式放在末尾，避免被通用 TOC 链接样式覆盖
+   ========================================================================== */
+.toc-wrapper nav li.inactive > a {
+    color: var(--list-color);
+    font-weight: 400;
+}
+
+.toc-wrapper nav li.has-active > a {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.toc-wrapper nav li.active > a,
+.toc-wrapper nav li.active > a:hover {
+    color: var(--link-color);
+    font-weight: 600;
+    background: rgba(38, 139, 210, 0.14);
+    box-shadow: inset 3px 0 0 var(--link-color);
+}
+
+body.dark-theme .toc-wrapper nav li.active > a,
+body.dark-theme .toc-wrapper nav li.active > a:hover {
+    background: rgba(38, 139, 210, 0.2);
+}
+
+/* ==========================================================================
+   v3 落地：A 平衡尺度 + 左下主题开关 + 页脚贴底 + 无可见滚动条
+   - 桌面端生效，保留此前移动端侧栏紧凑布局
+   - 只改字号 / 按钮 / 间距 / 定位，三栏结构与 DOM 不变
+   ========================================================================== */
+@media screen and (min-width: 48em) {
+    html {
+        font-size: 18px !important;
+    }
+
+    .sidebar-about {
+        margin-top: -16px !important;
+    }
+
+    .sidebar-about img {
+        width: 110px !important;
+        height: 110px !important;
+        margin: 0 auto 10px !important;
+    }
+
+    .sidebar .brand {
+        margin-bottom: 12px !important;
+    }
+
+    .sidebar .brand h1 {
+        font-size: 28px !important;
+        line-height: 1.15 !important;
+    }
+
+    .sidebar .lead {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+    }
+
+    .sidebar nav a,
+    .sidebar-search-box,
+    .sidebar-random-box {
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+        padding: 10px 14px !important;
+        min-height: 42px !important;
+        border-radius: 10px !important;
+    }
+
+    .sidebar nav a {
+        margin: 0 0 8px !important;
+    }
+
+    .sidebar-search-box {
+        gap: 10px !important;
+    }
+
+    .sidebar-search-box .search-text,
+    .sidebar-random-box .random-text {
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+
+    .sidebar-search-box .search-shortcut {
+        font-size: 11px !important;
+        padding: 2px 6px !important;
+    }
+
+    .sidebar-search-container,
+    .sidebar-random-container {
+        margin-bottom: 16px !important;
+        padding: 0 10px !important;
+    }
+
+    .sidebar nav {
+        margin: 24px 0 !important;
+    }
+
+    .post-title {
+        font-size: 38px !important;
+        line-height: 1.25 !important;
+    }
+
+    .post-date,
+    .info .tags a {
+        font-size: 13px !important;
+        padding: 6px 11px !important;
+        border-radius: 8px !important;
+    }
+
+    .post-stats {
+        font-size: 13px !important;
+        padding: 10px 15px !important;
+    }
+
+    .post p {
+        font-size: 18px !important;
+        line-height: 1.65 !important;
+    }
+
+    .post h2 {
+        font-size: 26px !important;
+    }
+
+    .toc-wrapper nav a {
+        font-size: 13.5px !important;
+        line-height: 1.45 !important;
+        padding: 6px 10px !important;
+    }
+
+    .toc-wrapper nav li {
+        margin: 5px 0 !important;
+    }
+
+    .article-toc .toc-back-to-top {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .article-toc .toc-back-to-top svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    .sidebar {
+        overflow: hidden !important;
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .content.container::-webkit-scrollbar,
+    .toc-wrapper::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    .content.container,
+    .toc-wrapper {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+    }
+
+    .sidebar-sticky {
+        padding-bottom: 0 !important;
+    }
+
+    .sidebar .light-dark {
+        position: fixed;
+        left: 18px;
+        bottom: 122px;
+        z-index: 1002;
+        line-height: 0;
+    }
+
+    .sidebar .btn-light-dark {
+        margin: 0;
+        width: 34px;
+        height: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar .btn-light-dark svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .sidebar .social {
+        position: fixed;
+        left: 18px;
+        bottom: 74px;
+        margin: 0;
+        z-index: 1001;
+    }
+
+    .sidebar .footnote {
+        position: fixed;
+        left: 18px;
+        right: 18px;
+        bottom: 14px;
+        margin: 0;
+        text-align: left;
+        line-height: 1.45;
+        font-size: 12px;
+        z-index: 1001;
+    }
+
+    /* 主题按钮与 RSS 图标按中心对齐：34px 与 18px 的宽度差补偿 8px */
+    .sidebar .light-dark {
+        left: 10px;
+    }
+
+    /* 搜索框内图标、文字与快捷键视觉中心对齐 */
+    .sidebar-search-box .search-icon-sidebar {
+        position: relative;
+        top: 3px;
+    }
+
+    .sidebar-search-box .search-text {
+        position: relative;
+        top: -1px;
+    }
+
+    .sidebar-search-box .search-shortcut {
+        position: relative;
+        top: -2px;
     }
 }
 
