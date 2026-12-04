@@ -23,6 +23,10 @@ Este tema ofrece muchas características poderosas:
 - 🔍 **Función de Búsqueda Local** - Búsqueda local de texto completo basada en JSON
 - 📚 **Tabla de Contenidos de Artículos** - Navegación de barra lateral generada automáticamente
 - ⚡ **Alto Rendimiento** - Animaciones aceleradas por GPU y CSS optimizado
+- 🎬 **Soporte de vídeo** - Shortcodes integrados para YouTube y Bilibili
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 Inicio Rápido
 

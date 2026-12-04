@@ -37,7 +37,8 @@ pluralizelisttitles = false
     brand = "Kong-Htop"
 
     # 侧边栏品牌图片地址（相对于站点根目录）；留空则只显示文字 brand
-    brand_image = "/images/logo.png"
+    # brand_image = "/images/logo.png"
+    brand_image = "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261204210735.png"
 
     # 社交分享（og:image / twitter:image）默认图片；文章有自己的 image 时优先用文章的
      og_image = "/images/og-image.png"
@@ -49,7 +50,8 @@ pluralizelisttitles = false
     favicon = "/images/favicon.png"
 
     # 首页描述，生成 <meta name="description">；文章页使用文章自己的描述
-    description = "A beautiful blog powered by Kong-Htop theme"
+    # description = "A beautiful blog powered by Kong-Htop theme"
+    description = "一个追求简约、留白与秩序的 Hugo 主题。取意于「致虚极，守静笃」。以简洁的设计语言，减少视觉干扰，让文字回归文字，让思想自由生长。不追逐繁复的装饰，不堆砌多余的元素。崇尚克制、清晰与宁静，在有限的空间里，呈现内容本身的力量。"
 
     # 是否默认启用深色模式（给 <body> 加 dark-theme 类）
     dark_mode = true
@@ -101,7 +103,7 @@ pluralizelisttitles = false
     # 正文文字色
     text_color = "#222"
     # 内容区背景色
-    content_bg_color = "#FAF9F6"
+    content_bg_color = "#F9F4EE"
     # 文章标题色
     post_title_color = "#303030"
     # 文章列表文字色

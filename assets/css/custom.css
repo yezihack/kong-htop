@@ -3225,7 +3225,7 @@ body:not(.dark-theme) .sidebar-search-box .search-shortcut {
 
 /* ==========================================================================
    明暗主题切换：45° 对角扫描动画
-   - 新主题快照以 45° 斜边从左上角扫向右下角覆盖旧主题
+   - 新主题快照从左下角起步，沿对角线扫到右上角覆盖旧主题
    - 依赖 View Transitions API，不支持时自动降级为直接切换
    ========================================================================== */
 ::view-transition-old(root) {
@@ -3240,10 +3240,10 @@ body:not(.dark-theme) .sidebar-search-box .search-shortcut {
 
 @keyframes theme-diagonal-sweep {
     from {
-        clip-path: polygon(0 0, 0 0, 0 0);
+        clip-path: polygon(0 100vh, 0 100vh, 0 100vh);
     }
     to {
-        clip-path: polygon(0 0, calc(100vw + 100vh) 0, 0 calc(100vw + 100vh));
+        clip-path: polygon(0 100vh, 0 -100vh, 200vw 100vh);
     }
 }
 
@@ -4883,5 +4883,189 @@ body.dark-theme .toc-wrapper nav li.active > a:hover {
         position: relative;
         top: -2px;
     }
+}
+
+/* ==========================================================================
+   搜索历史记录
+   - 最近搜索词以标签形式展示，点击即可重新搜索
+   - 样式沿用搜索结果卡片的毛玻璃与主题变量
+   ========================================================================== */
+.search-history {
+    margin: -0.75rem 0 1.5rem;
+    padding: 1rem 1.1rem;
+
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+}
+
+.search-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.search-history-title {
+    font-size: 0.85em;
+    color: var(--list-color);
+}
+
+.search-history-clear {
+    padding: 0.2rem 0.4rem;
+    background: none;
+    border: 0;
+    color: var(--list-color);
+    font-size: 0.8em;
+    cursor: pointer;
+}
+
+.search-history-clear:hover {
+    color: var(--link-color);
+}
+
+.search-history-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.search-history-item {
+    padding: 0.35em 0.8em;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+
+    color: var(--list-color);
+    font-size: 0.85em;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.search-history-item:hover {
+    background: rgba(38, 139, 210, 0.15);
+    border-color: var(--link-color);
+    color: var(--link-color);
+}
+
+/* ==========================================================================
+   侧栏层级重塑：上方工具操作 vs 下方安静导航
+   - 搜索 / 随机：轻量工具条，蓝色图标底座，明显但不喧哗
+   - 菜单项：无卡片填充，靠文字和细指示线传达状态
+   ========================================================================== */
+.sidebar-search-container,
+.sidebar-random-container {
+    padding: 0 10px !important;
+    margin-bottom: 8px !important;
+}
+
+.sidebar-search-box,
+.sidebar-random-box {
+    min-height: 38px !important;
+    padding: 7px 10px !important;
+    gap: 9px !important;
+
+    background: rgba(38, 139, 210, 0.07) !important;
+    border: 1px solid rgba(38, 139, 210, 0.18) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    color: var(--text-color) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+}
+
+.sidebar-search-box:hover,
+.sidebar-random-box:hover {
+    background: rgba(38, 139, 210, 0.13) !important;
+    border-color: rgba(38, 139, 210, 0.42) !important;
+    box-shadow: none !important;
+    transform: translateY(-1px) !important;
+}
+
+.sidebar-search-box .search-icon-sidebar,
+.sidebar-random-box .random-icon {
+    width: 24px !important;
+    height: 24px !important;
+    padding: 5px;
+    box-sizing: border-box;
+    margin-right: 0 !important;
+
+    background: rgba(38, 139, 210, 0.14);
+    border-radius: 6px;
+    color: var(--link-color) !important;
+    opacity: 1 !important;
+}
+
+.sidebar-search-box .search-text,
+.sidebar-random-box .random-text {
+    color: var(--text-color) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.sidebar-search-box .search-shortcut {
+    background: rgba(127, 127, 127, 0.12) !important;
+    border-color: rgba(127, 127, 127, 0.18) !important;
+    color: var(--list-color) !important;
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+}
+
+.sidebar-search-box .search-icon-sidebar {
+    top: 3px !important;
+}
+
+.sidebar-search-box .search-text {
+    top: -5px !important;
+}
+
+.sidebar-search-box .search-shortcut {
+    top: -5px !important;
+}
+
+.sidebar-random-container {
+    border-bottom: 1px solid rgba(127, 127, 127, 0.18);
+    padding-bottom: 14px !important;
+    margin-bottom: 12px !important;
+}
+
+.sidebar nav > a {
+    min-height: 38px !important;
+    padding: 7px 12px !important;
+    margin: 0 0 2px !important;
+
+    background: transparent !important;
+    border-color: transparent !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+
+    color: var(--list-color) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+.sidebar nav > a:hover,
+.sidebar nav > a.active {
+    background: rgba(38, 139, 210, 0.09) !important;
+    border-color: transparent !important;
+    color: var(--link-color) !important;
+}
+
+.sidebar nav > a::before {
+    left: 4px !important;
+    top: 7px !important;
+    height: calc(100% - 14px) !important;
+    width: 2px !important;
+    border-radius: 2px;
+}
+
+.sidebar nav > a.active::before {
+    transform: scaleY(1) !important;
 }
 

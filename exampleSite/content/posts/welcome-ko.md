@@ -23,6 +23,10 @@ image: "https://via.placeholder.com/800x600"
 - 🔍 **로컬 검색 기능** - JSON 기반 전체 텍스트 로컬 검색
 - 📚 **게시물 목차** - 자동 생성되는 사이드바 내비게이션
 - ⚡ **고성능** - GPU 가속 애니메이션 및 최적화된 CSS
+- 🎬 **비디오 삽입 지원** - YouTube 및 Bilibili 쇼트코드 기본 제공
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 빠른 시작
 

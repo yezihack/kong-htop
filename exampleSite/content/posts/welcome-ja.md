@@ -23,6 +23,10 @@ image: "https://via.placeholder.com/800x600"
 - 🔍 **ローカル検索機能** - JSON ベースのフルテキストローカル検索
 - 📚 **記事の目次** - 自動生成されるサイドバーナビゲーション
 - ⚡ **高性能** - GPU アクセラレーションされたアニメーションと最適化された CSS
+- 🎬 **動画埋め込み対応** - YouTube と Bilibili のショートコードを内蔵
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 クイックスタート
 

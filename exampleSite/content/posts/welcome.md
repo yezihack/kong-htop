@@ -23,6 +23,10 @@ This theme provides many powerful features:
 - 🔍 **Local Search Function** - Full-text local search based on JSON
 - 📚 **Article Table of Contents** - Auto-generated sidebar navigation
 - ⚡ **High Performance** - GPU-accelerated animations and optimized CSS
+- 🎬 **Video Embedding** - Built-in YouTube and Bilibili shortcodes
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 Quick Start
 

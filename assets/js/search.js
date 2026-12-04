@@ -8,12 +8,19 @@
     const searchEmpty = document.getElementById('search-empty');
     const searchPlaceholder = document.getElementById('search-placeholder');
     const clearButton = document.getElementById('clear-search');
+    const historyPanel = document.getElementById('search-history');
+    const historyList = document.getElementById('search-history-list');
+    const clearHistoryButton = document.getElementById('clear-search-history');
 
     // 如果不是搜索页面，直接返回
     if (!searchInput || !searchResults) return;
 
+    const HISTORY_KEY = 'kong-htop-search-history';
+    const HISTORY_LIMIT = 10;
+
     let fuse = null;
     let searchData = [];
+    let searchHistory = [];
 
     // Load search index
     fetch('/index.json')
@@ -75,22 +82,94 @@
         };
     }
 
+    function loadHistory() {
+        try {
+            const raw = localStorage.getItem(HISTORY_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            searchHistory = Array.isArray(parsed)
+                ? parsed.filter((item) => typeof item === 'string' && item.trim()).slice(0, HISTORY_LIMIT)
+                : [];
+        } catch (error) {
+            searchHistory = [];
+        }
+        renderHistory();
+    }
+
+    function saveHistory(query) {
+        const normalized = query.trim();
+        if (normalized.length < 2) return;
+
+        searchHistory = [normalized, ...searchHistory.filter((item) => item !== normalized)]
+            .slice(0, HISTORY_LIMIT);
+
+        try {
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(searchHistory));
+        } catch (error) {
+            // localStorage 不可用时仍保留本次会话内的历史
+        }
+        renderHistory();
+    }
+
+    function clearHistory() {
+        searchHistory = [];
+        try {
+            localStorage.removeItem(HISTORY_KEY);
+        } catch (error) {
+            // 忽略存储异常
+        }
+        renderHistory();
+        updateHistoryVisibility();
+    }
+
+    function renderHistory() {
+        if (!historyList) return;
+
+        historyList.innerHTML = '';
+        searchHistory.forEach((query) => {
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = 'search-history-item';
+            item.dataset.query = query;
+            item.textContent = query;
+            item.addEventListener('click', () => {
+                searchInput.value = query;
+                clearButton.style.display = 'flex';
+                performSearch(query);
+                searchInput.focus();
+            });
+            historyList.appendChild(item);
+        });
+    }
+
+    function updateHistoryVisibility() {
+        if (!historyPanel) return;
+        const hasQuery = searchInput.value.trim().length > 0;
+        historyPanel.style.display = !hasQuery && searchHistory.length > 0 ? 'block' : 'none';
+    }
+
     // Perform search
     function performSearch(query) {
-      console.log('performSearch', query);
-        if (!fuse || !query.trim()) {
+        const normalized = query.trim();
+        if (normalized.length >= 2) {
+            saveHistory(normalized);
+        }
+
+        if (!fuse || !normalized) {
             showPlaceholder();
             return;
         }
 
-        const results = fuse.search(query);
-        displayResults(results, query);
+        const results = fuse.search(normalized);
+        displayResults(results, normalized);
     }
 
     // Display search results
     function displayResults(results, query) {
         searchPlaceholder.style.display = 'none';
         searchEmpty.style.display = 'none';
+        if (historyPanel) {
+            historyPanel.style.display = 'none';
+        }
 
         if (results.length === 0) {
             searchStats.style.display = 'none';
@@ -179,6 +258,7 @@
         searchEmpty.style.display = 'none';
         searchStats.style.display = 'none';
         searchResults.innerHTML = '';
+        updateHistoryVisibility();
     }
 
     // Event listeners
@@ -208,6 +288,10 @@
         searchInput.focus();
     });
 
+    if (clearHistoryButton) {
+        clearHistoryButton.addEventListener('click', clearHistory);
+    }
+
     // Keyboard shortcuts
     document.addEventListener('keydown', function(e) {
         // ESC to clear
@@ -229,6 +313,9 @@
             searchInput.focus();
         }
     });
+
+    loadHistory();
+    updateHistoryVisibility();
 
 })();
 

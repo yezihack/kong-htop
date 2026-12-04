@@ -25,6 +25,12 @@
 
 ## 🚀 Quick Start
 
+### 1.2.1. Create site
+
+```sh
+hugo new site myblog.cc
+```
+
 ### 1. Install Theme
 
 ```bash
@@ -106,13 +112,13 @@ A player can go anywhere in the article — between paragraphs, in a list, or in
 2. In the article's `.md` file, write one line where the video should appear:
 
    ```markdown
-   {{< youtube "https://www.youtube.com/watch?v=aqz-KE-bpKQ" >}}
+   {{< youtube "https://www.youtube.com/watch?v=gXT0iZQCYUw" >}}
    ```
 
    For Bilibili, just change `youtube` to `bilibili`:
 
    ```markdown
-   {{< bilibili "https://www.bilibili.com/video/BV1xx411c7mD" >}}
+   {{< bilibili "https://www.bilibili.com/video/BV1gj1WzUEVG" >}}
    ```
 
 3. Save the file, run `hugo server`, and the player appears on the page.

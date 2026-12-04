@@ -23,6 +23,10 @@ Dieses Theme bietet viele leistungsstarke Funktionen:
 - 🔍 **Lokale Suchfunktion** - Volltext-Lokalsuche basierend auf JSON
 - 📚 **Artikel-Inhaltsverzeichnis** - Automatisch generierte Seitenleisten-Navigation
 - ⚡ **Hohe Leistung** - GPU-beschleunigte Animationen und optimiertes CSS
+- 🎬 **Video-Einbettung** - Integrierte Shortcodes für YouTube und Bilibili
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 Schnellstart
 

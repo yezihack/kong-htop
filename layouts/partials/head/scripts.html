@@ -37,18 +37,15 @@
 {{/* 新增: 文章热力图（年份切换） */}}
 {{ $js = $js | append (resources.Get "js/heatmap.js") }}
 
-{{/* 新增: 搜索功能 - 仅在搜索页面加载 */}}
-{{ if eq .Type "search" }}
-    {{ $js = $js | append (resources.Get "js/search.js") }}
-{{ end }}
-
 {{ $js_bundle := $js | resources.Concat "js/bundle.js" | minify | fingerprint }}
 
 <script defer language="javascript" type="text/javascript" src="{{ $js_bundle.RelPermalink }}"></script>
 
-{{/* Fuse.js CDN - 仅在搜索页面加载 */}}
+{{/* Fuse.js 与搜索逻辑 - 仅在搜索页面单独加载，避免共享 bundle 缓存导致脚本丢失 */}}
 {{ if eq .Type "search" }}
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+{{ $searchJS := resources.Get "js/search.js" | minify | fingerprint }}
+<script defer language="javascript" type="text/javascript" src="{{ $searchJS.RelPermalink }}"></script>
 {{ end }}
 
 

@@ -23,6 +23,10 @@ Ce thème offre de nombreuses fonctionnalités puissantes :
 - 🔍 **Fonction de Recherche Locale** - Recherche locale en texte intégral basée sur JSON
 - 📚 **Table des Matières des Articles** - Navigation dans la barre latérale générée automatiquement
 - ⚡ **Haute Performance** - Animations accélérées par GPU et CSS optimisé
+- 🎬 **Prise en charge des vidéos** - Shortcodes intégrés pour YouTube et Bilibili
+
+{{< youtube gXT0iZQCYUw >}}
+{{< bilibili BV1gj1WzUEVG >}}
 
 ## 🚀 Démarrage Rapide
 
