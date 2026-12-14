@@ -1,11 +1,11 @@
 {{ define "main" -}}
-<div class="posts-timeline">
+<div class="posts-timeline" data-i18n-root>
     <h1 class="posts-title">{{ .Title }}</h1>
 
     {{ $pageCount := len .Pages }}
     {{ if gt $pageCount 0 }}
     <p class="posts-description">
-        <span class="posts-count">{{ $pageCount }}</span> articles
+        <span class="posts-count">{{ $pageCount }}</span> {{ T "articlesUnit" }}
     </p>
     {{ end }}
 
@@ -19,7 +19,7 @@
             <!-- Year header -->
             <div class="year-header">
                 <h2 class="year-title">{{ $year }}</h2>
-                <span class="year-count">{{ $count }} posts</span>
+                <span class="year-count">{{ $count }} {{ T "postsUnit" }}</span>
             </div>
 
             <!-- Article list for this year - compact list -->

@@ -17,6 +17,7 @@
 - 🏷️ **Tag Cloud** - Dynamic tag visualization with hover effects
 - 📝 **Timeline View** - Posts organized by year
 - 🎲 **Random Posts** - Discover content randomly
+- 💡 **Related Posts** - Tag/category similarity recommendations at the end of each post
 - ⚡ **High Performance** - GPU-accelerated animations, optimized CSS
 - 📖 **KaTeX Support** - Beautiful math formulas
 - 💬 **Code Enhancements** - One-click copy, line numbers
@@ -106,7 +107,7 @@ Your content here...
 
 ### Insert a video (3 easy steps)
 
-A player can go anywhere in the article — between paragraphs, in a list, or inside a tab.
+A player can go anywhere in the article — between paragraphs, in a list, or inside a tab. Videos never start automatically; readers press play themselves. Authors can opt in with `autoplay=true` (see Video Embeds below).
 
 1. Copy the full video URL from your browser's address bar.
 2. In the article's `.md` file, write one line where the video should appear:
@@ -178,6 +179,32 @@ Enable Busuanzi visitor counting (disabled by default):
 ```toml
 [params]
     busuanzi_enable = true  # Enable page views and visitor statistics
+```
+
+### Spider Pet (Enabled by Default)
+
+A 3D spider roams the page: by default it patrols freely; click anywhere on the page and it walks to the cursor and keeps following it, returning to free patrol after the mouse is idle for 8 seconds.
+
+Visitors can hide/show the spider themselves with the small toggle button at the bottom-right (above the floating menu). The choice is saved in the browser's `localStorage` (key `kong-htop-spider-enabled`) and applies site-wide. While hidden, the Three.js module is not loaded at all.
+
+```toml
+[params]
+    spider_enable = false            # Site-wide off: removes the spider and its toggle entirely
+    spider_size = 0.5                # Body size (0.35 ~ 2.1), default 0.5
+    spider_speed = 1.25              # Crawl speed (0.35 ~ 3), default 1.25
+    spider_follow_idle_timeout = 8   # Seconds of mouse idle before resuming patrol, default 8
+```
+
+### Browse Rewards (Spider Feeding)
+
+Enabled by default. For every 60 seconds of active browsing (page visible with interaction), a beetle (🪲) drops onto the page. Click it and the spider walks over, eats it, and increments its feed count. At 3/8/15 feeds the spider evolves into 成蛛 / 亮壳 / 金纹 — a cosmetic recolor and eye glow only, **with no change to gait or physics**.
+
+Time pauses in background tabs and keeps accumulating while the spider is hidden (drops are issued when it reappears). Progress lives in `localStorage` (key `kong-htop.spider.reward.v1`) and survives reloads.
+
+```toml
+[params]
+    spider_reward_enable = false     # Disable rewards
+    spider_reward_interval = 60      # Seconds per drop, default 60
 ```
 
 ## 📁 Project Structure
@@ -257,8 +284,9 @@ See **Insert a video** in the Writing Posts section above for the 3-step walkthr
 | Use a bare ID | `{{< youtube aqz-KE-bpKQ >}}` / `{{< bilibili av170001 >}}` |
 | Start at 30 seconds | `{{< youtube id="VIDEO_ID" start=30 >}}` |
 | Bilibili part 2 | `{{< bilibili id="VIDEO_ID" page=2 >}}` |
+| Allow autoplay (off by default) | `{{< youtube id="VIDEO_ID" autoplay=true >}}` |
 
-Optional parameters: `title` (player title), `start` (YouTube seconds), `page` (Bilibili part). With named parameters, pass the video as `id=` or `url=` — never mix positional and named parameters.
+Optional parameters: `title` (player title), `start` (YouTube seconds), `page` (Bilibili part), `autoplay` (`true` or `1` to allow autoplay; omitted means the video stays paused until the reader presses play). With named parameters, pass the video as `id=` or `url=` — never mix positional and named parameters.
 
 ## 🚢 Deployment
 
@@ -279,6 +307,7 @@ Deploy the `public/` folder to:
 - 📚 [Example Site](exampleSite/) - Live demo configuration
 - 🌐 [Multilingual Posts](exampleSite/content/posts/) - 7 language examples
 - ⚙️ [Full Configuration](exampleSite/hugo.toml) - All available options
+- 💡 [Related Posts](docs/RELATED_POSTS.md) - Similarity rules and configuration
 
 ## 🤝 Contributing
 

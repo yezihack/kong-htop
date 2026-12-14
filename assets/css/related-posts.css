@@ -1,0 +1,223 @@
+/* Related posts — compact ranked list, shown after the post body. */
+.related {
+    --related-line: var(--table-border-color);
+    --related-soft: rgba(38, 139, 210, .11);
+    margin-top: 1.5rem;
+    padding-top: 14px;
+    padding-bottom: 0;
+    border-top: 1px solid var(--related-line);
+}
+
+/* The navigation partial starts with its own <hr>; keep a single divider. */
+.related + hr {
+    display: none;
+}
+
+.related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .55rem;
+}
+
+.related-head h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.related-head small {
+    color: var(--date-color);
+    font-size: .72rem;
+}
+
+.related-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--related-line);
+}
+
+.related-list li {
+    margin: 0;
+    border-bottom: 1px solid var(--related-line);
+}
+
+.related-list a {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .65rem;
+    padding: .62rem .7rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color .16s ease;
+}
+
+.related-list a:hover,
+.related-list a:focus-visible {
+    background: var(--related-soft);
+}
+
+.related-index {
+    color: var(--date-color);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .75rem;
+}
+
+.related-list a:hover .related-index,
+.related-list a:focus-visible .related-index {
+    color: var(--link-color);
+}
+
+.related-title {
+    display: block;
+    overflow: hidden;
+    color: var(--text-color);
+    font-size: .9rem;
+    font-weight: 550;
+    line-height: 1.5;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.related-list a:hover .related-title,
+.related-list a:focus-visible .related-title {
+    color: var(--link-color);
+}
+
+.row-meta {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: var(--date-color);
+    font-size: .72rem;
+    white-space: nowrap;
+}
+
+.row-meta time::after {
+    content: " ·";
+}
+
+.row-meta .badge {
+    padding: .08rem .42rem;
+    border: 1px solid var(--link-color);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--link-color);
+    font-size: .68rem;
+    line-height: 1.5;
+}
+
+/* Same-category fillers stay neutral, distinct from tag matches. */
+.row-meta .badge.cat {
+    border-color: var(--related-line);
+    background: var(--table-stripe-color);
+    color: var(--list-color);
+}
+
+.arrow {
+    color: var(--link-color);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity .16s ease, transform .16s ease;
+}
+
+.related-list a:hover .arrow,
+.related-list a:focus-visible .arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media (hover: none) {
+    .arrow { opacity: 1; transform: none; }
+}
+
+/* Prev/next: flatten only on posts that have Related posts, so the two
+   sections share one line/accent language without becoming the same shape. */
+.post:has(.related) > .footer {
+    margin-top: .75rem;
+}
+
+.post:has(.related) > .footer::before {
+    display: block;
+    margin-bottom: .4rem;
+    color: var(--date-color);
+    content: var(--kh-i18n-continue-reading, "继续阅读");
+    font-size: .7rem;
+    letter-spacing: .08em;
+}
+
+.post:has(.related) .post-nav {
+    background: transparent;
+    border-color: var(--related-line);
+}
+
+.post:has(.related) .post-nav::before {
+    background: var(--related-line);
+}
+
+.post:has(.related) .post-nav__link {
+    grid-template-columns: 1.65rem minmax(0, 1fr);
+    gap: .65rem;
+    min-height: 4rem;
+    padding: .7rem .9rem;
+}
+
+.post:has(.related) .post-nav__link--next {
+    grid-template-columns: minmax(0, 1fr) 1.65rem;
+}
+
+.post:has(.related) .post-nav__mark {
+    width: 1.65rem;
+    height: 1.65rem;
+    border-color: var(--related-line);
+    font-size: .9rem;
+}
+
+.post:has(.related) .post-nav__label {
+    margin-bottom: .15rem;
+    font-size: .68rem;
+}
+
+.post:has(.related) .post-nav__title {
+    font-size: .88rem;
+}
+
+@media (max-width: 48em) {
+    .related-list a {
+        grid-template-columns: 1.8rem minmax(0, 1fr);
+        gap: .5rem;
+    }
+
+    .row-meta {
+        grid-column: 2;
+        margin-top: -.15rem;
+    }
+
+    .post:has(.related) .post-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .post:has(.related) .post-nav::before {
+        top: 50%;
+        right: 1rem;
+        bottom: auto;
+        left: 1rem;
+        width: auto;
+        height: 1px;
+    }
+
+    .post:has(.related) .post-nav__link,
+    .post:has(.related) .post-nav__link--next {
+        grid-template-columns: 1.65rem minmax(0, 1fr);
+        padding: .65rem .85rem;
+        text-align: left;
+    }
+
+    .post:has(.related) .post-nav__link--next .post-nav__mark {
+        order: -1;
+    }
+}

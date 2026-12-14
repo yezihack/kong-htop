@@ -1,0 +1,215 @@
+{{/* Expose all theme UI dictionaries to JavaScript, then apply them by browser language. */}}
+{{- $dictionaries := .Site.Data.i18n | default dict -}}
+{{- $currentLang := .Site.Language.Lang | default "zh" -}}
+{{- $langPrefix := .Site.LanguagePrefix | default "" -}}
+<script>
+(function () {
+  var dictionaries = {{ $dictionaries | jsonify | safeJS }};
+  var currentLang = {{ $currentLang | jsonify | safeJS }};
+  var langPrefix = {{ $langPrefix | jsonify | safeJS }};
+  var supported = ['zh', 'en', 'ja'];
+
+  function normalize(tag) {
+    if (!tag || typeof tag !== 'string') return '';
+    var value = tag.toLowerCase().replace(/_/g, '-');
+    if (value.indexOf('zh') === 0 || value.indexOf('cmn') === 0) return 'zh';
+    if (value.indexOf('ja') === 0) return 'ja';
+    if (value.indexOf('en') === 0) return 'en';
+    return '';
+  }
+
+  function detectLanguage() {
+    var candidates = [];
+    if (navigator.languages && navigator.languages.length) {
+      for (var i = 0; i < navigator.languages.length; i++) candidates.push(navigator.languages[i]);
+    }
+    if (navigator.language) candidates.push(navigator.language);
+    if (document.documentElement) {
+      candidates.push(document.documentElement.getAttribute('lang'));
+    }
+    candidates.push(currentLang);
+
+    for (var j = 0; j < candidates.length; j++) {
+      var lang = normalize(candidates[j]);
+      if (lang && dictionaries[lang]) return lang;
+    }
+    return normalize(currentLang) || 'zh';
+  }
+
+  function fmt(dict, key, vars) {
+    var text = dict && typeof dict[key] === 'string' ? dict[key] : '';
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split('{' + name + '}').join(String(vars[name]));
+      });
+    }
+    return text;
+  }
+
+  var lang = detectLanguage();
+  var dict = dictionaries[lang] || dictionaries.zh || dictionaries[currentLang] || {};
+  var i18n = {};
+  Object.keys(dict).forEach(function (key) { i18n[key] = dict[key]; });
+  i18n.lang = lang;
+  i18n.langPrefix = langPrefix;
+  i18n.fmt = function (key, vars) { return fmt(dict, key, vars); };
+  i18n.t = i18n.fmt;
+
+  window.KH_I18N_DICTS = dictionaries;
+  window.KH_I18N = i18n;
+
+  if (document.documentElement) {
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
+    document.documentElement.setAttribute('xml:lang', lang === 'zh' ? 'zh-CN' : lang);
+  }
+
+  var cssVars = {
+    '--kh-i18n-continue-reading': 'continueReading',
+    '--kh-i18n-loading': 'loading'
+  };
+  Object.keys(cssVars).forEach(function (name) {
+    var text = dict[cssVars[name]];
+    if (typeof text === 'string' && document.documentElement) {
+      document.documentElement.style.setProperty(name, JSON.stringify(text));
+    }
+  });
+
+  var entries = [];
+  Object.keys(dictionaries).forEach(function (code) {
+    var sourceDict = dictionaries[code] || {};
+    Object.keys(sourceDict).forEach(function (key) {
+      var value = sourceDict[key];
+      if (typeof value !== 'string' || !value) return;
+      var names = [];
+      var escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var body = escaped.replace(/\\\{([^{}]+)\\\}/g, function (_, name) {
+        names.push(name);
+        return '([\\s\\S]*?)';
+      });
+      var startBoundary = /^[A-Za-z0-9_]/.test(value) ? '\\b' : '';
+      var endBoundary = /[A-Za-z0-9_]$/.test(value) ? '\\b' : '';
+      var pattern = startBoundary + body + endBoundary;
+      try {
+        entries.push({
+          regex: new RegExp(pattern, 'g'),
+          names: names,
+          key: key,
+          lang: code,
+          source: value,
+          weight: value.length
+        });
+      } catch (err) {}
+    });
+  });
+  entries.sort(function (a, b) { return b.weight - a.weight; });
+
+  function renderTemplate(template, names, captures) {
+    var index = 0;
+    return template.replace(/\{([^{}]+)\}/g, function (_, name) {
+      var sourceIndex = names.indexOf(name);
+      if (sourceIndex < 0) sourceIndex = index;
+      index += 1;
+      return captures[sourceIndex] == null ? '' : captures[sourceIndex];
+    });
+  }
+
+  function translateValue(value) {
+    if (typeof value !== 'string' || !value) return value;
+    var result = value;
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      var target = dict[entry.key];
+      if (typeof target !== 'string' || target === entry.source) continue;
+      entry.regex.lastIndex = 0;
+      if (!entry.regex.test(result)) continue;
+      entry.regex.lastIndex = 0;
+      result = result.replace(entry.regex, function () {
+        var args = Array.prototype.slice.call(arguments);
+        var captures = args.slice(1, args.length - 2);
+        return renderTemplate(target, entry.names, captures);
+      });
+    }
+    return result;
+  }
+
+  function inRoot(element) {
+    return !!(element && element.closest && element.closest('[data-i18n-root]'));
+  }
+
+  function shouldSkip(element) {
+    return !!(element && element.closest && element.closest('script, style, pre, code, textarea, noscript, [data-i18n-ignore], [translate="no"]'));
+  }
+
+  function translateTextNode(node) {
+    if (!node || node.nodeType !== 3 || node.__khI18nLang === lang) return;
+    if (!inRoot(node.parentElement) || shouldSkip(node.parentElement)) return;
+    var translated = translateValue(node.nodeValue);
+    if (translated !== node.nodeValue) node.nodeValue = translated;
+    node.__khI18nLang = lang;
+  }
+
+  function translateAttributes(element) {
+    if (!element || element.nodeType !== 1 || !inRoot(element) || shouldSkip(element)) return;
+    ['title', 'placeholder', 'aria-label', 'alt'].forEach(function (attr) {
+      var value = element.getAttribute(attr);
+      if (!value) return;
+      var translated = translateValue(value);
+      if (translated !== value) element.setAttribute(attr, translated);
+    });
+  }
+
+  function translateRoot(root) {
+    if (!root) return;
+    translateAttributes(root);
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) translateTextNode(node);
+
+    var elements = root.nodeType === 1 ? [root].concat(Array.prototype.slice.call(root.querySelectorAll('*'))) : [];
+    elements.forEach(translateAttributes);
+  }
+
+  function applyAll() {
+    var roots = document.querySelectorAll('[data-i18n-root]');
+    for (var i = 0; i < roots.length; i++) translateRoot(roots[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyAll);
+  } else {
+    applyAll();
+  }
+  window.addEventListener('load', applyAll);
+
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        if (record.type === 'attributes') {
+          translateAttributes(record.target);
+          return;
+        }
+        if (record.type === 'characterData') {
+          translateTextNode(record.target);
+          return;
+        }
+        for (var i = 0; i < record.addedNodes.length; i++) {
+          var node = record.addedNodes[i];
+          if (node.nodeType === 1) {
+            translateRoot(node);
+          } else if (node.nodeType === 3) {
+            translateTextNode(node);
+          }
+        }
+      });
+    });
+    observer.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['title', 'placeholder', 'aria-label', 'alt']
+    });
+  }
+})();
+</script>

@@ -1,8 +1,8 @@
 {{ define "main" -}}
-<div class="search-page">
+<div class="search-page" data-i18n-root>
     <div class="search-header">
-        <h1 class="search-title">Search Articles</h1>
-        <p class="search-description">Search article titles, content, tags and categories by keywords</p>
+        <h1 class="search-title">{{ T "searchTitle" }}</h1>
+        <p class="search-description">{{ T "searchDesc" }}</p>
     </div>
 
     <div class="search-container">
@@ -15,7 +15,7 @@
                 type="text"
                 id="search-input"
                 class="search-input"
-                placeholder="Search articles..."
+                placeholder="{{ T "searchPlaceholder" }}"
                 autocomplete="off"
                 autofocus
             />
@@ -29,8 +29,8 @@
 
         <div id="search-history" class="search-history" style="display: none;">
             <div class="search-history-header">
-                <span class="search-history-title">最近搜索</span>
-                <button type="button" id="clear-search-history" class="search-history-clear">清除</button>
+                <span class="search-history-title">{{ T "recentSearches" }}</span>
+                <button type="button" id="clear-search-history" class="search-history-clear">{{ T "clearHistory" }}</button>
             </div>
             <div id="search-history-list" class="search-history-list"></div>
         </div>
@@ -44,8 +44,8 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.35-4.35"></path>
             </svg>
-            <p>No articles found</p>
-            <small>Try other keywords</small>
+            <p>{{ T "noArticlesFound" }}</p>
+            <small>{{ T "tryOtherKeywords" }}</small>
         </div>
 
         <div id="search-placeholder" class="search-placeholder">
@@ -53,8 +53,8 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.35-4.35"></path>
             </svg>
-            <p>Start Searching</p>
-            <small>Search by title, content, tags and categories</small>
+            <p>{{ T "startSearching" }}</p>
+            <small>{{ T "searchByFields" }}</small>
         </div>
     </div>
 </div>

@@ -1,0 +1,58 @@
+{{- /* Related posts are scored at build time: shared tag = 2, shared category = 1. */ -}}
+{{- $enable := true -}}
+{{- if isset .Site.Params "related_enable" -}}
+  {{- $enable = .Site.Params.related_enable -}}
+{{- end -}}
+{{- $limit := 5 -}}
+{{- if isset .Site.Params "related_count" -}}
+  {{- $limit = .Site.Params.related_count -}}
+{{- end -}}
+{{- if and $enable (gt $limit 0) -}}
+  {{- $current := . -}}
+  {{- $currentTags := .Params.tags | default (slice) -}}
+  {{- $currentCats := .Params.categories | default (slice) -}}
+  {{- $scored := slice -}}
+  {{- range $candidate := .Site.RegularPages -}}
+    {{- if and (eq $candidate.Section $current.Section) (ne $candidate.Permalink $current.Permalink) -}}
+      {{- $sharedTags := intersect $currentTags ($candidate.Params.tags | default (slice)) -}}
+      {{- $sharedCats := intersect $currentCats ($candidate.Params.categories | default (slice)) -}}
+      {{- $score := add (mul (len $sharedTags) 2) (len $sharedCats) -}}
+      {{- if gt $score 0 -}}
+        {{- $scored = $scored | append (dict "page" $candidate "score" $score "tags" $sharedTags "cats" $sharedCats "date" ($candidate.Date.Format "2006-01-02")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $scored = sort $scored "date" "desc" -}}
+  {{- $scored = sort $scored "score" "desc" -}}
+  {{- $picks := first $limit $scored -}}
+  {{- if gt (len $picks) 0 -}}
+    {{- $catOnly := 0 -}}
+    {{- range $picks -}}
+      {{- if eq (len .tags) 0 -}}
+        {{- $catOnly = add $catOnly 1 -}}
+      {{- end -}}
+    {{- end -}}
+    <section class="related" data-i18n-root aria-label="{{ T "relatedTitle" }}">
+      <div class="related-head">
+        <h2>{{ T "relatedTitle" }}</h2>
+        <small>{{ if gt $catOnly 0 }}{{ T "relatedByCategory" (dict "n" $catOnly) }}{{ else }}{{ T "relatedByTags" }}{{ end }}</small>
+      </div>
+      <ol class="related-list">
+        {{- range $i, $pick := $picks -}}
+        <li>
+          <a href="{{ $pick.page.RelPermalink }}">
+            <span class="related-index">{{ printf "%02d" (add $i 1) }}</span>
+            <span class="related-title">{{ $pick.page.Title }}</span>
+            <span class="row-meta">
+              <time datetime="{{ $pick.date }}">{{ $pick.date }}</time>
+              {{- range $pick.tags }}<span class="badge">{{ . }}</span>{{ end -}}
+              {{- range $pick.cats }}{{ if not (in $pick.tags .) }}<span class="badge cat">{{ . }}</span>{{ end }}{{ end -}}
+              <span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li>
+        {{- end -}}
+      </ol>
+    </section>
+  {{- end -}}
+{{- end -}}

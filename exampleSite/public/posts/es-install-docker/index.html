@@ -1,6 +1,225 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-us" lang="en-us">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="zh-CN" lang="zh-CN">
 <head>
+    <script>
+(function () {
+  var dictionaries = {"en":{"allRightsReserved":"All rights reserved.","archiveIndex":"Archive / Index","articlesUnit":"articles","backToTop":"Back to top","brandImageAlt":"brand image","catHint":"Click any row to open the category focus →","categoryRecent":"Latest {n}","categoryUnit":"categories","clearHistory":"Clear","close":"Close","closeFavorites":"Close favorites","colCategory":"Category","colCount":"Posts","colDensity":"Density","collapseYear":"Click to collapse {n}","contents":"Contents","continueReading":"Continue Reading","contributions":"contributions","copied":"Copied","copyCode":"Copy code","dayFri":"Fri","dayMon":"Mon","dayWed":"Wed","daysAgo":"{n} days ago","emptyFavorites":"No favorites yet. Tap the star on an article to add it here.","escCollapse":"ESC · Collapse","expandYear":"Click to expand {n}","favorite":"Favorite","favoriteArticle":"Favorite this article","favorited":"Favorited","favoritesDrawerTitle":"My favorites","heatmapAria":"Post publishing heatmap","heatmapAriaFull":"Post publishing heatmap for the last 12 months / {year}, {total} posts in total","heatmapCellTitle":"{date}: {n} posts","heatmapDesc":"Each cell is a day; darker cells mean more posts that day.","heatmapLast12":"Last 12 months","heatmapNote":"{total} posts in total · up to {max} in a day","heatmapSelectAria":"Select heatmap time range","heatmapYear":"Year {n}","hideSpider":"Hide spider","hoursAgo":"{n} hours ago","justNow":"just now","languageLabel":"Language","less":"Less","loading":"Loading...","minRead":"min read","minuteShort":"min","minutesAgo":"{n} minutes ago","month1":"Jan","month10":"Oct","month11":"Nov","month12":"Dec","month2":"Feb","month3":"Mar","month4":"Apr","month5":"May","month6":"Jun","month7":"Jul","month8":"Aug","month9":"Sep","monthsAgo":"{n} months ago","more":"More","myFavorites":"My favorites","navCategories":"Categories","navHome":"Home","navPosts":"Posts","navRandom":"Random Article","navRandomTooltip":"Visit a random article","navSearch":"Search Articles","navSearchTooltip":"Search Articles (Ctrl+K)","navTags":"Tags","navTop":"Top","next":"Next","nextPost":"Next","noArticlesFound":"No articles found","noCategoryArticles":"No articles","notFoundHome":"Head back home","notFoundLead":"Sorry, we've misplaced that URL or it's pointing to a page that doesn't exist.","notFoundTail":"to try finding it again.","notFoundTitle":"404: Page not found","openNavMenu":"Open navigation menu","otherPostsInSeries":"Other posts in this series:","postNavAria":"Article pagination","postsUnit":"posts","poweredBy":"powered by","prev":"Previous","prevPost":"Previous","randomError":"Something went wrong","randomLoading":"Loading...","randomNone":"No posts","readingLabel":"Reading:","recentPosts":"Recent Posts","recentSearches":"Recent searches","relatedByCategory":"Including {n} from the same category","relatedByTags":"Based on shared tags and categories","relatedTitle":"Related Posts","removeFavorite":"Remove","searchByFields":"Search by title, content, tags and categories","searchDesc":"Search article titles, content, tags and categories by keywords","searchLoadFailed":"Failed to load the search index","searchLoadRetry":"Please refresh and try again","searchPlaceholder":"Search articles...","searchResultCount":"Found \u003cstrong\u003e{n}\u003c/strong\u003e related articles","searchTitle":"Search Articles","seriesIntroPrefix":"This is a post in the","seriesIntroSuffix":"series.","seriesLabel":"Series:","showSpider":"Show spider","siteStats":"📊 Site Stats","sortedByArticles":"sorted by article count","startSearching":"Start Searching","statsViews":"Views:","statsVisitors":"Visitors:","tagGlobeHint":"Drag to rotate · Scroll to tumble · Hover to pause · Larger numbers stand out","tagUnit":"tags","themedWith":"themed with","timeRange":"Time range","toastAdded":"Added to favorites","toastRemoved":"Removed","toastUnfavorited":"Removed from favorites","today":"today","toggleTheme":"Toggle light/dark mode","tryOtherKeywords":"Try other keywords","uncategorized":"Uncategorized","unfavorite":"Unfavorite","unnamedArticle":"Untitled article","videoBiliHint":"Pass a BV ID, an av ID, or a standard bilibili.com/video URL. Short links are not supported.","videoBiliReadFail":"could not read a Bilibili video ID from {value}.","videoBiliShort":"b23.tv short links are not supported.","videoBiliShortHint":"Open the short link first and paste the full bilibili.com/video/... URL or its BV ID.","videoBiliSupported":"Supported: BV ID, av ID, bilibili.com/video/BV.... Expand b23.tv links first.","videoBiliTitle":"Bilibili video %s","videoEmbedError":"Video embed error:","videoNoId":"no video ID or URL was supplied.","videoYtHint":"Pass an 11-character ID, a watch URL, a youtu.be URL, or an embed URL.","videoYtNoId":"no YouTube video ID or URL was supplied.","videoYtReadFail":"could not read a YouTube video ID from {value}.","videoYtSupported":"Supported: 11-character ID, youtube.com/watch?v=, youtu.be/, youtube.com/embed/.","videoYtTitle":"YouTube video %s","viewAllCategory":"View all posts in this category →","weeksAgo":"{n} weeks ago","wordsLabel":"Words:","yearCount":"Total {n} posts","yearsAgo":"{n} years ago","yesterday":"yesterday"},"ja":{"allRightsReserved":"All rights reserved.","archiveIndex":"アーカイブ / 索引","articlesUnit":"件の記事","backToTop":"トップへ戻る","brandImageAlt":"ブランド画像","catHint":"行をクリックするとカテゴリの詳細を表示 →","categoryRecent":"最近 {n} 件","categoryUnit":"個のカテゴリ","clearHistory":"クリア","close":"閉じる","closeFavorites":"お気に入りを閉じる","colCategory":"カテゴリ","colCount":"記事数","colDensity":"密度","collapseYear":"クリックして {n} 年分を折りたたむ","contents":"目次","continueReading":"続きを読む","contributions":"件の投稿","copied":"コピーしました","copyCode":"コードをコピー","dayFri":"金","dayMon":"月","dayWed":"水","daysAgo":"{n} 日前","emptyFavorites":"お気に入りはまだありません。記事の星マークを押すとここに表示されます。","escCollapse":"ESC · 閉じる","expandYear":"クリックして {n} 年分を展開","favorite":"お気に入り","favoriteArticle":"この記事をお気に入りに追加","favorited":"お気に入り登録済み","favoritesDrawerTitle":"お気に入り","heatmapAria":"記事投稿ヒートマップ","heatmapAriaFull":"過去 12 か月 / {year} 年の記事投稿ヒートマップ、全 {total} 件","heatmapCellTitle":"{date}：{n} 件","heatmapDesc":"1 マスが 1 日です。色が濃いほどその日の投稿が多くなります。","heatmapLast12":"過去 12 か月","heatmapNote":"全 {total} 件 · 1 日最大 {max} 件","heatmapSelectAria":"ヒートマップの期間を選択","heatmapYear":"{n} 年","hideSpider":"クモを隠す","hoursAgo":"{n} 時間前","justNow":"たった今","languageLabel":"言語","less":"少","loading":"読み込み中...","minRead":"分で読める","minuteShort":"分","minutesAgo":"{n} 分前","month1":"1月","month10":"10月","month11":"11月","month12":"12月","month2":"2月","month3":"3月","month4":"4月","month5":"5月","month6":"6月","month7":"7月","month8":"8月","month9":"9月","monthsAgo":"{n} か月前","more":"多","myFavorites":"お気に入り","navCategories":"カテゴリ","navHome":"ホーム","navPosts":"記事","navRandom":"ランダム記事","navRandomTooltip":"ランダムな記事を開く","navSearch":"記事を検索","navSearchTooltip":"記事を検索 (Ctrl+K)","navTags":"タグ","navTop":"トップ","next":"次へ","nextPost":"次の記事","noArticlesFound":"記事が見つかりません","noCategoryArticles":"記事がありません","notFoundHome":"ホームに戻る","notFoundLead":"申し訳ありません。この URL は移動したか、存在しないページを指しています。","notFoundTail":"もう一度探してみてください。","notFoundTitle":"404：ページが見つかりません","openNavMenu":"ナビゲーションメニューを開く","otherPostsInSeries":"このシリーズの他の記事：","postNavAria":"記事のページ送り","postsUnit":"件","poweredBy":"powered by","prev":"前へ","prevPost":"前の記事","randomError":"エラーが発生しました","randomLoading":"読み込み中...","randomNone":"記事がありません","readingLabel":"読了時間：","recentPosts":"最近の記事","recentSearches":"最近の検索","relatedByCategory":"同じカテゴリの記事を {n} 件含む","relatedByTags":"共通のタグとカテゴリに基づく","relatedTitle":"関連記事","removeFavorite":"削除","searchByFields":"タイトル、本文、タグ、カテゴリで検索","searchDesc":"キーワードで記事のタイトル、本文、タグ、カテゴリを検索","searchLoadFailed":"検索インデックスの読み込みに失敗しました","searchLoadRetry":"ページを更新して再度お試しください","searchPlaceholder":"記事を検索...","searchResultCount":"\u003cstrong\u003e{n}\u003c/strong\u003e 件の関連記事が見つかりました","searchTitle":"記事を検索","seriesIntroPrefix":"この記事は","seriesIntroSuffix":"シリーズの記事です。","seriesLabel":"シリーズ：","showSpider":"クモを表示","siteStats":"📊 サイト統計","sortedByArticles":"記事数順","startSearching":"検索を始める","statsViews":"閲覧数：","statsVisitors":"訪問者数：","tagGlobeHint":"ドラッグで回転 · スクロールで回転 · ホバーで一時停止 · 数字が大きいほど目立ちます","tagUnit":"個のタグ","themedWith":"テーマ","timeRange":"期間","toastAdded":"お気に入りに追加しました","toastRemoved":"削除しました","toastUnfavorited":"お気に入りから削除しました","today":"今日","toggleTheme":"ライト/ダークモードを切り替え","tryOtherKeywords":"別のキーワードをお試しください","uncategorized":"未分類","unfavorite":"お気に入り解除","unnamedArticle":"無題の記事","videoBiliHint":"BV ID、av ID、または完全な bilibili.com/video URL を指定してください。短縮 URL は非対応です。","videoBiliReadFail":"{value} から Bilibili 動画 ID を読み取れませんでした。","videoBiliShort":"b23.tv の短縮 URL は非対応です。","videoBiliShortHint":"短縮 URL を開き、完全な bilibili.com/video/... URL または BV ID を貼り付けてください。","videoBiliSupported":"対応形式：BV ID、av ID、bilibili.com/video/BV.... b23.tv リンクは展開してください。","videoBiliTitle":"Bilibili 動画 %s","videoEmbedError":"動画埋め込みエラー：","videoNoId":"動画 ID または URL が指定されていません。","videoYtHint":"11 文字の ID、watch URL、youtu.be URL、または embed URL を指定してください。","videoYtNoId":"YouTube の動画 ID または URL が指定されていません。","videoYtReadFail":"{value} から YouTube 動画 ID を読み取れませんでした。","videoYtSupported":"対応形式：11 文字の ID、youtube.com/watch?v=、youtu.be/、youtube.com/embed/。","videoYtTitle":"YouTube 動画 %s","viewAllCategory":"このカテゴリの記事をすべて見る →","weeksAgo":"{n} 週間前","wordsLabel":"文字数：","yearCount":"全 {n} 件の記事","yearsAgo":"{n} 年前","yesterday":"昨日"},"zh":{"allRightsReserved":"保留所有权利。","archiveIndex":"归档 / 索引","articlesUnit":"篇文章","backToTop":"返回顶部","brandImageAlt":"品牌图片","catHint":"点击任意行进入该分类的特写 →","categoryRecent":"最近 {n} 篇","categoryUnit":"个分类","clearHistory":"清除","close":"关闭","closeFavorites":"关闭收藏","colCategory":"分类","colCount":"篇数","colDensity":"密度","collapseYear":"点击收起 {n} 年文章","contents":"目录","continueReading":"继续阅读","contributions":"篇投稿","copied":"已复制","copyCode":"复制代码","dayFri":"五","dayMon":"一","dayWed":"三","daysAgo":"{n} 天前","emptyFavorites":"还没有收藏文章。点文章上的「收藏」按钮，就会出现在这里。","escCollapse":"ESC · 收起","expandYear":"点击展开 {n} 年文章","favorite":"收藏","favoriteArticle":"收藏这篇文章","favorited":"已收藏","favoritesDrawerTitle":"我的收藏","heatmapAria":"文章发布热力图","heatmapAriaFull":"最近 12 个月 / {year} 年文章发布热力图，共 {total} 篇","heatmapCellTitle":"{date}：{n} 篇","heatmapDesc":"每一格是一天，颜色越深，那天写的文章越多。","heatmapLast12":"最近 12 个月","heatmapNote":"共 {total} 篇文章 · 单日最多 {max} 篇","heatmapSelectAria":"选择热力图时间范围","heatmapYear":"{n} 年","hideSpider":"隐藏蜘蛛","hoursAgo":"{n} 小时前","justNow":"刚刚","languageLabel":"语言","less":"少","loading":"加载中...","minRead":"分钟阅读","minuteShort":"分钟","minutesAgo":"{n} 分钟前","month1":"1月","month10":"10月","month11":"11月","month12":"12月","month2":"2月","month3":"3月","month4":"4月","month5":"5月","month6":"6月","month7":"7月","month8":"8月","month9":"9月","monthsAgo":"{n} 个月前","more":"多","myFavorites":"我的收藏","navCategories":"分类","navHome":"首页","navPosts":"文章","navRandom":"随机文章","navRandomTooltip":"随机阅读一篇文章","navSearch":"搜索文章","navSearchTooltip":"搜索文章 (Ctrl+K)","navTags":"标签","navTop":"顶部","next":"下一页","nextPost":"下一篇","noArticlesFound":"未找到文章","noCategoryArticles":"暂无文章","notFoundHome":"返回首页","notFoundLead":"抱歉，该链接已失效或指向的页面不存在。","notFoundTail":"重新找找看。","notFoundTitle":"404：页面未找到","openNavMenu":"打开导航菜单","otherPostsInSeries":"本系列其他文章：","postNavAria":"文章翻页","postsUnit":"篇","poweredBy":"由","prev":"上一页","prevPost":"上一篇","randomError":"出错了","randomLoading":"加载中...","randomNone":"无文章","readingLabel":"阅读：","recentPosts":"最近文章","recentSearches":"最近搜索","relatedByCategory":"含 {n} 篇同分类推荐","relatedByTags":"基于共享标签与分类","relatedTitle":"推荐阅读","removeFavorite":"移除","searchByFields":"按标题、内容、标签和分类搜索","searchDesc":"按关键词搜索文章标题、内容、标签和分类","searchLoadFailed":"搜索索引加载失败","searchLoadRetry":"请刷新页面重试","searchPlaceholder":"搜索文章...","searchResultCount":"找到 \u003cstrong\u003e{n}\u003c/strong\u003e 篇相关文章","searchTitle":"搜索文章","seriesIntroPrefix":"本文属于","seriesIntroSuffix":"系列。","seriesLabel":"系列：","showSpider":"显示蜘蛛","siteStats":"📊 站点统计","sortedByArticles":"按文章数排序","startSearching":"开始搜索","statsViews":"浏览量：","statsVisitors":"访客数：","tagGlobeHint":"拖动旋转 · 滚轮翻滚 · 悬停暂停 · 数字越大越突出","tagUnit":"个标签","themedWith":"主题","timeRange":"时间范围","toastAdded":"已加入收藏","toastRemoved":"已移除收藏","toastUnfavorited":"已取消收藏","today":"今天","toggleTheme":"切换明暗模式","tryOtherKeywords":"试试其他关键词","uncategorized":"未分类","unfavorite":"取消收藏","unnamedArticle":"未命名文章","videoBiliHint":"请传入 BV 号、av 号或完整的 bilibili.com/video 链接，不支持短链接。","videoBiliReadFail":"无法从 {value} 中读取 Bilibili 视频 ID。","videoBiliShort":"不支持 b23.tv 短链接。","videoBiliShortHint":"请先打开短链接，再粘贴完整的 bilibili.com/video/... 链接或 BV 号。","videoBiliSupported":"支持：BV 号、av 号、bilibili.com/video/BV.... 请先展开 b23.tv 链接。","videoBiliTitle":"Bilibili 视频 %s","videoEmbedError":"视频嵌入错误：","videoNoId":"未提供视频 ID 或链接。","videoYtHint":"请传入 11 位 ID、watch 链接、youtu.be 链接或 embed 链接。","videoYtNoId":"未提供 YouTube 视频 ID 或链接。","videoYtReadFail":"无法从 {value} 中读取 YouTube 视频 ID。","videoYtSupported":"支持：11 位 ID、youtube.com/watch?v=、youtu.be/、youtube.com/embed/。","videoYtTitle":"YouTube 视频 %s","viewAllCategory":"查看该分类全部文章 →","weeksAgo":"{n} 周前","wordsLabel":"字数：","yearCount":"共 {n} 篇文章","yearsAgo":"{n} 年前","yesterday":"昨天"}};
+  var currentLang = "zh";
+  var langPrefix = "";
+  var supported = ['zh', 'en', 'ja'];
+
+  function normalize(tag) {
+    if (!tag || typeof tag !== 'string') return '';
+    var value = tag.toLowerCase().replace(/_/g, '-');
+    if (value.indexOf('zh') === 0 || value.indexOf('cmn') === 0) return 'zh';
+    if (value.indexOf('ja') === 0) return 'ja';
+    if (value.indexOf('en') === 0) return 'en';
+    return '';
+  }
+
+  function detectLanguage() {
+    var candidates = [];
+    if (navigator.languages && navigator.languages.length) {
+      for (var i = 0; i < navigator.languages.length; i++) candidates.push(navigator.languages[i]);
+    }
+    if (navigator.language) candidates.push(navigator.language);
+    if (document.documentElement) {
+      candidates.push(document.documentElement.getAttribute('lang'));
+    }
+    candidates.push(currentLang);
+
+    for (var j = 0; j < candidates.length; j++) {
+      var lang = normalize(candidates[j]);
+      if (lang && dictionaries[lang]) return lang;
+    }
+    return normalize(currentLang) || 'zh';
+  }
+
+  function fmt(dict, key, vars) {
+    var text = dict && typeof dict[key] === 'string' ? dict[key] : '';
+    if (vars) {
+      Object.keys(vars).forEach(function (name) {
+        text = text.split('{' + name + '}').join(String(vars[name]));
+      });
+    }
+    return text;
+  }
+
+  var lang = detectLanguage();
+  var dict = dictionaries[lang] || dictionaries.zh || dictionaries[currentLang] || {};
+  var i18n = {};
+  Object.keys(dict).forEach(function (key) { i18n[key] = dict[key]; });
+  i18n.lang = lang;
+  i18n.langPrefix = langPrefix;
+  i18n.fmt = function (key, vars) { return fmt(dict, key, vars); };
+  i18n.t = i18n.fmt;
+
+  window.KH_I18N_DICTS = dictionaries;
+  window.KH_I18N = i18n;
+
+  if (document.documentElement) {
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
+    document.documentElement.setAttribute('xml:lang', lang === 'zh' ? 'zh-CN' : lang);
+  }
+
+  var cssVars = {
+    '--kh-i18n-continue-reading': 'continueReading',
+    '--kh-i18n-loading': 'loading'
+  };
+  Object.keys(cssVars).forEach(function (name) {
+    var text = dict[cssVars[name]];
+    if (typeof text === 'string' && document.documentElement) {
+      document.documentElement.style.setProperty(name, JSON.stringify(text));
+    }
+  });
+
+  var entries = [];
+  Object.keys(dictionaries).forEach(function (code) {
+    var sourceDict = dictionaries[code] || {};
+    Object.keys(sourceDict).forEach(function (key) {
+      var value = sourceDict[key];
+      if (typeof value !== 'string' || !value) return;
+      var names = [];
+      var escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var pattern = escaped.replace(/\\\{([^{}]+)\\\}/g, function (_, name) {
+        names.push(name);
+        return '([\\s\\S]*?)';
+      });
+      try {
+        entries.push({
+          regex: new RegExp(pattern, 'g'),
+          names: names,
+          key: key,
+          lang: code,
+          source: value,
+          weight: value.length
+        });
+      } catch (err) {}
+    });
+  });
+  entries.sort(function (a, b) { return b.weight - a.weight; });
+
+  function renderTemplate(template, names, captures) {
+    var index = 0;
+    return template.replace(/\{([^{}]+)\}/g, function (_, name) {
+      var sourceIndex = names.indexOf(name);
+      if (sourceIndex < 0) sourceIndex = index;
+      index += 1;
+      return captures[sourceIndex] == null ? '' : captures[sourceIndex];
+    });
+  }
+
+  function translateValue(value) {
+    if (typeof value !== 'string' || !value) return value;
+    var result = value;
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      var target = dict[entry.key];
+      if (typeof target !== 'string' || target === entry.source) continue;
+      entry.regex.lastIndex = 0;
+      if (!entry.regex.test(result)) continue;
+      entry.regex.lastIndex = 0;
+      result = result.replace(entry.regex, function () {
+        var args = Array.prototype.slice.call(arguments);
+        var captures = args.slice(1, args.length - 2);
+        return renderTemplate(target, entry.names, captures);
+      });
+    }
+    return result;
+  }
+
+  function inRoot(element) {
+    return !!(element && element.closest && element.closest('[data-i18n-root]'));
+  }
+
+  function shouldSkip(element) {
+    return !!(element && element.closest && element.closest('script, style, pre, code, textarea, noscript, [data-i18n-ignore], [translate="no"]'));
+  }
+
+  function translateTextNode(node) {
+    if (!node || node.nodeType !== 3 || node.__khI18nLang === lang) return;
+    if (!inRoot(node.parentElement) || shouldSkip(node.parentElement)) return;
+    var translated = translateValue(node.nodeValue);
+    if (translated !== node.nodeValue) node.nodeValue = translated;
+    node.__khI18nLang = lang;
+  }
+
+  function translateAttributes(element) {
+    if (!element || element.nodeType !== 1 || !inRoot(element) || shouldSkip(element)) return;
+    ['title', 'placeholder', 'aria-label', 'alt'].forEach(function (attr) {
+      var value = element.getAttribute(attr);
+      if (!value) return;
+      var translated = translateValue(value);
+      if (translated !== value) element.setAttribute(attr, translated);
+    });
+  }
+
+  function translateRoot(root) {
+    if (!root) return;
+    translateAttributes(root);
+
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) translateTextNode(node);
+
+    var elements = root.nodeType === 1 ? [root].concat(Array.prototype.slice.call(root.querySelectorAll('*'))) : [];
+    elements.forEach(translateAttributes);
+  }
+
+  function applyAll() {
+    var roots = document.querySelectorAll('[data-i18n-root]');
+    for (var i = 0; i < roots.length; i++) translateRoot(roots[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyAll);
+  } else {
+    applyAll();
+  }
+  window.addEventListener('load', applyAll);
+
+  if (window.MutationObserver) {
+    var observer = new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        if (record.type === 'attributes') {
+          translateAttributes(record.target);
+          return;
+        }
+        if (record.type === 'characterData') {
+          translateTextNode(record.target);
+          return;
+        }
+        for (var i = 0; i < record.addedNodes.length; i++) {
+          var node = record.addedNodes[i];
+          if (node.nodeType === 1) {
+            translateRoot(node);
+          } else if (node.nodeType === 3) {
+            translateTextNode(node);
+          }
+        }
+      });
+    });
+    observer.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ['title', 'placeholder', 'aria-label', 'alt']
+    });
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
     
 
 
@@ -12,7 +231,6 @@
 
 
 
-    
 
 
 
@@ -31,8 +249,7 @@
 
 
 
-
-<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0854f5a2bebea739c437f35c5f45537d76dc07f0e11280388af8f0a133b0a37e.js"></script>
+<script defer language="javascript" type="text/javascript" src="/js/bundle.min.0ab349dbba92459cea349cdd99862f9a296d7cac7c19612447a12aba528be058.js"></script>
 
 
 
@@ -79,11 +296,11 @@
 
 
 
-<title itemprop="name">Kong Htop这个 - Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</title>
-<meta property="og:title" content=Kong&#32;Htop这个&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
-<meta name="twitter:title" content=Kong&#32;Htop这个&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
-<meta itemprop="name" content=Kong&#32;Htop这个&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
-<meta name="application-name" content=Kong&#32;Htop这个&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
+<title itemprop="name">空树之空 - Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</title>
+<meta property="og:title" content=空树之空&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
+<meta name="twitter:title" content=空树之空&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
+<meta itemprop="name" content=空树之空&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
+<meta name="application-name" content=空树之空&#32;-&#32;Elasticsearch&#32;入门(七)&#32;Docker&#32;安装&#32;Es,&#32;Kibana,Head和IK分词器(es7.14.1) />
 <meta property="og:site_name" content="Kong-Htop Example" />
 
 
@@ -178,7 +395,7 @@
     
     
 
-<link type="text/css" rel="stylesheet" href="/css/bundle.min.100a64a523bfe7616f87bf66f2351900b2df0b56e507b0e7fdb4e0f03ed0ab4a.css">
+<link type="text/css" rel="stylesheet" href="/css/bundle.min.277d70be1a74b9bbf5473e15d133aa2b3df6e47f136150aef8bdbc3a38491c94.css">
 
 
     
@@ -191,7 +408,7 @@
         --sidebar-a-color: #FFF;
         --sidebar-socials-color: #FFF;
         --text-color: #222;
-        --bkg-color: #FAF9F6;
+        --bkg-color: #F9F4EE;
         --post-title-color: #303030;
         --list-color: #5a5a5a;
         --link-color: #268bd2;
@@ -224,10 +441,10 @@
 
     <body class="dark-theme">
         <div class="wrapper">
-            <aside class="sidebar">
+            <aside class="sidebar" data-i18n-root>
     <div class="container sidebar-sticky">
         <div class="light-dark" align="right">
-    <button class="btn-light-dark" title="Toggle light/dark mode">
+    <button class="btn-light-dark" title="切换明暗模式">
         <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
             <path fill="currentColor" d="M6 .278a.768.768 0 0 1 .08.858a7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277c.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316a.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71C0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
         </svg>
@@ -242,36 +459,36 @@
     <h1 class="brand">
         
             <a href="https://example.com/">
-                <img src="/images/logo.png" alt="brand image">
+                <img src="https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261204212330.png" alt="品牌图片">
             </a>
         
         
             <a href="https://example.com/">
-                <h1>Kong-Htop这个</h1>
+                <h1>空树之空</h1>
             </a>
         
     </h1>
     <p class="lead">
-    A beautiful blog powered by Kong-Htop theme
+    一个追求简约、留白与秩序的 Hugo 主题。取意于「致虚极，守静笃」。以简洁的设计语言，减少视觉干扰，让文字回归文字，让思想自由生长。不追逐繁复的装饰，不堆砌多余的元素。崇尚克制、清晰与宁静，在有限的空间里，呈现内容本身的力量。
     </p>
 </div>
 
         <nav>
     
     <div class="sidebar-search-container">
-        <a href="/search/" class="sidebar-search-box" title="Search Articles (Ctrl+K)">
+        <a href="/search/" class="sidebar-search-box" title="搜索文章 (Ctrl&#43;K)">
             <svg class="search-icon-sidebar" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <path d="m21 21-4.35-4.35"></path>
             </svg>
-            <span class="search-text">Search Articles</span>
+            <span class="search-text">搜索文章</span>
             <span class="search-shortcut">Ctrl+K</span>
         </a>
     </div>
 
     
     <div class="sidebar-random-container">
-        <button id="random-post-btn" class="sidebar-random-box" title="Visit a random article">
+        <button id="random-post-btn" class="sidebar-random-box" title="随机阅读一篇文章">
             <svg class="random-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="16 3 21 3 21 8"></polyline>
                 <line x1="4" y1="20" x2="21" y2="3"></line>
@@ -279,43 +496,22 @@
                 <line x1="15" y1="15" x2="21" y2="21"></line>
                 <line x1="4" y1="4" x2="9" y2="9"></line>
             </svg>
-            <span class="random-text">Random Article</span>
+            <span class="random-text">随机文章</span>
         </button>
     </div>
 
     
+        <a href="/">主页</a>
     
-        
-            <a href="/about/">About</a>
-        
+        <a href="/posts/">列表</a>
     
-        
-            <p>Recent</p>
-            
-            
-                <a href="/posts/dlna-casting-to-xiaomi-speaker/">从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</a>
-            
-                <a href="/posts/taste-skill/">Taste Skill 上手指南：让 AI 写出不像 AI 写的前端</a>
-            
-                <a href="/posts/grafana-loki-complete-guide/">Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</a>
-            
-                <a href="/posts/golang-lru/">深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</a>
-            
-                <a href="/posts/skill-marketingskills/">我用 WorkBuddy 装了一套「营销外挂」：50 个 AI 营销技能一键部署</a>
-            
-            <a href="/posts/">See All Posts →</a>
-        
+        <a href="/categories/">分类</a>
     
-        
-            <a href="/categories/">Categories</a>
-        
+        <a href="/tags/">标签</a>
     
-        
-            <a href="/tags/">Tags</a>
-        
+        <a href="/about/">关于</a>
     
 </nav>
-
 
         
 
@@ -349,9 +545,9 @@
 
 
         <p class="footnote">
-powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
+由 <a target="_blank" href="https://gohugo.io">Hugo</a> | 主题 <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
 <br>
-&copy; 2026 百里. All rights reserved.
+&copy; 2026 百里. 保留所有权利。
 </p>
 
   </div>
@@ -359,56 +555,110 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
 
             <main class="content container">
                 <div class="post">
-  <div class="info">
-    <h1 class="post-title">
-        <a href="https://example.com/posts/es-install-docker/">Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</a>
-    </h1>
-    
-        <time datetime="2020-09-15T12:00:27&#43;0800" class="post-date">
-            September 15, 2020
-        </time>
-    
+  <div class="info-header" data-i18n-root>
+    <div class="info">
+        <div class="info-grid">
+            <div class="info-main">
+                <h1 class="post-title">
+                    <a href="https://example.com/posts/es-install-docker/">Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</a>
+                </h1>
 
-    
-    <div class="post-stats">
-        <span class="stat-item">
-            <span class="stat-label">Words:</span>
-            <span class="stat-value">230</span>
-        </span>
-        <span class="stat-separator">·</span>
-        <span class="stat-item">
-            <span class="stat-label">Reading:</span>
-            <span class="stat-value">2 min</span>
-        </span>
+                
+                <ul class="tags">
+                    
+                    <li class="tag-elasticsearch">
+                        <a href="https://example.com/tags/elasticsearch">elasticsearch</a>
+                    </li>
+                    
+                    <li class="tag-elk">
+                        <a href="https://example.com/tags/elk">elk</a>
+                    </li>
+                    
+                    <li class="tag-docker">
+                        <a href="https://example.com/tags/docker">docker</a>
+                    </li>
+                    
+                </ul>
+                
+
+                
+                
+
+            </div>
+        </div>
+
         
     </div>
 
-    
-    <div style="clear: both;"></div>
+    <div class="info-meta">
+        
+        <time datetime="2020-09-15T12:00:27&#43;08:00" class="post-date">
+            September 15, 2020
+        </time>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="meta-relative" data-relative-time="2020-09-15T12:00:27&#43;08:00"></span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        
 
-    
-    <ul class="tags">
+        <span class="info-meta-stat">
+            <span class="stat-label">字数：</span>
+            <span class="stat-value">230</span>
+        </span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="info-meta-stat">
+            <span class="stat-label">阅读：</span>
+            <span class="stat-value">2 分钟</span>
+        </span>
         
-        <li class="tag-elasticsearch">
-            <a href="https://example.com/tags/elasticsearch">elasticsearch</a>
-        </li>
-        
-        <li class="tag-elk">
-            <a href="https://example.com/tags/elk">elk</a>
-        </li>
-        
-        <li class="tag-docker">
-            <a href="https://example.com/tags/docker">docker</a>
-        </li>
-        
-    </ul>
-    
-
-    
-    
-
-    
+    </div>
 </div>
+
+
+<script>
+(function () {
+    var i18n = window.KH_I18N || {};
+    function t(key, vars) { return i18n.fmt ? i18n.fmt(key, vars) : (i18n[key] || ''); }
+
+    function humanize(dateString) {
+        var then = new Date(dateString).getTime();
+        if (!isFinite(then)) return "";
+
+        var diff = Date.now() - then;
+        if (diff < 0) return t("justNow");
+
+        var minutes = Math.floor(diff / 60000);
+        if (minutes < 1) return t("justNow");
+        if (minutes < 60) return t("minutesAgo", {n: minutes});
+
+        var hours = Math.floor(minutes / 60);
+        if (hours < 24) return t("hoursAgo", {n: hours});
+
+        var days = Math.floor(hours / 24);
+        if (days === 0) return t("today");
+        if (days === 1) return t("yesterday");
+        if (days < 7) return t("daysAgo", {n: days});
+
+        var weeks = Math.floor(days / 7);
+        if (weeks < 5) return t("weeksAgo", {n: weeks});
+
+        var months = Math.floor(days / 30);
+        if (months < 12) return t("monthsAgo", {n: months});
+
+        return t("yearsAgo", {n: Math.floor(days / 365)});
+    }
+
+    function updateRelativeTime() {
+        var el = document.querySelector(".info-header .meta-relative[data-relative-time]");
+        if (!el) return;
+        var text = humanize(el.getAttribute("data-relative-time"));
+        if (text) el.textContent = text;
+    }
+
+    updateRelativeTime();
+    setInterval(updateRelativeTime, 60000);
+})();
+</script>
+
 
   <blockquote>
 <p>docker 的优点，就是简化所有的安装流程。移植性好，安装快捷。</p>
@@ -498,27 +748,76 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
 <li><a href="https://yezihack.github.io/posts/es-search" target="_blank">Elasticsearch 入门(四) 查询</a></li>
 </ol>
 
+  <section class="related" data-i18n-root aria-label="推荐阅读">
+      <div class="related-head">
+        <h2>推荐阅读</h2>
+        <small>基于共享标签与分类</small>
+      </div>
+      <ol class="related-list"><li>
+          <a href="/posts/es-head/">
+            <span class="related-index">01</span>
+            <span class="related-title">Elasticsearch 入门(三) Head 助手安装</span>
+            <span class="row-meta">
+              <time datetime="2020-07-16">2020-07-16</time><span class="badge">elasticsearch</span><span class="badge">elk</span><span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li><li>
+          <a href="/posts/es-info/">
+            <span class="related-index">02</span>
+            <span class="related-title">Elasticsearch 入门(一) 介绍</span>
+            <span class="row-meta">
+              <time datetime="2020-07-16">2020-07-16</time><span class="badge">elasticsearch</span><span class="badge">elk</span><span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li><li>
+          <a href="/posts/es-search/">
+            <span class="related-index">03</span>
+            <span class="related-title">Elasticsearch 入门(四) 查询</span>
+            <span class="row-meta">
+              <time datetime="2020-07-15">2020-07-15</time><span class="badge">elasticsearch</span><span class="badge">elk</span><span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li><li>
+          <a href="/posts/es-install/">
+            <span class="related-index">04</span>
+            <span class="related-title">Elasticsearch 入门(二) 安装</span>
+            <span class="row-meta">
+              <time datetime="2020-06-11">2020-06-11</time><span class="badge">elasticsearch</span><span class="badge">elk</span><span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li><li>
+          <a href="/posts/es-helm-install/">
+            <span class="related-index">05</span>
+            <span class="related-title">Helm 部署 elasticsearch 集群</span>
+            <span class="row-meta">
+              <time datetime="2024-07-03">2024-07-03</time><span class="badge">elasticsearch</span><span class="arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </li></ol>
+    </section>
   <hr>
-<div class="footer">
+<div class="footer" data-i18n-root>
     
-        
-            <div class="previous-post">
-                <a href="https://example.com/posts/tutorial-golang-install/?ref=footer">
-                    <span>« Previous</span>
-                    <br>
-                    Go 实践教程-安装及环境配置(二)
-                </a>
-            </div>
-        
-        
-            <div class="next-post">
-                <a href="https://example.com/posts/tutorial-golang-runing/?ref=footer">
-                    <span>Next »</span>
-                    <br>
-                    Go 实践教程-工具及运行(三)
-                </a>
-            </div>
-        
+        <nav class="post-nav" data-scenario="both" aria-label="文章翻页">
+            
+            <a class="post-nav__link post-nav__link--prev" href="https://example.com/posts/grafana/?ref=footer" aria-label="上一篇：Prometheus: Grafana 入门">
+                <span class="post-nav__mark" aria-hidden="true">←</span>
+                <span class="post-nav__copy">
+                    <span class="post-nav__label">上一篇</span>
+                    <span class="post-nav__title">Prometheus: Grafana 入门</span>
+                </span>
+            </a>
+            
+            
+            <a class="post-nav__link post-nav__link--next" href="https://example.com/posts/docker-install/?ref=footer" aria-label="下一篇：Docker笔记(二) 安装">
+                <span class="post-nav__copy">
+                    <span class="post-nav__label">下一篇</span>
+                    <span class="post-nav__title">Docker笔记(二) 安装</span>
+                </span>
+                <span class="post-nav__mark" aria-hidden="true">→</span>
+            </a>
+            
+        </nav>
     
 </div>
 
@@ -529,10 +828,11 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
             </main>
             
   
-    <div class="article-toc ">
-    <div class="toc-wrapper">
-      <h4 id="contents"></h4>
-      <nav id="TableOfContents">
+    <div class="article-toc " data-i18n-root>
+    <div class="toc-panel">
+      <div class="toc-wrapper">
+        <h4 id="contents">目录</h4>
+        <nav id="TableOfContents">
   <ul>
     <li><a href="#docker-创建网络栈">Docker 创建网络栈</a></li>
     <li><a href="#elasticsearch-安装">Elasticsearch 安装</a></li>
@@ -546,6 +846,36 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
     <li><a href="#推荐阅读">推荐阅读</a></li>
   </ul>
 </nav>
+      </div>
+      <div class="toc-actions">
+        <button type="button" class="toc-favorite" data-favorite-button
+                data-favorite-id="/posts/es-install-docker/"
+                data-favorite-title="Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)"
+                data-favorite-url="https://example.com/posts/es-install-docker/"
+                data-favorite-date="2020-09-15"
+                aria-pressed="false" aria-label="收藏这篇文章" title="收藏这篇文章">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+        <button type="button" class="toc-favorites" data-favorites-open aria-label="我的收藏" title="我的收藏">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="favorites-count" data-favorites-count>0</span>
+        </button>
+        <button type="button" class="toc-back-to-top" aria-label="返回顶部" title="返回顶部">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 </div>
 
@@ -553,7 +883,7 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
 
         </div>
         
-<div class="floating-menu-container">
+<div class="floating-menu-container" data-i18n-root>
     <button class="floating-btn" id="floatingBtn" aria-label="打开导航菜单" aria-expanded="false">
         <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
@@ -574,7 +904,7 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
             </svg>
             <span>首页</span>
         </a>
-        <a href="/posts/" class="menu-item" title="文章列表">
+        <a href="/posts/" class="menu-item" title="文章">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
@@ -640,6 +970,232 @@ powered by <a target="_blank" href="https://gohugo.io">Hugo</a> | themed with <a
     });
 })();
 </script>
+
+        <style>
+   
+  #spider-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #spider-stage canvas { display: block; }
+
+   
+  .spider-toggle {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    z-index: 2147483001;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(127, 127, 127, .4);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .85);
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+    transition: transform .2s ease, opacity .2s ease, background .2s ease;
+  }
+  body.dark-theme .spider-toggle {
+    background: rgba(40, 40, 40, .85);
+    color: #ddd;
+    border-color: rgba(200, 200, 200, .3);
+  }
+  .spider-toggle:hover { transform: scale(1.08); }
+  .spider-toggle:focus-visible { outline: 2px solid var(--link-color, #268bd2); outline-offset: 2px; }
+  .spider-toggle svg { width: 20px; height: 20px; }
+  .spider-toggle .spider-off-slash {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    display: none;
+  }
+  .spider-toggle[aria-pressed="false"] .spider-off-slash { display: block; }
+  .spider-toggle[aria-pressed="false"] { opacity: .65; }
+  @media (max-width: 768px) {
+    .spider-toggle { bottom: 82px; right: 20px; width: 38px; height: 38px; }
+  }
+  @media (max-width: 480px) {
+    .spider-toggle { bottom: 76px; right: 15px; }
+  }
+  @media print {
+    .spider-toggle { display: none !important; }
+  }
+
+   
+  #spider-reward-layer { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+  .spider-food {
+    position: absolute;
+    pointer-events: auto;
+    width: 34px; height: 34px;
+    padding: 0;
+    border: 1px solid rgba(224,176,96,.5);
+    border-radius: 50%;
+    background: rgba(224,176,96,.16);
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,.25);
+    animation: spider-food-bob 2.1s ease-in-out infinite;
+    transition: transform .2s ease, opacity .4s ease;
+  }
+  .spider-food:hover { transform: scale(1.18); }
+  .spider-food.going { animation: none; border-color: var(--accent, #268bd2); }
+  .spider-food.struggling { animation: spider-food-struggle .11s linear 7; }
+  .spider-food.reeling { animation: none; transition: left .8s cubic-bezier(.22,.7,.2,1), top .8s cubic-bezier(.22,.7,.2,1), transform .4s ease, opacity .4s ease; }
+  .spider-food.wrapped::after {
+    content: ""; position: absolute; inset: -8px; border-radius: 50%;
+    border: 1px dashed rgba(232,240,247,.85); animation: spider-silk-spin 2.4s linear infinite; pointer-events: none;
+  }
+  body:not(.dark-theme) .spider-food.wrapped::after { border-color: rgba(70,80,90,.72); }
+  .spider-food.eaten { opacity: 0; transform: scale(.2) translateY(-16px); }
+  @keyframes spider-food-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  @keyframes spider-food-struggle {
+    0%,100%{transform:translate(0,0) rotate(0)}
+    25%{transform:translate(2px,-3px) rotate(7deg)}
+    75%{transform:translate(-2px,3px) rotate(-7deg)}
+  }
+  @keyframes spider-silk-spin { to { transform: rotate(360deg); } }
+  #spider-silk-layer { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+  #spider-silk-layer svg { display: block; overflow: visible; }
+  #spider-silk-layer line, #spider-silk-layer circle {
+    fill: none; stroke: rgba(232,240,247,.88); stroke-width: 1.35;
+    stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(255,255,255,.28));
+  }
+  body:not(.dark-theme) #spider-silk-layer line,
+  body:not(.dark-theme) #spider-silk-layer circle {
+    stroke: rgba(70,80,90,.72); filter: drop-shadow(0 0 2px rgba(0,0,0,.12));
+  }
+  #spider-reward-hud {
+    position: fixed;
+    bottom: 148px;
+    right: 30px;
+    z-index: 2147483001;
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 11px;
+    border: 1px solid rgba(127,127,127,.35);
+    border-radius: 10px;
+    background: rgba(255,255,255,.9);
+    color: #333;
+    box-shadow: 0 2px 10px rgba(0,0,0,.14);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  body.dark-theme #spider-reward-hud { background: rgba(35,35,35,.92); color: #ddd; border-color: rgba(200,200,200,.28); }
+  #spider-reward-hud .srh-dot { width: 17px; height: 17px; flex: none; }
+  #spider-reward-hud .srh-body { display: flex; flex-direction: column; line-height: 1.35; }
+  #spider-reward-hud .srh-body b { font-variant-numeric: tabular-nums; font-size: 12px; }
+  #spider-reward-hud .srh-sub { font-size: 10px; opacity: .72; }
+  #spider-reward-hud .srh-stage {
+    margin-left: 4px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(216,166,87,.18); color: #a97b28; white-space: nowrap;
+  }
+  body.dark-theme #spider-reward-hud .srh-stage { color: #e0b060; }
+  #spider-reward-toasts { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2147483002; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .spider-reward-toast {
+    padding: 9px 15px; border-radius: 8px;
+    background: rgba(216,166,87,.95); color: #231605;
+    font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 8px 22px rgba(0,0,0,.28);
+    animation: srt-in .28s ease, srt-out .4s ease 2.6s forwards;
+  }
+  @keyframes srt-in { from{opacity:0;transform:translateY(-12px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes srt-out { to{opacity:0;transform:translateY(-12px)} }
+  body:not(.dark-theme) .spider-food { box-shadow: 0 3px 12px rgba(0,0,0,.18); }
+  @media (max-width: 768px) {
+    #spider-reward-hud { bottom: 130px; right: 20px; }
+  }
+  @media (max-width: 480px) {
+    #spider-reward-hud { bottom: 124px; right: 15px; }
+  }
+  @media print {
+    #spider-reward-hud, #spider-reward-layer, #spider-silk-layer, #spider-reward-toasts { display: none !important; }
+  }
+  .spider-food svg { width: 24px; height: 24px; display: block; margin: 4px auto; }
+  body:not(.dark-theme) .spider-icon-dark,
+  body.dark-theme .spider-icon-light { display: none; }
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="spider-food-icon-light" viewBox="0 0 1210 1024">
+    <path fill="#2c2c2c" d="M1132.237181 239.614501C961.880136 370.959228 720.538273 381.584137 688.598364 385.136637 656.658455 388.689137 496.926318 374.511729 450.809001 392.241637 404.659092 410.004138 390.449091 363.854228 390.449091 363.854228 390.449091 363.854228 844.778001 47.975047 1139.342181 87.019956 1139.342181 87.019956 1302.626818 108.302365 1132.237181 239.614501ZM692.150864 172.182183C514.688819 253.824501 404.659092 335.466819 404.659092 335.466819 404.659092 335.466819 397.554091 353.196728 379.824183 328.361819 379.824183 328.361819 649.553455 115.407365 830.568 55.080047 1011.582546-5.279863 1093.224864-8.832363 1107.402273 12.482638 1121.612273 33.765047 1086.119864 69.257456 1086.119864 69.257456 1086.119864 69.257456 869.612909 90.572456 692.150864 172.182183ZM433.046501 495.166364C443.704001 530.658773 429.494 640.688501 386.896591 662.003501 379.20494 665.849327 368.091155 668.326299 355.315191 669.858111L369.166683 701.015818 283.971864 992.060091 259.136955 1024 223.644546 1020.4475 255.584455 995.612591 344.331774 722.330819 323.016773 679.73341 351.37159 670.281804C331.458035 672.335084 308.089755 672.2699 286.546612 671.292148L294.629364 711.673319 138.449728 992.060091 95.88491 981.435183 124.272319 974.330182 269.794456 701.015818 259.136955 672.62841 263.764983 669.988478C233.910946 667.804831 213.573697 664.741208 223.644546 665.523409 248.93574 667.544098 261.28801 579.807123 216.539546 548.421274 190.498743 530.137305 124.272319 537.763774 124.272319 537.763774 124.272319 537.763774 198.809637 399.346637 372.719183 353.196728 372.719183 353.196728 372.719183 388.689137 390.449091 402.899137 408.211592 417.076546 422.389 459.673955 433.046501 495.166364ZM134.92982 658.451001 0.032592 853.642955 95.88491 669.075909 134.92982 658.451001ZM134.766861 566.183774C145.685095 555.200356 160.807664 548.421274 177.494637 548.421274 210.835991 548.421274 237.854547 575.439829 237.854547 608.748592 237.854547 642.057354 210.835991 669.075909 177.494637 669.075909 159.080302 669.075909 142.588879 660.797607 131.540278 647.760909 120.589452 658.744327 105.499475 665.523409 88.77991 665.523409 55.438556 665.523409 28.452592 638.537445 28.452592 605.196092 28.452592 571.887329 55.438556 544.868774 88.77991 544.868774 107.194246 544.868774 123.685668 553.147077 134.766861 566.183774ZM150.899774 630.031C159.699545 630.031 166.869729 619.732009 166.869729 606.988637 166.869729 594.245266 159.699545 583.913683 150.899774 583.913683 142.067411 583.913683 134.92982 594.245266 134.92982 606.988637 134.92982 619.732009 142.067411 630.031 150.899774 630.031ZM65.704956 583.913683C56.872593 583.913683 49.735001 594.245266 49.735001 606.988637 49.735001 619.732009 56.872593 630.031 65.704956 630.031 74.537318 630.031 81.67491 619.732009 81.67491 606.988637 81.67491 594.245266 74.537318 583.913683 65.704956 583.913683ZM450.809001 612.301092C482.74891 505.823865 422.389 417.076546 422.389 417.076546 521.989369 385.788472 578.047169 404.659092 623.871161 422.519367 621.035679 473.916547 608.194532 602.099876 549.724944 707.892676 536.981572 698.343295 524.694484 688.402814 513.645883 678.364556L514.688819 679.73341 425.9415 896.240364 436.599001 924.627773 401.106592 910.450364 491.35313 657.049556C466.518221 632.116872 450.809001 612.301092 450.809001 612.301092ZM657.896941 435.393106C672.986919 440.901111 693.519717 457.392533 715.714695 478.544575 698.897355 557.579554 667.283364 695.931506 640.688501 754.922563 632.899074 752.315223 624.653363 749.805659 617.613546 747.165728 606.988637 743.189535 596.461504 737.909672 586.09733 732.043159 610.443362 673.57357 665.71896 528.279576 657.896941 435.393106ZM811.045546 582.055953C793.869697 645.837996 765.71043 740.842929 741.429581 780.344123 720.994557 776.824215 700.363984 772.131004 680.580795 766.818549 694.953754 721.157516 731.32614 602.230243 749.44715 512.733314 771.120659 535.873452 792.566027 560.512811 811.045546 582.055953ZM836.17378 611.421115C846.309813 623.251918 854.425157 632.605748 858.955409 637.136001 883.790318 662.003501 940.597727 711.673319 894.447818 761.375728 892.687864 763.266049 889.852382 764.276393 887.831694 765.938572L958.327636 924.627773 1015.135046 924.627773 1000.925045 945.942773 951.255228 953.015182 855.402909 789.763137 854.881441 781.419651C845.495019 783.798848 835.358987 785.33066 824.375569 786.015086L816.358 800.420637 887.342818 921.075273 912.210319 953.015182 873.165409 942.390273 791.523091 807.493046 803.353894 786.797288C794.586715 786.63433 785.493619 785.949903 776.270155 785.069926 788.687609 753.260384 817.759445 676.734969 836.17378 611.421115Z"></path>
+  </symbol>
+  <symbol id="spider-food-icon-dark" viewBox="0 0 1210 1024">
+    <path fill="#1afa29" d="M1132.237181 239.614501C961.880136 370.959228 720.538273 381.584137 688.598364 385.136637 656.658455 388.689137 496.926318 374.511729 450.809001 392.241637 404.659092 410.004138 390.449091 363.854228 390.449091 363.854228 390.449091 363.854228 844.778001 47.975047 1139.342181 87.019956 1139.342181 87.019956 1302.626818 108.302365 1132.237181 239.614501ZM692.150864 172.182183C514.688819 253.824501 404.659092 335.466819 404.659092 335.466819 404.659092 335.466819 397.554091 353.196728 379.824183 328.361819 379.824183 328.361819 649.553455 115.407365 830.568 55.080047 1011.582546-5.279863 1093.224864-8.832363 1107.402273 12.482638 1121.612273 33.765047 1086.119864 69.257456 1086.119864 69.257456 1086.119864 69.257456 869.612909 90.572456 692.150864 172.182183ZM433.046501 495.166364C443.704001 530.658773 429.494 640.688501 386.896591 662.003501 379.20494 665.849327 368.091155 668.326299 355.315191 669.858111L369.166683 701.015818 283.971864 992.060091 259.136955 1024 223.644546 1020.4475 255.584455 995.612591 344.331774 722.330819 323.016773 679.73341 351.37159 670.281804C331.458035 672.335084 308.089755 672.2699 286.546612 671.292148L294.629364 711.673319 138.449728 992.060091 95.88491 981.435183 124.272319 974.330182 269.794456 701.015818 259.136955 672.62841 263.764983 669.988478C233.910946 667.804831 213.573697 664.741208 223.644546 665.523409 248.93574 667.544098 261.28801 579.807123 216.539546 548.421274 190.498743 530.137305 124.272319 537.763774 124.272319 537.763774 124.272319 537.763774 198.809637 399.346637 372.719183 353.196728 372.719183 353.196728 372.719183 388.689137 390.449091 402.899137 408.211592 417.076546 422.389 459.673955 433.046501 495.166364ZM134.92982 658.451001 0.032592 853.642955 95.88491 669.075909 134.92982 658.451001ZM134.766861 566.183774C145.685095 555.200356 160.807664 548.421274 177.494637 548.421274 210.835991 548.421274 237.854547 575.439829 237.854547 608.748592 237.854547 642.057354 210.835991 669.075909 177.494637 669.075909 159.080302 669.075909 142.588879 660.797607 131.540278 647.760909 120.589452 658.744327 105.499475 665.523409 88.77991 665.523409 55.438556 665.523409 28.452592 638.537445 28.452592 605.196092 28.452592 571.887329 55.438556 544.868774 88.77991 544.868774 107.194246 544.868774 123.685668 553.147077 134.766861 566.183774ZM150.899774 630.031C159.699545 630.031 166.869729 619.732009 166.869729 606.988637 166.869729 594.245266 159.699545 583.913683 150.899774 583.913683 142.067411 583.913683 134.92982 594.245266 134.92982 606.988637 134.92982 619.732009 142.067411 630.031 150.899774 630.031ZM65.704956 583.913683C56.872593 583.913683 49.735001 594.245266 49.735001 606.988637 49.735001 619.732009 56.872593 630.031 65.704956 630.031 74.537318 630.031 81.67491 619.732009 81.67491 606.988637 81.67491 594.245266 74.537318 583.913683 65.704956 583.913683ZM450.809001 612.301092C482.74891 505.823865 422.389 417.076546 422.389 417.076546 521.989369 385.788472 578.047169 404.659092 623.871161 422.519367 621.035679 473.916547 608.194532 602.099876 549.724944 707.892676 536.981572 698.343295 524.694484 688.402814 513.645883 678.364556L514.688819 679.73341 425.9415 896.240364 436.599001 924.627773 401.106592 910.450364 491.35313 657.049556C466.518221 632.116872 450.809001 612.301092 450.809001 612.301092ZM657.896941 435.393106C672.986919 440.901111 693.519717 457.392533 715.714695 478.544575 698.897355 557.579554 667.283364 695.931506 640.688501 754.922563 632.899074 752.315223 624.653363 749.805659 617.613546 747.165728 606.988637 743.189535 596.461504 737.909672 586.09733 732.043159 610.443362 673.57357 665.71896 528.279576 657.896941 435.393106ZM811.045546 582.055953C793.869697 645.837996 765.71043 740.842929 741.429581 780.344123 720.994557 776.824215 700.363984 772.131004 680.580795 766.818549 694.953754 721.157516 731.32614 602.230243 749.44715 512.733314 771.120659 535.873452 792.566027 560.512811 811.045546 582.055953ZM836.17378 611.421115C846.309813 623.251918 854.425157 632.605748 858.955409 637.136001 883.790318 662.003501 940.597727 711.673319 894.447818 761.375728 892.687864 763.266049 889.852382 764.276393 887.831694 765.938572L958.327636 924.627773 1015.135046 924.627773 1000.925045 945.942773 951.255228 953.015182 855.402909 789.763137 854.881441 781.419651C845.495019 783.798848 835.358987 785.33066 824.375569 786.015086L816.358 800.420637 887.342818 921.075273 912.210319 953.015182 873.165409 942.390273 791.523091 807.493046 803.353894 786.797288C794.586715 786.63433 785.493619 785.949903 776.270155 785.069926 788.687609 753.260384 817.759445 676.734969 836.17378 611.421115Z"></path>
+  </symbol>
+</svg>
+<div id="spider-stage" aria-hidden="true"></div>
+<button class="spider-toggle" id="spider-toggle" type="button" data-i18n-root aria-pressed="true" aria-label="隐藏蜘蛛" title="隐藏蜘蛛">
+  <svg class="spider-toggle-icon" viewBox="0 0 1165 1024" fill="currentColor" aria-hidden="true">
+    <path d="M1060.050021 497.407087L834.03862 106.005002l52.755494-91.379588L861.5604 0.052001l-52.755494 91.327587H356.743103L303.987609 0l-25.233715 14.573413 52.768495 91.431589L105.536989 497.407087H0v29.146825h105.536989l225.9984 391.454086-52.781495 91.418589 25.233715 14.573413 52.768494-91.405589h452.022802l52.768494 91.405589 25.233715-14.573413-52.768495-91.392588L1060.050021 526.540912h105.56299v-29.133825z m-275.516803-364.010309l-48.582376 84.151383H429.597166l-48.569375-84.125382zM550.084579 484.523722l-7.436211 12.883365h-97.138751L501.515203 400.41134z m-23.400663-98.724796h112.076174l-48.569376 84.112382h-14.885421z m15.91245 140.741986l7.449211 12.909365-48.569375 84.112382-56.018587-97.021747z m32.669926 27.495778h14.911422l48.569376 84.125383h-111.998172z m40.158137-14.560412l7.475212-13.000368h97.138751l-56.031587 97.060749z m7.475212-42.082192l-7.462212-12.922366 48.569376-84.112382 56.031587 97.034748z m40.158137-153.677352H502.45123l-48.556376-84.112382h257.771301z m-185.905265 14.612414l-80.290274 139.103939h-97.047748l128.859649-223.203321z m-80.199271 168.211764l80.303274 139.103939-48.582376 84.099382-128.859649-223.203321z m105.523988 153.664352h160.593548l48.569376 84.125382H453.907855z m185.905265-14.547412l80.316275-139.10394h97.138751l-128.950652 223.229322z m80.251273-168.250765l-80.316275-139.10394 48.569376-84.112382 128.87265 223.216322zM355.807077 148.022192l48.582375 84.086381-153.170337 265.298514h-97.125751z m0 727.916615L154.106364 526.540912h97.112751l153.144337 265.207511z m25.233714 14.573413l48.556375-84.112383h306.340676l48.556375 84.112383z m428.687141-14.547412l-48.569376-84.112382 153.183338-265.311514h97.138751z m104.600962-378.557721l-153.144337-265.298514 48.569375-84.125382 201.726713 349.423896z"></path>
+  </svg>
+  <svg class="spider-off-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <line x1="3" y1="3" x2="21" y2="21"></line>
+  </svg>
+</button>
+<script>
+  window.__spiderConfig = {
+    size:  0.5 ,
+    speed:  1.25 ,
+    followIdleTimeout:  8 
+  };window.__spiderRewardConfig = {
+    enabled:  true ,
+    interval:  60 
+  };
+  (function () {
+    var KEY = 'kong-htop-spider-enabled';
+    var toggle = document.getElementById('spider-toggle');
+    var stage = document.getElementById('spider-stage');
+    var enabled = true;
+    try {
+      var stored = localStorage.getItem(KEY);
+      if (stored === '0') enabled = false;
+    } catch (e) {}
+    window.__spiderEnabled = enabled;
+    var loaded = false;
+
+    function renderToggle() {
+      toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      var i18n = window.KH_I18N || {};
+      var label = enabled ? (i18n.hideSpider || '隐藏蜘蛛') : (i18n.showSpider || '显示蜘蛛');
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+    }
+    function loadModule() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = '\/spider\/app.js?v=1797071212';
+      document.body.appendChild(s);
+    }
+    function apply() {
+      renderToggle();
+      if (enabled) {
+        loadModule();
+        stage.style.display = '';
+        if (window.__spider) window.__spider.state.paused = false;
+      } else {
+        stage.style.display = 'none';
+        if (window.__spider) window.__spider.state.paused = true;
+      }
+    }
+    toggle.addEventListener('click', function () {
+      enabled = !enabled;
+      try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
+      window.__spiderEnabled = enabled;
+      apply();
+    });
+    apply();
+  })();
+</script>
+<script defer src="/spider/reward.js?v=1797071212"></script>
 
     </body>
 </html>

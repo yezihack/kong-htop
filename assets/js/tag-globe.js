@@ -1,4 +1,4 @@
-/* 标签地球：把标签云排布成可旋转的 3D 球体，文章数越多越突出 */
+/* 标签 3D 照片球：把标签下的文章封面排布成可旋转的球面照片墙 */
 (function () {
   'use strict';
 
@@ -13,38 +13,87 @@
 
   var sphere = document.createElement('div');
   sphere.className = 'tag-globe';
-  while (container.firstChild) sphere.appendChild(container.firstChild);
+  Array.prototype.slice.call(container.childNodes).forEach(function (child) {
+    sphere.appendChild(child);
+  });
   container.appendChild(sphere);
 
   var hint = document.createElement('p');
   hint.className = 'tag-globe-hint';
-  hint.textContent = '拖动旋转 · 滚轮翻滚 · 悬停暂停 · 数字越大越突出';
+  var i18n = window.KH_I18N || {};
+  hint.textContent = i18n.tagGlobeHint || '拖动旋转 · 滚轮翻滚 · 悬停暂停 · 点击标签查看文章';
   container.parentNode.appendChild(hint);
 
+  // 每个标签按文章数取权重，并把文章封面作为该标签的照片；没有封面时降级为文字标签。
   var nodes = items.map(function (el, i) {
     var weight = Number(el.getAttribute('data-weight') || 0) / 100;
+    var covers = [];
+    try {
+      covers = JSON.parse(el.getAttribute('data-covers') || '[]');
+    } catch (error) {
+      covers = [];
+    }
+    covers = covers.filter(function (url) { return typeof url === 'string' && url; });
+
+    var count = Number(el.getAttribute('data-count') || 0);
+    if (!covers.length) {
+      count = 1;
+    } else {
+      count = Math.min(4, Math.max(1, covers.length, Math.round(weight * 4)));
+    }
+
+    var cards = [];
+    for (var c = 0; c < count; c++) {
+      var card = document.createElement('span');
+      card.className = 'tag-globe-card';
+      if (weight > 0.58) card.classList.add('tag-globe-card--major');
+      if (covers.length) {
+        var img = document.createElement('img');
+        img.src = covers[c % covers.length];
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        card.appendChild(img);
+      } else {
+        var text = document.createElement('span');
+        text.className = 'tag-globe-card-text';
+        text.textContent = el.querySelector('.tag-name') ? el.querySelector('.tag-name').textContent : el.textContent;
+        card.appendChild(text);
+      }
+      sphere.appendChild(card);
+      cards.push(card);
+    }
+
     var y = items.length === 1 ? 0 : 1 - (i / (items.length - 1)) * 2;
     var ring = Math.sqrt(Math.max(0, 1 - y * y));
     var theta = goldenAngle * i;
+    var direction = {
+      x: Math.cos(theta) * ring,
+      y: y,
+      z: Math.sin(theta) * ring
+    };
 
-    var minor = weight < 0.2;
-    el.classList.add('tag-globe-item');
-    if (minor) el.classList.add('tag-globe-item--minor');
-    if (weight > 0.58) el.classList.add('tag-globe-item--major');
-    el.style.fontSize = (0.52 + Math.pow(weight, 0.8) * 0.88).toFixed(2) + 'rem';
+    var offsetAngle = goldenAngle * 0.35;
 
     return {
       el: el,
-      x: Math.cos(theta) * ring,
-      y: y,
-      z: Math.sin(theta) * ring,
-      forwardOffset: weight * 26,
-      opacityFactor: minor ? 0.58 : 1
+      cards: cards,
+      offsetAngle: offsetAngle,
+      direction: direction,
+      forwardOffset: weight * 24,
+      opacityFactor: covers.length ? 1 : 0.82
     };
   });
 
+  // 封面同时隐藏原文字标签，未找到封面的标签继续以文字卡片展示。
+  items.forEach(function (el) {
+    el.classList.add('tag-globe-item');
+    el.setAttribute('aria-hidden', 'true');
+    el.tabIndex = -1;
+  });
+
   var radius = 260;
-  var rotX = -0.22;
+  var rotX = -0.18;
   var rotY = 0.35;
   var paused = false;
   var dragging = false;
@@ -56,30 +105,48 @@
   function resize() {
     var width = container.clientWidth || 900;
     var height = container.clientHeight || 600;
-    radius = Math.max(150, Math.min(width * 0.34, height * 0.42, 300));
-    sphere.style.width = radius * 2 + 60 + 'px';
-    sphere.style.height = radius * 2 + 60 + 'px';
+    radius = Math.max(150, Math.min(width * 0.42, height * 0.5, 400));
+    sphere.style.width = radius * 2 + 120 + 'px';
+    sphere.style.height = radius * 2 + 120 + 'px';
   }
 
-  function render() {
+  function project(x, y, z) {
     var cosY = Math.cos(rotY);
     var sinY = Math.sin(rotY);
     var cosX = Math.cos(rotX);
     var sinX = Math.sin(rotX);
+    var yawX = x * cosY - z * sinY;
+    var yawZ = x * sinY + z * cosY;
+    var tiltedY = y * cosX - yawZ * sinX;
+    var depthZ = y * sinX + yawZ * cosX;
+    return {
+      x: yawX,
+      y: tiltedY,
+      z: depthZ,
+      depth: (depthZ + 1) / 2
+    };
+  }
 
+  function render() {
     nodes.forEach(function (node) {
-      var yawX = node.x * cosY - node.z * sinY;
-      var yawZ = node.x * sinY + node.z * cosY;
-      var tiltedY = node.y * cosX - yawZ * sinX;
-      var depthZ = node.y * sinX + yawZ * cosX;
-      var depth = (depthZ + 1) / 2;
+      node.cards.forEach(function (card, i) {
+        var angle = node.offsetAngle + (i * Math.PI * 2) / node.cards.length;
+        var spread = node.cards.length > 1 ? 0.12 : 0;
+        var x = node.direction.x + Math.cos(angle) * spread;
+        var y = node.direction.y + Math.sin(angle) * spread;
+        var length = Math.sqrt(x * x + y * y + node.direction.z * node.direction.z) || 1;
+        var p = project(x / length, y / length, node.direction.z / length);
 
-      node.el.style.transform =
-        'translate3d(' + (yawX * radius).toFixed(1) + 'px,' +
-        (tiltedY * radius).toFixed(1) + 'px,' +
-        (depthZ * radius + node.forwardOffset).toFixed(1) + 'px) translate(-50%, -50%)';
-      node.el.style.opacity = ((0.3 + depth * 0.7) * node.opacityFactor).toFixed(2);
-      node.el.style.zIndex = String(Math.round(depth * 100));
+        card.style.transform =
+          'translate3d(' + (p.x * radius).toFixed(1) + 'px,' +
+          (p.y * radius).toFixed(1) + 'px,' +
+          (p.z * radius + node.forwardOffset).toFixed(1) + 'px) translate(-50%, -50%)';
+        card.style.opacity = (0.18 + p.depth * 0.82) * node.opacityFactor;
+        card.style.zIndex = String(Math.round(p.depth * 1000));
+      });
+
+      node.el.style.opacity = '0';
+      node.el.style.pointerEvents = 'none';
     });
   }
 
@@ -106,6 +173,18 @@
     window.setTimeout(function () { moved = false; }, 0);
     resume();
   }
+
+  // 给每张卡片补上可点击的标签链接；拖拽时阻止误触。
+  nodes.forEach(function (node) {
+    node.cards.forEach(function (card) {
+      var link = document.createElement('a');
+      link.className = 'tag-globe-card-link';
+      link.href = node.el.getAttribute('href');
+      link.title = node.el.getAttribute('title') || '';
+      while (card.firstChild) link.appendChild(card.firstChild);
+      card.appendChild(link);
+    });
+  });
 
   container.classList.add('is-globe');
   resize();

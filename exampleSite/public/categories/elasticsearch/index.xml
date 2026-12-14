@@ -5,7 +5,7 @@
     <link>https://example.com/categories/elasticsearch/</link>
     <description>Recent content in elasticsearch on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Wed, 03 Jul 2024 10:07:22 +0800</lastBuildDate><atom:link href="https://example.com/categories/elasticsearch/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Helm 部署 elasticsearch 集群</title>
@@ -30,61 +30,6 @@
 dockerhub es dockerhub kibana github ik analysis Docker 创建网络栈 后面创建 elaticsearch, kibana 需要用到。
 docker network create es-network Elasticsearch 安装 docker pull elasticsearch:7.14.1 docker run -d --name elasticsearch --net es-network -p 9200:9200 -p 9300:9300 -e &amp;#34;discovery.type=single-node&amp;#34; elasticsearch:7.14.1 --net es-network 使用刚创建的网络栈 -e &amp;quot;discovery.type=single-node&amp;quot; 设置配置参数为单结点集群 --name elasticsearch 设置容器名称 -p 9200:9200 设置端口映射，前为宿主机端口，后为容器里的端口。 -d 后台运行模式 elasticsearch:7.14.1 镜像名称，通过docker images 查看，若没有会自动下载 查看日志，发现一处警告： docker logs elasticsearch
 { &amp;#34;type&amp;#34;:&amp;#34;deprecation.elasticsearch&amp;#34;, &amp;#34;timestamp&amp;#34;:&amp;#34;2021-09-15T03:55:39,835Z&amp;#34;, &amp;#34;level&amp;#34;:&amp;#34;DEPRECATION&amp;#34;, &amp;#34;component&amp;#34;:&amp;#34;o.</description>
-    </item>
-    
-    <item>
-      <title>elasticsearch 分词器</title>
-      <link>https://example.com/posts/es-analyzer/</link>
-      <pubDate>Thu, 23 Jul 2020 20:07:29 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-analyzer/</guid>
-      <description>介绍 Character Filter 在 Tokenizer 之前对文本进行处理, 例如增加删除及替换字符, 可以配置多个 Character Filters, 会影响 Tokenizer 的 position 和 offset 信息
-自带: html_strip, mapping, pattern replace
-Tokenizer 将原始的文本按照一定的规则, 切分为词 (term or token)
-自带: whitespace, standard/ pattern/ keyword/ path hierarchy
-Token Filter 将 Tokenizer 输出的单词 (term), 进行增加, 修改, 删除.
-如自带的 lowercase, stop, synonym(添加近义词)
-定义分词器 过滤html标签 # 自定义分词器POST _analyze{&amp;#34;tokenizer&amp;#34;: &amp;#34;keyword&amp;#34;,&amp;#34;char_filter&amp;#34;: [&amp;#34;html_strip&amp;#34;],&amp;#34;text&amp;#34;:&amp;#34;&amp;lt;b&amp;gt;hello world&amp;lt;/b&amp;gt;&amp;#34;} 过滤之后的结果
-{&amp;#34;tokens&amp;#34; : [{&amp;#34;token&amp;#34; : &amp;#34;hello world&amp;#34;,&amp;#34;start_offset&amp;#34; : 3,&amp;#34;end_offset&amp;#34; : 18,&amp;#34;type&amp;#34; : &amp;#34;word&amp;#34;,&amp;#34;position&amp;#34; : 0}]} 替换 将一个字符替换成其它字符</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch Mapping学习</title>
-      <link>https://example.com/posts/es-mapping/</link>
-      <pubDate>Thu, 23 Jul 2020 19:49:49 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-mapping/</guid>
-      <description>Mapping的定义 可以对索引的数据字段设置类型, 还可以设置不变索引.也就是说不被搜索到.
-PUT users {&amp;#34;mappings&amp;#34;: {&amp;#34;properties&amp;#34;: {&amp;#34;firstName&amp;#34;:{&amp;#34;type&amp;#34;: &amp;#34;text&amp;#34;},&amp;#34;lastName&amp;#34;:{&amp;#34;type&amp;#34;: &amp;#34;text&amp;#34;},&amp;#34;mobile&amp;#34;:{&amp;#34;type&amp;#34;: &amp;#34;text&amp;#34;,&amp;#34;index&amp;#34;: false # 设置不变索引的字段}}}} 结果
-{&amp;#34;acknowledged&amp;#34; : true,&amp;#34;shards_acknowledged&amp;#34; : true,&amp;#34;index&amp;#34; : &amp;#34;users&amp;#34;} 添加真实数据.
-PUT users/_doc/1{&amp;#34;firstName&amp;#34;:&amp;#34;sg&amp;#34;,&amp;#34;lastName&amp;#34;:&amp;#34;foot&amp;#34;,&amp;#34;mobile&amp;#34;:&amp;#34;123&amp;#34;} 对已经禁止索引的mobile字段查询
-POST /users/_search{&amp;#34;query&amp;#34;: {&amp;#34;match&amp;#34;: {&amp;#34;mobile&amp;#34;: &amp;#34;123&amp;#34;}}} 结果显示报错是:
-{&amp;#34;error&amp;#34; : {&amp;#34;root_cause&amp;#34; : [{&amp;#34;type&amp;#34; : &amp;#34;query_shard_exception&amp;#34;,&amp;#34;reason&amp;#34; : &amp;#34;failed to create query: Cannot search on field [mobile] since it is not indexed.</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(六) cerebro 集群管理工具</title>
-      <link>https://example.com/posts/es-cerebro/</link>
-      <pubDate>Wed, 22 Jul 2020 15:32:52 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-cerebro/</guid>
-      <description>之前介绍过head, hd 软件, 两种都不如今天的主角(cerebro), 也推荐使用. 言归正传. 开始吧.
-介绍 源码: https://github.com/lmenezes/cerebro
-下载二进制包: https://github.com/lmenezes/cerebro/releases
-集群名称 节点数 索引数 分片数 文档数 磁盘剩余量 节点名称,实心的星为主节点(即master节点), 空心的星为副节点(cluster节点) master 节点才有权限修改集群的状态 实线的方块代表主分片 虚线的方块代表副本分片 图片最上面有一条为黄色的线. 表示服务的健康状态. 在elasticsearch里有三种颜色
-green 绿色为健康状态 所有的主分片和副本分片都已分配。你的集群是 100% 可用的。 yellow 黄色为亚健康状态 所有的主分片已经分片了，但至少还有一个副本是缺失的。不会有数据丢失，所以搜索结果依然是完整的。不过，你的高可用性在某种程度上被弱化。如果 更多的 分片消失，你就会丢数据了。把 yellow 想象成一个需要及时调查的警告。 red 红色为非健康状态 至少一个主分片（以及它的全部副本）都在缺失中。这意味着你在缺少数据：搜索只能返回部分数据，而分配到这个分片上的写入请求会返回一个异常。 安装 # 下载二进制包cd /usr/localwget https://github.com/lmenezes/cerebro/releases/download/v0.9.2/cerebro-0.9.2.zipunzip cerebro-0.9.2.zip 修改配置文件 vim conf/application.conf# 大约70行. 去掉 # 可以配置多个.hosts = [{host = &amp;#34;http://127.0.0.1:9200&amp;#34; # 设置 elasticsearch 地址name = &amp;#34;Localhost cluster&amp;#34; # 显示名称# headers-whitelist = [ &amp;#34;x-proxy-user&amp;#34;, &amp;#34;x-proxy-roles&amp;#34;, &amp;#34;X-Forwarded-For&amp;#34; ]}# Example of host with authentication#{# host = &amp;#34;http://some-authenticated-host:9200&amp;#34;# name = &amp;#34;Secured Cluster&amp;#34;# auth = {# username = &amp;#34;username&amp;#34;# password = &amp;#34;secret-password&amp;#34;# }#}] 启动 bin/cerebroor nohup bin/cerebro &amp;amp; </description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(五) HD 可视化界面</title>
-      <link>https://example.com/posts/es-hd/</link>
-      <pubDate>Wed, 22 Jul 2020 11:33:08 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-hd/</guid>
-      <description>效果 图表格式显示, 展示比较丰富 可以自定义elasticsearch 的地址, 并显示服务的健康状态 安装使用 下载地址
-wget https://github.com/360EntSecGroup-Skylar/ElasticHD/releases/tag/1.4 linux &amp;amp; maxOS
-Step1: Download the corresponding elasticHD version，unzip xxx_elasticHd_xxx.zipStep2: chmod 0777 ElasticHDStep3: exec elastichd ./ElasticHD -p 127.0.0.1:9800# 指定127.0.0.1地址与 9800 端口. window
-Step1: Download the corresponding elasticHD version，Double click zip package to unzipStep2: exec elastichd ./ElasticHD -p 127.0.0.1:9800 # 指定127.0.0.1地址与 9800 端口. nginx 代理 vim hd.conf upstream hd_server { server 127.0.0.1:9800 weight=1 max_fails=3 fail_timeout=60; } server { listen 80; server_name hd.</description>
     </item>
     
     <item>

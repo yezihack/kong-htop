@@ -7,7 +7,9 @@
     (resources.Get "css/lib/katex.css")
     (resources.Get "css/tabs.css")
     (resources.Get "css/custom.css")
+    (resources.Get "css/favorites.css")
     (resources.Get "css/floating-menu.css")
+    (resources.Get "css/related-posts.css")
   | resources.Concat "css/bundle.css" | minify | fingerprint }}
 
 <link type="text/css" rel="stylesheet" href="{{ $css_bundle.RelPermalink }}">

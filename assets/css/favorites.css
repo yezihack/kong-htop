@@ -1,0 +1,266 @@
+/* ==========================================================================
+   收藏功能：文章目录底部入口、收藏抽屉
+   使用主题已有 CSS 变量，自动适配明暗主题。
+   ========================================================================== */
+
+.favorites-overlay,
+.favorites-drawer,
+.favorites-toast {
+    font-family: inherit;
+}
+
+.favorites-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(0, 0, 0, 0.55);
+}
+.favorites-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9001;
+    width: min(390px, 92vw);
+    padding: 1.5rem 1.25rem 2rem;
+    border-left: 1px solid rgba(128, 128, 128, 0.35);
+    background: var(--bkg-color);
+    color: var(--text-color);
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.28);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.favorites-drawer::-webkit-scrollbar {
+    display: none;
+}
+.favorites-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+.favorites-drawer-head h2 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+.favorites-drawer-head h2 span {
+    color: var(--link-color);
+    font-size: 0.85rem;
+}
+.favorites-close {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.favorites-close:hover {
+    border-color: var(--link-color);
+    color: var(--link-color);
+}
+.favorites-empty {
+    color: var(--list-color);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+.favorites-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.favorites-item {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+}
+.favorites-item-title {
+    display: block;
+    color: var(--text-color);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    text-decoration: none;
+}
+.favorites-item-title:hover {
+    color: var(--link-color);
+}
+.favorites-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+    color: var(--list-color);
+    font-size: 0.75rem;
+}
+.favorites-item-meta button {
+    border: 0;
+    background: transparent;
+    color: var(--link-color);
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+.favorites-item-meta button:hover {
+    text-decoration: underline;
+}
+
+.favorites-toast {
+    position: fixed;
+    top: 1.2rem;
+    left: 50%;
+    z-index: 9002;
+    transform: translate(-50%, -12px);
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--link-color);
+    border-radius: 999px;
+    background: var(--bkg-color);
+    color: var(--link-color);
+    font-size: 0.82rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.favorites-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* 文章目录底部：三个动作包在同一个胶囊外框里 */
+.article-toc .toc-actions {
+    --toc-action-bg: rgba(255, 255, 255, 0.92);
+    --toc-action-border: rgba(15, 23, 42, 0.1);
+    --toc-action-hover-bg: rgba(38, 139, 210, 0.12);
+    --toc-action-hover-color: var(--link-color);
+    --toc-action-hover-border: var(--link-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0.75rem auto 0;
+    padding: 6px 8px;
+    border: 1px solid var(--surface-border, rgba(15, 23, 42, 0.09));
+    border-radius: 999px;
+    background: var(--surface-bg, var(--toc-action-bg));
+    box-shadow: var(--surface-shadow, none);
+}
+body.dark-theme .article-toc .toc-actions {
+    --toc-action-bg: rgba(255, 255, 255, 0.06);
+    --toc-action-border: rgba(255, 255, 255, 0.14);
+    --toc-action-hover-bg: rgba(38, 139, 210, 0.14);
+    --toc-action-hover-color: var(--link-color);
+    --toc-action-hover-border: var(--link-color);
+    border-color: rgba(224, 163, 60, 0.55);
+    background: rgba(0, 0, 0, 0.25);
+}
+.article-toc .toc-actions .toc-back-to-top,
+.article-toc .toc-favorite,
+.article-toc .toc-favorites {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    background: var(--toc-action-bg);
+    border: 1px solid var(--toc-action-border);
+    border-radius: 50% !important;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.article-toc .toc-actions .toc-back-to-top:hover,
+.article-toc .toc-favorite:hover,
+.article-toc .toc-favorites:hover {
+    color: var(--toc-action-hover-color);
+    background: var(--toc-action-hover-bg);
+    border-color: var(--toc-action-hover-border);
+    transform: translateY(-2px);
+}
+.article-toc .toc-actions .toc-back-to-top:active,
+.article-toc .toc-favorite:active,
+.article-toc .toc-favorites:active {
+    transform: translateY(0);
+}
+.article-toc .toc-actions .toc-back-to-top svg,
+.article-toc .toc-favorite svg,
+.article-toc .toc-favorites svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+.article-toc .toc-favorites {
+    position: relative;
+}
+.article-toc .toc-favorites .favorites-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent, #e0a33c);
+    color: #231605;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+.article-toc .toc-favorite.is-favorited {
+    color: #b57a16;
+    background: rgba(224, 163, 60, 0.18);
+    border-color: rgba(224, 163, 60, 0.75);
+}
+body.dark-theme .article-toc .toc-favorite.is-favorited {
+    color: #e0a33c;
+    background: rgba(224, 163, 60, 0.14);
+    border-color: #e0a33c;
+}
+.article-toc .toc-favorite.is-favorited svg {
+    fill: currentColor;
+}
+
+body.favorites-open {
+    overflow: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 48em) {
+    .favorites-drawer {
+        width: 100vw;
+    }
+    .article-toc .toc-actions {
+        gap: 6px;
+        padding: 5px 6px;
+    }
+    .article-toc .toc-actions .toc-back-to-top,
+    .article-toc .toc-favorite,
+    .article-toc .toc-favorites {
+        width: 32px !important;
+        height: 32px !important;
+    }
+    .article-toc .toc-actions .toc-back-to-top svg,
+    .article-toc .toc-favorite svg,
+    .article-toc .toc-favorites svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
+
+@media print {
+    .article-toc .toc-actions,
+    .article-toc .toc-favorite,
+    .article-toc .toc-favorites {
+        display: none !important;
+    }
+}

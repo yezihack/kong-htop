@@ -17,13 +17,15 @@
 
     const HISTORY_KEY = 'kong-htop-search-history';
     const HISTORY_LIMIT = 10;
+    const i18n = window.KH_I18N || {};
+    const indexUrl = (i18n.langPrefix || '') + '/index.json';
 
     let fuse = null;
     let searchData = [];
     let searchHistory = [];
 
     // Load search index
-    fetch('/index.json')
+    fetch(indexUrl)
         .then(response => {
             if (!response.ok) {
                 throw new Error('Failed to load search index');
@@ -63,8 +65,8 @@
                         <line x1="12" y1="8" x2="12" y2="12"></line>
                         <line x1="12" y1="16" x2="12.01" y2="16"></line>
                     </svg>
-                    <p>搜索索引加载失败</p>
-                    <small>请刷新页面重试</small>
+                    <p>${i18n.searchLoadFailed || '搜索索引加载失败'}</p>
+                    <small>${i18n.searchLoadRetry || '请刷新页面重试'}</small>
                 `;
             }
         });
@@ -180,7 +182,10 @@
 
         // Show stats
         searchStats.style.display = 'block';
-        searchStats.innerHTML = `找到 <strong>${results.length}</strong> 篇相关文章`;
+        const countText = i18n.fmt
+            ? i18n.fmt('searchResultCount', {n: results.length})
+            : ('找到 <strong>' + results.length + '</strong> 篇相关文章');
+        searchStats.innerHTML = countText;
 
         // Render results
         const html = results.map(result => {
@@ -215,7 +220,7 @@
                     </div>
                     <p class="search-result-excerpt">${excerpt}...</p>
                     <div class="search-result-meta">
-                        ${item.tags ? item.tags.map(tag => `<a href="/tags/${encodeURIComponent(tag)}/" class="search-result-tag">${tag}</a>`).join('') : ''}
+                        ${item.tags ? item.tags.map(tag => `<a href="${i18n.langPrefix || ''}/tags/${encodeURIComponent(tag)}/" class="search-result-tag">${tag}</a>`).join('') : ''}
                     </div>
                 </article>
             `;

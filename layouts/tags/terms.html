@@ -1,10 +1,10 @@
 {{ define "main" -}}
-<div class="taxonomy-cloud">
+<div class="taxonomy-cloud" data-i18n-root>
     <h1 class="taxonomy-title">{{ .Title }}</h1>
 
     <p class="taxonomy-description">
-        <span class="taxonomy-count">{{ len .Data.Terms }}</span> tags,
-        <span class="taxonomy-count">{{ len .Site.RegularPages }}</span> articles
+        <span class="taxonomy-count">{{ len .Data.Terms }}</span> {{ T "tagUnit" }},
+        <span class="taxonomy-count">{{ len .Site.RegularPages }}</span> {{ T "articlesUnit" }}
     </p>
 
     <div class="tag-cloud-container">
@@ -39,12 +39,39 @@
             <!-- Calculate color depth -->
             {{ $colorWeight := mul $weight 100 | int }}
 
+            {{ $covers := slice }}
+            {{ range .Pages }}
+                {{ $cover := "" }}
+                {{ with .Params.cover }}
+                    {{ $cover = . }}
+                {{ else }}
+                    {{ with .Params.thumbnail }}
+                        {{ $cover = . }}
+                    {{ else }}
+                        {{ with .Params.image }}
+                            {{ $cover = . }}
+                        {{ end }}
+                    {{ end }}
+                {{ end }}
+                {{ if not $cover }}
+                    {{ range .Resources.ByType "image" }}
+                        {{ if not $cover }}
+                            {{ $cover = .RelPermalink }}
+                        {{ end }}
+                    {{ end }}
+                {{ end }}
+                {{ if $cover }}
+                    {{ $covers = $covers | append $cover }}
+                {{ end }}
+            {{ end }}
+
             <a href="{{ .Page.RelPermalink }}"
                class="tag-cloud-item"
                style="font-size: {{ $fontSize }}em"
                data-count="{{ $count }}"
                data-weight="{{ $colorWeight }}"
-               title="{{ $name }} ({{ $count }} articles)">
+               data-covers="{{ $covers | jsonify }}"
+               title="{{ $name }} ({{ $count }} {{ T "articlesUnit" }})">
                 <span class="tag-name">{{ $name }}</span>
                 <span class="tag-count">{{ $count }}</span>
             </a>

@@ -7,3 +7,7 @@ To let authors place YouTube and Bilibili players anywhere in a post's Markdown 
 - **Raw embed HTML** — needs `[markup.goldmark.renderer] unsafe = true` on every site; no theme control over styling or invalid input.
 - **URL auto-link** — zero syntax for authors, but risks turning ordinary links into players and needs render hooks or content rewriting.
 - **Theme shortcodes** (chosen) — explicit, no site config changes, responsive wrapper and clear error placeholders stay in the theme.
+
+## Playback policy
+
+Players do not start on their own. Both shortcodes emit `autoplay=0` in the player URL and leave the `autoplay` permission out of the iframe `allow` list, so a post's videos stay idle until the reader presses play. This also avoids surprising media start when navigating between articles. Authors who explicitly want autoplay pass `autoplay=true` (or `autoplay=1`) to the shortcode; that flips the URL parameter and restores the permission.

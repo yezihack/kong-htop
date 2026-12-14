@@ -5,7 +5,7 @@
     <link>https://example.com/tags/loki/</link>
     <description>Recent content in loki on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Wed, 14 Oct 2026 17:51:52 +0800</lastBuildDate><atom:link href="https://example.com/tags/loki/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</title>

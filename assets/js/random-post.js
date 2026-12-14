@@ -6,10 +6,13 @@
 (function() {
     'use strict';
 
+    var i18n = window.KH_I18N || {};
+    var indexUrl = (i18n.langPrefix || '') + '/index.json';
+
     // 获取所有文章列表
     async function fetchPosts() {
         try {
-            const response = await fetch('/index.json');
+            const response = await fetch(indexUrl);
             if (!response.ok) {
                 throw new Error('Failed to fetch posts');
             }
@@ -45,7 +48,7 @@
             // 显示加载状态
             randomBtn.classList.add('loading');
             const originalText = randomBtn.querySelector('.random-text').textContent;
-            randomBtn.querySelector('.random-text').textContent = '加载中...';
+            randomBtn.querySelector('.random-text').textContent = i18n.randomLoading || '加载中...';
             randomBtn.disabled = true;
 
             try {
@@ -53,7 +56,7 @@
 
                 if (posts.length === 0) {
                     console.warn('No posts found');
-                    randomBtn.querySelector('.random-text').textContent = '无文章';
+                    randomBtn.querySelector('.random-text').textContent = i18n.randomNone || '无文章';
                     setTimeout(() => {
                         randomBtn.querySelector('.random-text').textContent = originalText;
                         randomBtn.classList.remove('loading');
@@ -70,7 +73,7 @@
                 } else {
                     console.error('Invalid post selected:', randomPost);
                     console.log('Posts data:', posts);
-                    randomBtn.querySelector('.random-text').textContent = '出错了';
+                    randomBtn.querySelector('.random-text').textContent = i18n.randomError || '出错了';
                     setTimeout(() => {
                         randomBtn.querySelector('.random-text').textContent = originalText;
                         randomBtn.classList.remove('loading');
@@ -79,7 +82,7 @@
                 }
             } catch (error) {
                 console.error('Error getting random post:', error);
-                randomBtn.querySelector('.random-text').textContent = '出错了';
+                randomBtn.querySelector('.random-text').textContent = (window.KH_I18N && window.KH_I18N.randomError) || '出错了';
                 randomBtn.classList.remove('loading');
                 randomBtn.disabled = false;
                 setTimeout(() => {

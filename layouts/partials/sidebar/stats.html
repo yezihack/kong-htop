@@ -1,14 +1,14 @@
 <!-- Busuanzi site statistics (optional) -->
 {{ if .Site.Params.busuanzi_enable }}
 <div class="site-stats">
-    <div class="stats-title">📊 Site Stats</div>
+    <div class="stats-title">{{ T "siteStats" }}</div>
     <div class="stats-content">
         <div class="stats-row">
-            <span class="stats-label">Views:</span>
+            <span class="stats-label">{{ T "statsViews" }}</span>
             <span class="stats-value" id="busuanzi_value_site_pv">-</span>
         </div>
         <div class="stats-row">
-            <span class="stats-label">Visitors:</span>
+            <span class="stats-label">{{ T "statsVisitors" }}</span>
             <span class="stats-value" id="busuanzi_value_site_uv">-</span>
         </div>
     </div>

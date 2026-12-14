@@ -1,56 +1,110 @@
-<div class="info">
-    <h1 class="post-title">
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-    </h1>
-    {{ if .Date }}
-        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z0700" }}" class="post-date">
+<div class="info-header" data-i18n-root>
+    <div class="info">
+        <div class="info-grid">
+            <div class="info-main">
+                <h1 class="post-title">
+                    <a href="{{ .Permalink }}">{{ .Title }}</a>
+                </h1>
+
+                {{ if .Params.tags }}
+                <ul class="tags">
+                    {{ range .Params.tags }}
+                    <li class="tag-{{ . }}">
+                        <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}">{{ . }}</a>
+                    </li>
+                    {{ end }}
+                </ul>
+                {{ end }}
+
+                {{ $Site := .Site }}
+                {{ if .Params.series }}
+                    <p class="seriesname">
+                        {{ T "seriesLabel" }} <a href="{{ $Site.BaseURL }}series/{{ .Params.series | urlize }}">{{ .Params.series }}</a>
+                    </p>
+                {{ end }}
+
+            </div>
+        </div>
+
+        {{ if .Params.featuredImage }}
+        <p class="info-featured">
+            <img src="{{ .Params.featuredImage }}" alt="{{ .Title }}">
+        </p>
+        {{ end }}
+    </div>
+
+    <div class="info-meta">
+        {{ if .Date }}
+        <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" class="post-date">
             {{ .Date.Format "January 2, 2006" }}
         </time>
-    {{ end }}
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="meta-relative" data-relative-time="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"></span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        {{ end }}
 
-    <!-- Post statistics (word count, reading time, page views) -->
-    <div class="post-stats">
-        <span class="stat-item">
-            <span class="stat-label">Words:</span>
+        <span class="info-meta-stat">
+            <span class="stat-label">{{ T "wordsLabel" }}</span>
             <span class="stat-value">{{ .WordCount }}</span>
         </span>
-        <span class="stat-separator">·</span>
-        <span class="stat-item">
-            <span class="stat-label">Reading:</span>
-            <span class="stat-value">{{ .ReadingTime }} min</span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="info-meta-stat">
+            <span class="stat-label">{{ T "readingLabel" }}</span>
+            <span class="stat-value">{{ .ReadingTime }} {{ T "minuteShort" }}</span>
         </span>
         {{ if .Site.Params.busuanzi_enable }}
-        <span class="stat-separator">·</span>
-        <span class="stat-item busuanzi-item">
-            <span class="stat-label">Views:</span>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span class="info-meta-stat busuanzi-item">
+            <span class="stat-label">{{ T "statsViews" }}</span>
             <span class="stat-value" id="busuanzi_value_page_pv">-</span>
         </span>
         {{ end }}
     </div>
-
-    <!-- 清除浮动 -->
-    <div style="clear: both;"></div>
-
-    {{ if .Params.tags }}
-    <ul class="tags">
-        {{ range .Params.tags }}
-        <li class="tag-{{ . }}">
-            <a href="{{ "tags/" | absLangURL }}{{ . | urlize }}">{{ . }}</a>
-        </li>
-        {{ end }}
-    </ul>
-    {{ end }}
-
-    {{ $Site := .Site }}
-    {{ if .Params.series }}
-        <p class="seriesname">
-            Series: <a href="{{ $Site.BaseURL }}series/{{ .Params.series | urlize }}">{{ .Params.series }}</a>
-        </p>
-    {{ end }}
-
-    {{ if .Params.featuredImage }}
-    <p>
-        <img src="{{.Params.featuredImage}}"><br>
-    </p>
-    {{ end }}
 </div>
+
+{{ if .Date }}
+<script>
+(function () {
+    var i18n = window.KH_I18N || {};
+    function t(key, vars) { return i18n.fmt ? i18n.fmt(key, vars) : (i18n[key] || ''); }
+
+    function humanize(dateString) {
+        var then = new Date(dateString).getTime();
+        if (!isFinite(then)) return "";
+
+        var diff = Date.now() - then;
+        if (diff < 0) return t("justNow");
+
+        var minutes = Math.floor(diff / 60000);
+        if (minutes < 1) return t("justNow");
+        if (minutes < 60) return t("minutesAgo", {n: minutes});
+
+        var hours = Math.floor(minutes / 60);
+        if (hours < 24) return t("hoursAgo", {n: hours});
+
+        var days = Math.floor(hours / 24);
+        if (days === 0) return t("today");
+        if (days === 1) return t("yesterday");
+        if (days < 7) return t("daysAgo", {n: days});
+
+        var weeks = Math.floor(days / 7);
+        if (weeks < 5) return t("weeksAgo", {n: weeks});
+
+        var months = Math.floor(days / 30);
+        if (months < 12) return t("monthsAgo", {n: months});
+
+        return t("yearsAgo", {n: Math.floor(days / 365)});
+    }
+
+    function updateRelativeTime() {
+        var el = document.querySelector(".info-header .meta-relative[data-relative-time]");
+        if (!el) return;
+        var text = humanize(el.getAttribute("data-relative-time"));
+        if (text) el.textContent = text;
+    }
+
+    updateRelativeTime();
+    setInterval(updateRelativeTime, 60000);
+})();
+</script>
+{{ end }}

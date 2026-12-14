@@ -13,13 +13,18 @@
     const wrapper = toc.closest(".toc-wrapper") || toc;
     const contents = document.getElementById("contents");
     if (contents && !contents.textContent.trim()) {
-        contents.textContent = "Contents";
+        contents.textContent = (window.KH_I18N && window.KH_I18N.contents) || "Contents";
     }
 
     const entries = [];
     const seen = new Set();
 
     toc.querySelectorAll('a[href^="#"]').forEach((link) => {
+        const label = link.textContent.trim();
+        if (label && !link.title) {
+            link.title = label;
+        }
+
         const id = decodeURIComponent(link.hash.slice(1));
         if (!id || seen.has(id)) return;
 

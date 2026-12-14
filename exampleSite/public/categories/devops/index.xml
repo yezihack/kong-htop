@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>devops on Kong-Htop Example</title>
+    <title>DevOps on Kong-Htop Example</title>
     <link>https://example.com/categories/devops/</link>
-    <description>Recent content in devops on Kong-Htop Example</description>
+    <description>Recent content in DevOps on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 02 Apr 2026 17:06:36 +0800</lastBuildDate><atom:link href="https://example.com/categories/devops/index.xml" rel="self" type="application/rss+xml" />
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 17 Jun 2026 10:55:12 +0800</lastBuildDate><atom:link href="https://example.com/categories/devops/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Vercel - 现代化的 AI 云部署平台完全指南</title>
-      <link>https://example.com/posts/vercel/</link>
-      <pubDate>Thu, 02 Apr 2026 17:06:36 +0800</pubDate>
+      <title>acme.sh 完整使用指南：从泛域名到单域名证书申请与自动续期</title>
+      <link>https://example.com/posts/acme.sh/</link>
+      <pubDate>Wed, 17 Jun 2026 10:55:12 +0800</pubDate>
       
-      <guid>https://example.com/posts/vercel/</guid>
-      <description>简介 Vercel 是一个现代化的云部署平台，致力于让开发者能够更快地构建、部署和扩展网络应用。从个人项目到企业级应用，Vercel 提供了完整的工具链和基础设施支持。
-官网地址：https://vercel.com/
-什么是 Vercel？ Vercel 是一个全栈云计算平台，为开发者提供：
-核心功能 一键部署：从 Git 直接部署到全球 CDN AI 云基础设施：支持 AI 应用和模型集成 无服务器函数：轻松创建和部署后端 API 全球边缘网络：自动在全球范围内分发内容 零配置：自动识别项目类型，智能配置 实时预览：每次 Git 推送都自动生成预览链接 自动 HTTPS：所有域名都支持 SSL/TLS Vercel 的核心特点 1. 框架支持 Vercel 支持多种现代前端框架：
-框架 支持状态 推荐指数 Next.js ✅ 官方支持 ⭐⭐⭐⭐⭐ React ✅ 完美支持 ⭐⭐⭐⭐⭐ Svelte ✅ 完整支持 ⭐⭐⭐⭐ Vue/Nuxt ✅ 完整支持 ⭐⭐⭐⭐ Astro ✅ 完整支持 ⭐⭐⭐⭐ Python ✅ 支持 ⭐⭐⭐ Static HTML ✅ 支持 ⭐⭐⭐⭐ 2. 全球基础设施 60+ 个全球节点：确保内容快速交付 自动地理优化：根据用户位置选择最近的服务器 智能缓存：边缘计算和智能缓存策略 高可用性：99.</description>
+      <guid>https://example.com/posts/acme.sh/</guid>
+      <description>1. 快速导航 本文分为两个部分：
+第一部分：泛域名证书（*.example.com）的完整申请流程，适合需要一张证书覆盖所有子域名的场景 第二部分：单个域名证书的申请方法，对比 DNS-01 和 HTTP-01 两种验证方式的选择指南 为什么选 acme.sh？ CentOS 7 已 EOL，certbot 依赖繁重，acme.sh 是纯 shell 实现，零依赖、轻量、支持所有主流 DNS 服务商的 API 自动化。
+2. 第一部分：泛域名证书申请与自动续期 2.1. 场景说明 适用于这类情况：
+一个根域名（如 example.com）底下有多个子域名（zipic.example.com、api.example.com 等） 不想给每个子域名单独申请一张证书 希望一张泛域名证书 *.example.com 搞定所有现有和未来的子域名 需要证书到期后完全自动续期，不需要人工干预 2.2. 第一步：安装 acme.sh curl https://get.acme.sh | sh -s email=your@email.com source ~/.bashrc acme.sh --set-default-ca --server letsencrypt 最后一行很关键——acme.sh 新版本默认 CA 是 ZeroSSL，手动切回 Let&amp;rsquo;s Encrypt，避免后面验证流程对不上。
+2.3. 第二步：泛域名证书为什么必须用 DNS 验证 泛域名（*.example.com）只能用 DNS-01 方式验证，无法用 HTTP-01。原因很简单：HTTP-01 验证的是某一个具体子域名指向的服务器上有没有放对应文件，但泛域名涵盖的是无限多个子域名，CA 没法用 HTTP 方式逐一验证，只能让你在 DNS 里加一条 TXT 记录证明你对整个域名拥有控制权。</description>
     </item>
     
   </channel>

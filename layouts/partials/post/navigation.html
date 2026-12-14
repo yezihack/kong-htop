@@ -1,11 +1,11 @@
 <hr>
-<div class="footer">
+<div class="footer" data-i18n-root>
     {{ if .Params.series }}
     {{ $Site := .Site }}
     {{ $postTitle := .Title }}
     <p>
-    This is a post in the <b><a href="{{ $Site.BaseURL }}series/{{ .Params.series | urlize }}">{{ .Params.series }}</a></b> series.
-        <br>Other posts in this series:
+    {{ T "seriesIntroPrefix" }} <b><a href="{{ $Site.BaseURL }}series/{{ .Params.series | urlize }}">{{ .Params.series }}</a></b> {{ T "seriesIntroSuffix" }}
+        <br>{{ T "otherPostsInSeries" }}
         <ul class="series">
             {{ $seriesUrl := print "series/" (.Params.series | urlize) }}
             {{ $series := .Site.GetPage $seriesUrl }}
@@ -21,25 +21,27 @@
             {{ end }}
         </ul>
     </p>
-    {{ else }}
-        {{ if .PrevInSection }}
-            <div class="previous-post">
-                <a href="{{ .PrevInSection.Permalink }}?ref=footer">
-                    <span>« Previous</span>
-                    <br>
-                    {{ .PrevInSection.Title | truncate 50 "..."}}
-                </a>
-            </div>
-        {{ end }}
-        {{ if .NextInSection }}
-            <div class="next-post">
-                <a href="{{ .NextInSection.Permalink }}?ref=footer">
-                    <span>Next »</span>
-                    <br>
-                    {{ .NextInSection.Title | truncate 50 "..." }}
-                </a>
-            </div>
-        {{ end }}
+    {{ else if or .PrevInSection .NextInSection }}
+        <nav class="post-nav" data-scenario="{{ if and .PrevInSection .NextInSection }}both{{ else if .PrevInSection }}previous{{ else }}next{{ end }}" aria-label="{{ T "postNavAria" }}">
+            {{ if .PrevInSection }}
+            <a class="post-nav__link post-nav__link--prev" href="{{ .PrevInSection.Permalink }}?ref=footer" aria-label="{{ T "prevPost" }}：{{ .PrevInSection.Title }}">
+                <span class="post-nav__mark" aria-hidden="true">←</span>
+                <span class="post-nav__copy">
+                    <span class="post-nav__label">{{ T "prevPost" }}</span>
+                    <span class="post-nav__title">{{ .PrevInSection.Title | truncate 50 "..." }}</span>
+                </span>
+            </a>
+            {{ end }}
+            {{ if .NextInSection }}
+            <a class="post-nav__link post-nav__link--next" href="{{ .NextInSection.Permalink }}?ref=footer" aria-label="{{ T "nextPost" }}：{{ .NextInSection.Title }}">
+                <span class="post-nav__copy">
+                    <span class="post-nav__label">{{ T "nextPost" }}</span>
+                    <span class="post-nav__title">{{ .NextInSection.Title | truncate 50 "..." }}</span>
+                </span>
+                <span class="post-nav__mark" aria-hidden="true">→</span>
+            </a>
+            {{ end }}
+        </nav>
     {{ end }}
 </div>
 

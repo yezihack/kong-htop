@@ -10,16 +10,16 @@
     {{- if gt .count $maxCount }}{{ $maxCount = .count }}{{ end -}}
 {{- end -}}
 
-<div class="cat-index">
-    <p class="cat-eyebrow">Archive / Index</p>
+<div class="cat-index" data-i18n-root>
+    <p class="cat-eyebrow">{{ T "archiveIndex" }}</p>
     <h1 class="cat-title">{{ .Title }}</h1>
     <p class="cat-meta">
-        <span class="cat-stat">{{ len .Site.RegularPages }}</span> articles ·
-        <span class="cat-stat">{{ len $terms }}</span> categories · 按文章数排序
+        <span class="cat-stat">{{ len .Site.RegularPages }}</span> {{ T "articlesUnit" }} ·
+        <span class="cat-stat">{{ len $terms }}</span> {{ T "categoryUnit" }} · {{ T "sortedByArticles" }}
     </p>
     <div class="cat-rule"></div>
     <div class="cat-colhead">
-        <span>№</span><span>分类</span><span>密度</span><span class="cat-num-align">篇数</span>
+        <span>№</span><span>{{ T "colCategory" }}</span><span>{{ T "colDensity" }}</span><span class="cat-num-align">{{ T "colCount" }}</span>
     </div>
 
     <div class="cat-list">
@@ -32,7 +32,7 @@
                 <span class="cat-count">{{ $term.count }}</span>
             </div>
             <div class="cat-recent" hidden>
-                {{- range first 3 $term.pages -}}
+                {{- range $term.pages -}}
                 <div class="cat-recent-item">
                     <span class="cat-recent-date">{{ .Date.Format "2006-01-02" }}</span>
                     <a href="{{ .RelPermalink }}">{{ .Title }}</a>
@@ -42,10 +42,10 @@
         </div>
         {{- end -}}
     </div>
-    <p class="cat-hint">点击任意行进入该分类的特写 →</p>
+    <p class="cat-hint">{{ T "catHint" }}</p>
 </div>
 
-<div class="cat-focus" id="cat-focus" aria-hidden="true">
+<div class="cat-focus" id="cat-focus" data-i18n-root aria-hidden="true">
     <div class="cat-focus-card">
         <div class="cat-focus-top">
             <span class="cat-focus-num" id="cat-focus-num"></span>
@@ -53,10 +53,10 @@
             <span class="cat-focus-count" id="cat-focus-count"></span>
         </div>
         <div class="cat-focus-bar"><i id="cat-focus-bar-i"></i></div>
-        <p class="cat-focus-label">最近 3 篇</p>
+        <p class="cat-focus-label" id="cat-focus-label">{{ T "recentPosts" }}</p>
         <ul class="cat-focus-list" id="cat-focus-list"></ul>
-        <a class="cat-focus-more" id="cat-focus-more" href="#">查看该分类全部文章 →</a>
+        <a class="cat-focus-more" id="cat-focus-more" href="#">{{ T "viewAllCategory" }}</a>
     </div>
 </div>
-<button type="button" class="cat-close" id="cat-close" aria-label="关闭">ESC · 收起</button>
+<button type="button" class="cat-close" id="cat-close" data-i18n-root aria-label="{{ T "close" }}">{{ T "escCollapse" }}</button>
 {{- end }}

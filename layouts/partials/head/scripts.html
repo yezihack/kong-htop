@@ -37,6 +37,9 @@
 {{/* 新增: 文章热力图（年份切换） */}}
 {{ $js = $js | append (resources.Get "js/heatmap.js") }}
 
+{{/* 新增: 文章收藏功能 */}}
+{{ $js = $js | append (resources.Get "js/favorites.js") }}
+
 {{ $js_bundle := $js | resources.Concat "js/bundle.js" | minify | fingerprint }}
 
 <script defer language="javascript" type="text/javascript" src="{{ $js_bundle.RelPermalink }}"></script>

@@ -1,26 +1,22 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>agent on Kong-Htop Example</title>
+    <title>Agent on Kong-Htop Example</title>
     <link>https://example.com/tags/agent/</link>
-    <description>Recent content in agent on Kong-Htop Example</description>
+    <description>Recent content in Agent on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 23 Jul 2026 10:53:07 +0800</lastBuildDate><atom:link href="https://example.com/tags/agent/index.xml" rel="self" type="application/rss+xml" />
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://example.com/tags/agent/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Llama.cpp 本地部署与工具接入指南</title>
-      <link>https://example.com/posts/llama-cpp/</link>
-      <pubDate>Thu, 23 Jul 2026 10:53:07 +0800</pubDate>
+      <title>用 Google Colab 免费 GPU 跑 llama.cpp：Cloudflare 隧道接入本地 Agent 实战</title>
+      <link>https://example.com/posts/colab-llama-cpp-tunnel/</link>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0800</pubDate>
       
-      <guid>https://example.com/posts/llama-cpp/</guid>
-      <description>1. 什么是 llama.cpp https://github.com/ggml-org/llama.cpp 始于2023年的llama.cpp 是一个用 C/C++ 从零实现的 LLM 推理引擎，最初由 Georgi Gerganov 为了在 MacBook 上跑 LLaMA 而写，现在已经发展成支持几乎所有主流开源模型架构的通用推理框架。核心特点是零依赖、极致优化、跨平台——CPU、CUDA、Metal、Vulkan、ROCm 都能跑，甚至能在树莓派上跑。
-核心组件:
-llama.cpp 本体:推理引擎和 C API llama-server:内置的 HTTP server,提供 OpenAI 兼容和原生 API 量化格式 GGUF:自家的模型格式,支持 Q4_K_M、IQ2_M、IQ3_XXS 这些你已经在用的量化方案 提供丰富的工具：llama / llama-serve / llama-cli / llama-bench 命令行推理和性能测试工具 2. 安装 llama.cpp 2.1. 一键安装 https://llama.app/ 打开命令行，输入：irm https://llama.app/install.ps1 | iex
-打开命令行方式：Win+ R，输入：powershell 或 wt
-2.2. 手动安装 打开：https://github.com/ggml-org/llama.cpp/releases 下载最新的推理工具
-我的显卡是：NVIDIA 4060Ti 16GB
-首先查看显卡的CUDA版本，我的显卡是CUDA 12.2 使用命令：nvidia-smi 查看显卡信息
-我的操作系统是：Windows 64位 下载：https://github.com/ggml-org/llama.cpp/releases/download/b10082/llama-b10082-bin-win-cuda-12.4-x64.zip 加速库：https://github.com/ggml-org/llama.cpp/releases/download/b10082/cudart-llama-bin-win-cuda-12.4-x64.zip llama-b10082-bin-win-cuda-12.</description>
+      <guid>https://example.com/posts/colab-llama-cpp-tunnel/</guid>
+      <description>没有本地显卡，也能拥有属于自己的大模型推理服务。本文记录如何用 Google Colab 的免费 Tesla T4 GPU 跑起 llama.cpp，再用 Cloudflare Tunnel 把服务安全地暴露到公网，让本地 Agent 直接调用。
+运行最近最火的模型：Qwen4-35B-A3B-GGUF Colab 最大速度能达到近 50 tk/s 1.1. 整体思路 Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂、没有公网 IP。解决思路分三步：
+在 Colab 里用 llama-server 起一个 OpenAI 兼容的 HTTP 服务； 用 cloudflared 把 127.0.0.1:9931 映射成一个公网 HTTPS 地址； 本地 Agent（Claude Code / Cline / 自研程序）把这个地址当成 OpenAI Base URL 调用。 本地 Agent ──HTTPS──▶ Cloudflare 边缘节点 ──隧道──▶ Colab:9931(llama-server) 用到的地址：
+Colab：https://colab.research.google.com/ llama.cpp 安装：https://llama.app/ HuggingFace: https://huggingface.co/ Cloudflare Tunnels：https://dash.cloudflare.com/ 1.</description>
     </item>
     
   </channel>

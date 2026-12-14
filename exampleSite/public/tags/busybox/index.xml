@@ -5,7 +5,7 @@
     <link>https://example.com/tags/busybox/</link>
     <description>Recent content in busybox on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Thu, 31 Mar 2022 14:20:11 +0800</lastBuildDate><atom:link href="https://example.com/tags/busybox/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Docker busybox 镜像工具</title>

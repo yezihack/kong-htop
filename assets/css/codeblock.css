@@ -1,9 +1,9 @@
 /* Styling for the copy button displayed in code blocks */
+.copy-button,
 .copy-success {
   background: none;
   border: none;
 
-  background-image: url("/icons/copy_success.svg");
   width: 24px;
   height: 24px;
   background-size: contain;
@@ -11,30 +11,27 @@
   background-position: center;
 
   position: absolute;
-  top: 0px;
-  right: 0px;
-  z-index: 10;
-}
-
-.copy-button {
-  background: none;
-  border: none;
-
-  width: 24px;
-  height: 24px;
-  background-image: url("/icons/copy_content.svg");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-
-  position: absolute;
-  top: 0px;
-  right: 0px;
+  top: 5px;
+  right: 5px;
   z-index: 10;
 
   padding: 10px;
+}
+
+.copy-success {
+  background-image: url("/icons/copy_success.svg");
+  cursor: default;
+}
+
+.copy-button {
+  background-image: url("/icons/copy_content.svg");
   cursor: pointer;
   transition: opacity 0.3s ease;
+}
+
+/* div.highlight is the non-scrolling host for the copy button */
+div.highlight {
+  position: relative;
 }
 
 .copy-button:hover {

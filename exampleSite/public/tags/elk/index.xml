@@ -5,7 +5,7 @@
     <link>https://example.com/tags/elk/</link>
     <description>Recent content in elk on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Tue, 15 Sep 2020 12:00:27 +0800</lastBuildDate><atom:link href="https://example.com/tags/elk/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</title>
@@ -39,44 +39,6 @@ filebeat 目前支持两种 prospector 类型: stdin 和 log
 Filebeat 如何保持文件的读取状态
 Filebeat 保存每个文件的状态并经常将状态刷新到磁盘上的注册文件中。 注册文件位于 /usr/local/filebeat/data/registry/filebeat/data.json 该状态用于记住harvester正在读取的最后偏移量，并确保发送所有日志行。 如果输出（例如Elasticsearch或Logstash）无法访问，Filebeat会跟踪最后发送的行，并在输出再次可用时继续读取文件 安装 官方下载 https://www.elastic.co/cn/downloads/beats/filebeat, 一般国内都很慢, 推荐使用国内镜像下载. https://mirrors.huaweicloud.com/filebeat/ 找到对应的版本.
 我这里使用是 7.8.0 版本</description>
-    </item>
-    
-    <item>
-      <title>Filebeat 学习(二) 配置</title>
-      <link>https://example.com/posts/filebeat-config/</link>
-      <pubDate>Sat, 25 Jul 2020 17:33:29 +0800</pubDate>
-      
-      <guid>https://example.com/posts/filebeat-config/</guid>
-      <description>基于 filebeat 7.8.0
-7filebeat 监听文件的变化, 进行记录文件位移, 从而实现不断读取数据,并收割数据并输送到指定终端或服务
-配置 配置文件需要注意,分顶格写, - 表示数组, 缩进采用2个空格方式
-输出控制台 监听文件夹下的所有*.log文件, 并自定义字段, tags标识
-cd /usr/local/filebeat vim test.yml # 输入配置 filebeat.inputs: - type: log # 定义输入的类型, 可以是 stdin, log, tcp, udp, json enabled: true # 启动 paths: # 文件路径, 可以是多个路径 - /data/logs/tmp/*.log # 配置要监听读取的文件路径, *表示通配符 tags: [&amp;#34;sgfoot&amp;#34;] # 自定义标签, 可以设置多个 fields: # 自定义字段, 默认在 fields 节点下, 可以通过 fields_under_root = true 设置为跟节点 www: sgfoot # 设置字段, key =&amp;gt; value fields_under_root: false # true 为根目录, false 是在 fields 节点下.</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(六) cerebro 集群管理工具</title>
-      <link>https://example.com/posts/es-cerebro/</link>
-      <pubDate>Wed, 22 Jul 2020 15:32:52 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-cerebro/</guid>
-      <description>之前介绍过head, hd 软件, 两种都不如今天的主角(cerebro), 也推荐使用. 言归正传. 开始吧.
-介绍 源码: https://github.com/lmenezes/cerebro
-下载二进制包: https://github.com/lmenezes/cerebro/releases
-集群名称 节点数 索引数 分片数 文档数 磁盘剩余量 节点名称,实心的星为主节点(即master节点), 空心的星为副节点(cluster节点) master 节点才有权限修改集群的状态 实线的方块代表主分片 虚线的方块代表副本分片 图片最上面有一条为黄色的线. 表示服务的健康状态. 在elasticsearch里有三种颜色
-green 绿色为健康状态 所有的主分片和副本分片都已分配。你的集群是 100% 可用的。 yellow 黄色为亚健康状态 所有的主分片已经分片了，但至少还有一个副本是缺失的。不会有数据丢失，所以搜索结果依然是完整的。不过，你的高可用性在某种程度上被弱化。如果 更多的 分片消失，你就会丢数据了。把 yellow 想象成一个需要及时调查的警告。 red 红色为非健康状态 至少一个主分片（以及它的全部副本）都在缺失中。这意味着你在缺少数据：搜索只能返回部分数据，而分配到这个分片上的写入请求会返回一个异常。 安装 # 下载二进制包cd /usr/localwget https://github.com/lmenezes/cerebro/releases/download/v0.9.2/cerebro-0.9.2.zipunzip cerebro-0.9.2.zip 修改配置文件 vim conf/application.conf# 大约70行. 去掉 # 可以配置多个.hosts = [{host = &amp;#34;http://127.0.0.1:9200&amp;#34; # 设置 elasticsearch 地址name = &amp;#34;Localhost cluster&amp;#34; # 显示名称# headers-whitelist = [ &amp;#34;x-proxy-user&amp;#34;, &amp;#34;x-proxy-roles&amp;#34;, &amp;#34;X-Forwarded-For&amp;#34; ]}# Example of host with authentication#{# host = &amp;#34;http://some-authenticated-host:9200&amp;#34;# name = &amp;#34;Secured Cluster&amp;#34;# auth = {# username = &amp;#34;username&amp;#34;# password = &amp;#34;secret-password&amp;#34;# }#}] 启动 bin/cerebroor nohup bin/cerebro &amp;amp; </description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(五) HD 可视化界面</title>
-      <link>https://example.com/posts/es-hd/</link>
-      <pubDate>Wed, 22 Jul 2020 11:33:08 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-hd/</guid>
-      <description>效果 图表格式显示, 展示比较丰富 可以自定义elasticsearch 的地址, 并显示服务的健康状态 安装使用 下载地址
-wget https://github.com/360EntSecGroup-Skylar/ElasticHD/releases/tag/1.4 linux &amp;amp; maxOS
-Step1: Download the corresponding elasticHD version，unzip xxx_elasticHd_xxx.zipStep2: chmod 0777 ElasticHDStep3: exec elastichd ./ElasticHD -p 127.0.0.1:9800# 指定127.0.0.1地址与 9800 端口. window
-Step1: Download the corresponding elasticHD version，Double click zip package to unzipStep2: exec elastichd ./ElasticHD -p 127.0.0.1:9800 # 指定127.0.0.1地址与 9800 端口. nginx 代理 vim hd.conf upstream hd_server { server 127.0.0.1:9800 weight=1 max_fails=3 fail_timeout=60; } server { listen 80; server_name hd.</description>
     </item>
     
     <item>

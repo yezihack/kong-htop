@@ -1,17 +1,84 @@
 {{ define "main" -}}
-<div class="posts">
-    {{ $frontPageTypes := default (slice "posts") .Site.Params.front_page_content }}
-    {{ range (.Paginate (where .Site.RegularPages "Type" "in" $frontPageTypes)).Pages }}
-    <article class="post">
-        {{ partial "post/info.html" . }}
-        {{ .Summary }}
-        {{ if .Truncated }}
-        <div class="read-more-link">
-            <a href="{{ .RelPermalink }}">Read More…</a>
+{{ $frontPageTypes := default (slice "posts") .Site.Params.front_page_content }}
+{{ $paginator := .Paginate (where .Site.RegularPages "Type" "in" $frontPageTypes) }}
+<div class="home-post-grid">
+    {{ range $paginator.Pages }}
+    {{ $cover := .Params.featuredImage }}
+    <a class="home-post-card row-a {{ if $cover }}has-cover{{ else }}no-cover{{ end }}" href="{{ .RelPermalink }}" aria-label="{{ .Title }}">
+        <div class="row-body">
+            <h2 class="home-post-title">{{ .Title }}</h2>
+            <p class="home-post-excerpt">{{ .Summary | plainify | htmlUnescape | truncate 110 "…" }}</p>
+            <div class="home-post-meta" data-i18n-root>
+                <span class="home-post-author">{{ .Site.Params.brand | default .Site.Title }}</span>
+                <span class="sep" aria-hidden="true">|</span>
+                <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006.01.02" }}</time>
+                <span aria-hidden="true">·</span>
+                <span class="home-post-relative" data-relative-time="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}"></span>
+                <span aria-hidden="true">·</span>
+                <span>{{ .ReadingTime }} {{ T "minRead" }}</span>
+                <span class="meta-tags">
+                    {{ if .Params.tags }}
+                        {{ range first 3 .Params.tags }}
+                        <span class="home-post-tag">{{ . }}</span>
+                        {{ end }}
+                        {{ if gt (len .Params.tags) 3 }}
+                        <span class="home-post-tag-extra">+{{ sub (len .Params.tags) 3 }}</span>
+                        {{ end }}
+                    {{ else }}
+                        <span class="home-post-tag">{{ T "uncategorized" }}</span>
+                    {{ end }}
+                </span>
+            </div>
         </div>
+        {{ if $cover }}
+        <img class="home-post-cover" src="{{ $cover }}" alt="">
         {{ end }}
-    </article>
+    </a>
     {{- end }}
 </div>
+<script>
+(function () {
+    var i18n = window.KH_I18N || {};
+    function t(key, vars) { return i18n.fmt ? i18n.fmt(key, vars) : (i18n[key] || ''); }
+
+    function humanize(dateString) {
+        var then = new Date(dateString).getTime();
+        if (!isFinite(then)) return "";
+
+        var diff = Date.now() - then;
+        if (diff < 0) return t("justNow");
+
+        var minutes = Math.floor(diff / 60000);
+        if (minutes < 1) return t("justNow");
+        if (minutes < 60) return t("minutesAgo", {n: minutes});
+
+        var hours = Math.floor(minutes / 60);
+        if (hours < 24) return t("hoursAgo", {n: hours});
+
+        var days = Math.floor(hours / 24);
+        if (days === 0) return t("today");
+        if (days === 1) return t("yesterday");
+        if (days < 7) return t("daysAgo", {n: days});
+
+        var weeks = Math.floor(days / 7);
+        if (weeks < 5) return t("weeksAgo", {n: weeks});
+
+        var months = Math.floor(days / 30);
+        if (months < 12) return t("monthsAgo", {n: months});
+
+        return t("yearsAgo", {n: Math.floor(days / 365)});
+    }
+
+    function updateRelativeTimes() {
+        document.querySelectorAll(".home-post-relative[data-relative-time]").forEach(function (el) {
+            var text = humanize(el.getAttribute("data-relative-time"));
+            if (text) el.textContent = text;
+        });
+    }
+
+    updateRelativeTimes();
+    setInterval(updateRelativeTimes, 60000);
+})();
+</script>
 {{ partial "pagination.html" . }}
 {{- end }}

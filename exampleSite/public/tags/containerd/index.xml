@@ -5,7 +5,7 @@
     <link>https://example.com/tags/containerd/</link>
     <description>Recent content in containerd on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Fri, 27 Sep 2024 16:59:10 +0800</lastBuildDate><atom:link href="https://example.com/tags/containerd/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Containerd 容器安装</title>

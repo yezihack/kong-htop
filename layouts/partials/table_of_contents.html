@@ -1,14 +1,37 @@
-<div class="article-toc {{if .Site.Params.layoutReverse}}layout-reverse{{end}}">
+<div class="article-toc {{if .Site.Params.layoutReverse}}layout-reverse{{end}}" data-i18n-root>
     <div class="toc-panel">
       <div class="toc-wrapper">
-        <h4 id="contents"></h4>
+        <h4 id="contents">{{ T "contents" }}</h4>
         {{ .TableOfContents }}
       </div>
-      <button type="button" class="toc-back-to-top" aria-label="回到顶部" title="回到顶部">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="19" x2="12" y2="5"></line>
-          <polyline points="5 12 12 5 19 12"></polyline>
-        </svg>
-      </button>
+      <div class="toc-actions">
+        <button type="button" class="toc-favorite" data-favorite-button
+                data-favorite-id="{{ .RelPermalink }}"
+                data-favorite-title="{{ .Title }}"
+                data-favorite-url="{{ .Permalink }}"
+                data-favorite-date="{{ .Date.Format "2006-01-02" }}"
+                aria-pressed="false" aria-label="{{ T "favoriteArticle" }}" title="{{ T "favoriteArticle" }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </button>
+        <button type="button" class="toc-favorites" data-favorites-open aria-label="{{ T "myFavorites" }}" title="{{ T "myFavorites" }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span class="favorites-count" data-favorites-count>0</span>
+        </button>
+        <button type="button" class="toc-back-to-top" aria-label="{{ T "backToTop" }}" title="{{ T "backToTop" }}">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 </div>

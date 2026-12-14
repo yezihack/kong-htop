@@ -14,43 +14,43 @@
     {{- $dates = $dates | append $key -}}
 {{- end -}}
 
-<section class="heatmap" aria-labelledby="heatmap-title">
+<section class="heatmap" data-i18n-root aria-labelledby="heatmap-title">
     <header class="heatmap-head">
         <div>
             <h2 class="heatmap-title" id="heatmap-title">
                 <span class="heatmap-count" id="heatmap-count">—</span>
-                <span class="heatmap-unit">contributions</span>
+                <span class="heatmap-unit">{{ T "contributions" }}</span>
             </h2>
-            <p class="heatmap-sub">每一格是一天，颜色越深，那天写的文章越多。</p>
+            <p class="heatmap-sub">{{ T "heatmapDesc" }}</p>
         </div>
         <div class="heatmap-controls">
             <label class="heatmap-select-wrap">
-                <span class="heatmap-select-label">时间范围</span>
-                <select class="heatmap-select" id="heatmap-select" aria-label="选择热力图时间范围"></select>
+                <span class="heatmap-select-label">{{ T "timeRange" }}</span>
+                <select class="heatmap-select" id="heatmap-select" aria-label="{{ T "heatmapSelectAria" }}"></select>
             </label>
         </div>
     </header>
 
-    <div class="heatmap-plot" role="img" aria-label="文章发布热力图" id="heatmap-plot">
+    <div class="heatmap-plot" role="img" aria-label="{{ T "heatmapAria" }}" id="heatmap-plot">
         <div class="heatmap-grid" id="heatmap-grid">
             <div class="heatmap-months" id="heatmap-months" aria-hidden="true"></div>
             <div class="heatmap-days" aria-hidden="true">
-                <span style="grid-row: 2">Mon</span>
-                <span style="grid-row: 4">Wed</span>
-                <span style="grid-row: 6">Fri</span>
+                <span style="grid-row: 2">{{ T "dayMon" }}</span>
+                <span style="grid-row: 4">{{ T "dayWed" }}</span>
+                <span style="grid-row: 6">{{ T "dayFri" }}</span>
             </div>
             <div class="heatmap-cells" id="heatmap-cells"></div>
         </div>
     </div>
 
     <footer class="heatmap-foot">
-        <span class="heatmap-note">共 {{ len $pages }} 篇文章 · 单日最多 {{ $max }} 篇</span>
+        <span class="heatmap-note">{{ T "heatmapNote" (dict "total" (len $pages) "max" $max) }}</span>
         <span class="heatmap-legend">
-            <span class="heatmap-legend-label">Less</span>
+            <span class="heatmap-legend-label">{{ T "less" }}</span>
             {{- range $n := seq 0 4 -}}
             <span class="heatmap-cell heatmap-level-{{ $n }}"></span>
             {{- end -}}
-            <span class="heatmap-legend-label">More</span>
+            <span class="heatmap-legend-label">{{ T "more" }}</span>
         </span>
     </footer>
 </section>

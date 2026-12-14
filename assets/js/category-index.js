@@ -13,34 +13,52 @@
   var bar = document.getElementById('cat-focus-bar-i');
   var items = document.getElementById('cat-focus-list');
   var more = document.getElementById('cat-focus-more');
+  var label = document.getElementById('cat-focus-label');
+  var card = focus.querySelector('.cat-focus-card');
+  var i18n = window.KH_I18N || {};
+  function t(key, vars, fallback) {
+    var value = i18n.fmt ? i18n.fmt(key, vars) : (i18n[key] || '');
+    return value || fallback;
+  }
 
   function open(row) {
     num.textContent = String(parseInt(row.getAttribute('data-index'), 10) + 1).padStart(2, '0');
     name.textContent = row.getAttribute('data-name');
-    count.textContent = row.getAttribute('data-count') + ' 篇';
+    count.textContent = row.getAttribute('data-count') + ' ' + t('postsUnit', null, '篇');
     bar.style.setProperty('--w', row.getAttribute('data-width') + '%');
     bar.style.width = '0';
 
     var recent = row.querySelector('.cat-recent');
+    var source = recent
+      ? Array.prototype.slice.call(recent.querySelectorAll('.cat-recent-item'))
+      : [];
+
     items.innerHTML = '';
-    if (recent) {
-      var nodes = recent.querySelectorAll('.cat-recent-item');
-      for (var i = 0; i < nodes.length; i++) {
-        var src = nodes[i];
-        var li = document.createElement('li');
-        var date = document.createElement('span');
-        date.className = 'cat-focus-date';
-        date.textContent = src.querySelector('.cat-recent-date').textContent;
-        var a = document.createElement('a');
-        a.href = src.querySelector('a').getAttribute('href');
-        a.textContent = src.querySelector('a').textContent;
-        li.appendChild(date);
-        li.appendChild(a);
-        items.appendChild(li);
-      }
-    }
+    source.forEach(function (src) {
+      var li = document.createElement('li');
+      var date = document.createElement('span');
+      date.className = 'cat-focus-date';
+      date.textContent = src.querySelector('.cat-recent-date').textContent;
+      var a = document.createElement('a');
+      a.href = src.querySelector('a').getAttribute('href');
+      a.textContent = src.querySelector('a').textContent;
+      li.appendChild(date);
+      li.appendChild(a);
+      items.appendChild(li);
+    });
 
     more.setAttribute('href', row.getAttribute('data-permalink'));
+    more.hidden = false;
+
+    var availableHeight = focus.clientHeight - 32;
+    var rendered = Array.prototype.slice.call(items.children);
+    while (rendered.length > 0 && card.offsetHeight > availableHeight) {
+      items.removeChild(rendered.pop());
+    }
+
+    var hasMore = rendered.length < source.length;
+    more.hidden = !hasMore;
+    label.textContent = rendered.length ? t('categoryRecent', {n: rendered.length}, '最近 ' + rendered.length + ' 篇') : t('noCategoryArticles', null, '暂无文章');
 
     document.body.classList.add('cat-picked');
     focus.classList.add('on');

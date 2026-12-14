@@ -9,21 +9,47 @@
 baseURL = 'https://example.com/'
 
 # 站点语言标记，写入 <html lang> 与 feed；中文站点可填 zh-CN
-languageCode = 'en-us'
+# languageCode = 'en-us'
+languageCode = 'zh-CN'
+
+# ==============================================================================
+# 多语言显示（主题内置 简体中文 / English / 日本語 界面文案）
+# ------------------------------------------------------------------------------
+# defaultContentLanguage 决定默认界面语言，也决定哪种语言直接挂在站点根目录；
+# 其它语言挂到 /en/、/ja/ 子路径下。三种语言共用 content/ 文章，
+# 只切换主题界面文案（导航、按钮、提示等），无需为每种语言复制文章。
+# 访客打开首页时，主题会按浏览器语言自动进入对应语言；界面不显示切换按钮。
+# 想增删语言，直接增删下方 [languages.xx] 配置块即可，自动跳转会同步适配。
+# ==============================================================================
+defaultContentLanguage = "zh"
 
 # 站点标题，用于页面 meta 标题、页脚等（首页标题优先用 params.brand）
 title = "Kong-Htop Example"
 
 # 使用的主题名/路径。此处的 ../.. 仅在 exampleSite/ 目录内指向主题根目录；
 # 复制到你自己的站点时改成 "kong-htop"（主题放在 themes/kong-htop）
-# theme = "../.."
-theme = "kong-htop"
+theme = "../.."
 
 # 列表页每页显示的文章数量
 paginate = 10
 
 # 列表页标题是否自动转为复数（Hugo 行为）；false 保持原样
 pluralizelisttitles = false
+
+[languages.zh]
+    languageName = "简体中文"
+    languageCode = "zh-CN"
+    weight = 1
+
+[languages.en]
+    languageName = "English"
+    languageCode = "en"
+    weight = 2
+
+[languages.ja]
+    languageName = "日本語"
+    languageCode = "ja"
+    weight = 3
 
 [Author]
     # 作者名，页脚版权处使用；留空则退回站点 title
@@ -65,14 +91,34 @@ pluralizelisttitles = false
     # 是否在首页显示文章贡献热力图；默认 true
     heatmap_enable = true
 
+    # 是否在文章正文后显示“推荐阅读”；默认 true
+    related_enable = true
+
+    # 推荐阅读最多显示几篇；权重为共享标签 x2、共享分类 x1，无匹配则整块隐藏
+    related_count = 5
+
+    # 是否显示 Araneae 蜘蛛桌宠；默认 true，单击页面令其跟随鼠标，静止 8 秒后恢复自由巡逻
+    spider_enable = true
+    # 蜘蛛身体大小（0.35 ~ 2.1）
+    spider_size = 0.5
+    # 爬行速度（0.35 ~ 3）
+    spider_speed = 1.25
+    # 跟随鼠标后，鼠标静止多少秒恢复自由巡逻
+    spider_follow_idle_timeout = 8
+    # 是否启用浏览奖励（页面掉落食物 → 点击投喂 → 蜘蛛外观成长）；默认 true
+    spider_reward_enable = true
+    # 每浏览多少秒掉落一份食物；默认 60 秒。隐藏蜘蛛时仍累计时长，显示后补发
+    spider_reward_interval = 60
+
     # 侧边栏菜单（扁平链接，无子列表）
     #   Name 菜单显示文字
     #   URL  点击跳转地址
     menu = [
-        {Name = "About", URL = "/about/"},
-        {Name = "Posts", URL = "/posts/"},
-        {Name = "Categories", URL = "/categories/"},
-        {Name = "Tags", URL = "/tags/"},
+        {Name = "主页", URL = "/"},
+        {Name = "列表", URL = "/posts/"},
+        {Name = "分类", URL = "/categories/"},
+        {Name = "标签", URL = "/tags/"},
+        {Name = "关于", URL = "/about/"},
     ]
 
     # 侧边栏是否显示 RSS 图标

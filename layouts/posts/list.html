@@ -1,50 +1,63 @@
 {{ define "main" -}}
-<div class="posts-timeline">
+{{ $yearGroups := .Pages.GroupByDate "2006" }}
+{{ $maxCount := 0 }}
+{{ range $group := $yearGroups }}
+    {{ $count := len $group.Pages }}
+    {{ if gt $count $maxCount }}
+        {{ $maxCount = $count }}
+    {{ end }}
+{{ end }}
+
+<div class="posts-timeline" data-i18n-root>
     <h1 class="posts-title">{{ .Title }}</h1>
 
     <p class="posts-description">
-        <span class="posts-count">{{ len .Pages }}</span> articles
+        <span class="posts-count">{{ len .Pages }}</span> {{ T "articlesUnit" }}
     </p>
 
-    <!-- Group articles by year -->
-    {{ range $group := .Pages.GroupByDate "2006" }}
-        {{ $year := $group.Key }}
-        {{ $yearPages := $group.Pages }}
-        {{ $count := len $yearPages }}
+    <div class="years">
+        {{ range $group := $yearGroups }}
+            {{ $year := $group.Key }}
+            {{ $yearPages := $group.Pages }}
+            {{ $count := len $yearPages }}
+            {{ $fill := 0.0 }}
+            {{ if gt $maxCount 0 }}
+                {{ $fill = div (mul (float $count) 100.0) (float $maxCount) }}
+            {{ end }}
 
-        <div class="year-section is-collapsed" data-year="{{ $year }}">
-            <!-- Year header -->
-            <button type="button" class="year-header" aria-expanded="false" aria-controls="posts-{{ $year }}">
-                <h2 class="year-title">{{ $year }}</h2>
-                <span class="year-rule" aria-hidden="true"></span>
-                <span class="year-count">{{ $count }} posts</span>
-                <span class="year-toggle" aria-hidden="true"></span>
-            </button>
+            <div class="year-section" data-year="{{ $year }}">
+                <button type="button" class="year-header" aria-expanded="false" aria-controls="posts-{{ $year }}">
+                    <h2 class="year-title">{{ $year }}</h2>
+                    <span class="year-meter" aria-hidden="true">
+                        <span class="meter-track"></span>
+                        <span class="meter-fill" style="--fill:{{ printf "%.1f" $fill }}%"></span>
+                    </span>
+                    <span class="year-chevron" aria-hidden="true"></span>
+                </button>
 
-            <!-- Article list for this year - compact list -->
-            <ul class="posts-list" id="posts-{{ $year }}">
-                {{ range $yearPages }}
-                    <li class="post-item">
-                        <a href="{{ .RelPermalink }}" class="post-item-link">
-                            <!-- Date -->
-                            <div class="post-date">{{ .Date.Format "01-02" }}</div>
-
-                            <div class="post-title">{{ .Title }}</div>
-
-                            <div class="post-meta">
-                                <!-- Tags -->
-                                {{ if .Params.tags }}
-                                    {{ range first 3 .Params.tags }}
-                                        <span class="post-tag">{{ . }}</span>
-                                    {{ end }}
-                                {{ end }}
-                            </div>
-                        </a>
-                    </li>
-                {{ end }}
-            </ul>
-        </div>
-    {{ end }}
+                <div class="posts-wrap">
+                    <ul class="posts-list" id="posts-{{ $year }}">
+                        <li class="year-list-count">{{ T "yearCount" (dict "n" $count) }}</li>
+                        {{ range $yearPages }}
+                            <li class="post-item">
+                                <a href="{{ .RelPermalink }}" class="post-item-link">
+                                    <div class="post-date">{{ .Date.Format "01-02" }}</div>
+                                    <div class="post-title" title="{{ .Title }}">{{ .Title }}</div>
+                                    <div class="post-meta">
+                                        {{ if .Params.tags }}
+                                            {{ range first 3 .Params.tags }}
+                                                <span class="post-tag">{{ . }}</span>
+                                            {{ end }}
+                                        {{ end }}
+                                    </div>
+                                </a>
+                            </li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+        {{ end }}
+    </div>
 </div>
 
 {{ partial "heatmap.html" . }}

@@ -5,7 +5,7 @@
     <link>https://example.com/categories/docker/</link>
     <description>Recent content in docker on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
+    <language>zh-CN</language>
     <lastBuildDate>Fri, 28 Nov 2025 19:51:27 +0800</lastBuildDate><atom:link href="https://example.com/categories/docker/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</title>
@@ -66,7 +66,7 @@ FROM progrium/busybox RUN opkg-install curl bash git CMD [&amp;#34;/bin/bash&amp
       <description>php 环境需要与 nginx 配合安装，共享 nginx 解析的目录(www)
 基本参数 -d 后台启动 --name 定义一个别名 -v 挂载目录 --link 链接其它 docker 容器名称 安装 php 即安装 php-fpm 环境
 docker search php
-docker run --name dev-phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
+docker run --name dev- phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
 docker run --name dev-nginx-php -p 8080:80 -d -v /d/local/nginx/www:/usr/share/nginx/html:ro -v /d/local/nginx/conf.d:/etc/nginx/conf.d:ro --link dev-phpfpm:php nginx /d/local/nginx/www , /d/local/nginx/conf.d是宿主机的目录，可以自定义。 /usr/share/nginx/html, /etc/nginx/conf.d 是 nginx 里的固定目录，不能更改。 --link dev-phpfpm:php 是链接上面的 php 容器，dev-phpfpm是别名，php 是php容器 修改nginx配置文件 /d/local/nginx/conf.</description>
     </item>
     
@@ -121,40 +121,6 @@ docker images
     </item>
     
     <item>
-      <title>Docker笔记(三) 基础知识</title>
-      <link>https://example.com/posts/docker-base/</link>
-      <pubDate>Wed, 04 Nov 2020 15:20:11 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-base/</guid>
-      <description>.1. Docker 三大基础组件 .2. Docker 指令 Docker 三大基础组件 三个重要的概念
-仓库(Repository) 镜像(Image) 容器(Container) 实例命令:　docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
-先在本机查找有没有 mariadb 镜像, 如果没有,就到 docker 的仓库查找 mariadb 镜像, 然后下载到本机 基本 mariadb 镜像创建容器 db, 提供 mysql 服务 然后通过 docker ps 查看正在运行的容器. Docker 指令 基本命令格式如下: docker + command(如run, ps) + 一系列参数(args...) 如: docker run --name db --env MYSQL_ROOT_PASSWORD=sgfoot.com -d mariadb
-命令帮助 docker command --help
-如: docker run --help
-命令分四大类 系统资源设置和全局信息获取: docker info, docker system df Docker 仓库查询, 下载操作:docker search, docker pull Docker 镜像查询,创建,删除操作: docker images, docker build, docker rmi Docker 容器查询,创建,开启,停止,删除,详情操作:docker ps, docker run, docker start, docker stop, docker rm, docker inspect Docker 调试: docker logs(日志), docker stats(运行状态) 其它: 删除所有停止运行的容器 docker rm $(docker ps -a -q) (危险操作)</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(七) 命令</title>
-      <link>https://example.com/posts/docker-command/</link>
-      <pubDate>Tue, 03 Nov 2020 19:49:09 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-command/</guid>
-      <description>前面教程介绍过 docker 是 c/s 模式, 通过 client 命令 与 server 端进行交互, docker 有着强大的命令系统, 我们需要系统学习下.
-基础的命令 查看版本 docker version
-查看 docker 信息 会显示多少镜像,容器, 运行中,暂停中, 停止的容器数量, cpu, memory, system等信息
-docker info
-容器操作 下载仓库 docker pull centos
-运行容器 docker run -it centos /bin/bash
-docker run -it
--i 交互式操作 -t 终端 centos 镜像 /bin/bash 交互使用/bin/bash模式 查看容器 docker ps 查看正在运行的容器
-docker ps -a 查看所有容器,包括运行中,停止和暂停的容器
-启动指定ID的容器 docker start ID 支持3位数操作.
-停止容器 docker stop ID
-暂停容器 docker pause ID</description>
-    </item>
-    
-    <item>
       <title>Docker笔记(二) 安装</title>
       <link>https://example.com/posts/docker-install/</link>
       <pubDate>Thu, 15 Oct 2020 17:12:16 +0800</pubDate>
@@ -162,41 +128,6 @@ docker ps -a 查看所有容器,包括运行中,停止和暂停的容器
       <guid>https://example.com/posts/docker-install/</guid>
       <description>适合于 CentOS 系统
 docker 一键安装 curl -sSL https://cdn.jsdelivr.net/gh/yezihack/assets/sh/docker-install.sh |sudo sh #!/bin/bash ################ # CentOS 一键安装 # From: sgfoot.com ################# # 卸载旧版本 sudo yum remove docker \ docker-client \ docker-client-latest \ docker-common \ docker-latest \ docker-latest-logrotate \ docker-logrotate \ docker-engine # 设置仓库 sudo yum install -y yum-utils \ device-mapper-persistent-data \ lvm2 # 使用阿里源地址 sudo yum-config-manager \ --add-repo \ http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo # 安装 Docker Engine sudo yum install docker-ce docker-ce-cli containerd.io -y # 启动 systemctl start docker # 测试一下 sudo docker run hello-world echo &amp;#34;安装完毕&amp;#34; docker-compose 安装 docker-compose 是负责 docker 编排使用的</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(一) 原理</title>
-      <link>https://example.com/posts/docker-theory/</link>
-      <pubDate>Wed, 14 Oct 2020 18:11:18 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-theory/</guid>
-      <description>
-什么是docker Docker 是 dotCloud 公司开源的一款产品，2013年开源(基于golang开发)。
-Docker 英文意思是“搬运工&amp;quot;, 是一种容器化技术，将您的运行软件封到一个沙盒里，随意搬运的应用容器引擎。
-容器技术是所有云应用的基石，也把互联网升到到下一代。足以说明 docker 的强大之处。
-Google 自2004年开始使用容器技术，对Docker的贡献之大，开源了Cgroup和Imctfy项目，还开源了容器管理系统 Kubernetes.
-向开源致敬！
-Docker 架构 采用 c/s 模式体系架构， Docker 客户端与 Docker Daemon 守护进程通信。
-Docker Daemon: 是Docker服务端的守护进程， 用来监听 Docker API 的请求和管理 Docker 对象，比如镜像、容器、网络和 Volume。 Docker Client: docker client 是我们和 Docker 进行交互的最主要的方式方法 Docker Registry：用来存储 Docker 镜像的仓库 Images：镜像，镜像是一个只读模板 Containers：容器，容器是一个镜像的可运行的实例,容器可以拥有自己的 root 文件系统、自己的网络配置、自己的进程空间，甚至自己的用户 ID 空间 底层技术支持：Namespaces（做隔离）、CGroups（做资源限制）、UnionFS（镜像和容器的分层） Docker 核心技术 Docker 的基础是 Linux 容器(LXC) 等技术
-三大底层技术实现 Docker 的关键技术
-Namespaces 解决了进程，网络及文件系统的隔离 命名空间（namespaces）是 Linux 为我们提供的用于分离进程树、网络接口、挂载点以及进程间通信等资源的方法 CGroups 解决了CPU,内存等资源隔离 Namespaces 并不能够为我们提供物理资源上的隔离。比如CPU，内存等。这样会导致多个Docker抢占物理资源。 Control Groups（简称 CGroups）就是能够隔离宿主机器上的物理资源，例如 CPU、内存、磁盘 I/O 和网络带宽。 UnionFS 解决了镜像隔离 Union File System，联合文件系统 将多个不同位置的目录联合挂载到同一个目录，将相同的部分合并 </description>
-    </item>
-    
-    <item>
-      <title>Docker 问题集</title>
-      <link>https://example.com/posts/docker-issue/</link>
-      <pubDate>Wed, 26 Aug 2020 11:00:28 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-issue/</guid>
-      <description>Docker映射端口时仅有IPv6无法到IPv4解决方法 启动 docker 某服务，只显示 ipv6 的端口信息。ipv4 无端口信息，导致外部无法通过 ipv4 访问服务，报 Connection refused 错误
-解决方法
-在服务器上禁用 ipv6
-vim /etc/default/grub 在第6行中增加 ipv6.disable=1
-GRUB_CMDLINE_LINUX=&amp;#34;ipv6.disable=1 crashkernel=auto spectre_v2=retpoline rd.lvm.lv=centos/root rd.lvm.lv=centos/swap rhgb quiet&amp;#34; 重新配置grub并重启服务器
-grub2-mkconfig -o /boot/grub2/grub.cfg reboot WARNING: bridge-nf-call-iptables is disabled WARNING: bridge-nf-call-iptables is disabledWARNING: bridge-nf-call-ip6tables is disabled 解决方法
-vim /etc/sysctl.conf # 添加以下二行内容 net.bridge.bridge-nf-call-ip6tables = 1 net.bridge.bridge-nf-call-iptables = 1 # 然后使其生效 sysctl -p /etc/sysctl.conf # 验证 docker info docker 磁盘不足 第一步： 查看服务的磁盘情况
-df -h
-第二步：查看 docker 使用的磁盘路径</description>
     </item>
     
   </channel>

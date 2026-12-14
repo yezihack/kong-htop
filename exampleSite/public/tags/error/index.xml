@@ -5,19 +5,8 @@
     <link>https://example.com/tags/error/</link>
     <description>Recent content in error on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sat, 19 Dec 2020 18:00:57 +0800</lastBuildDate><atom:link href="https://example.com/tags/error/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>解决tcp6问题</title>
-      <link>https://example.com/posts/fix-tcp-tcp6/</link>
-      <pubDate>Sat, 19 Dec 2020 18:00:57 +0800</pubDate>
-      
-      <guid>https://example.com/posts/fix-tcp-tcp6/</guid>
-      <description>背景: 在 windows 上安装了 vmware linux . 在 linux 上开启一个服务对外提供8080端口, 而在 windows 上无法访问到.
-解决思路 使用 netstat -nplt 查看端口上 tcp, 还是 tcp6 查看是否只绑定在 ipv6 上 sysctl net.ipv6.bindv6only 查看ipv4 上可以转发数据 : sysctl net.ipv4.ip_forward 查看防火墙是否禁用端口. 第一步: 查看端口 netstat -nplt
--&amp;gt; # netstat -nplt Active Internet connections (only servers) Proto Recv-Q Send-Q Local Address Foreign Address State PID/Program name tcp 0 0 0.0.0.0:22 0.0.0.0:* LISTEN 1001/sshd tcp 0 0 127.0.0.1:25 0.0.0.0:* LISTEN 1156/master tcp6 0 0 :::8080 :::* LISTEN 28187/output/bin/go 可以看出 8080端口只出现在 tcp6 上.</description>
-    </item>
-    
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 30 Oct 2020 16:01:25 +0800</lastBuildDate><atom:link href="https://example.com/tags/error/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Go Mod 引用私有仓库</title>
       <link>https://example.com/posts/go-mod-private/</link>
