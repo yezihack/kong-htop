@@ -123,7 +123,7 @@ month11 = "11月"
 month12 = "12月"
 
 # 标签地球
-tagGlobeHint = "拖动旋转 · 滚轮翻滚 · 悬停暂停 · 数字越大越突出"
+tagGlobeHint = "拖动旋转 · 滚轮翻滚 · 悬停暂停 · 点击标签查看文章"
 
 # 目录 / 收藏 / 蜘蛛
 contents = "目录"
@@ -131,6 +131,12 @@ favoriteArticle = "收藏这篇文章"
 myFavorites = "我的收藏"
 hideSpider = "隐藏蜘蛛"
 showSpider = "显示蜘蛛"
+feedSpider = "投喂 +1"
+spiderBubbles = "好吃！|真香～|赞！|好甜|再来一只！|美滋滋|嗯~好吃|太妙了|满足|嘎嘣脆"
+spiderLiveState = "蜘蛛可见 · 陪伴中"
+spiderEatingState = "蜘蛛进食中"
+spiderChaseState = "蜘蛛追蚊子中"
+spiderHiddenState = "蜘蛛已隐藏 · 仍在计时"
 unnamedArticle = "未命名文章"
 favorited = "已收藏"
 favorite = "收藏"

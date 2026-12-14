@@ -1,5 +1,15 @@
 {{ partial "head/head.html" . }}
     <body class="{{if .Site.Params.layoutReverse}}layout-reverse {{end}}{{if .Site.Params.dark_mode}}dark-theme{{end}}">
+        {{/* 首屏绘制前同步已保存的主题，避免刷新时先闪一下服务端默认主题 */}}
+        <script>
+            (function () {
+                try {
+                    var saved = localStorage.getItem('theme');
+                    if (saved === 'dark') document.body.classList.add('dark-theme');
+                    else if (saved === 'light') document.body.classList.remove('dark-theme');
+                } catch (e) {}
+            })();
+        </script>
         <div class="wrapper">
             {{ partial "sidebar/sidebar.html" . }}
             <main class="content container">

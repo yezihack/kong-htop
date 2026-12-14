@@ -123,7 +123,7 @@ month11 = "11月"
 month12 = "12月"
 
 # タグ地球
-tagGlobeHint = "ドラッグで回転 · スクロールで回転 · ホバーで一時停止 · 数字が大きいほど目立ちます"
+tagGlobeHint = "ドラッグで回転 · スクロールで回転 · ホバーで一時停止 · カードをクリックしてタグを開く"
 
 # 目次 / お気に入り / クモ
 contents = "目次"
@@ -131,6 +131,7 @@ favoriteArticle = "この記事をお気に入りに追加"
 myFavorites = "お気に入り"
 hideSpider = "クモを隠す"
 showSpider = "クモを表示"
+feedSpider = "エサを与える +1"
 unnamedArticle = "無題の記事"
 favorited = "お気に入り登録済み"
 favorite = "お気に入り"

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>ai on Kong-Htop Example</title>
+    <title>AI on Kong-Htop Example</title>
     <link>https://example.com/categories/ai/</link>
-    <description>Recent content in ai on Kong-Htop Example</description>
+    <description>Recent content in AI on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://example.com/categories/ai/index.xml" rel="self" type="application/rss+xml" />
@@ -17,37 +17,6 @@
 运行最近最火的模型：Qwen4-35B-A3B-GGUF Colab 最大速度能达到近 50 tk/s 1.1. 整体思路 Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂、没有公网 IP。解决思路分三步：
 在 Colab 里用 llama-server 起一个 OpenAI 兼容的 HTTP 服务； 用 cloudflared 把 127.0.0.1:9931 映射成一个公网 HTTPS 地址； 本地 Agent（Claude Code / Cline / 自研程序）把这个地址当成 OpenAI Base URL 调用。 本地 Agent ──HTTPS──▶ Cloudflare 边缘节点 ──隧道──▶ Colab:9931(llama-server) 用到的地址：
 Colab：https://colab.research.google.com/ llama.cpp 安装：https://llama.app/ HuggingFace: https://huggingface.co/ Cloudflare Tunnels：https://dash.cloudflare.com/ 1.</description>
-    </item>
-    
-    <item>
-      <title>Claude-Mem：AI代理的持久化内存系统</title>
-      <link>https://example.com/posts/claude-mem-guide/</link>
-      <pubDate>Tue, 19 May 2026 00:00:00 +0800</pubDate>
-      
-      <guid>https://example.com/posts/claude-mem-guide/</guid>
-      <description>什么是Claude-Mem？ Claude-Mem 是一个为 Claude Code 构建的持久化内存压缩系统，它能够在 AI 代理的多个会话之间无缝地保持和延续上下文。通过自动捕获工具使用观察、生成语义总结，使得 Claude 能够在会话结束后仍然保持对项目的连续性认识。
-核心理念很简单但强大：让你的 AI 代理记住它所做的一切。
-项目特性 🧠 核心功能 跨会话持久化内存 - 即使会话中断或重新连接，上下文也能保持 智能上下文压缩 - 使用 AI 生成语义总结，优化 token 使用 渐进式信息披露 - 分层显示内存内容，控制 token 成本 技能化搜索 - 通过 mem-search 技能使用自然语言查询项目历史 Web 查看器 UI - 在 http://localhost:37777 实时查看内存流 隐私控制 - 使用 &amp;lt;private&amp;gt; 标签排除敏感内容 自动运行 - 无需手动干预，自动捕获和管理上下文 引用链接 - 通过 ID 引用过去的观察 📊 核心特点 77.7k+ Stars - 在 GitHub 上备受瞩目 109+ 贡献者 - 活跃的开源社区 多 IDE 支持 - Claude Code、Gemini CLI、OpenCode 多语言支持 - 简体中文、繁体中文、日语等 Apache 2.</description>
-    </item>
-    
-    <item>
-      <title>从零打造私人AI知识库：Ollama &#43; AnythingLLM 完全指南</title>
-      <link>https://example.com/posts/anythingllm/</link>
-      <pubDate>Thu, 22 Jan 2026 11:19:37 +0800</pubDate>
-      
-      <guid>https://example.com/posts/anythingllm/</guid>
-      <description>在这个信息爆炸的时代，如何高效管理和利用自己的知识资产？本文将手把手教你搭建一个完全本地化、保护隐私的AI知识库系统。
-🎯 为什么需要私人AI知识库？ 想象这样的场景：
-📚 你有大量的学习资料、工作文档，需要时却找不到 🔍 想快速了解一份长达100页的报告核心内容 💼 公司文档敏感，不能上传到ChatGPT等在线服务 🧠 希望AI成为你的&amp;quot;第二大脑&amp;quot;，随时调取知识 解决方案就是：Ollama + AnythingLLM
-核心优势 ✅ 完全本地化 - 数据不出本地，保护隐私
-✅ 免费开源 - 无需订阅费用，永久免费使用
-✅ 离线运行 - 不依赖网络，随时可用
-✅ 灵活定制 - 可选择不同模型，满足各种需求
-📋 准备工作 系统要求 最低配置：
-CPU: 4核心以上 内存: 8GB（推荐16GB） 硬盘: 20GB可用空间 操作系统: Windows 10/11、macOS、Linux 推荐配置：
-CPU: 8核心以上 内存: 16GB以上 显卡: 支持CUDA的NVIDIA显卡（可选，能大幅提升速度） 需要下载的软件 Ollama - 本地大语言模型运行环境 AnythingLLM - 知识库管理界面 🚀 第一步：安装 Ollama 1.1 下载安装 访问 Ollama 官网：https://ollama.ai
-根据你的操作系统选择对应版本：
-Windows 用户：</description>
     </item>
     
   </channel>

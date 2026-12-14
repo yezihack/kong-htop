@@ -20,262 +20,6 @@ Colab：https://colab.research.google.com/ llama.cpp 安装：https://llama.app/
     </item>
     
     <item>
-      <title>从零实现 DLNA 投屏：让桌面应用把音乐推送到小爱音箱</title>
-      <link>https://example.com/posts/dlna-casting-to-xiaomi-speaker/</link>
-      <pubDate>Fri, 20 Nov 2026 15:24:01 +0800</pubDate>
-      
-      <guid>https://example.com/posts/dlna-casting-to-xiaomi-speaker/</guid>
-      <description>本文记录一个桌面应用音乐模块接入 DLNA 的完整过程：从协议认知、架构设计，到 Go 侧 SSDP / SOAP 实现、局域网音频转发改造、Wails 绑定与 Vue 前端接入，以及一路踩过的坑。
-最终效果：在播放器条点一下投屏按钮，自动发现家里的小爱音箱，一键推送当前曲目；播放、暂停、音量、进度都从桌面遥控；切歌自动跟过去，本地音频自动暂停，不会两边同时出声。
-一、先搞清楚：DLNA 到底是怎么&amp;quot;投&amp;quot;的 很多人第一次做投屏会直觉地以为&amp;quot;我的程序把音频流推给音箱&amp;quot;。DLNA 里恰好相反：
-音箱主动来拉一个 URL，你的程序只负责发控制指令。
-这一条认知是整个实现的分水岭。它决定了两件事：
-你必须给音箱一个它能访问到的网络地址，而不是程序自己能访问的 127.0.0.1； 你不需要实现推流和转码，只需要一个能返回音频字节的 HTTP 端点。 涉及的三个角色：
-角色 协议中的名字 本文中的对应 控制点 Control Point 桌面客户端（Vue 前端 + Go 后端） 渲染设备 MediaRenderer 小爱音箱 待播放内容 Media URL 本机音频转发端点 /stream/{trackID} 两个关键服务：
-AVTransport：负责&amp;quot;播什么&amp;quot;和播放状态——推送地址、播放/暂停/停止、跳转进度、读状态； RenderingControl：负责渲染参数——主要是音量。 动手前要确认的前提 小爱音箱 App 中打开「DLNA 音乐播放」开关（小米 AI 音箱、小爱音箱、Pro、Art、HD 等型号支持）； 音箱和电脑在同一局域网，路由器没开 AP 隔离； Windows 防火墙允许该应用通过（SSDP 响应的 UDP 入站 + 音频端点的 TCP 入站），首次运行会弹窗，别手滑点&amp;quot;取消&amp;quot;。 二、整体架构：控制链路与音频链路分离 flowchart LRsubgraph 桌面客户端UI[&amp;#34;Vue 播放器条 / Pinia store&amp;#34;]GW[&amp;#34;Wails 绑定层&amp;#34;]DLNA[&amp;#34;DLNA 控制器&amp;lt;br/&amp;gt;SSDP 发现 + SOAP 遥控&amp;#34;]PROXY[&amp;#34;本地音频转发服务 :随机端口&amp;lt;br/&amp;gt;监听所有网卡&amp;#34;]endSPEAKER[&amp;#34;小爱音箱&amp;lt;br/&amp;gt;MediaRenderer&amp;#34;]UI --&amp;gt;|&amp;#34;Wails binding&amp;#34;| GWGW --&amp;gt; DLNADLNA --&amp;gt;|&amp;#34;SOAP / HTTP&amp;lt;br/&amp;gt;SetAVTransportURI, Play.</description>
-    </item>
-    
-    <item>
-      <title>Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</title>
-      <link>https://example.com/posts/grafana-loki-complete-guide/</link>
-      <pubDate>Wed, 14 Oct 2026 17:51:52 +0800</pubDate>
-      
-      <guid>https://example.com/posts/grafana-loki-complete-guide/</guid>
-      <description>版本说明：Loki 3.x 迭代较快，尤其是 Helm Chart 的部署模式和实验性组件（如 Bloom）。本文以 3.x 为准，落地前请对照官方文档核对 values 字段。
-采集器说明：Promtail 已进入 EOL，官方推荐迁移到 Grafana Alloy，本文采集端统一使用 Alloy。
-一、Loki 是什么 Loki 是 Grafana Labs 开源的水平可扩展、多租户的日志聚合系统，口号是 &amp;ldquo;Like Prometheus, but for logs&amp;rdquo;。
-和 Elasticsearch 的核心区别：
-Loki Elasticsearch 索引内容 只索引标签（元数据） 对日志全文建倒排索引 存储成本 低（压缩块存对象存储） 高（索引体积常与原文相当） 查询方式 标签筛选 + 分布式 grep（LogQL） 全文检索 DSL 运维复杂度 较低 较高 适合场景 运维排障、应用日志、与 Metrics/Trace 联动 复杂全文检索、日志分析 因此 Loki 的使用关键在于：标签设计要克制，正文靠 LogQL 过滤。
-二、整体架构与数据流 应用日志 → 采集器（Alloy / Promtail / Fluent Bit …）│ HTTP push▼┌─ Distributor ─┐ 写路径│ （校验/分片） │└──────┬────────┘▼ 一致性哈希环 + 副本Ingester ×N （内存 + WAL → 压缩成 chunk）│ flush▼对象存储（chunks） + TSDB 索引Grafana ──► Query Frontend ──► Query Scheduler ──► Querier ×N 读路径（拆分/缓存） （队列） ├─ 查 Ingester（近期数据）└─ 查对象存储（历史数据，经 Index Gateway） 写路径：采集器推送 → Distributor 校验并按 stream 哈希 → 写入多个 Ingester（默认 3 副本）→ Ingester 在内存中攒 chunk 并写 WAL → 满足大小/时间条件后刷到对象存储。</description>
-    </item>
-    
-    <item>
-      <title>深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</title>
-      <link>https://example.com/posts/golang-lru/</link>
-      <pubDate>Tue, 13 Oct 2026 17:28:39 +0800</pubDate>
-      
-      <guid>https://example.com/posts/golang-lru/</guid>
-      <description>基于仓库 hashicorp/golang-lru（v2 主分支，commit 235099c）源码分析。 数据截至 2026-10：5.1k+ Stars / 540+ Forks / 被 93,000+ 仓库依赖，MPL-2.0 许可证。
-一、它是什么 golang-lru 是 HashiCorp 开源的 Go 语言 LRU 缓存库，源自 Brad Fitzpatrick 的 groupcache 中的 LRU 实现。它表面上看只是&amp;quot;一个哈希表加一个双向链表&amp;quot;，但被 Consul、Nomad、Vault 以及 GitHub 上九万多个仓库依赖，成为 Go 生态事实意义上的标准 LRU 实现。
-它提供了四种缓存：
-缓存 包 算法 特点 lru.Cache 主模块 标准 LRU 简单、够用、开销最低 lru.TwoQueueCache 主模块 2Q 抗突发扫描，约 2x 开销 arc.ARCCache 独立模块 arc/v2 ARC 自适应免调参，IBM 专利 expirable.LRU 主模块 LRU + TTL 支持过期时间 一个看似简单的库，把这四种变体都实现了，而且代码总量不过三千行——这本身就值得拆开看看。
-二、仓库结构：三层加一个例外 golang-lru/├── lru.</description>
-    </item>
-    
-    <item>
-      <title>acme.sh 完整使用指南：从泛域名到单域名证书申请与自动续期</title>
-      <link>https://example.com/posts/acme.sh/</link>
-      <pubDate>Wed, 17 Jun 2026 10:55:12 +0800</pubDate>
-      
-      <guid>https://example.com/posts/acme.sh/</guid>
-      <description>1. 快速导航 本文分为两个部分：
-第一部分：泛域名证书（*.example.com）的完整申请流程，适合需要一张证书覆盖所有子域名的场景 第二部分：单个域名证书的申请方法，对比 DNS-01 和 HTTP-01 两种验证方式的选择指南 为什么选 acme.sh？ CentOS 7 已 EOL，certbot 依赖繁重，acme.sh 是纯 shell 实现，零依赖、轻量、支持所有主流 DNS 服务商的 API 自动化。
-2. 第一部分：泛域名证书申请与自动续期 2.1. 场景说明 适用于这类情况：
-一个根域名（如 example.com）底下有多个子域名（zipic.example.com、api.example.com 等） 不想给每个子域名单独申请一张证书 希望一张泛域名证书 *.example.com 搞定所有现有和未来的子域名 需要证书到期后完全自动续期，不需要人工干预 2.2. 第一步：安装 acme.sh curl https://get.acme.sh | sh -s email=your@email.com source ~/.bashrc acme.sh --set-default-ca --server letsencrypt 最后一行很关键——acme.sh 新版本默认 CA 是 ZeroSSL，手动切回 Let&amp;rsquo;s Encrypt，避免后面验证流程对不上。
-2.3. 第二步：泛域名证书为什么必须用 DNS 验证 泛域名（*.example.com）只能用 DNS-01 方式验证，无法用 HTTP-01。原因很简单：HTTP-01 验证的是某一个具体子域名指向的服务器上有没有放对应文件，但泛域名涵盖的是无限多个子域名，CA 没法用 HTTP 方式逐一验证，只能让你在 DNS 里加一条 TXT 记录证明你对整个域名拥有控制权。</description>
-    </item>
-    
-    <item>
-      <title>Claude-Mem：AI代理的持久化内存系统</title>
-      <link>https://example.com/posts/claude-mem-guide/</link>
-      <pubDate>Tue, 19 May 2026 00:00:00 +0800</pubDate>
-      
-      <guid>https://example.com/posts/claude-mem-guide/</guid>
-      <description>什么是Claude-Mem？ Claude-Mem 是一个为 Claude Code 构建的持久化内存压缩系统，它能够在 AI 代理的多个会话之间无缝地保持和延续上下文。通过自动捕获工具使用观察、生成语义总结，使得 Claude 能够在会话结束后仍然保持对项目的连续性认识。
-核心理念很简单但强大：让你的 AI 代理记住它所做的一切。
-项目特性 🧠 核心功能 跨会话持久化内存 - 即使会话中断或重新连接，上下文也能保持 智能上下文压缩 - 使用 AI 生成语义总结，优化 token 使用 渐进式信息披露 - 分层显示内存内容，控制 token 成本 技能化搜索 - 通过 mem-search 技能使用自然语言查询项目历史 Web 查看器 UI - 在 http://localhost:37777 实时查看内存流 隐私控制 - 使用 &amp;lt;private&amp;gt; 标签排除敏感内容 自动运行 - 无需手动干预，自动捕获和管理上下文 引用链接 - 通过 ID 引用过去的观察 📊 核心特点 77.7k+ Stars - 在 GitHub 上备受瞩目 109+ 贡献者 - 活跃的开源社区 多 IDE 支持 - Claude Code、Gemini CLI、OpenCode 多语言支持 - 简体中文、繁体中文、日语等 Apache 2.</description>
-    </item>
-    
-    <item>
-      <title>AI Skills 完全指南：把 AI 纳入标准工程流程</title>
-      <link>https://example.com/posts/ai-skills-workflow/</link>
-      <pubDate>Mon, 18 May 2026 10:00:00 +0800</pubDate>
-      
-      <guid>https://example.com/posts/ai-skills-workflow/</guid>
-      <description>这不是一个命令参考。这是关于如何把 AI 纳入标准软件工程流程的完整指南。
-很多人安装完 /grill-me、/tdd，然后陷入迷茫：这些 Skill 怎么融入真实开发？
-本文给你一套真正能落地的工作流。
-为什么需要 Skills？ Matt Pocock 的 AI Skills 仓库 的真正价值不在于命令本身，而在于：
-把隐性的工程经验显式化，变成 AI 可执行的工作流
-以前，只有资深工程师脑子里有：
-如何拆需求 如何调试 Bug 如何重构混乱代码 如何设计架构 现在，这些知识被编码成了 Skills，可以被 AI 执行。
-这就是 AI Native Development 的开始。
-第一部分：新项目开发（最标准的使用方式） 新项目是 Skills 最适合的场景。
-❌ 大多数人的错误方式 直接告诉 AI：
-帮我做一个 AI 导航站 结果：
-AI 直接开写代码 技术栈随意选择 数据库表结构混乱 后面疯狂返工 这就是著名的 Vibe Coding（感觉编程）。
-✅ 正确方式：5 个阶段工作流 阶段 1：/grill-me - 需求澄清 开发前，先：
-/grill-me 我要做一个 AI 导航站 AI 会进入盘问模式，问你一系列问题：</description>
-    </item>
-    
-    <item>
-      <title>Certbot 入门使用</title>
-      <link>https://example.com/posts/certbot/</link>
-      <pubDate>Tue, 12 May 2026 19:00:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/certbot/</guid>
-      <description>介绍 Certbot 是一个免费、开源的自动化工具，用于获取和管理 SSL/TLS 证书。它可以帮助你轻松地获取 Let&amp;rsquo;s Encrypt 证书，并将其配置到你的 Web 服务器上，如 Nginx、Apache 等。
-安装 在 Ubuntu 上，你可以使用以下命令安装 Certbot：
-sudo apt-get update sudo apt-get install certbot python3-certbot-nginx 使用 获取证书 使用以下命令获取证书（以7778880.xyz 域名为例）：
-# 同时加 7778880.xyz 是因为泛域名不覆盖根域名。 &amp;gt; # certbot certonly \ --manual \ --preferred-challenges dns \ -d &amp;#34;*.7778880.xyz&amp;#34; \ -d &amp;#34;7778880.xyz&amp;#34; Saving debug log to /var/log/letsencrypt/letsencrypt.log Requesting a certificate for *.7778880.xyz and 7778880.xyz - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Please deploy a DNS TXT record under the name: # 提示添加域名 txt 的解析记录 _acme-challenge.</description>
-    </item>
-    
-    <item>
-      <title>FSRS 算法深入解析：比 SM-2 更智能的间隔重复调度</title>
-      <link>https://example.com/posts/fsrs-algorithm/</link>
-      <pubDate>Mon, 27 Apr 2026 20:00:00 +0800</pubDate>
-      
-      <guid>https://example.com/posts/fsrs-algorithm/</guid>
-      <description>前言 SM-2 算法自 1987 年由 Piotr Wozniak 设计以来，一直是间隔重复（Spaced Repetition）领域的核心算法。它简单有效，但有一个致命缺陷：所有用户共用同一套固定参数。
-FSRS（Free Spaced Repetition Scheduler）由 Jarrett Ye 于 2022 年开发，旨在用机器学习取代手工调参，让算法真正适应每个用户的记忆特性。
-一、SM-2 的局限性 SM-2 的核心问题在于它的参数是固定的：
-所有新用户使用相同的初始 easiness factor（2.5） 所有用户使用相同的间隔乘数 失败时所有卡片一律重置 这意味着一个记忆力超强的人和一个普通人，背同样的单词，系统给他们的复习节奏完全一样——只是因为算法无法感知他们的差异。
-二、FSRS 的核心思想：DSR 模型 FSRS 基于 Difficulty-Stability-Retrievability（难度-稳定性-可检索性） 三元素模型：
-变量 含义 范围 D (Difficulty) 记忆的难度 [1, 10]，值越大越难记住 S (Stability) 记忆稳定度 天数，R 从 100% 衰减到 90% 所需时间 R (Retrievability) 当前可检索概率 [0, 1]，即「我现在能回忆起来的概率」 遗忘曲线 FSRS 使用以下公式计算可检索性随时间衰减：
-$$R(t, S) = \left(1 + factor \cdot \frac{t}{S}\right)^{-decay}$$
-其中 factor 和 decay 是可训练的参数。当你设置目标保留率（默认 90%）时，系统会计算下次复习的时间点，使得 R 恰好衰减到目标值。</description>
-    </item>
-    
-    <item>
-      <title>Claude Code 完整入门手册：安装、配置与实战指南</title>
-      <link>https://example.com/posts/claude-code-guide/</link>
-      <pubDate>Fri, 03 Apr 2026 00:00:00 +0000</pubDate>
-      
-      <guid>https://example.com/posts/claude-code-guide/</guid>
-      <description>简介 Claude Code 是 Anthropic 推出的代理编码工具，可在终端、VS Code、JetBrains IDE、桌面应用和浏览器中使用。它能够读取代码库、编辑文件、运行命令，并与开发工具集成，帮助你快速构建功能、修复bug和自动化开发任务。
-本手册将详细讲解如何在各操作系统上安装配置Claude Code，并深度集成国内大模型和各类开发工具。
-第一部分：环境准备与基础安装 1.1 前置环境要求 Windows Windows 10 或更高版本 Git for Windows （必需） PowerShell 或 CMD Node.js 14+ （可选，但推荐） macOS macOS 10.12 或更高版本 Xcode Command Line Tools Homebrew （推荐） Node.js 14+ （可选） Linux Ubuntu 18.04+ 或其他主流发行版 curl 或 wget Node.js 14+ （可选） 1.2 Node.js 安装与配置 在安装Claude Code之前，建议先安装Node.js的包管理工具，以便支持更多功能。
-Windows (msi/二进制):
-下载 Node.js 安装包
-运行安装程序，选择LTS版本（推荐）
-安装完成后，打开命令提示符或PowerShell，验证安装：!
-验证 node -v npm -v Windows (PowerShell):
-# 使用winget安装（推荐） winget install OpenJS.</description>
-    </item>
-    
-    <item>
-      <title>FreeTube - 私密安全的 YouTube 客户端完全指南</title>
-      <link>https://example.com/posts/freetube/</link>
-      <pubDate>Fri, 06 Feb 2026 14:30:00 +0800</pubDate>
-      
-      <guid>https://example.com/posts/freetube/</guid>
-      <description>简介 在数字时代，隐私保护变得越来越重要。大多数人每天都在使用 YouTube，但很少有人意识到 YouTube 在跟踪我们的观看习惯。FreeTube 是一个开源的 YouTube 客户端，让你能够在桌面上私密地观看 YouTube，而不用担心被跟踪。
-官网地址：https://freetubeapp.io/
-B站视频介绍：https://www.bilibili.com/video/BV1m19WB7EVb/
-什么是 FreeTube？ FreeTube 是一款面向 Windows、macOS 和 Linux 的开源 YouTube 客户端，专注于隐私保护。它的核心理念是：用户可以享受自己喜欢的内容和创作者，但不会被追踪习惯。
-核心特点 完全私密：你的观看习惯不会被 YouTube 或 FreeTube 追踪 本地存储：所有数据（订阅、播放列表、历史记录）都存储在本地，不会上网 开源免费：遵循 AGPLv3 开源协议，代码完全透明 无广告体验：彻底告别视频广告 跨平台支持：Windows、macOS、Linux 全覆盖 易于迁移：支持从 YouTube 导入订阅，快速建立你的订阅列表 熟悉的界面：设计风格接近 YouTube，易于上手 FreeTube vs YouTube 的优势 特性 YouTube FreeTube 隐私保护 ❌ 追踪用户行为 ✅ 完全私密 广告 ❌ 需要看广告 ✅ 无广告 本地数据 ❌ 云端存储 ✅ 本地存储 开源 ❌ 闭源 ✅ 开源代码 成本 💰 需要付费会员 ✅ 完全免费 跨平台 ✅ 网页版 ✅ 桌面应用 系统要求 Windows Windows 10 及更高版本 支持 x64 和 ARM64 架构 macOS macOS 12 及更高版本 支持 Intel 和 Apple Silicon（ARM64） Linux Ubuntu / Debian Fedora / RedHat Arch Linux 其他 Linux 发行版（AppImage、Flatpak、Snap） 安装指南 Windows 安装 国内下载：https://freemt.</description>
-    </item>
-    
-    <item>
-      <title>从零打造私人AI知识库：Ollama &#43; AnythingLLM 完全指南</title>
-      <link>https://example.com/posts/anythingllm/</link>
-      <pubDate>Thu, 22 Jan 2026 11:19:37 +0800</pubDate>
-      
-      <guid>https://example.com/posts/anythingllm/</guid>
-      <description>在这个信息爆炸的时代，如何高效管理和利用自己的知识资产？本文将手把手教你搭建一个完全本地化、保护隐私的AI知识库系统。
-🎯 为什么需要私人AI知识库？ 想象这样的场景：
-📚 你有大量的学习资料、工作文档，需要时却找不到 🔍 想快速了解一份长达100页的报告核心内容 💼 公司文档敏感，不能上传到ChatGPT等在线服务 🧠 希望AI成为你的&amp;quot;第二大脑&amp;quot;，随时调取知识 解决方案就是：Ollama + AnythingLLM
-核心优势 ✅ 完全本地化 - 数据不出本地，保护隐私
-✅ 免费开源 - 无需订阅费用，永久免费使用
-✅ 离线运行 - 不依赖网络，随时可用
-✅ 灵活定制 - 可选择不同模型，满足各种需求
-📋 准备工作 系统要求 最低配置：
-CPU: 4核心以上 内存: 8GB（推荐16GB） 硬盘: 20GB可用空间 操作系统: Windows 10/11、macOS、Linux 推荐配置：
-CPU: 8核心以上 内存: 16GB以上 显卡: 支持CUDA的NVIDIA显卡（可选，能大幅提升速度） 需要下载的软件 Ollama - 本地大语言模型运行环境 AnythingLLM - 知识库管理界面 🚀 第一步：安装 Ollama 1.1 下载安装 访问 Ollama 官网：https://ollama.ai
-根据你的操作系统选择对应版本：
-Windows 用户：</description>
-    </item>
-    
-    <item>
-      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
-      <link>https://example.com/posts/argo-start/</link>
-      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
-      
-      <guid>https://example.com/posts/argo-start/</guid>
-      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
-目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
-家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
-    </item>
-    
-    <item>
-      <title>Prometheus ServiceMonitor 无法发现指标问题排查与解决方案</title>
-      <link>https://example.com/posts/k8s-servicemonitor-fix/</link>
-      <pubDate>Tue, 09 Dec 2025 19:02:19 +0800</pubDate>
-      
-      <guid>https://example.com/posts/k8s-servicemonitor-fix/</guid>
-      <description>问题现象 在 Kubernetes 集群中部署了 kube-prometheus-stack 和 ingress-nginx 后，发现 Prometheus 无法抓取 ingress-nginx 的 metrics 指标：
-✅ 在容器内可以直接访问 metrics 端点 ✅ ServiceMonitor 配置正确 ✅ Service 端口配置正确 ❌ Prometheus UI 的 Targets 页面找不到 ingress-nginx 相关目标 # 在 busybox 容器中测试 metrics 端点正常 kubectl run busybox --rm -it --image=busybox -- sh curl -sS ingress-nginx-controller-metrics.ingress-nginx:10254/metrics | grep nginx_ingress_controller # 输出正常，说明 metrics 端点工作正常 问题原因 Prometheus Operator 使用标签选择器（Label Selector）来决定监控哪些 ServiceMonitor。默认情况下，kube-prometheus-stack 要求 ServiceMonitor 必须包含 release: kube-prometheus-stack 标签。
-查看 Prometheus 配置：</description>
-    </item>
-    
-    <item>
-      <title>Docker Buildx v0.30.1 安装与使用全指南（2025 最新版）</title>
-      <link>https://example.com/posts/docker-buildx/</link>
-      <pubDate>Fri, 28 Nov 2025 19:51:27 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-buildx/</guid>
-      <description>容器世界日新月异，而镜像构建也在不断进化。从 Classic Builder 到 BuildKit，再到 Buildx，Docker 的构建体系已经彻底迈入现代时代。 Buildx v0.30.1 是当前官方最新稳定版，它为镜像构建带来了跨平台、加速、缓存、并行等“现代构建能力”。
-本文将从 安装、启用、验证 到多平台构建 全面梳理 Buildx 的最佳实践。
-🌟 1. 什么是 Docker Buildx？ Docker Buildx 是 Docker 官方基于 BuildKit 的新一代构建工具。相比传统 docker build，它拥有：
-✅ 多平台构建（AMD64 / ARM64 / ARMv7 / PPC64） ✅ 完整的 BuildKit 支持 ✅ 构建缓存（local/registry/inline） ✅ 分布式构建驱动（container / kubernetes） ✅ 并行构建与更快速度 ✅ 导出 OCI 镜像格式 ✅ CI/CD 完整支持 一句话： buildx 是以后构建 Docker 镜像的唯一正确方式。
-目前最新版本为 v0.30.1（2025）。
-🌟 2. 检查你的 Docker 是否已内置 buildx Docker Desktop（Windows/macOS）自带 Buildx，你可以先试：</description>
-    </item>
-    
-    <item>
-      <title>Docker Daemon 配置代理完整指南</title>
-      <link>https://example.com/posts/docker-proxy/</link>
-      <pubDate>Fri, 28 Nov 2025 19:29:51 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-proxy/</guid>
-      <description>1. 问题背景 当 Docker daemon 需要访问外网资源（如 Docker Hub）时，但本地只能通过代理访问，直接运行 docker login 或 docker pull 会出现连接超时错误。这是因为设置在 shell 中的代理环境变量对 Docker daemon 服务无效。
-Error response from daemon: Get &amp;#34;https://registry-1.docker.io/v2/&amp;#34;: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers) 2. 解决方案 2.1. 第一步：创建 Docker daemon 配置目录 sudo mkdir -p /etc/systemd/system/docker.service.d 2.2. 第二步：编辑代理配置文件 sudo vim /etc/systemd/system/docker.service.d/http-proxy.conf 在文件中添加以下内容：
-[Service] Environment=&amp;#34;HTTP_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;HTTPS_PROXY=http://PROXY_HOST:PROXY_PORT&amp;#34; Environment=&amp;#34;NO_PROXY=localhost,127.0.0.1&amp;#34; 参数说明：
-HTTP_PROXY - HTTP 连接代理地址 HTTPS_PROXY - HTTPS 连接代理地址 NO_PROXY - 不经过代理的地址列表（本地地址无需代理） 2.</description>
-    </item>
-    
-    <item>
-      <title>Cobra 使用说明</title>
-      <link>https://example.com/posts/cobra/</link>
-      <pubDate>Tue, 01 Jul 2025 17:54:40 +0800</pubDate>
-      
-      <guid>https://example.com/posts/cobra/</guid>
-      <description>1. 介绍 2. 安装 3. 初始化项目 4. 基础用法示例 5. 添加子命令 6. 使用Flags 7. 参数验证 8. 完整示例 9. 使用示例 10. 总结 1. 介绍 Cobra 是一个用于创建强大的现代 CLI 应用程序的库。如果你使用 Go，并且正在寻找一个简单而强大的库来创建 CLI 应用程序，那么你可能会对 Cobra 感兴趣。
-2. 安装 go mod init your-project-name go get -u github.com/spf13/cobra@latest 3. 初始化项目 使用 Cobra CLI 工具快速创建项目结构
-# 安装 cobra-cli go install github.com/spf13/cobra-cli@latest # 初始化项目 cobra-cli init 4. 基础用法示例 创建一个简单的CLI应用：
-package main import ( &amp;#34;fmt&amp;#34; &amp;#34;github.com/spf13/cobra&amp;#34; &amp;#34;os&amp;#34; ) var rootCmd = &amp;amp;cobra.</description>
-    </item>
-    
-    <item>
-      <title>Containerd 容器安装</title>
-      <link>https://example.com/posts/containerd/</link>
-      <pubDate>Fri, 27 Sep 2024 16:59:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/containerd/</guid>
-      <description>1. Containerd 软件安装 1.1. Containerd 组件介绍 2. runc 安装 3. crictl 安装 3.1. crictl 配置 4. containerd 配置 4.1. 修改配置 4.2. 配置镜像加速 5. 添加 containerd 到 systemd 6. Containerd 使用说明 6.1. crictl 命令 6.2. cri 命令 1. Containerd 软件安装 https://github.com/containerd/containerd/releases # 下载 wget https://github.com/containerd/containerd/releases/download/v1.7.22/containerd-1.7.22-linux-amd64.tar.gz # 解压 tar -zxvf containerd-1.7.22-linux-amd64.tar.gz # 移动 mv bin/* /usr/local/bin/ -&amp;gt; # ctr version Client: Version: v1.7.22 Revision: 7f7fdf5fed64eb6a7caf99b3e12efcf9d60e311c Go version: go1.22.7 1.1. Containerd 组件介绍 序列 名称 介绍 1 containerd-shim-runc-v1 containerd 的旧版本 shim 进程，用于管理单个容器的生命周期。 2 containerd-shim-runc-v2 containerd 的更新版本 shim 进程，用于管理单个容器的生命周期。 3 containerd-stress 用于压力测试 containerd 的工具。 4 containerd containerd 的主要守护进程，负责管理容器的生命周期和镜像存储。 5 containerd-shim containerd 的 shim 进程，用于在容器和 containerd 守护进程之间建立通信。 6 ctr containerd 的命令行界面（CLI）工具，允许直接与 containerd 守护进程交互。 2.</description>
-    </item>
-    
-    <item>
-      <title>Categraf 采集器开发</title>
-      <link>https://example.com/posts/categraf-dev/</link>
-      <pubDate>Thu, 25 Jul 2024 13:24:37 +0800</pubDate>
-      
-      <guid>https://example.com/posts/categraf-dev/</guid>
-      <description>1. 目录 1. 目录 2. Categraf 介绍 3. 小试牛刀 3.1. Categraf 下载源码 3.2. 配置 golang 环境 3.3. Categraf 编译 3.4. 运行 categraf 4. 二次开发 4.1. 目录说明 4.2. 插件开发 4.2.1. 配置文件 4.2.2. 代码逻辑 4.2.3. 注册 插件 4.2.4. 编译源码 5. 推送至 prometheus 5.1. 安装 prometheus 5.2. prometheus 配置 systemd 5.3. 启动 prometheus 5.4. categraf 配置 prometheus 5.5. prometheus 查看 categraf 上报的数据 6. 参考 2. Categraf 介绍 Categraf 是一个开源的监控采集 Agent，类似 Telegraf、Grafana-Agent、Datadog-Agent，希望对所有常见监控对象提供高质量的监控数据采集能力，采用了 All-in-one 的设计理念，可以同时支持指标、日志、链路追踪数据的采集</description>
-    </item>
-    
-    <item>
-      <title>Helm 部署 elasticsearch 集群</title>
-      <link>https://example.com/posts/es-helm-install/</link>
-      <pubDate>Wed, 03 Jul 2024 10:07:22 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-helm-install/</guid>
-      <description>1. 介绍 2. 版本介绍 3. 生成 elastic 证书及密码 3.1. elastic 证书配置代码 3.2. 添加到 secret 中 3.3. 生成密码加入 secret 4. helm 配置 4.1. 添加 helm repo 4.2. 下载 elastic 4.3. 获取 values.yaml 5. elastic values 配置 5.1. 配置 master values.yaml 5.2. 配置 data values.yaml 5.3. 配置 client values.yaml 6. 部署 6.1. 观察 1. 介绍 Elasticsearch 是一个基于 Lucene 构建的开源搜索引擎。它提供了一个分布式多用户能力的全文搜索引擎，基于 RESTful web 接口。Elasticsearch 是用 Java 语言开发的，并且是 Apache 许可条款下的开源产品。
-以下是 Elasticsearch 的一些关键特性：
-分布式：Elasticsearch 设计为分布式，可以很容易地扩展到数百台服务器，处理 PB 级别的数据。</description>
-    </item>
-    
-    <item>
       <title>Bienvenido al tema Kong-Htop</title>
       <link>https://example.com/posts/welcome-es/</link>
       <pubDate>Mon, 15 Jan 2024 00:00:00 +0000</pubDate>
@@ -355,83 +99,6 @@ cp themes/kong-htop/exampleSite/hugo.toml .</description>
     </item>
     
     <item>
-      <title>Linux Firewalld 极简教程</title>
-      <link>https://example.com/posts/firewalld/</link>
-      <pubDate>Fri, 29 Dec 2023 15:44:25 +0800</pubDate>
-      
-      <guid>https://example.com/posts/firewalld/</guid>
-      <description>.1. 什么是 Firewalld Firewalld 是一个在 Linux 系统上提供动态防火墙管理的工具。它是一个用户和管理员友好的前端，用于配置和管理 iptables 规则，并提供了一种简化的方式来管理网络连接和保护系统免受未经授权的访问。
-Firewalld 的主要特点包括：
-基于区域的防火墙：Firewalld 将网络接口划分为不同的区域，例如公共区域、内部区域和信任区域。每个区域都有其自己的安全策略和规则集。 动态更新规则：Firewalld 允许实时添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。 服务和应用程序级别的访问控制：Firewalld 允许根据服务或应用程序的名称来控制网络访问权限，而不仅仅是基于端口号。 高级网络管理功能：Firewalld 支持网络地址转换（NAT）、端口转发、IPSec 和 IPv6 等高级网络功能。 兼容性和扩展性：Firewalld 可以与其他网络管理工具和服务集成，如 NetworkManager 和 SELinux。 使用 Firewalld，管理员可以轻松地配置和管理系统的防火墙设置，保护系统免受恶意网络活动和未经授权的访问。它提供了一种灵活且强大的方式来管理网络连接，并根据实际需求进行定制配置。
-需要注意的是，Firewalld 本身并不是防火墙，而是一个防火墙管理工具。
-.2. 工作原理 Firewalld 的工作原理可以简要概括如下：
-区域和服务定义：Firewalld 使用预定义的区域和服务来管理网络连接和访问控制。区域定义了特定接口的安全策略，而服务定义了允许的网络服务和端口。
-运行时状态：Firewalld 在运行时维护一个状态，以跟踪网络连接和防火墙规则的变化。它监视网络接口上的数据包流量，并根据规则进行决策。
-防火墙规则集：Firewalld 根据配置文件中定义的防火墙规则集来处理传入和传出的数据包。规则可以基于源 IP、目标 IP、源端口、目标端口等条件进行匹配，并决定是允许还是拒绝数据包。
-动态更新：Firewalld 允许在运行时动态地添加、删除和修改防火墙规则，而无需重启防火墙服务或中断网络连接。这使得管理员可以实时地对网络连接进行调整和控制。
-网络地址转换（NAT）和端口转发：Firewalld 支持配置网络地址转换（NAT）和端口转发规则，以便将数据包从一个网络接口转发到另一个接口或端口。
-D-Bus 接口：Firewalld 提供了一个 D-Bus 接口，使其他应用程序和工具可以与其交互并管理防火墙设置。
-Firewalld 是通过定义防火墙规则最终交由内核的 netfilter 进行包过滤实现防火墙功能。
-.3. 架构图 以下是官方给出的架构图，https://firewalld.org/documentation/architecture.html
-Firewalld 是一个复杂的系统，包含了多个组件和模块来实现其功能。以下是关于每个组件的简要介绍：
-前端组件：
-firewall-cmd：firewall-cmd 是 Firewalld 的命令行前端工具，用于管理和配置防火墙规则、区域、服务等。 firewall-config：firewall-config 是一个图形化的前端工具，提供了一个易于使用的界面来配置和管理防火墙设置。 firewall-applet：firewall-applet 是 Firewalld 的系统托盘应用程序，可以在系统托盘中显示防火墙状态，并提供快速访问配置选项的功能。 firewall-offline-cmd：firewall-offline-cmd 是一个离线命令行工具，用于在没有网络连接的情况下配置和管理防火墙规则。 核心组件：</description>
-    </item>
-    
-    <item>
-      <title>Linux Chronyd 极简教程</title>
-      <link>https://example.com/posts/chronyd/</link>
-      <pubDate>Thu, 28 Dec 2023 23:28:45 +0800</pubDate>
-      
-      <guid>https://example.com/posts/chronyd/</guid>
-      <description>1. 什么是 Chrony 2. 安装 3. chrony.conf 配置 3.1. 服务端配置 3.2. 客户端配置 4. 常用命令 5. 实战分析 5.1. 服务器时钟跟踪状态信息 5.2. 查看时钟层级 5.3. 时间源的统计信息 5.4. chronyc tracking 6. 防火墙设置 7. 离线环境时钟同步设置 7.1. 主服务器配置 7.2. 客户端配置 7.3. 如果仍然有问题，查看日志 1. 什么是 Chrony Chrony 是一款用于时钟同步的程序，它可以通过网络协议（如 NTP、UDP）与外部时间源进行通信，从而使本地系统的时钟与参考时钟保持同步。相比其他时钟同步程序，Chrony 具有更高的精度和更好的稳定性，特别适用于在网络不稳定或移动设备上使用。
-以下是 Chrony 的一些主要特点：
-渐进式时钟调整：Chrony 通过缓慢地调整时钟频率和偏移量来避免大幅度调整引起的系统不稳定性。 时钟纠正算法：Chrony 使用一种称为 MLE（Maximum Likelihood Estimation）的算法来计算时钟偏移量和频率误差，从而提高时钟同步的准确性和稳定性。 无需 root 权限：Chrony 可以在普通用户下运行，并且不需要 root 权限。 安全性：Chrony 支持加密和身份验证，以防止恶意攻击和数据篡改。 网络适应性：Chrony 可以根据网络延迟和时钟偏移量自适应地选择最佳的时间源。 相比 NTP 更加精准好用。推荐使用 Chrony。
-总的来说，Chrony 是一款功能强大、精度高、稳定性好、安全性高的时钟同步程序，广泛用于各种 Linux 和 Unix 系统中。</description>
-    </item>
-    
-    <item>
-      <title>云运维笔记(10) Etcd V3.2 集群二进制搭建</title>
-      <link>https://example.com/posts/etcd-v3.2/</link>
-      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/etcd-v3.2/</guid>
-      <description>1. 准备工作 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
-序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
-bin 存储 etcd 二进制文件 data 存储数据目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd/{bin,data,sh,ssl} 2. 证书生成 2.1. cfssl 工具 cd /opt/src # 下载 wget https://pkg.cfssl.org/R1.2/cfssl_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssljson_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssl-certinfo_linux-amd64 # 改名 mv cfssl_linux-amd64 cfssl mv cfssljson_linux-amd64 cfssljson mv cfssl-certinfo_linux-amd64 cfssl-certinfo # 添加执行权限 chmod +x cfssl cfssljson cfssl-certinfo # 复制到 /usr/local/bin cp cfssl cfssl-cerinfo cfssljson /usr/local/bin 2.</description>
-    </item>
-    
-    <item>
-      <title>云运维笔记(11) Etcd V3.4 集群二进制搭建</title>
-      <link>https://example.com/posts/etcd-v3.4/</link>
-      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/etcd-v3.4/</guid>
-      <description>1. 准备工作 适合于 kubernetes 1.17/1.18/1.19/1.20/1.21 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
-序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
-bin 存储 etcd 二进制文件 data 存储数据目录 conf 配置目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd-3.4/{bin,data,sh,ssl,conf} 时间同步 # 安装 yum install chrony -y # 管理 systemctl start chronyd #启动 systemctl status chronyd #查看 systemctl restart chronyd #重启 systemctl stop chronyd #停止 systemctl enable chronyd #设置开机启动 # 修改时区 timedatectl set-timezone Asia/Shanghai # 设置完时区后，强制同步下系统时钟： chronyc -a makestep 设置与指定服务器时间同步</description>
-    </item>
-    
-    <item>
-      <title>Asciinema 搭配 asciicast2gif 终端录屏专家</title>
-      <link>https://example.com/posts/asciinema/</link>
-      <pubDate>Tue, 29 Nov 2022 17:40:13 +0800</pubDate>
-      
-      <guid>https://example.com/posts/asciinema/</guid>
-      <description>.1. 一点点 喜欢写博客的你，曾几何时开启录屏软件进行你的命令行录制，然后再转成 gif 动画图片。
-此刻你看着几兆大小的gif或几十兆大小的gif，是不是有种别无办法的选择了。
-现在告诉你有一种不行帧录制，而是文本录制，大小在 10 kb左右。神器就是：https://asciinema.org/
-如同它的名称，ascii + nema，存储文件里是字符，自然轻盈。
-.2. 介绍 asciinema 录制成文本文件,需要跳转到官方才能播放。 asciicast2gif 将录制的文本文件转成 gif .3. 安装 asciinema 由 python 编写
-CentOS：
-sudo yum install asciinema Ubuntu：
-sudo apt-get install asciinema MacOS：
-brew install asciinema .4. Asciinema 使用 .4.1. 登陆 登陆逻辑：
-asciinema 的登陆有别于传统的帐号密码，只需要一个邮箱即可实现个人登陆。
-使用：asciinema auth 生成一个URL，后面是一串 UUID，做为唯一码。 复制 URL 浏览器上，输入您的邮件地址，系统会发一封认证 URL。 打开邮件点击 URL，采用 Token JWT 实现的。 命令行上传文件时会携带 UUID 到服务器上验证，从而实现登陆功能。 -&amp;gt; # asciinema auth Open the following URL in a browser to register your API token and assign any recorded asciicasts to your profile: https://asciinema.</description>
-    </item>
-    
-    <item>
       <title>Windows 找不到文件 C: Program Files/Windowsapps...launcherrsxruntime.exe，请确定文件名是否正确后，再试一次</title>
       <link>https://example.com/posts/windows-repair/</link>
       <pubDate>Sun, 13 Nov 2022 08:27:37 +0800</pubDate>
@@ -445,112 +112,6 @@ asciinema 的登陆有别于传统的帐号密码，只需要一个邮箱即可�
     </item>
     
     <item>
-      <title>Docker笔记(七) Docker Daemon 配置</title>
-      <link>https://example.com/posts/docker-daemon/</link>
-      <pubDate>Sat, 15 Oct 2022 13:37:47 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-daemon/</guid>
-      <description>.1. 参数说明 .1.1. daemon.json 文件位置 .1.2. graph 数据存储 .1.3. storage-driver 存储驱动 .1.4. registry-mirrors 镜像注册 .1.5. insecure-registries 无权限注册 .1.6. exec-opts .1.7. live-restore 实时还原 .1.8. log-driver 日志驱动 .1.9. log-opts 日志参数 .1.10. default-runtime 运行时 .1.11. runtimes 运行时参数设置 .2. daemon.json 配置参考 .2.1. CPU 机器使用 daemon.json .2.2. GPU 机器使用 daemon.json .3. 关于作者 云原生中 docker 有着重要的地位，我们有必要学习下 Docker 几个重要的启动参数，也适合生产。
-.1. 参数说明 .1.1. daemon.json 文件位置 JSON 文件形式默认存储位置: /etc/docker/daemon.json。 dockerd 通过 --config-file 参数指定配置文件位置。 .1.2. graph 数据存储 19.x 版本后官方建议使用：data-root 替代</description>
-    </item>
-    
-    <item>
-      <title>云运维笔记(1) CentOS7 安装</title>
-      <link>https://example.com/posts/centos-install/</link>
-      <pubDate>Wed, 03 Aug 2022 16:54:31 +0800</pubDate>
-      
-      <guid>https://example.com/posts/centos-install/</guid>
-      <description>1. 准备 CentOS7 镜像 2. Vmware Workstation 安装 CentOS7 3. 配置虚拟机网络 4. 配置 CentOS 网络 5. 更改 CentOS7 Yum源 6. 安装常用的软件 7. 安装 Oh-my-zsh 8. 克隆系统 9. 解决克隆 UUID 一致的问题 10. 关于作者 1. 准备 CentOS7 镜像 使用清华大学开源镜像站下载 CentOS7: https://mirrors.tuna.tsinghua.edu.cn/centos/7/isos/x86_64/
-CentOS-7-x86_64-DVD-2009.iso 标准安装版 CentOS-7-x86_64-Everything-2009.iso 完整版，集成所有软件 CentOS-7-x86_64-Minimal-2009.iso 精简版，自带的软件最少 CentOS-7-x86_64-NetInstall-2009.iso 网络安装版（从网络安装或者救援系统) 本次安装教程使用精简版镜像。因为无须图形界面，也无须自带太多的软件。
-2. Vmware Workstation 安装 CentOS7 操作相对比较简单，下一步即可。
-新建虚拟机 选择镜像源 下一步 调整配置 内存调整为 2GB。 CPU调整为 2 个处理器，每个处理器内核数量为 2。 开启此虚拟机 3. 配置虚拟机网络 网络规划：192.168.9.0/24 虚拟机采用 NAT 模式连接宿主机网络 菜单 -&amp;gt; 编辑 -&amp;gt; 虚拟网络编辑器：</description>
-    </item>
-    
-    <item>
-      <title>Docker busybox 镜像工具</title>
-      <link>https://example.com/posts/docker-tools/</link>
-      <pubDate>Thu, 31 Mar 2022 14:20:11 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-tools/</guid>
-      <description>.1. busybox .2. progrium/busybox .3. Alpine .3.1. Alpine 替换国内源 .3.2. Dockerfile .3.3. 升级&amp;amp;安装软件 .4. sgfoot/busybox .4.1. 支持常用命令 .4.2. 更加详情的命令列表 busybox 本身集成了300多个常用工具命令. 用于日常开发,维护.也是体积比较小. 但是 busybox 本身不支持 curl,很遗憾,所以有了衍生品.
-.1. busybox 原生的 busybox, 大小718K左右,不及1M大小.
-本身采用 apt-get install 安装工具
-.2. progrium/busybox 官方地址: https://hub.docker.com/r/progrium/busybox
-支持创建自己的镜像,安装,采用 opkg-install 安装软件.
-FROM progrium/busybox RUN opkg-install curl bash git CMD [&amp;#34;/bin/bash&amp;#34;] .3. Alpine .3.1. Alpine 替换国内源 # 查看镜像源 cat /etc/apk/repositories http://dl-cdn.alpinelinux.org/alpine/v3.11/main http://dl-cdn.alpinelinux.org/alpine/v3.11/community # 替换阿里云 sed -i &amp;#39;s/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g&amp;#39; /etc/apk/repositories # 替换科技大学 sed -i &amp;#39;s/dl-cdn.</description>
-    </item>
-    
-    <item>
-      <title>算法入门(一) 基础概念</title>
-      <link>https://example.com/posts/algo-01/</link>
-      <pubDate>Mon, 17 Jan 2022 22:47:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/algo-01/</guid>
-      <description>.1. 数据结构与算法 .2. 基本概念与术语 .2.1. 数据 .2.2. 数据元素 .2.3. 数据项 .2.4. 数据对象 .2.5. 总结 .3. 逻辑结构与物理结构 .3.1. 逻辑结构 .3.2. 物理结构 .3.3. 总结 .4. 算法 .4.1. 算法的特征 .4.2. 算法设计的要求 .4.3. 算法时间复杂度 .4.4. 最坏情况与平均情况 .4.5. 空间复杂度 .5. 参考 .6. 关于作者 .1. 数据结构与算法 什么是数据结构：是相互之间存在一种或多种特定关系的数据元素的集合。
-什么是算法：是解决特定问题求解步骤的描述。
-.2. 基本概念与术语 .2.1. 数据 是描述客观事物的符号，是计算机可以操作的对象。
-符号必须满足以下两个条件：
-可以输入到计算机中。 能被计算机程序处理。 例：整型，字符串等。
-.2.2. 数据元素 是组成数据的，有一定意义的基本单位，在计算机中通常作为整体处理。也称为记录。
-例：人，动物，狗，虎等。
-.2.3. 数据项 一个数据元素可以由若干个数据项组成。
-数据项是数据不可分割的最小单位。
-.2.4. 数据对象 是性质相同的数据元素的集合，是数据的子集。
-.2.5. 总结 三种之间的关系：数据 &amp;gt; 数据元素 &amp;gt; 数据项</description>
-    </item>
-    
-    <item>
-      <title>Git Ignore 常用文件</title>
-      <link>https://example.com/posts/gitignore/</link>
-      <pubDate>Fri, 14 Jan 2022 10:05:18 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gitignore/</guid>
-      <description>在开发中，代码管理常用 git，做为优秀的分布式代码管理工具，有着优秀的设计， 其中一项就是 .gitignore 的功能。主要用于忽略某此文件或敏感文件，以防 泄漏。
-常用的 gitignore tmp .env gohub .DS_Store .history # Golang # ###################### # `go test -c` 生成的二进制文件 *.test # go coverage 工具 *.out *.prof *.cgo1.go *.cgo2.c _cgo_defun.c _cgo_gotypes.go _cgo_export.* # 编译文件 # ################### *.com *.class *.dll *.exe *.o *.so # 压缩包 # ############ # Git 自带压缩,如果这些压缩包里有代码,建议解压后 commit *.7z *.dmg *.gz *.iso *.jar *.rar *.tar *.zip # 日志文件和数据库 # ###################### *.log *.sqlite *.db # 临时文件 # ###################### tmp/ .</description>
-    </item>
-    
-    <item>
-      <title>Awesome Go</title>
-      <link>https://example.com/posts/awesome-go/</link>
-      <pubDate>Tue, 28 Sep 2021 20:35:09 +0800</pubDate>
-      
-      <guid>https://example.com/posts/awesome-go/</guid>
-      <description> 收录极好的Golang库及框架，也是本人使用过，认为不错的。分享给大家。
-框架类 名称 网址 Gin Web 框架 https://github.com/gin-gonic/gin Colly 爬虫框架 https://github.com/gocolly/colly 工具类 名称 网址 Gjson 动态获取JSON https://github.com/tidwall/gjson Sjson 动态设置JSON https://github.com/tidwall/sjson 关于我 我的博客：https://yezihack.github.io
-欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
-    </item>
-    
-    <item>
-      <title>再述 SOLID 原则</title>
-      <link>https://example.com/posts/again-solid/</link>
-      <pubDate>Thu, 06 May 2021 16:40:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/again-solid/</guid>
-      <description>再述 SOLID 原则，因为这些原则是设计模式的基石，所有的模式都是基于这些原则展开的。
-单一职责原则 经典定义：应该有且仅有一个原因引起”类“的变更。(不仅仅适应于类，还适应于方法，接口，函数等)
-好处：
-类的复杂性降低，实现什么职责都有清晰的定义。 可读性提高，复杂性降低，那当然可读性提高了。 可维护性提高，可读性提高，那当然更容易维护了。 变更引 起的风险降低，变更是必不可少的，如果接口的单一职责做得好，一个接口修改只对相应的实现类有影响，对其他的接口无影响，这对系统的扩展性、维护性都有非常大的帮助。 一句话：单一职责原则，最重要做到单一职责，类的设计尽量做到只有一个原因引起变化。
-里氏替换原则 经典定义：父类能出现的地方子类就可以出现，而且替换为子类也不会产生任何错误或异常。使用者可能根本就不需要知道是父类还是子类。但是，反过来就不行，有子类出现的地方，父类未必能适应。
-继承即有优点与有缺点，为了平衡引入里氏替换原则。
-继承的优点：
-代码共享，减少创建类的工作量。 提高代码的重用性。 子类可以形似父类，但又异于父类。 提高代码的可扩展性。 提高产品或项目的开放性。 继承的缺点：
-继承是侵入性的。 降低代码的灵活性。 增强了耦合性。 一句话：父类出现的地方子类就可以出现且无异常。反之不行。
-依赖倒置原则 经典定义：高层模块不应该依赖低层模块，两者都应该依赖其抽象。抽象不应该依赖细节。细节应该依赖抽象。
-每一个逻辑的实现都是由原子逻辑组成的，不可以分割的原子逻辑就是低层模块，原子逻辑的再组装就是高层模块。
-抽象是指接口或抽象类，两者都是不能直接被实例化的。
-细节就是实现类，实现接口或继承抽象而产生的类就是细节。
-优点：
-减少类间的耦合性。 易于扩展 依赖的三种写法：
-构造函数传递依赖对象。 Setter 方法传递依赖对象。 接口声明依赖对象即依赖注入。 一句话：面向接口编程。
-接口隔离原则 经典定义：客户端不应该依赖它不需要的接口。或类间依赖关系应该建立在最小的接口上。
-接口要尽量小。 接口要高内聚。 定制服务 。 接口设计是有限度的。 接口的设计粒度越小，系统越灵活 一句话：接口尽量细化，同时接口中的方法尽量少。
-迪米特法则 经典定义：一个对象应该对其他对象有最少的了解。
-只与直接的朋友通信。 朋友间也是有距离的。 尽量不要对外公布太多的 public 方法和非静态的 public 变量。 多使用 private 权限。 是自己的就是自己的。 如果一个方法放在本类中，即不增加类间的关系，也对本类不产生负面影响，那就放置在本类中。 谨慎使用 Serializable 一句话：一个对象应该对自己需要耦合或调用的类知道得最少。
-开闭原则 开闭原则是最基础的一个原则。也是前五个原则的精神领袖。
-经典定义：对修改关闭，对扩展开放。</description>
-    </item>
-    
-    <item>
       <title>Docker 安装 php 环境</title>
       <link>https://example.com/posts/docker-php/</link>
       <pubDate>Tue, 06 Apr 2021 11:38:33 +0800</pubDate>
@@ -561,355 +122,6 @@ FROM progrium/busybox RUN opkg-install curl bash git CMD [&amp;#34;/bin/bash&amp
 docker search php
 docker run --name dev- phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
 docker run --name dev-nginx-php -p 8080:80 -d -v /d/local/nginx/www:/usr/share/nginx/html:ro -v /d/local/nginx/conf.d:/etc/nginx/conf.d:ro --link dev-phpfpm:php nginx /d/local/nginx/www , /d/local/nginx/conf.d是宿主机的目录，可以自定义。 /usr/share/nginx/html, /etc/nginx/conf.d 是 nginx 里的固定目录，不能更改。 --link dev-phpfpm:php 是链接上面的 php 容器，dev-phpfpm是别名，php 是php容器 修改nginx配置文件 /d/local/nginx/conf.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(七) 安装 Redis</title>
-      <link>https://example.com/posts/docker-redis/</link>
-      <pubDate>Tue, 23 Mar 2021 11:49:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-redis/</guid>
-      <description>下载镜像 docker search redis docker pull redis # 下载最新的 redis 安装脚本 #!/bin/bash ################ # DOCKER 创建 Redis 实例 # ################ name=$1 # Docker 名称 home=$2 # 安装目录 port=6379 # 端口号 host=&amp;#34;0.0.0.0&amp;#34; # 绑定HOST password=&amp;#34;123456&amp;#34; # 密码 # docker 名称必须输入 if test -z $name; then echo &amp;#34;docker name is null&amp;#34; exit 0 fi # 未设置安装目录则默认 /data/docker if test -z $home;then home=/data/docker/ fi # redis 存储目录 redis_home=&amp;#34;${home}redis/&amp;#34; # 持久化存储目录 append_home=&amp;#34;${redis_home}data/&amp;#34; # 配置存储目录 conf_home=&amp;#34;${redis_home}conf/&amp;#34; # 配置文件名 conf_filename=&amp;#34;${conf_home}redis.</description>
-    </item>
-    
-    <item>
-      <title>设计模式-设计原则与思想总结(二十)</title>
-      <link>https://example.com/posts/gof-think-summary/</link>
-      <pubDate>Fri, 26 Feb 2021 21:12:54 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-think-summary/</guid>
-      <description>编写高质量代码 代码质量评判标准 面向对象 设计原则 规范与重构 以上脑图来自极客时间
-关于我 我的博客：https://yezihack.github.io
-欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
-    </item>
-    
-    <item>
-      <title>设计模式-重构-15条编程规范(十九)</title>
-      <link>https://example.com/posts/gof-refactor-4/</link>
-      <pubDate>Mon, 22 Feb 2021 19:48:31 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-refactor-4/</guid>
-      <description>为什么要编程规范 构建一个大型项目，往往是很多人一起参与，堆砌的代码行数都是成千上万行。如何保证代码的健壮性？编程规范必不可少。
-命名 命名能力体现了一个程序员的基本编程素养。
-让你的名字承载更多的信息，把信息装到名字里。
-命名的关键是能准确达意，对于不同作用域的命名，我们可以适当地选择不同的长度。 利用上下文简化命名。 命名要可读，可搜索。如 get, select, set等等。 用具体的名字代替抽象的名字。 检测服务是否可以监听某个给定的TCP/IP端口。 ServerCanStart() 换成 CanListenOnPort() tip: 可以到 github 上找一些相关的项目，看看别人是如何命名的。
-注释 命名很重要，注释跟命名同等重要。注释就是对代码的有力解释。
-注释的内容主要包括三个方面：做什么(what)，为什么(why)，怎么做(how)。
-为什么要写注释呢？
-注释比代码承载的信息更多。 注释起到总结性作用，文档的作用。通过注释大概了解代码的实现思路，阅读起来更加容易。 一些总结性注释能让代码结构更清晰。 对于类和函数一定要写注释，尽量写全面，详细。对于函数内部，可以少写一些。
-代码行数 函数的行数最好不要超过一屏幕。大约在50~80行。
-写长函数时，需要拆分主干逻辑和次要逻辑。抽取公共且独立的处理逻辑。
-一行代码 一行代码最好不要超过IDE显示的宽度。大约在80~100个字符。
-如果超出行数导致换行会影响代码的整洁，不利用阅读。
-空行分割单元块 对于那些影响逻辑的长函数，无法拆分的长函数，为了让逻辑更加清晰，可以使用空行来分割各个代码块。
-代码缩进 Go 语言，使用 gofmt 或 goimports 自动缩进。
-目前有使用两格缩进和四格缩进。主要看你使用的语言业内，主流如何使用。
-如 php 用四格缩进，JAVA 用两格缩进。
-大括号是否另起一行 Go 语言强制使用与函数名同一行。
-目前有使用与函数名同一行或单独占一行。
-主要看你使用的语言业内，主流如何使用。
-如 php 喜欢使用单独占一行。JAVA 喜欢使用与函数名同一行。
-排列顺序 Go 语言，使用 gofmt 或 goimports 自动排序。
-依赖类，按照字母序从小到大排列。 在类中，成员变量排在函数前面。 在函数中，成员排在最上面。 作用域从大到小排列。public &amp;gt; protected &amp;gt; private。 把代码分割成更小的单元块 为什么要分割更小的单元块：</description>
-    </item>
-    
-    <item>
-      <title>设计模式-重构-解耦(十八)</title>
-      <link>https://example.com/posts/gof-refactor-3/</link>
-      <pubDate>Sat, 20 Feb 2021 21:22:55 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-refactor-3/</guid>
-      <description>解耦为何如此重要 解耦是保证代码的松耦合，高内聚。防止代码质量腐化到不可救药地步的有效手段。
-代码”高内聚，松耦合“也就意味着，代码结构清晰，分层和模块化合理，依赖关系简单，模块或类之间的耦合小，代码质量自然就高。
-代码是否需要解耦 判断代码是否符合”高内聚，松耦合”，可以从如下方法判断。
-看修改代码会不会牵一发而动全身。 把模块与模块之间，类与类之间的依赖关系画出来。根据依赖关系图的复杂性判断是否需要解耦重构。 如何给代码解耦 1.封装与抽象 封装和抽象可以有效地隐藏实现的复杂性，隔离实现的易变性，给依赖的模块提供稳定且易用的抽象接口。
-2.中间层 引入中间层能简化模块或类之间的依赖关系。
-我们在进行重构的时候，引入中间层可以起到过渡的作用，能够让开发和重构同步进行，不互相干扰。
-分四个阶段完成接口的修改：
-引入一个中间层，包裹老的接口，提供新的接口定义。 新开发的代码依赖中间层提供的新接口。 将依赖老接口的代码改为调用新接口。 确保所有代码都调用新接口之后，删除掉老的接口。 3.模块化 模块化是构建复杂系统常用的手段。
-将大而复杂的系统拆分成各个独立的模块，让不同人负责不同的模块。
-每个模块之间耦合很小，每个小团队聚集于一个独立的高内聚模块来开发。
-最终像搭积木一样将各个模块组装起来，构建成一个超级复杂的系统。
-4.设计思想和原则 单一职责原则 基于接口而非实现编程 依赖注入 多用组合少用继承 迪米特法则 关于我 我的博客：https://yezihack.github.io
-欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
-    </item>
-    
-    <item>
-      <title>设计模式-重构-单元测试(十七)</title>
-      <link>https://example.com/posts/gof-refactor-2/</link>
-      <pubDate>Fri, 19 Feb 2021 21:06:22 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-refactor-2/</guid>
-      <description>什么是单元测试 单元测试是代码层面的测试，由研发自己来编写，用于测试“自己”编写的代码逻辑的正确性。
-单元测试主要测试范围：
-类 函数 单元测试有别于集成测试。
-集成测试主要测试范围：
-模块 系统 功能块 tip: 单元测试是粒度小的测试。考验程序员思维的缜密程度。
-为什么要写单元测试 单元测试能有效地帮你发现代码中的BUG 写代码的最高境界就是 bug free 的状态。 避免低级 bug 的出现。 保证每一行代码运行良好，逻辑正确。 写单元测试能帮你发现代码设计上的问题 如果我很难为其编写单元测试，或者单元测试写起来很吃力，那往往就意味着代码设计得不够合理。 如没有使用依赖注入，大量使用静态函数，全局变量，代码调试耦合等情况。 单元测试是对集成测试的有力补充 集成测试无法覆盖得很全面，复杂系统往往很多模块。需要单元测试加持。 如果我们能保证每个类，每个函数能按照我们的预期来执行，底层bug少了。组装起来的整个系统，bug也相应减少。 写单元测试的过程本身就是代码重构的过程 单元测试实际上就是落地执行持续重构的一个有效途径。 编写单元测试就相当于对代码的一次自我Code Review。 阅读单元测试能帮助你快速熟悉代码 单元测试用例就是用户用例，反映了代码的功能和如何使用。 单元测试是TDD可落地执行的改进方案 单元测试正好是对TDD测试驱动开发的一种改进方案。 如何编写单元测试 每个语言都有不同的写法。如 Golang 只需要以下划线加 test 命名，函数以 Test 开头就是单元测试。
-func TestFunc(t *testing.T) { // todo } 还可以使用第三方提供的单元测试框架。如 GoConvey 。
-写单元测试真的是件很耗时的事情。单元测试代码量一般是被测代码本身的1~2倍 单元测试不会在生产上运行，而且每个类的测试代码比较独立，基本不互相依赖。 单元测试覆盖率做到 60 ~ 70% 之间算合格。GoConvey 也有提供覆盖率的报告。 单元测试不依赖被测试函数的具体实现逻辑，它只关心被测函数实现了什么功能。 tip: 对于函数写不写单元测试，工程师要有足够的主人翁意识(ownership)。 也是拉开与其它人差距的“杀手锏“。
-测试不友好的代码 代码中包含未决行为逻辑 滥用可变全局变量 滥用静态方法 使用复杂的继承关系 高度耦合的代码 关于我 我的博客：https://yezihack.</description>
-    </item>
-    
-    <item>
-      <title>设计模式-重构(十六)</title>
-      <link>https://example.com/posts/gof-refactor-1/</link>
-      <pubDate>Thu, 18 Feb 2021 19:48:20 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-refactor-1/</guid>
-      <description>纲要 3W1H
-why 为什么重构 what 重构什么 when 什么时候重构 how 如何重构 重构的定义 软件设计大师 Martin Fowler 这样定义重构：
-“重构是一种对软件内部结构的改善，目的是在不改变软件的可见行为的情况下，使其更易理解，修改成本更低。”
-重构的目的：为什么要重构 (why) 首先，重构是时刻保证代码质量的一个极其有效的手段，不至于让代码腐化到无可救药的地步。
-其次，优秀的代码或架构不是一开始就能完全设计好的。是一个迭代，不断演进的过程。
-最后，重构是避免过度设计的有效手段。
-tip: 初级工程师在维护代码，高级工程师在设计代码，资深工程师在重构代码。
-重构的对象：到底重构什么(what) 根据重构的规模，我们可以笼统地分为大规模高层次重构(大重构)和小规模低层次重构(小重构)。
-大重构：
-重构的范围 系统 模块 代码结构 类与类之间的关系 重构手段 分层 模块化 解耦 抽象可复用组件 重构工具 设计思想 设计原则 设计模式 小重构：
-重构范围 类 函数 变量 重构手段 规范命名 规范注释 消除超大类或函数 提取重复代码 tip:我们重构的对象是软件重个生命周期。
-重构的时机：什么时候重构(when) 重构可以是一刀切，也可以分阶段。我们提倡的策略是持续重构。
-把重构作为我们开发的一部分，见到不符合编码规范，不好的设计，超长函数都可以随时重构一下。成为一种开发习惯，对项目对自己都会很有好处。
-tip: 持续重构意识很重要
-重构的方法：又该如何重构(how) 对于大重构难度比较大，需要有组织，有计划地进行，分阶段地小步快跑，时刻让代码处于一个可运行的状态。
-对于小重构难度相对小，因为影响范围小，改动耗时短，所以只要你愿意并且有时间，随时随地都可以重构。
-tip: 不管大还是小重构，都要保证代码可运行，逻辑正确的状态。
-关于我 我的博客：https://yezihack.github.io
-欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(六) 安装 PHPMyAdmin</title>
-      <link>https://example.com/posts/docker-phpmyadmin/</link>
-      <pubDate>Wed, 03 Feb 2021 14:47:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-phpmyadmin/</guid>
-      <description>开发项目涉及到 MySQL时就需要MySQL管理工具, phpmyadmin 是一款网页功能强大的免费软件。
-安装 MySQL 命令方式：
-docker run -itd --name dev_mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 mysql docker-compose.yml 方式：
-version: &amp;#39;3&amp;#39; services: mysql: image: &amp;#34;mysql&amp;#34; restart: always container_name: &amp;#34;mysqld&amp;#34; environment: MYSQL_ROOT_PASSWORD: &amp;#34;123456&amp;#34; ports: - &amp;#34;3306:3306&amp;#34; 安装 phpmyadmin 管理 MySQL 的软件
-修改 MySQL 配置 docker exec -it &amp;lt;dockerID&amp;gt; /bin/bash # 进入容器 mysql -u root -p # 进入 mysql # 将root账号（可替换成其他）的host修改为% update mysql.user set host = &amp;#39;%&amp;#39; where user = &amp;#39;root&amp;#39;; # 查看修改结果 select host, user from user; # 刷新加密方式 flush privileges; 安装 phpmyadmin 命令行方式：</description>
-    </item>
-    
-    <item>
-      <title>设计模式-SOLID五大原则(十)</title>
-      <link>https://example.com/posts/gof-solid/</link>
-      <pubDate>Mon, 25 Jan 2021 21:03:38 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-solid/</guid>
-      <description>[TOC]
-SOLID原则包括单一职责，开闭原则，里氏替换原则，接口隔离原则，依赖倒置原则。
-单一职责原则(SRP) SRP: Single Responsibility Principle
-A class or module should have a single reponsilibility.一个类或者模块只负责完成一个职责(或者功能)
-一个类只负责完成一个职责或功能, 也就是说, 不要设计大而全的类, 要设计粒度小, 功能单一的类.
-换个角度来讲就是. 一个类包含了两个或两个以上业务不相干的功能, 我们就说它的职责不够单一, 应该将它拆分成多个功能更加单一, 粒度更细的类.
-如何判断类是否单一 类中的代码行数,函数或者属性过多. 类依赖的其它类过多, 或者依赖类的其它类过多, 不符合高内聚, 低耦合的设计思想. 私有方法过多 比较难给类起一个合适的名字 类中大量的方法都是集中操作类中的某几个属性. 如何设计单一类 技巧: 持续重构. 没有一尘不变的设计
-单一职责原则通过避免设计大而全的类, 避免将不相关的功能耦合在一起, 来提高类的内聚性. 同时类职责单一, 类依赖和被依赖的其它类也会变少, 减少了代码的耦合性, 以此来实现代码的高内聚, 低耦合.
-但是, 如果拆分得过细, 实际上会适得其反, 反倒会降低内聚性, 也会影响代码的可维护性.
-开闭原则(OCP) OCP: Open Closed Priciple
-Software entities (modules, classes, functions, etc.) should be open for extension, but closed for modification.</description>
-    </item>
-    
-    <item>
-      <title>GitHub 徽章制作</title>
-      <link>https://example.com/posts/badge/</link>
-      <pubDate>Fri, 22 Jan 2021 14:23:07 +0800</pubDate>
-      
-      <guid>https://example.com/posts/badge/</guid>
-      <description>很早前写过一篇关于Golang持续集成服务之Travis教程, 今天再写写关于 github 上常见的徽章是如何制作的. 让你的开源项目更高大上, 让你的代码也更健壮.
-徽章的含意 当你浏览一个开源项目时,看到各种徽章, 有些徽章是直接反应这个开源库的质量和完整性等等.
-如上图所示
-第一个徽章即 Github 自带的 workflow 提供的持续集成(CI)和持续部署(CD), 官方称之为 Actions, 图示显示为 CI, CD 是否通过 第二个徽章即 Codecov 是一个测试结果分析工具, 图标显示测试覆盖率. 第三个徽章即 shields.io 一个可以自定义徽章的网站 第四个徽章即 goreportcard 是一个项目综合评分网站 第五个徽章即 gitter 自定义讨论组的网站 CI&amp;amp;CD 徽章 github 于2018. 10月推荐 GitHub Actions 持续集成服务, 在此之前大家都是使用 https://travis-ci.org/ 持续集成服务, 之前我也写过相关文章. Golang持续集成服务之Travis教程.
-持续集成和持续部署目前 github 官方自带支持, 官方称之为 GitHub Actions.
-只要你在 github 上创建一个开源项目仓库就自带 Actions 功能, 支持各种语言. 还可以自动发布 GitHub Pages 等功能, 十分强大.
-如何使用可以参考阮一峰写的GitHub Actions 入门教程
-关于GO的持续集成服务模板参考:
-使用 GitHub Actions 后会在你的项目里自带生成一个.</description>
-    </item>
-    
-    <item>
-      <title>设计模式-充血模式(九)</title>
-      <link>https://example.com/posts/gof-ddd/</link>
-      <pubDate>Thu, 14 Jan 2021 14:37:12 +0800</pubDate>
-      
-      <guid>https://example.com/posts/gof-ddd/</guid>
-      <description> 充血模式即领域驱动设计(Domain Driven Design, 简称 DDD)
-贫血模式 在之前我们写一篇关于贫血模式的文章, 点击查看.
-贫血模式是目前主流的一种开发模式, 基于MVC结构的开发模式.
-MVC三层架构中
-M 表示 Model 即数据层 V 表示 View 即展示层 C 表示 Controller 即逻辑层 做为后端开发MVC有所调整
-1. Model 层 负责数据访问2. Service层 负责业务逻辑3. Controller层 负责暴露接口</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(五) 镜像管理</title>
-      <link>https://example.com/posts/docker-image/</link>
-      <pubDate>Thu, 17 Dec 2020 13:12:31 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-image/</guid>
-      <description>镜像是 Docker 三大核心概念中最重要的 Docker 三大核心:
-镜像 容器 仓库 1. 镜像介绍 Docker 运行容器前需要本地存在对应的镜像, 如果镜像不存在, Docker 会尝试远程仓库里拉取. 默认为 Docker Hub 仓库.用户也可以自定义镜像仓库.
-1.1. 获取镜像 docker pull ubuntu:18.04
-如果不指定TAG标签, 则拉取 latest标签, 如上面使用tag: 18.04 镜像文件一般由若干层(layer)组成, 每一层由唯一的ID标记 : 63ca9dsd732a1 (实际完整ID包括 256比特, 64个十六进制字符组成) 当不同镜像包括相同的层, 本地仅存储一份内容. 减少存储空间. 以上ubuntu:18.04 相当于 docker pull registry.hub.docker.com/ubuntu:18.04. 默认注册服务器为 Docker Hub. 有时需要代理服务来加速Docker镜像获取过程. 可能在docker 服务启时配置中增加--registry-mirror=proxy_URL, 如国内: https://registry.docker-cn.com 1.2. 查看镜像 列出本地镜像
-docker images
--&amp;gt; # docker images REPOSITORY TAG IMAGE ID CREATED SIZE mysql latest ab2f358b8612 5 days ago 545MB redis 5.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(四) 容器管理</title>
-      <link>https://example.com/posts/docker-container/</link>
-      <pubDate>Thu, 05 Nov 2020 15:28:01 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-container/</guid>
-      <description>.1. 容器管理 .1.1. 容器运行 .1.2. 查看容器 .1.3. 查看容器日志 .1.4. 容器删除 .1.5. 查看容器系统资源信息 .1.6. 容器内部命令 .1.7. 复制文件相互 .2. 导入导出容器 .2.1. 导出容器 .2.2. 导入容器 .3. 重启启动 .3.1. 系统开机启动 .3.2. 容器开机启动 .4. 多容器管理 .4.1. Docker Compose .4.2. docker-compose 安装 .4.2.1. 启动/停止 .4.2.2. 操作指定文件yml的容器 .5. 参考 Docker 倡导的理念是: “一个容器一个进程”
-容器是镜像运行的一个实例
-它们的区别是镜像是一个静态只读文件, 而容器是一个运行时可写的文件层.
-.1. 容器管理 dockerID 是由128位组成, 前16位保证唯一. docker ps --no-trunc
-.1.1. 容器运行 基本命令: docker run
-例docker run --name db --env MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mariadb</description>
-    </item>
-    
-    <item>
-      <title>Go Mod 引用私有仓库</title>
-      <link>https://example.com/posts/go-mod-private/</link>
-      <pubDate>Fri, 30 Oct 2020 16:01:25 +0800</pubDate>
-      
-      <guid>https://example.com/posts/go-mod-private/</guid>
-      <description>在做 go 开发, 如果是使用 go1.11 版本, 相信大家都会使用到 go mod 做为依赖管理, 因为 go mod 可以设置代理,国外的包,轻松下载. 但是在某一天你使用公司自建的 gitlab ,需要引用 gitlab 上面的依赖包,就需要做一些设置才会正常 go mod tidy,否则会出现无法引用的问题. 本文介绍一下如何操作.
-适用于 window, linux 环境, 本人没 macOSX
-你将学到:
-如何设置 go mod 代理 如何设置 go env GOPRIVATE 变量 如何在代码里引用自建的 gitlab 依赖代码 设置 go mod 代理 linux, window 设置
-go env -w GO111MODULE=ongo env -w GOPROXY=https://goproxy.io,direct 实践 假定私有 gitlab 仓库地址为: http://mygit.sgfoot.com/ (注意只支持http, 不支持https)
-创建一个 gitlab 依赖代码 仓库地址HTTP: http://mygit.sgfoot.com/common.git 仓库地址SSH: git@mygit.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(二) 安装</title>
-      <link>https://example.com/posts/docker-install/</link>
-      <pubDate>Thu, 15 Oct 2020 17:12:16 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-install/</guid>
-      <description>适合于 CentOS 系统
-docker 一键安装 curl -sSL https://cdn.jsdelivr.net/gh/yezihack/assets/sh/docker-install.sh |sudo sh #!/bin/bash ################ # CentOS 一键安装 # From: sgfoot.com ################# # 卸载旧版本 sudo yum remove docker \ docker-client \ docker-client-latest \ docker-common \ docker-latest \ docker-latest-logrotate \ docker-logrotate \ docker-engine # 设置仓库 sudo yum install -y yum-utils \ device-mapper-persistent-data \ lvm2 # 使用阿里源地址 sudo yum-config-manager \ --add-repo \ http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo # 安装 Docker Engine sudo yum install docker-ce docker-ce-cli containerd.io -y # 启动 systemctl start docker # 测试一下 sudo docker run hello-world echo &amp;#34;安装完毕&amp;#34; docker-compose 安装 docker-compose 是负责 docker 编排使用的</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(七) Docker 安装 Es, Kibana,Head和IK分词器(es7.14.1)</title>
-      <link>https://example.com/posts/es-install-docker/</link>
-      <pubDate>Tue, 15 Sep 2020 12:00:27 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-install-docker/</guid>
-      <description>docker 的优点，就是简化所有的安装流程。移植性好，安装快捷。
-在安装之前，Elasticsearch 与 Kibana 需要注意版本一致。
-当前IK分词器也需要一致。见 github release
-dockerhub es dockerhub kibana github ik analysis Docker 创建网络栈 后面创建 elaticsearch, kibana 需要用到。
-docker network create es-network Elasticsearch 安装 docker pull elasticsearch:7.14.1 docker run -d --name elasticsearch --net es-network -p 9200:9200 -p 9300:9300 -e &amp;#34;discovery.type=single-node&amp;#34; elasticsearch:7.14.1 --net es-network 使用刚创建的网络栈 -e &amp;quot;discovery.type=single-node&amp;quot; 设置配置参数为单结点集群 --name elasticsearch 设置容器名称 -p 9200:9200 设置端口映射，前为宿主机端口，后为容器里的端口。 -d 后台运行模式 elasticsearch:7.14.1 镜像名称，通过docker images 查看，若没有会自动下载 查看日志，发现一处警告： docker logs elasticsearch
-{ &amp;#34;type&amp;#34;:&amp;#34;deprecation.elasticsearch&amp;#34;, &amp;#34;timestamp&amp;#34;:&amp;#34;2021-09-15T03:55:39,835Z&amp;#34;, &amp;#34;level&amp;#34;:&amp;#34;DEPRECATION&amp;#34;, &amp;#34;component&amp;#34;:&amp;#34;o.</description>
-    </item>
-    
-    <item>
-      <title>Prometheus: Grafana 入门</title>
-      <link>https://example.com/posts/grafana/</link>
-      <pubDate>Mon, 31 Aug 2020 20:29:51 +0800</pubDate>
-      
-      <guid>https://example.com/posts/grafana/</guid>
-      <description>.1. 简介 Grafana是一个开源的度量分析和可视化工具，可以通过将采集的数据分 析，查询，然后进行可视化的展示,并能实现报警
-官网：https://grafana.com/ .2. 源码安装 官方最新版本下载：https://grafana.com/grafana/download
-# 下载 cd /usr/local/src wget https://dl.grafana.com/oss/release/grafana-7.1.5.linux-amd64.tar.gz wget https://dl.grafana.com/oss/release/grafana-9.0.0.linux-amd64.tar.gz # 解压 tar -zxvf /grafana-7.1.5.linux-amd64.tar.gz -C /usr/local # 重命名文件夹 grafana mv /usr/local/grafana-7.1.5.linux-amd64 /usr/local/grafana .3. RPM 方式安装 wget https://dl.grafana.com/enterprise/release/grafana-enterprise-9.0.0-1.x86_64.rpm sudo yum install grafana-enterprise-9.0.0-1.x86_64.rpm sudo systemctl daemon-reload sudo systemctl start grafana-server sudo systemctl status grafana-server sudo systemctl enable grafana-server 创建 systemd 服务
--homepath grafana的工作目录。 cat &amp;gt; /lib/systemd/system/grafana.service &amp;lt;&amp;lt; EOF [Unit] Description=Grafana Documentation=https://grafana.com/ After=network.target [Service] Type=notify ExecStart=/usr/local/grafana/bin/grafana-server -homepath /usr/local/grafana/ Restart=on-failure RestartSec=42s [Install] WantedBy=multi-user.</description>
-    </item>
-    
-    <item>
-      <title>Filebeat 学习(一) 原理&amp;安装</title>
-      <link>https://example.com/posts/filebeat-info/</link>
-      <pubDate>Sun, 26 Jul 2020 16:14:31 +0800</pubDate>
-      
-      <guid>https://example.com/posts/filebeat-info/</guid>
-      <description>Filebeat是用于转发和集中日志数据的轻量级传送程序。作为服务器上的代理安装，Filebeat监视您指定的日志文件或位置，收集日志事件，并将它们转发到Elasticsearch或 Logstash进行索引。
-架构 工作原理是启动 filebeat 时, 它将启动一个或多个输入, 这些输入将在日志数据指定位置中查找, 对于 filebeat 所找到的每个日志, filebeat 都会启动收集器, 每个收割机都读取单个日志以获取新内容，并将新日志数据发送到libbeat，libbeat将聚集事件，并将聚集的数据发送到为Filebeat配置的输出。
-配置输入源, 可以是日志(log), 也可以是标准输入(stdin), 可以配置多个输入(input) 为每个日志启一个(Harvester) 收集器, 将不停的读取数据 数据卷轴, 将数据不断的输出到其它终端 终端, 如 es, kafaka, redis 原理 Filebeat由两个主要组件组成：prospector 和 harvester
-harvester 收集器
-负责读取单个文件的的内容,如果文件被删除啦,也会继续监听这个文件的变化.
-prospector 探测器
-prospector 负责管理 harvester 并找到所有要读取的文件来源
-如果输入类型是日志类型, 则查找器路径匹配的所有文件, 并为每一个文件启动一个 harvester 收集器
-filebeat 目前支持两种 prospector 类型: stdin 和 log
-Filebeat 如何保持文件的读取状态
-Filebeat 保存每个文件的状态并经常将状态刷新到磁盘上的注册文件中。 注册文件位于 /usr/local/filebeat/data/registry/filebeat/data.json 该状态用于记住harvester正在读取的最后偏移量，并确保发送所有日志行。 如果输出（例如Elasticsearch或Logstash）无法访问，Filebeat会跟踪最后发送的行，并在输出再次可用时继续读取文件 安装 官方下载 https://www.elastic.co/cn/downloads/beats/filebeat, 一般国内都很慢, 推荐使用国内镜像下载. https://mirrors.huaweicloud.com/filebeat/ 找到对应的版本.
-我这里使用是 7.8.0 版本</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(三) Head 助手安装</title>
-      <link>https://example.com/posts/es-head/</link>
-      <pubDate>Thu, 16 Jul 2020 19:38:51 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-head/</guid>
-      <description>下载 elasticsearch-head cd /usr/localgit clone https://github.com/mobz/elasticsearch-head 安装 npm 国内的 npm 很慢, 推荐使用 taobao 的镜像
-使用 npm 别名方式
-# 默认 bashvim ~/.bashrc# 如果你使用的是 zsh 的话vim ~/.zshrc# 最后一行添加alias cnpm=&amp;#34;npm --registry=https://registry.npm.taobao.org \--cache=$HOME/.npm/.cache/cnpm \--disturl=https://npm.taobao.org/dist \--userconfig=$HOME/.cnpmrc&amp;#34;# 验证一下cnpm -v 修改 Gruntfile.js 修改 elasticsearch-head 对外提供服务的配置
-cd /usr/local/elasticsearch-head vim Gruntfile.js # 大约96行, connect.server.options 节点 修改连接 es 服务的配置 cd /usr/local/elasticsearch-headvim _site/app.js# 大约 4374 行 修改 elasticsearch.yml 文件 使用 head 助手需要 es 允许跨域访问</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(一) 介绍</title>
-      <link>https://example.com/posts/es-info/</link>
-      <pubDate>Thu, 16 Jul 2020 14:22:17 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-info/</guid>
-      <description>Elasticsearch 是什么 Elasticsearch(ES) 是一个 Lucene 构建的开源,分布式,RESTful 接口全文搜索引擎.
-还是一个分布式文档数据库, 其中每个字段均是被索引的数据且可被搜索,它能够扩展至数以百计的服务器存储以及处理PB级的数据.它可以在很短的时间内存储, 搜索和分析大量的数据.
-Elasticsearch就是为高可用和可扩展(水平扩展)而生
-优点 横向可扩展性: 只需要增加一台服务器, 调整一点儿配置,启动一下Elasticsearch进程就可以并入集群. 分片机制提供更好的分布性: 同一个索引分成多个分片(sharding), 这点类似于HDFS的块机制,分而治之的方式可提升处理效率. 高可用:提供复制(replica)机制,一个分片可以设置多个复制,使得某台服务器在宕机的情况下,集群仍可以照常运行,并会把服务器宕机丢失的数据信息复制恢复到其它可用节点上. 使用简单:解压即可使用. 无需安装(bin/elasticsearch). 相关产品 Beats 它是一个代理, 将不同类型的数据发送到Elasticsearch中.
-Filebeat: 主要用于转发和集中日志数据。 Metricbeat: 定期收集操作系统、软件或服务的指标数据 Metricbeat支持收集的module非常多，常用的有docker、kafka、mysql、nginx、redis、zookeeper等等 Packetbeat: 是一款轻量型网络数据包分析器，Packetbeat的工作原理是捕获应用程序服务器之间的网络流量，解码应用程序层协议（HTTP，MySQL，Redis等） Winlogbeat: Windows 事件日志 Auditbeat: Auditbeat 允许您在 Linux、macOS 和 Windows 平台上仔细监控任何您感兴趣的文件目录,主要用来记录安全信息，用于对系统安全事件的追溯 Heartbeat: 主要是检测服务或主机是否正常运行或存活，Heartbeat 能够通过 ICMP、TCP 和 HTTP 进行 ping 检测。 Functionbeat: 是在无服务器环境中部署的Elastic Beat，用于收集由云服务生成的事件并将事件发送到Elasticsearch。 Lucene 倒排索引 倒排索引与之相对是正向索引. 正向索引是通过 key 找 value, 倒排索引是对关键字建立倒排索引
-正排索引: 文档ID到文档内容和单词的关联
-倒排索引: 单词到文档ID的关系
-例如, 假设我们有两个文档, 每个文档的内容如下:
-我是一名程序员 我是一名高级程序员 为了创建倒排索引, 我们首先将每个文档的content域拆分成单独的词(称词条),创建一个包含所有不重复词条的排序列表，然后列出每个词条出现在哪个文档。结果如下所示：</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(四) 查询</title>
-      <link>https://example.com/posts/es-search/</link>
-      <pubDate>Wed, 15 Jul 2020 19:52:52 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-search/</guid>
-      <description>概要 Elasticsearch对外提供的API遵循REST原则
-GET POST PUT DELETE 简介 _index 索引, 文档在哪儿存放 _type 类型, 7.x以后都使用 _doc类型 _id 文档唯一标识, 不指定则自动生成. 一个文档的 _index 、 _type 和 _id 唯一标识一个文档
-基本RESTful操作 新增记录 create 二种操作. PUT, POST
-PUT方法, /{_index}/_create/{id} 如果文档存在,操作失败
-还可以使用 /{_index}/_doc/{id}?op_type=create
-# 创建一个文档, 如果文档存在,操作失败# 使用_createPUT /student/_create/1{&amp;#34;name&amp;#34;: &amp;#34;张三&amp;#34;,&amp;#34;age&amp;#34;:19,&amp;#34;sex&amp;#34;:1}# 使用 _doc指定操作类型PUT /student/_doc/3?op_type=create{&amp;#34;name&amp;#34;: &amp;#34;张三丰&amp;#34;,&amp;#34;age&amp;#34;:600,&amp;#34;sex&amp;#34;:1}# 自动生成IDPUT /student/_doc/{&amp;#34;name&amp;#34;: &amp;#34;张三元&amp;#34;,&amp;#34;age&amp;#34;:600,&amp;#34;sex&amp;#34;:1} POST方法 {index}/_doc/{id} 如果文档不存在则创建新文档, 文档存在则旧文档删除, 新的文档被索引, 版本信息+1</description>
-    </item>
-    
-    <item>
-      <title>Elasticsearch 入门(二) 安装</title>
-      <link>https://example.com/posts/es-install/</link>
-      <pubDate>Thu, 11 Jun 2020 14:36:27 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-install/</guid>
-      <description>[TOC]
-基于es 7.x版本
-安装 1. 安装jdk1.8 浏览不同的es版本对java版本的要求: https://www.elastic.co/cn/support/matrix#matrix_jvm
-elasticsearch 7以后自带 java jdk, 无需以下安装操作.
-JDK1.8下载与安装
-centos
-yum -y install java-1.8.0-openjdk-devel.x86_64 ubuntu
-apt-get -y install java-1.8.0-openjdk-devel.x86_64 安装完后查看java版本
-java -version 2. 下载es v7.6.2 https://www.elastic.co/cn/downloads/elasticsearch 3. linux/win环境安装 目录概述
-bin 执行文件目录 bin/elasticsearch.bat 双击安装(window) bin/elasticsearch (linux) 加个 -d 参数的话表示后台静默运行 config 配置目录 elasticsearch.yml es配置文件 jvm.options jdk配置文件 -Xms1g 表示使用1G内存 log4j2.properties 日志配置文件 data 数据目录 lib jar包目录 logs日志目录 modules 模块目录 plugins 插件目录 后台启动
-./bin/elasticsearch -d -p /var/elasticsearch/es.pid 启动ElaticSearch
-window: 双击bin/elasticsearch.bat 文件, 差不多需要1~2分钟, 注意屏幕不动, 敲个回车.</description>
-    </item>
-    
-    <item>
-      <title>golang http句柄泄露</title>
-      <link>https://example.com/posts/curl/</link>
-      <pubDate>Thu, 11 Jun 2020 14:36:27 +0800</pubDate>
-      
-      <guid>https://example.com/posts/curl/</guid>
-      <description>前言 平时我们做Web开发, 经常会遇到需要请求网络资源,使用http请求, 如下面代码,注释处如果没有打开话,会导致句柄泄露, 最终报: dial tcp 127.0.0.1:80: socket: too many open files 这是为什么呢? 在linux中万物皆文件, 网络请求也相当于打开一个文件.如果打开文件忘记关闭的话, 没有及时回收资源, linux有文件打开上限,可以使用ulimit -n 查看最大支持文件打开数.
-如下代码会导致句柄泄露 cli := &amp;amp;http.Client{}req, err := http.NewRequest(http.MethodGet, &amp;#34;http://www.google.com&amp;#34;, nil)if err != nil {return}resp, err := cli.Do(req)if err != nil {return}// 必须关闭, 如果我们没有写关闭resp.Body打开的句柄,就会导致句柄泄露// defer resp.Body.Close() // data, err := ioutil.ReadAll(resp.Body)if err != nil {return}fmt.Println(string(data))return 分析 可以使用并发工具请求你的代码, 如使用Jmeter, 然后使用lsof -p 18001 |wc -l , 18001就你程序的进程ID, 可以查看当前程序打开文件数.</description>
     </item>
     
   </channel>

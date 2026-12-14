@@ -6,32 +6,7 @@
     <description>Recent content in nginx on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Wed, 17 Jun 2026 10:55:12 +0800</lastBuildDate><atom:link href="https://example.com/tags/nginx/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>acme.sh 完整使用指南：从泛域名到单域名证书申请与自动续期</title>
-      <link>https://example.com/posts/acme.sh/</link>
-      <pubDate>Wed, 17 Jun 2026 10:55:12 +0800</pubDate>
-      
-      <guid>https://example.com/posts/acme.sh/</guid>
-      <description>1. 快速导航 本文分为两个部分：
-第一部分：泛域名证书（*.example.com）的完整申请流程，适合需要一张证书覆盖所有子域名的场景 第二部分：单个域名证书的申请方法，对比 DNS-01 和 HTTP-01 两种验证方式的选择指南 为什么选 acme.sh？ CentOS 7 已 EOL，certbot 依赖繁重，acme.sh 是纯 shell 实现，零依赖、轻量、支持所有主流 DNS 服务商的 API 自动化。
-2. 第一部分：泛域名证书申请与自动续期 2.1. 场景说明 适用于这类情况：
-一个根域名（如 example.com）底下有多个子域名（zipic.example.com、api.example.com 等） 不想给每个子域名单独申请一张证书 希望一张泛域名证书 *.example.com 搞定所有现有和未来的子域名 需要证书到期后完全自动续期，不需要人工干预 2.2. 第一步：安装 acme.sh curl https://get.acme.sh | sh -s email=your@email.com source ~/.bashrc acme.sh --set-default-ca --server letsencrypt 最后一行很关键——acme.sh 新版本默认 CA 是 ZeroSSL，手动切回 Let&amp;rsquo;s Encrypt，避免后面验证流程对不上。
-2.3. 第二步：泛域名证书为什么必须用 DNS 验证 泛域名（*.example.com）只能用 DNS-01 方式验证，无法用 HTTP-01。原因很简单：HTTP-01 验证的是某一个具体子域名指向的服务器上有没有放对应文件，但泛域名涵盖的是无限多个子域名，CA 没法用 HTTP 方式逐一验证，只能让你在 DNS 里加一条 TXT 记录证明你对整个域名拥有控制权。</description>
-    </item>
-    
-    <item>
-      <title>Certbot 入门使用</title>
-      <link>https://example.com/posts/certbot/</link>
-      <pubDate>Tue, 12 May 2026 19:00:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/certbot/</guid>
-      <description>介绍 Certbot 是一个免费、开源的自动化工具，用于获取和管理 SSL/TLS 证书。它可以帮助你轻松地获取 Let&amp;rsquo;s Encrypt 证书，并将其配置到你的 Web 服务器上，如 Nginx、Apache 等。
-安装 在 Ubuntu 上，你可以使用以下命令安装 Certbot：
-sudo apt-get update sudo apt-get install certbot python3-certbot-nginx 使用 获取证书 使用以下命令获取证书（以7778880.xyz 域名为例）：
-# 同时加 7778880.xyz 是因为泛域名不覆盖根域名。 &amp;gt; # certbot certonly \ --manual \ --preferred-challenges dns \ -d &amp;#34;*.7778880.xyz&amp;#34; \ -d &amp;#34;7778880.xyz&amp;#34; Saving debug log to /var/log/letsencrypt/letsencrypt.log Requesting a certificate for *.7778880.xyz and 7778880.xyz - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - Please deploy a DNS TXT record under the name: # 提示添加域名 txt 的解析记录 _acme-challenge.</description>
-    </item>
-    
+    <lastBuildDate>Tue, 06 Apr 2021 11:38:33 +0800</lastBuildDate><atom:link href="https://example.com/tags/nginx/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Docker 安装 php 环境</title>
       <link>https://example.com/posts/docker-php/</link>

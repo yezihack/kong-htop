@@ -6,17 +6,7 @@
     <description>Recent content in docker教程 on Kong-Htop Example</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 15 Oct 2022 13:37:47 +0800</lastBuildDate><atom:link href="https://example.com/tags/docker%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Docker笔记(七) Docker Daemon 配置</title>
-      <link>https://example.com/posts/docker-daemon/</link>
-      <pubDate>Sat, 15 Oct 2022 13:37:47 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-daemon/</guid>
-      <description>.1. 参数说明 .1.1. daemon.json 文件位置 .1.2. graph 数据存储 .1.3. storage-driver 存储驱动 .1.4. registry-mirrors 镜像注册 .1.5. insecure-registries 无权限注册 .1.6. exec-opts .1.7. live-restore 实时还原 .1.8. log-driver 日志驱动 .1.9. log-opts 日志参数 .1.10. default-runtime 运行时 .1.11. runtimes 运行时参数设置 .2. daemon.json 配置参考 .2.1. CPU 机器使用 daemon.json .2.2. GPU 机器使用 daemon.json .3. 关于作者 云原生中 docker 有着重要的地位，我们有必要学习下 Docker 几个重要的启动参数，也适合生产。
-.1. 参数说明 .1.1. daemon.json 文件位置 JSON 文件形式默认存储位置: /etc/docker/daemon.json。 dockerd 通过 --config-file 参数指定配置文件位置。 .1.2. graph 数据存储 19.x 版本后官方建议使用：data-root 替代</description>
-    </item>
-    
+    <lastBuildDate>Tue, 06 Apr 2021 11:38:33 +0800</lastBuildDate><atom:link href="https://example.com/tags/docker%E6%95%99%E7%A8%8B/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Docker 安装 php 环境</title>
       <link>https://example.com/posts/docker-php/</link>
@@ -28,66 +18,6 @@
 docker search php
 docker run --name dev- phpfpm -v /d/local/nginx/www:/www -d php:5.6-fpm /d/local/nginx/www 这里必须是 nginx 解析的目录，也就是与 nginx 共享目录。 安装 nginx ro 表示只读权限
 docker run --name dev-nginx-php -p 8080:80 -d -v /d/local/nginx/www:/usr/share/nginx/html:ro -v /d/local/nginx/conf.d:/etc/nginx/conf.d:ro --link dev-phpfpm:php nginx /d/local/nginx/www , /d/local/nginx/conf.d是宿主机的目录，可以自定义。 /usr/share/nginx/html, /etc/nginx/conf.d 是 nginx 里的固定目录，不能更改。 --link dev-phpfpm:php 是链接上面的 php 容器，dev-phpfpm是别名，php 是php容器 修改nginx配置文件 /d/local/nginx/conf.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(七) 安装 Redis</title>
-      <link>https://example.com/posts/docker-redis/</link>
-      <pubDate>Tue, 23 Mar 2021 11:49:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-redis/</guid>
-      <description>下载镜像 docker search redis docker pull redis # 下载最新的 redis 安装脚本 #!/bin/bash ################ # DOCKER 创建 Redis 实例 # ################ name=$1 # Docker 名称 home=$2 # 安装目录 port=6379 # 端口号 host=&amp;#34;0.0.0.0&amp;#34; # 绑定HOST password=&amp;#34;123456&amp;#34; # 密码 # docker 名称必须输入 if test -z $name; then echo &amp;#34;docker name is null&amp;#34; exit 0 fi # 未设置安装目录则默认 /data/docker if test -z $home;then home=/data/docker/ fi # redis 存储目录 redis_home=&amp;#34;${home}redis/&amp;#34; # 持久化存储目录 append_home=&amp;#34;${redis_home}data/&amp;#34; # 配置存储目录 conf_home=&amp;#34;${redis_home}conf/&amp;#34; # 配置文件名 conf_filename=&amp;#34;${conf_home}redis.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(六) 安装 PHPMyAdmin</title>
-      <link>https://example.com/posts/docker-phpmyadmin/</link>
-      <pubDate>Wed, 03 Feb 2021 14:47:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-phpmyadmin/</guid>
-      <description>开发项目涉及到 MySQL时就需要MySQL管理工具, phpmyadmin 是一款网页功能强大的免费软件。
-安装 MySQL 命令方式：
-docker run -itd --name dev_mysql -p 3306:3306 -e MYSQL_ROOT_PASSWORD=123456 mysql docker-compose.yml 方式：
-version: &amp;#39;3&amp;#39; services: mysql: image: &amp;#34;mysql&amp;#34; restart: always container_name: &amp;#34;mysqld&amp;#34; environment: MYSQL_ROOT_PASSWORD: &amp;#34;123456&amp;#34; ports: - &amp;#34;3306:3306&amp;#34; 安装 phpmyadmin 管理 MySQL 的软件
-修改 MySQL 配置 docker exec -it &amp;lt;dockerID&amp;gt; /bin/bash # 进入容器 mysql -u root -p # 进入 mysql # 将root账号（可替换成其他）的host修改为% update mysql.user set host = &amp;#39;%&amp;#39; where user = &amp;#39;root&amp;#39;; # 查看修改结果 select host, user from user; # 刷新加密方式 flush privileges; 安装 phpmyadmin 命令行方式：</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(五) 镜像管理</title>
-      <link>https://example.com/posts/docker-image/</link>
-      <pubDate>Thu, 17 Dec 2020 13:12:31 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-image/</guid>
-      <description>镜像是 Docker 三大核心概念中最重要的 Docker 三大核心:
-镜像 容器 仓库 1. 镜像介绍 Docker 运行容器前需要本地存在对应的镜像, 如果镜像不存在, Docker 会尝试远程仓库里拉取. 默认为 Docker Hub 仓库.用户也可以自定义镜像仓库.
-1.1. 获取镜像 docker pull ubuntu:18.04
-如果不指定TAG标签, 则拉取 latest标签, 如上面使用tag: 18.04 镜像文件一般由若干层(layer)组成, 每一层由唯一的ID标记 : 63ca9dsd732a1 (实际完整ID包括 256比特, 64个十六进制字符组成) 当不同镜像包括相同的层, 本地仅存储一份内容. 减少存储空间. 以上ubuntu:18.04 相当于 docker pull registry.hub.docker.com/ubuntu:18.04. 默认注册服务器为 Docker Hub. 有时需要代理服务来加速Docker镜像获取过程. 可能在docker 服务启时配置中增加--registry-mirror=proxy_URL, 如国内: https://registry.docker-cn.com 1.2. 查看镜像 列出本地镜像
-docker images
--&amp;gt; # docker images REPOSITORY TAG IMAGE ID CREATED SIZE mysql latest ab2f358b8612 5 days ago 545MB redis 5.</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(四) 容器管理</title>
-      <link>https://example.com/posts/docker-container/</link>
-      <pubDate>Thu, 05 Nov 2020 15:28:01 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-container/</guid>
-      <description>.1. 容器管理 .1.1. 容器运行 .1.2. 查看容器 .1.3. 查看容器日志 .1.4. 容器删除 .1.5. 查看容器系统资源信息 .1.6. 容器内部命令 .1.7. 复制文件相互 .2. 导入导出容器 .2.1. 导出容器 .2.2. 导入容器 .3. 重启启动 .3.1. 系统开机启动 .3.2. 容器开机启动 .4. 多容器管理 .4.1. Docker Compose .4.2. docker-compose 安装 .4.2.1. 启动/停止 .4.2.2. 操作指定文件yml的容器 .5. 参考 Docker 倡导的理念是: “一个容器一个进程”
-容器是镜像运行的一个实例
-它们的区别是镜像是一个静态只读文件, 而容器是一个运行时可写的文件层.
-.1. 容器管理 dockerID 是由128位组成, 前16位保证唯一. docker ps --no-trunc
-.1.1. 容器运行 基本命令: docker run
-例docker run --name db --env MYSQL_ROOT_PASSWORD=123456 -p 3306:3306 -d mariadb</description>
-    </item>
-    
-    <item>
-      <title>Docker笔记(二) 安装</title>
-      <link>https://example.com/posts/docker-install/</link>
-      <pubDate>Thu, 15 Oct 2020 17:12:16 +0800</pubDate>
-      
-      <guid>https://example.com/posts/docker-install/</guid>
-      <description>适合于 CentOS 系统
-docker 一键安装 curl -sSL https://cdn.jsdelivr.net/gh/yezihack/assets/sh/docker-install.sh |sudo sh #!/bin/bash ################ # CentOS 一键安装 # From: sgfoot.com ################# # 卸载旧版本 sudo yum remove docker \ docker-client \ docker-client-latest \ docker-common \ docker-latest \ docker-latest-logrotate \ docker-logrotate \ docker-engine # 设置仓库 sudo yum install -y yum-utils \ device-mapper-persistent-data \ lvm2 # 使用阿里源地址 sudo yum-config-manager \ --add-repo \ http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo # 安装 Docker Engine sudo yum install docker-ce docker-ce-cli containerd.io -y # 启动 systemctl start docker # 测试一下 sudo docker run hello-world echo &amp;#34;安装完毕&amp;#34; docker-compose 安装 docker-compose 是负责 docker 编排使用的</description>
     </item>
     
   </channel>

@@ -46,5 +46,18 @@ btn.addEventListener("click", function () {
         return;
     }
 
-    document.startViewTransition(applyTheme);
+    // 浏览器偶尔会跳过 View Transition 的更新回调（例如同时有别的过渡或后台渲染），
+    // 这里用幂等函数 + 兜底保证主题状态一定被切换，动画只作为视觉增强。
+    let applied = false;
+    function applyOnce() {
+        if (applied) return;
+        applied = true;
+        applyTheme();
+    }
+
+    const transition = document.startViewTransition(applyOnce);
+    if (transition && transition.updateCallbackDone) {
+        transition.updateCallbackDone.catch(applyOnce);
+    }
+    window.setTimeout(applyOnce, 250);
 });

@@ -303,13 +303,14 @@ window.addEventListener('resize',()=>{
 });
 window.addEventListener('pointermove',event=>{if(event.target.closest('button,input,aside'))return;pointer.copy(boundedPoint(event.clientX,event.clientY));lastPointer=time+1;if(state.mode==='follow')followIdleSince=time;});
 function activateFollow(){state.mode='follow';followIdleSince=time;lastPointer=time+1;}
-function commandMove(event,fast=false){
+function commandMove(event,fast=false,silent=false){
  if(event.button!==undefined&&event.button!==0)return;
  if(state.mode==='observe'&&!window.__spiderDesktop)setMode('roam');
  const destination=boundedPoint(event.clientX,event.clientY);
  if(window.__spiderDesktop?.manualCommand(destination)===false)return;
  sprinting=fast;
  clickGoal.copy(destination);clickUntil=time+6;restUntil=0;motion.wake();
+ if(silent)return;
  const ripple=document.createElement('div');Object.assign(ripple.style,{position:'fixed',left:event.clientX+'px',top:event.clientY+'px',width:'28px',height:'28px',border:'1px solid var(--accent)',borderRadius:'50%',pointerEvents:'none',transform:'translate(-50%,-50%)'});document.body.append(ripple);
  ripple.animate([{opacity:.65,scale:.3},{opacity:0,scale:2}],{duration:650}).onfinish=()=>ripple.remove();
 }

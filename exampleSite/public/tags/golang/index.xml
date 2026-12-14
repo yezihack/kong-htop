@@ -1,71 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>golang on Kong-Htop Example</title>
-    <link>https://example.com/tags/golang/</link>
-    <description>Recent content in golang on Kong-Htop Example</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-CN</language>
-    <lastBuildDate>Tue, 13 Oct 2026 17:28:39 +0800</lastBuildDate><atom:link href="https://example.com/tags/golang/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>深入剖析 hashicorp/golang-lru：Go 生态最流行的 LRU 缓存库</title>
-      <link>https://example.com/posts/golang-lru/</link>
-      <pubDate>Tue, 13 Oct 2026 17:28:39 +0800</pubDate>
-      
-      <guid>https://example.com/posts/golang-lru/</guid>
-      <description>基于仓库 hashicorp/golang-lru（v2 主分支，commit 235099c）源码分析。 数据截至 2026-10：5.1k+ Stars / 540+ Forks / 被 93,000+ 仓库依赖，MPL-2.0 许可证。
-一、它是什么 golang-lru 是 HashiCorp 开源的 Go 语言 LRU 缓存库，源自 Brad Fitzpatrick 的 groupcache 中的 LRU 实现。它表面上看只是&amp;quot;一个哈希表加一个双向链表&amp;quot;，但被 Consul、Nomad、Vault 以及 GitHub 上九万多个仓库依赖，成为 Go 生态事实意义上的标准 LRU 实现。
-它提供了四种缓存：
-缓存 包 算法 特点 lru.Cache 主模块 标准 LRU 简单、够用、开销最低 lru.TwoQueueCache 主模块 2Q 抗突发扫描，约 2x 开销 arc.ARCCache 独立模块 arc/v2 ARC 自适应免调参，IBM 专利 expirable.LRU 主模块 LRU + TTL 支持过期时间 一个看似简单的库，把这四种变体都实现了，而且代码总量不过三千行——这本身就值得拆开看看。
-二、仓库结构：三层加一个例外 golang-lru/├── lru.</description>
-    </item>
-    
-    <item>
-      <title>Cobra 使用说明</title>
-      <link>https://example.com/posts/cobra/</link>
-      <pubDate>Tue, 01 Jul 2025 17:54:40 +0800</pubDate>
-      
-      <guid>https://example.com/posts/cobra/</guid>
-      <description>1. 介绍 2. 安装 3. 初始化项目 4. 基础用法示例 5. 添加子命令 6. 使用Flags 7. 参数验证 8. 完整示例 9. 使用示例 10. 总结 1. 介绍 Cobra 是一个用于创建强大的现代 CLI 应用程序的库。如果你使用 Go，并且正在寻找一个简单而强大的库来创建 CLI 应用程序，那么你可能会对 Cobra 感兴趣。
-2. 安装 go mod init your-project-name go get -u github.com/spf13/cobra@latest 3. 初始化项目 使用 Cobra CLI 工具快速创建项目结构
-# 安装 cobra-cli go install github.com/spf13/cobra-cli@latest # 初始化项目 cobra-cli init 4. 基础用法示例 创建一个简单的CLI应用：
-package main import ( &amp;#34;fmt&amp;#34; &amp;#34;github.com/spf13/cobra&amp;#34; &amp;#34;os&amp;#34; ) var rootCmd = &amp;amp;cobra.</description>
-    </item>
-    
-    <item>
-      <title>Awesome Go</title>
-      <link>https://example.com/posts/awesome-go/</link>
-      <pubDate>Tue, 28 Sep 2021 20:35:09 +0800</pubDate>
-      
-      <guid>https://example.com/posts/awesome-go/</guid>
-      <description> 收录极好的Golang库及框架，也是本人使用过，认为不错的。分享给大家。
-框架类 名称 网址 Gin Web 框架 https://github.com/gin-gonic/gin Colly 爬虫框架 https://github.com/gocolly/colly 工具类 名称 网址 Gjson 动态获取JSON https://github.com/tidwall/gjson Sjson 动态设置JSON https://github.com/tidwall/sjson 关于我 我的博客：https://yezihack.github.io
-欢迎关注我的微信公众号【空树之空】，共同学习，一起进步~ </description>
-    </item>
-    
-    <item>
-      <title>Go Mod 引用私有仓库</title>
-      <link>https://example.com/posts/go-mod-private/</link>
-      <pubDate>Fri, 30 Oct 2020 16:01:25 +0800</pubDate>
-      
-      <guid>https://example.com/posts/go-mod-private/</guid>
-      <description>在做 go 开发, 如果是使用 go1.11 版本, 相信大家都会使用到 go mod 做为依赖管理, 因为 go mod 可以设置代理,国外的包,轻松下载. 但是在某一天你使用公司自建的 gitlab ,需要引用 gitlab 上面的依赖包,就需要做一些设置才会正常 go mod tidy,否则会出现无法引用的问题. 本文介绍一下如何操作.
-适用于 window, linux 环境, 本人没 macOSX
-你将学到:
-如何设置 go mod 代理 如何设置 go env GOPRIVATE 变量 如何在代码里引用自建的 gitlab 依赖代码 设置 go mod 代理 linux, window 设置
-go env -w GO111MODULE=ongo env -w GOPROXY=https://goproxy.io,direct 实践 假定私有 gitlab 仓库地址为: http://mygit.sgfoot.com/ (注意只支持http, 不支持https)
-创建一个 gitlab 依赖代码 仓库地址HTTP: http://mygit.sgfoot.com/common.git 仓库地址SSH: git@mygit.</description>
-    </item>
-    
-    <item>
-      <title>golang http句柄泄露</title>
-      <link>https://example.com/posts/curl/</link>
-      <pubDate>Thu, 11 Jun 2020 14:36:27 +0800</pubDate>
-      
-      <guid>https://example.com/posts/curl/</guid>
-      <description>前言 平时我们做Web开发, 经常会遇到需要请求网络资源,使用http请求, 如下面代码,注释处如果没有打开话,会导致句柄泄露, 最终报: dial tcp 127.0.0.1:80: socket: too many open files 这是为什么呢? 在linux中万物皆文件, 网络请求也相当于打开一个文件.如果打开文件忘记关闭的话, 没有及时回收资源, linux有文件打开上限,可以使用ulimit -n 查看最大支持文件打开数.
-如下代码会导致句柄泄露 cli := &amp;amp;http.Client{}req, err := http.NewRequest(http.MethodGet, &amp;#34;http://www.google.com&amp;#34;, nil)if err != nil {return}resp, err := cli.Do(req)if err != nil {return}// 必须关闭, 如果我们没有写关闭resp.Body打开的句柄,就会导致句柄泄露// defer resp.Body.Close() // data, err := ioutil.ReadAll(resp.Body)if err != nil {return}fmt.Println(string(data))return 分析 可以使用并发工具请求你的代码, 如使用Jmeter, 然后使用lsof -p 18001 |wc -l , 18001就你程序的进程ID, 可以查看当前程序打开文件数.</description>
-    </item>
-    
-  </channel>
-</rss>

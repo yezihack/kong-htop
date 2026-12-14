@@ -34,4 +34,13 @@
     body {
         background-color: var(--bkg-color);
     }
+    /* 图标状态与主题在首屏就一致，不用等 defer 脚本 */
+    body.dark-theme .moon,
+    body:not(.dark-theme) .sun {
+        display: none;
+    }
+    body.dark-theme .sun,
+    body:not(.dark-theme) .moon {
+        display: block;
+    }
 </style>

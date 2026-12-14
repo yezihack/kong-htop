@@ -1,89 +1,0 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>k8s on Kong-Htop Example</title>
-    <link>https://example.com/tags/k8s/</link>
-    <description>Recent content in k8s on Kong-Htop Example</description>
-    <generator>Hugo -- gohugo.io</generator>
-    <language>zh-CN</language>
-    <lastBuildDate>Wed, 14 Oct 2026 17:51:52 +0800</lastBuildDate><atom:link href="https://example.com/tags/k8s/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Grafana Loki 完全指南：架构、组件、安装与 Kubernetes 实践</title>
-      <link>https://example.com/posts/grafana-loki-complete-guide/</link>
-      <pubDate>Wed, 14 Oct 2026 17:51:52 +0800</pubDate>
-      
-      <guid>https://example.com/posts/grafana-loki-complete-guide/</guid>
-      <description>版本说明：Loki 3.x 迭代较快，尤其是 Helm Chart 的部署模式和实验性组件（如 Bloom）。本文以 3.x 为准，落地前请对照官方文档核对 values 字段。
-采集器说明：Promtail 已进入 EOL，官方推荐迁移到 Grafana Alloy，本文采集端统一使用 Alloy。
-一、Loki 是什么 Loki 是 Grafana Labs 开源的水平可扩展、多租户的日志聚合系统，口号是 &amp;ldquo;Like Prometheus, but for logs&amp;rdquo;。
-和 Elasticsearch 的核心区别：
-Loki Elasticsearch 索引内容 只索引标签（元数据） 对日志全文建倒排索引 存储成本 低（压缩块存对象存储） 高（索引体积常与原文相当） 查询方式 标签筛选 + 分布式 grep（LogQL） 全文检索 DSL 运维复杂度 较低 较高 适合场景 运维排障、应用日志、与 Metrics/Trace 联动 复杂全文检索、日志分析 因此 Loki 的使用关键在于：标签设计要克制，正文靠 LogQL 过滤。
-二、整体架构与数据流 应用日志 → 采集器（Alloy / Promtail / Fluent Bit …）│ HTTP push▼┌─ Distributor ─┐ 写路径│ （校验/分片） │└──────┬────────┘▼ 一致性哈希环 + 副本Ingester ×N （内存 + WAL → 压缩成 chunk）│ flush▼对象存储（chunks） + TSDB 索引Grafana ──► Query Frontend ──► Query Scheduler ──► Querier ×N 读路径（拆分/缓存） （队列） ├─ 查 Ingester（近期数据）└─ 查对象存储（历史数据，经 Index Gateway） 写路径：采集器推送 → Distributor 校验并按 stream 哈希 → 写入多个 Ingester（默认 3 副本）→ Ingester 在内存中攒 chunk 并写 WAL → 满足大小/时间条件后刷到对象存储。</description>
-    </item>
-    
-    <item>
-      <title>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器</title>
-      <link>https://example.com/posts/argo-start/</link>
-      <pubDate>Wed, 24 Dec 2025 14:47:58 +0800</pubDate>
-      
-      <guid>https://example.com/posts/argo-start/</guid>
-      <description>Argo 家族完全入门指南：Kubernetes 的 GitOps 利器 从零开始掌握 Argo 生态系统，打造现代化的云原生 CI/CD 平台
-目录 Argo 家族概览 核心组件详解 快速上手实战 典型场景方案 最佳实践建议 Argo 家族概览 Argo 是一套专为 Kubernetes 设计的开源工具集，由 CNCF（云原生计算基金会）孵化。它解决了云原生应用从开发到部署的全生命周期管理问题。
-家族成员一览 工具 核心功能 适用场景 成熟度 Argo CD GitOps 持续部署 应用发布、配置管理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Workflows 工作流编排引擎 CI/CD、数据处理 ⭐⭐⭐⭐⭐ 生产就绪 Argo Rollouts 渐进式交付 金丝雀、蓝绿部署 ⭐⭐⭐⭐ 稳定 Argo Events 事件驱动自动化 Webhook、消息队列 ⭐⭐⭐⭐ 稳定 Argo Image Updater 镜像版本自动更新 自动化部署 ⭐⭐⭐ 可用 架构关系图 ┌─────────────────────────────────────────────────────┐│ Git Repository (Single Source of Truth) │└─────────────────┬───────────────────────────────────┘│▼┌────────────────┐│ Argo CD │ ◄─── 监控 Git 变化│ (GitOps 核心) │ 自动同步到 K8s└────────┬───────┘│┌───────────┼───────────┐▼ ▼ ▼┌──────────┐ ┌──────────┐ ┌──────────┐│ Rollouts │ │ Workflows│ │ Events ││(部署策略) │ │(任务编排) │ │(事件触发) │└──────────┘ └──────────┘ └──────────┘│ │ │└───────────┴───────────┘│▼┌────────────────┐│ Kubernetes ││ Cluster │└────────────────┘ 核心组件详解 1️⃣ Argo CD - GitOps 持续部署的基石 什么是 GitOps？ 传统部署: 手动执行 kubectl apply → 配置不一致 → 难以追踪变更</description>
-    </item>
-    
-    <item>
-      <title>Prometheus ServiceMonitor 无法发现指标问题排查与解决方案</title>
-      <link>https://example.com/posts/k8s-servicemonitor-fix/</link>
-      <pubDate>Tue, 09 Dec 2025 19:02:19 +0800</pubDate>
-      
-      <guid>https://example.com/posts/k8s-servicemonitor-fix/</guid>
-      <description>问题现象 在 Kubernetes 集群中部署了 kube-prometheus-stack 和 ingress-nginx 后，发现 Prometheus 无法抓取 ingress-nginx 的 metrics 指标：
-✅ 在容器内可以直接访问 metrics 端点 ✅ ServiceMonitor 配置正确 ✅ Service 端口配置正确 ❌ Prometheus UI 的 Targets 页面找不到 ingress-nginx 相关目标 # 在 busybox 容器中测试 metrics 端点正常 kubectl run busybox --rm -it --image=busybox -- sh curl -sS ingress-nginx-controller-metrics.ingress-nginx:10254/metrics | grep nginx_ingress_controller # 输出正常，说明 metrics 端点工作正常 问题原因 Prometheus Operator 使用标签选择器（Label Selector）来决定监控哪些 ServiceMonitor。默认情况下，kube-prometheus-stack 要求 ServiceMonitor 必须包含 release: kube-prometheus-stack 标签。
-查看 Prometheus 配置：</description>
-    </item>
-    
-    <item>
-      <title>Containerd 容器安装</title>
-      <link>https://example.com/posts/containerd/</link>
-      <pubDate>Fri, 27 Sep 2024 16:59:10 +0800</pubDate>
-      
-      <guid>https://example.com/posts/containerd/</guid>
-      <description>1. Containerd 软件安装 1.1. Containerd 组件介绍 2. runc 安装 3. crictl 安装 3.1. crictl 配置 4. containerd 配置 4.1. 修改配置 4.2. 配置镜像加速 5. 添加 containerd 到 systemd 6. Containerd 使用说明 6.1. crictl 命令 6.2. cri 命令 1. Containerd 软件安装 https://github.com/containerd/containerd/releases # 下载 wget https://github.com/containerd/containerd/releases/download/v1.7.22/containerd-1.7.22-linux-amd64.tar.gz # 解压 tar -zxvf containerd-1.7.22-linux-amd64.tar.gz # 移动 mv bin/* /usr/local/bin/ -&amp;gt; # ctr version Client: Version: v1.7.22 Revision: 7f7fdf5fed64eb6a7caf99b3e12efcf9d60e311c Go version: go1.22.7 1.1. Containerd 组件介绍 序列 名称 介绍 1 containerd-shim-runc-v1 containerd 的旧版本 shim 进程，用于管理单个容器的生命周期。 2 containerd-shim-runc-v2 containerd 的更新版本 shim 进程，用于管理单个容器的生命周期。 3 containerd-stress 用于压力测试 containerd 的工具。 4 containerd containerd 的主要守护进程，负责管理容器的生命周期和镜像存储。 5 containerd-shim containerd 的 shim 进程，用于在容器和 containerd 守护进程之间建立通信。 6 ctr containerd 的命令行界面（CLI）工具，允许直接与 containerd 守护进程交互。 2.</description>
-    </item>
-    
-    <item>
-      <title>Helm 部署 elasticsearch 集群</title>
-      <link>https://example.com/posts/es-helm-install/</link>
-      <pubDate>Wed, 03 Jul 2024 10:07:22 +0800</pubDate>
-      
-      <guid>https://example.com/posts/es-helm-install/</guid>
-      <description>1. 介绍 2. 版本介绍 3. 生成 elastic 证书及密码 3.1. elastic 证书配置代码 3.2. 添加到 secret 中 3.3. 生成密码加入 secret 4. helm 配置 4.1. 添加 helm repo 4.2. 下载 elastic 4.3. 获取 values.yaml 5. elastic values 配置 5.1. 配置 master values.yaml 5.2. 配置 data values.yaml 5.3. 配置 client values.yaml 6. 部署 6.1. 观察 1. 介绍 Elasticsearch 是一个基于 Lucene 构建的开源搜索引擎。它提供了一个分布式多用户能力的全文搜索引擎，基于 RESTful web 接口。Elasticsearch 是用 Java 语言开发的，并且是 Apache 许可条款下的开源产品。
-以下是 Elasticsearch 的一些关键特性：
-分布式：Elasticsearch 设计为分布式，可以很容易地扩展到数百台服务器，处理 PB 级别的数据。</description>
-    </item>
-    
-    <item>
-      <title>云运维笔记(10) Etcd V3.2 集群二进制搭建</title>
-      <link>https://example.com/posts/etcd-v3.2/</link>
-      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/etcd-v3.2/</guid>
-      <description>1. 准备工作 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
-序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
-bin 存储 etcd 二进制文件 data 存储数据目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd/{bin,data,sh,ssl} 2. 证书生成 2.1. cfssl 工具 cd /opt/src # 下载 wget https://pkg.cfssl.org/R1.2/cfssl_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssljson_linux-amd64 wget https://pkg.cfssl.org/R1.2/cfssl-certinfo_linux-amd64 # 改名 mv cfssl_linux-amd64 cfssl mv cfssljson_linux-amd64 cfssljson mv cfssl-certinfo_linux-amd64 cfssl-certinfo # 添加执行权限 chmod +x cfssl cfssljson cfssl-certinfo # 复制到 /usr/local/bin cp cfssl cfssl-cerinfo cfssljson /usr/local/bin 2.</description>
-    </item>
-    
-    <item>
-      <title>云运维笔记(11) Etcd V3.4 集群二进制搭建</title>
-      <link>https://example.com/posts/etcd-v3.4/</link>
-      <pubDate>Tue, 16 May 2023 11:24:46 +0800</pubDate>
-      
-      <guid>https://example.com/posts/etcd-v3.4/</guid>
-      <description>1. 准备工作 适合于 kubernetes 1.17/1.18/1.19/1.20/1.21 搭建 ETCD 高可用集群，至少3台或5台或7台，奇数台即可。本地搭建采用3台 Linux CentOS7.9 环境。
-序列 HOSTNAME IP etcd 节点名称 1 kube-10 192.168.9.10 etcd01 2 kube-11 192.168.9.11 etcd02 3 kube-13 192.168.9.13 etcd03 创建目录：
-bin 存储 etcd 二进制文件 data 存储数据目录 conf 配置目录 sh 脚本目录 ssl 证书目录 # 每个机器上都执行 mkdir -p /opt/etcd-3.4/{bin,data,sh,ssl,conf} 时间同步 # 安装 yum install chrony -y # 管理 systemctl start chronyd #启动 systemctl status chronyd #查看 systemctl restart chronyd #重启 systemctl stop chronyd #停止 systemctl enable chronyd #设置开机启动 # 修改时区 timedatectl set-timezone Asia/Shanghai # 设置完时区后，强制同步下系统时钟： chronyc -a makestep 设置与指定服务器时间同步</description>
-    </item>
-    
-  </channel>
-</rss>

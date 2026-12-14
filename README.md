@@ -1,335 +1,208 @@
 # Kong-Htop
 
-[![Hugo](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
+[![Hugo 0.101.0+](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**[English](./README.md) | [简体中文](./README.cn.md)**
+**English** | [简体中文](./README.cn.md)
 
-> An elegant and modern Hugo theme featuring glassmorphism design, based on Poison theme.
+> Kong-Htop is a clean, glassmorphism-inspired Hugo theme for personal blogs. It is built on the [Poison](https://github.com/lukeorth/poison) theme and adds reading-focused layouts, local search, article enhancements, multilingual UI text, and an interactive spider desktop pet.
 
-![screenshot.png](https://raw.githubusercontent.com/yezihack/kong-htop/main/images/screenshot.png)
+![Kong-Htop screenshot](images/screenshot.png)
 
-## ✨ Features
+> **Desktop pet source:** the spider desktop pet integrated in this theme comes from [Araneae](https://jaaasonho.github.io/Araneae/). Thanks to the original author. Kong-Htop adds page-level controls, theme styling, configuration switches, and optional feeding rewards around that source.
 
-- 🎨 **Glassmorphism Design** - Modern frosted glass UI style
-- 🌓 **Dark Mode** - Automatic theme switching with deep adaptation
-- 📱 **Fully Responsive** - Perfect on desktop, tablet, and mobile
-- 🔍 **Local Search** - Fast full-text search powered by JSON
-- 🏷️ **Tag Cloud** - Dynamic tag visualization with hover effects
-- 📝 **Timeline View** - Posts organized by year
-- 🎲 **Random Posts** - Discover content randomly
-- 💡 **Related Posts** - Tag/category similarity recommendations at the end of each post
-- ⚡ **High Performance** - GPU-accelerated animations, optimized CSS
-- 📖 **KaTeX Support** - Beautiful math formulas
-- 💬 **Code Enhancements** - One-click copy, line numbers
-- 🎬 **Video Embeds** - Embed YouTube and Bilibili videos anywhere in a post
-- 🔘 **Floating Menu** - Always-available quick navigation and back-to-top button
+## Why Kong-Htop
 
-## 🚀 Quick Start
+- **Static and self-contained as a site:** content is written in Markdown, Hugo generates `public/`, and no database or backend service is required.
+- **Reading first:** sidebar navigation, card-based home page, year-grouped post lists, table of contents, related posts, and a calm light/dark visual style.
+- **Rich interaction without leaving the page:** local JSON search, tag cloud / 3D tag globe, random posts, post heatmap, browser-local favorites, floating menu, and back-to-top.
+- **Writing enhancements out of the box:** local KaTeX assets, code copy buttons, tabs, Mermaid and PlantUML shortcodes, and YouTube / Bilibili embeds.
+- **A theme that can be tuned down:** the spider pet, rewards, heatmap, related posts, busuanzi statistics, and table of contents can all be configured or disabled.
 
-### 1.2.1. Create site
+## Requirements
 
-```sh
-hugo new site myblog.cc
-```
+- Hugo **0.101.0 or newer**
+- Git (only needed if you install the theme as a submodule or clone it)
+- No npm or frontend build toolchain is required
 
-### 1. Install Theme
+KaTeX, fonts, and the spider's Three.js module are stored in the theme. The search page loads Fuse.js from jsDelivr, and video embeds / optional statistics load from their own providers.
+
+## Quick start
+
+If you already have a Hugo site, start at step 2.
+
+### 1. Create a site
 
 ```bash
-# Add as Git submodule (recommended)
-git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
+hugo new site myblog
+cd myblog
+git init
+```
 
-# Or clone directly
+### 2. Install the theme
+
+```bash
+git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
+```
+
+Alternatively, clone it directly:
+
+```bash
 git clone https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-### 2. Configure
-
-Copy the example configuration:
+### 3. Copy the example configuration and search page
 
 ```bash
-cp themes/kong-htop/exampleSite/hugo.toml ./
+cp themes/kong-htop/exampleSite/hugo.toml ./hugo.toml
+mkdir -p content/search
+cp themes/kong-htop/content/search/_index.md content/search/_index.md
 ```
 
-Edit `hugo.toml` with your site information:
+Edit `hugo.toml` at least as follows:
 
 ```toml
-baseURL = 'https://your-domain.com/'
+baseURL = "https://your-domain.com/"
 title = "Your Blog"
 theme = "kong-htop"
 
 [Author]
-name = "Your Name"
+  name = "Your Name"
 
 [params]
-    brand = "Your Blog"
-    description = "Your blog description"
+  brand = "Your Blog"
+  description = "A short description of your blog"
 ```
 
-### 3. Create Content
+Important: the copied example file contains `theme = "../.."`, which only works inside `exampleSite/`. In your own site it must be `theme = "kong-htop"`.
+
+### 4. Create a post and preview
 
 ```bash
-# Create your first post
 hugo new posts/hello-world.md
-
-# Create about page
-hugo new about/_index.md
-```
-
-### 4. Preview
-
-```bash
 hugo server
 ```
 
-Visit `http://localhost:1313` 🎉
+Open <http://localhost:1313>.
 
-## 📝 Writing Posts
+## Features
 
-Create posts with:
+### Pages and navigation
 
-```bash
-hugo new posts/my-post.md
-```
+- Sidebar with brand image, menu, social links, and optional RSS icon
+- Home page with post cards and pagination
+- Post lists grouped by year with collapsible sections
+- Category, tag, and series taxonomies; 3D tag globe on the tag terms page
+- Random post discovery and build-time related posts
+- Table of contents, floating menu, back-to-top, and post heatmap
+- Favorites stored in the visitor's browser via `localStorage`
+- Built-in Simplified Chinese, English, and Japanese UI text; the example site also includes posts in seven languages
+
+### Writing and content
 
 Front matter example:
 
 ```yaml
 ---
-title: "Post Title"
+title: "My first post"
 date: 2024-01-15
-description: "Brief description"
-tags: ["tag1", "tag2"]
-categories: ["category"]
----
-
-Your content here...
-```
-
-### Insert a video (3 easy steps)
-
-A player can go anywhere in the article — between paragraphs, in a list, or inside a tab. Videos never start automatically; readers press play themselves. Authors can opt in with `autoplay=true` (see Video Embeds below).
-
-1. Copy the full video URL from your browser's address bar.
-2. In the article's `.md` file, write one line where the video should appear:
-
-   ```markdown
-   {{< youtube "https://www.youtube.com/watch?v=gXT0iZQCYUw" >}}
-   ```
-
-   For Bilibili, just change `youtube` to `bilibili`:
-
-   ```markdown
-   {{< bilibili "https://www.bilibili.com/video/BV1gj1WzUEVG" >}}
-   ```
-
-3. Save the file, run `hugo server`, and the player appears on the page.
-
-Already know the video ID? Skip the URL entirely (no quotes needed):
-
-```markdown
-{{< youtube gXT0iZQCYUw >}}
-{{< bilibili BV1gj1WzUEVG >}}
-```
-
-Common mistakes:
-- A full URL must be wrapped in double quotes. Writing `{{< youtube https://... >}}` without quotes breaks the build.
-- When using `start` or `page`, pass the video as `id="..."` — Hugo does not allow mixing positional and named parameters.
-- `b23.tv` short links are not supported. Open the short link first and copy the expanded URL.
-
-## 🎨 Customization
-
-### Colors
-
-Edit `hugo.toml`:
-
-```toml
-[params]
-    # Light mode
-    link_color = "#268bd2"
-    text_color = "#222"
-    
-    # Dark mode
-    link_color_dark = "#268bd2"
-    text_color_dark = "#eee"
-```
-
-### Menu
-
-```toml
-[params]
-    menu = [
-        {Name = "Home", URL = "/", HasChildren = false},
-        {Name = "Posts", URL = "/posts/", Pre = "Recent", HasChildren = true, Limit = 5},
-        {Name = "About", URL = "/about/", HasChildren = false},
-    ]
-```
-
-### Social Links
-
-```toml
-[params]
-    github_url = "https://github.com/username"
-    twitter_url = "https://twitter.com/handle"
-```
-
-### Visitor Statistics (Optional)
-
-Enable Busuanzi visitor counting (disabled by default):
-
-```toml
-[params]
-    busuanzi_enable = true  # Enable page views and visitor statistics
-```
-
-### Spider Pet (Enabled by Default)
-
-A 3D spider roams the page: by default it patrols freely; click anywhere on the page and it walks to the cursor and keeps following it, returning to free patrol after the mouse is idle for 8 seconds.
-
-Visitors can hide/show the spider themselves with the small toggle button at the bottom-right (above the floating menu). The choice is saved in the browser's `localStorage` (key `kong-htop-spider-enabled`) and applies site-wide. While hidden, the Three.js module is not loaded at all.
-
-```toml
-[params]
-    spider_enable = false            # Site-wide off: removes the spider and its toggle entirely
-    spider_size = 0.5                # Body size (0.35 ~ 2.1), default 0.5
-    spider_speed = 1.25              # Crawl speed (0.35 ~ 3), default 1.25
-    spider_follow_idle_timeout = 8   # Seconds of mouse idle before resuming patrol, default 8
-```
-
-### Browse Rewards (Spider Feeding)
-
-Enabled by default. For every 60 seconds of active browsing (page visible with interaction), a beetle (🪲) drops onto the page. Click it and the spider walks over, eats it, and increments its feed count. At 3/8/15 feeds the spider evolves into 成蛛 / 亮壳 / 金纹 — a cosmetic recolor and eye glow only, **with no change to gait or physics**.
-
-Time pauses in background tabs and keeps accumulating while the spider is hidden (drops are issued when it reappears). Progress lives in `localStorage` (key `kong-htop.spider.reward.v1`) and survives reloads.
-
-```toml
-[params]
-    spider_reward_enable = false     # Disable rewards
-    spider_reward_interval = 60      # Seconds per drop, default 60
-```
-
-## 📁 Project Structure
-
-```
-your-site/
-├── content/
-│   ├── posts/          # Blog posts
-│   └── about/          # About page
-├── static/
-│   └── images/         # Images
-├── themes/
-│   └── kong-htop/      # This theme
-└── hugo.toml           # Configuration
-```
-
-## 🌍 Multilingual Support
-
-The example site includes posts in 7 languages:
-
-- 🇬🇧 English, 🇨🇳 Chinese, 🇯🇵 Japanese, 🇰🇷 Korean
-- 🇩🇪 German, 🇫🇷 French, 🇪🇸 Spanish
-
-See `exampleSite/content/posts/` for examples.
-
-## 🔧 Advanced Features
-
-### Search Function
-
-Search is automatically enabled. Just create:
-
-```markdown
----
-title: "Search"
-slug: "search"
-outputs: ["html", "json"]
+description: "A short summary"
+tags: ["Hugo", "blog"]
+categories: ["Notes"]
+series: ["Getting started"]
+draft: false
 ---
 ```
 
-Save as `content/search/_index.md`.
-
-### Math Formulas
-
-Use KaTeX for math:
+KaTeX math:
 
 ```markdown
 Inline: $E = mc^2$
 
 Block:
+
 $$
-\int_{a}^{b} f(x) dx
+\int_{a}^{b} f(x) \, dx
 $$
 ```
 
-### Code Blocks
+Videos can be placed anywhere in the post body:
 
-Syntax highlighting with copy button:
-
-````markdown
-```go
-package main
-
-func main() {
-    println("Hello!")
-}
+```markdown
+{{< youtube "https://www.youtube.com/watch?v=aqz-KE-bpKQ" >}}
+{{< bilibili "https://www.bilibili.com/video/BV1xx411c7mD" >}}
 ```
-````
 
-### Video Embeds
+Video shortcodes accept a full URL, a bare ID, or named parameters such as `id`, `start`, `page`, `title`, and `autoplay`. Full URLs must be quoted. `b23.tv` short links are not supported. Videos stay paused unless `autoplay=true` is set.
 
-See **Insert a video** in the Writing Posts section above for the 3-step walkthrough. Quick reference:
+Tabs, Mermaid diagrams, and PlantUML diagrams are also available as shortcodes; see `layouts/shortcodes/`.
 
-| Goal | Write in the article |
-| --- | --- |
-| YouTube video | `{{< youtube "full video URL" >}}` |
-| Bilibili video | `{{< bilibili "full video URL" >}}` |
-| Use a bare ID | `{{< youtube aqz-KE-bpKQ >}}` / `{{< bilibili av170001 >}}` |
-| Start at 30 seconds | `{{< youtube id="VIDEO_ID" start=30 >}}` |
-| Bilibili part 2 | `{{< bilibili id="VIDEO_ID" page=2 >}}` |
-| Allow autoplay (off by default) | `{{< youtube id="VIDEO_ID" autoplay=true >}}` |
+## Configuration highlights
 
-Optional parameters: `title` (player title), `start` (YouTube seconds), `page` (Bilibili part), `autoplay` (`true` or `1` to allow autoplay; omitted means the video stays paused until the reader presses play). With named parameters, pass the video as `id=` or `url=` — never mix positional and named parameters.
+The complete, commented configuration is [`exampleSite/hugo.toml`](exampleSite/hugo.toml). Common options:
 
-## 🚢 Deployment
+| Option | Default in example | Purpose |
+| --- | --- | --- |
+| `dark_mode` | `true` | Start the site in dark mode |
+| `mainSections` | `["posts"]` | Sections used for recent posts and menus with children |
+| `rss_icon` / `rss_section` | `true` / `"posts"` | RSS link in the sidebar |
+| `related_enable` | `true` | Show related posts after the article |
+| `related_count` | `5` | Maximum related posts; score is shared tags × 2 + shared categories × 1 |
+| `heatmap_enable` | `true` | Show the post heatmap on the home page |
+| `busuanzi_enable` | `false` | Enable Busuanzi visitor statistics |
+| `hideToc` | unset | Set to `true` to disable the table-of-contents script |
+| `menu` | flat `{Name, URL}` list | Sidebar navigation |
+| `brand`, `brand_image`, `description`, `favicon` | see example | Site identity and metadata |
 
-Build your site:
+### Araneae spider desktop pet
+
+Enabled by default. The spider patrols the page; a click makes it walk to the pointer and follow it, and it resumes patrol after the pointer has been idle for 8 seconds. Visitors can hide or show it with the button above the floating menu; the choice is stored in `localStorage` under `kong-htop-spider-enabled`. When hidden, the Three.js module is not loaded.
+
+```toml
+[params]
+  spider_enable = true            # false removes the pet and its toggle
+  spider_size = 0.5               # 0.35 - 2.1
+  spider_speed = 1.25             # 0.35 - 3
+  spider_follow_idle_timeout = 8  # seconds before resuming patrol
+```
+
+Feeding rewards are enabled by default: during active browsing, a food item drops every 60 seconds; clicking it makes the spider eat it and increments the count. At 3 / 8 / 15 feeds the spider changes appearance only. Progress is stored in `localStorage` under `kong-htop.spider.reward.v1`.
+
+```toml
+[params]
+  spider_reward_enable = true
+  spider_reward_interval = 60
+```
+
+Source and credit: [Araneae](https://jaaasonho.github.io/Araneae/).
+
+## Search
+
+The example configuration outputs a JSON index from the home page, and `content/search/_index.md` enables the search page. Search is powered by Fuse.js, loaded from jsDelivr only on that page.
+
+## Deployment
 
 ```bash
 hugo --minify
 ```
 
-Deploy the `public/` folder to:
-- **GitHub Pages**
-- **Netlify**
-- **Vercel**
-- **Your own server**
+Deploy the generated `public/` directory to GitHub Pages, Netlify, Vercel, or any static web server.
 
-## 📖 Documentation
+## Documentation
 
-- 📚 [Example Site](exampleSite/) - Live demo configuration
-- 🌐 [Multilingual Posts](exampleSite/content/posts/) - 7 language examples
-- ⚙️ [Full Configuration](exampleSite/hugo.toml) - All available options
-- 💡 [Related Posts](docs/RELATED_POSTS.md) - Similarity rules and configuration
+- [Getting started](GETTING_STARTED.md)
+- [Documentation index](docs/README.md)
+- [Example site configuration](exampleSite/hugo.toml)
+- [Multilingual examples](docs/MULTILINGUAL_POSTS.md)
+- [Related posts rules](docs/RELATED_POSTS.md)
 
-## 🤝 Contributing
+## Credits and license
 
-Issues and pull requests are welcome!
-
-## 📄 License
-
-MIT License. Based on [Poison](https://github.com/lukeorth/poison) theme.
-
-## 🙏 Credits
-
-- [Poison Theme](https://github.com/lukeorth/poison) by Luke Orth
-- [Hyde](https://github.com/mdo/hyde) design inspiration
+- Original theme: [Poison](https://github.com/lukeorth/poison) by Luke Orth
+- Design inspiration: [Hyde](https://github.com/mdo/hyde)
+- Desktop pet source: [Araneae](https://jaaasonho.github.io/Araneae/)
+- Math rendering: [KaTeX](https://katex.org/)
+- 3D pet rendering: [Three.js](https://threejs.org/)
 - Hugo community
 
-## 💬 Support
-
-- 📖 [Hugo Documentation](https://gohugo.io/documentation/)
-- 🐛 [GitHub Issues](https://github.com/yezihack/kong-htop/issues)
-- 💡 [Discussions](https://github.com/yezihack/kong-htop/discussions)
-
----
-
-**Created by**: [Yezihack](https://github.com/yezihack)  
-**Version**: 1.0.0
+Released under the [MIT License](LICENSE).

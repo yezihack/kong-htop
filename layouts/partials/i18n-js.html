@@ -80,6 +80,8 @@
     Object.keys(sourceDict).forEach(function (key) {
       var value = sourceDict[key];
       if (typeof value !== 'string' || !value) return;
+      var target = dict[key];
+      if (typeof target !== 'string' || target === value || target.indexOf(value) >= 0) return;
       var names = [];
       var escaped = value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       var body = escaped.replace(/\\\{([^{}]+)\\\}/g, function (_, name) {
@@ -89,6 +91,8 @@
       var startBoundary = /^[A-Za-z0-9_]/.test(value) ? '\\b' : '';
       var endBoundary = /[A-Za-z0-9_]$/.test(value) ? '\\b' : '';
       var pattern = startBoundary + body + endBoundary;
+      var placeholderAt = value.indexOf('{');
+      var needle = placeholderAt > 0 ? value.slice(0, placeholderAt) : value;
       try {
         entries.push({
           regex: new RegExp(pattern, 'g'),
@@ -96,6 +100,7 @@
           key: key,
           lang: code,
           source: value,
+          needle: needle,
           weight: value.length
         });
       } catch (err) {}
@@ -120,6 +125,7 @@
       var entry = entries[i];
       var target = dict[entry.key];
       if (typeof target !== 'string' || target === entry.source) continue;
+      if (entry.needle && result.indexOf(entry.needle) < 0) continue;
       entry.regex.lastIndex = 0;
       if (!entry.regex.test(result)) continue;
       entry.regex.lastIndex = 0;
@@ -150,10 +156,13 @@
 
   function translateAttributes(element) {
     if (!element || element.nodeType !== 1 || !inRoot(element) || shouldSkip(element)) return;
+    var cache = element.__khI18nAttrCache;
+    if (!cache || cache.lang !== lang) cache = element.__khI18nAttrCache = { lang: lang };
     ['title', 'placeholder', 'aria-label', 'alt'].forEach(function (attr) {
       var value = element.getAttribute(attr);
-      if (!value) return;
+      if (!value || cache[attr] === value) return;
       var translated = translateValue(value);
+      cache[attr] = translated;
       if (translated !== value) element.setAttribute(attr, translated);
     });
   }
@@ -170,9 +179,15 @@
     elements.forEach(translateAttributes);
   }
 
+  var applying = false;
   function applyAll() {
-    var roots = document.querySelectorAll('[data-i18n-root]');
-    for (var i = 0; i < roots.length; i++) translateRoot(roots[i]);
+    applying = true;
+    try {
+      var roots = document.querySelectorAll('[data-i18n-root]');
+      for (var i = 0; i < roots.length; i++) translateRoot(roots[i]);
+    } finally {
+      applying = false;
+    }
   }
 
   if (document.readyState === 'loading') {
@@ -184,6 +199,7 @@
 
   if (window.MutationObserver) {
     var observer = new MutationObserver(function (records) {
+      if (applying) return;
       records.forEach(function (record) {
         if (record.type === 'attributes') {
           translateAttributes(record.target);

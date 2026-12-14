@@ -123,7 +123,7 @@ month11 = "Nov"
 month12 = "Dec"
 
 # Tags globe
-tagGlobeHint = "Drag to rotate · Scroll to tumble · Hover to pause · Larger numbers stand out"
+tagGlobeHint = "Drag to rotate · Scroll to tumble · Hover to pause · Click a card to open its tag"
 
 # TOC / favorites / spider
 contents = "Contents"
@@ -131,6 +131,7 @@ favoriteArticle = "Favorite this article"
 myFavorites = "My favorites"
 hideSpider = "Hide spider"
 showSpider = "Show spider"
+feedSpider = "Feed +1"
 unnamedArticle = "Untitled article"
 favorited = "Favorited"
 favorite = "Favorite"
