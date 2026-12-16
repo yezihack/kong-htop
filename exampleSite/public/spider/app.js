@@ -1,5 +1,5 @@
 import * as THREE from './assets/three.module.js';
-import {createOrganicAppearance} from './organic.js?v=19';
+import {createOrganicAppearance} from './organic.js?v=20';
 import {MechanicalMotion} from './motion.js?v=17';
 import {BurstGait,createLegPose,legPose,supportTurn} from './gait.js?v=15';
 import {SkidEffects} from './skid-effects.js?v=13';
@@ -18,6 +18,8 @@ let followIdleSince=0;
 const followIdleTimeout=__spiderCfg.followIdleTimeout||8;
 let sprinting=false;
 let munchUntil=0;
+let spinningSilk=false;
+const turnInPlace={active:false,heading:0,done:true};
 const gaze={active:false,yaw:0,bodyYaw:0,start:0,until:0,duration:.38};
 const patrol=new PatrolBehavior();
 let heading=.4,headingSpeed=0,lastPointer=0,frameCount=0,diagnostic=0;
@@ -36,14 +38,14 @@ class CompatibleRenderer {
 try {
  renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
 } catch(error) { renderer=new CompatibleRenderer(); }
-renderer.setSize(width,height);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(width,height);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.domElement.setAttribute('data-renderer',renderer.isWebGLRenderer?'webgl':'canvas');
 renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
 const stageEl=$('spider-stage')||$('stage');if(stageEl)stageEl.append(renderer.domElement);else document.body.prepend(renderer.domElement);
 const hemi=new THREE.HemisphereLight(0xe3edff,0x797362,2.7);scene.add(hemi);
 const key=new THREE.DirectionalLight(0xfff1d8,4.5);key.position.set(-200,500,180);key.castShadow=true;
-key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-900;key.shadow.camera.right=900;
+key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-900;key.shadow.camera.right=900;
 key.shadow.camera.top=900;key.shadow.camera.bottom=-900;key.shadow.camera.near=1;key.shadow.camera.far=1800;
 key.shadow.normalBias=.5;key.shadow.bias=-.0001;key.shadow.radius=4;scene.add(key);
 const rim=new THREE.DirectionalLight(0xc0d8ff,3.5);rim.position.set(100,250,-400);scene.add(rim);
@@ -169,7 +171,7 @@ function skidRoom(target,velocity,size){
  return Math.max(0,Math.min(...limits));
 }
 function faceScreenPoint(clientX,clientY,durationMs){
- const target=boundedPoint(clientX,clientY);
+ const target=screenPoint(clientX,clientY);
  const wanted=Math.atan2(-(target.x-position.x),-(target.z-position.z));
  const relative=Math.atan2(Math.sin(wanted-heading),Math.cos(wanted-heading));
  gaze.yaw=clamp(relative,-1.2,1.2);gaze.bodyYaw=clamp(relative*.12,-.18,.18);
@@ -177,6 +179,28 @@ function faceScreenPoint(clientX,clientY,durationMs){
  motion.wake();
 }
 function clearGaze(){gaze.active=false;}
+function turnToHeading(targetHeading){
+ turnInPlace.heading=targetHeading;
+ turnInPlace.active=true;
+ turnInPlace.done=false;
+ motion.wake();
+}
+function turnTailToScreenPoint(clientX,clientY){
+ const target=screenPoint(clientX,clientY);
+ const dx=target.x-position.x,dz=target.z-position.z;
+ if(dx*dx+dz*dz<1e-4){turnInPlace.active=false;turnInPlace.done=true;return;}
+ // Local +Z is the abdomen/spinneret end, so rear points along (+sin(h), 0, +cos(h)).
+ turnToHeading(Math.atan2(dx,dz));
+}
+function turnHeadToScreenPoint(clientX,clientY){
+ const target=screenPoint(clientX,clientY);
+ const dx=target.x-position.x,dz=target.z-position.z;
+ if(dx*dx+dz*dz<1e-4){turnInPlace.active=false;turnInPlace.done=true;return;}
+ // Local -Z is the head/mouth end, so forward points along (-sin(h), 0, -cos(h)).
+ turnToHeading(Math.atan2(-dx,-dz));
+}
+function clearTurn(){turnInPlace.active=false;turnInPlace.done=true;}
+function setSpinning(active){spinningSilk=!!active;if(spinningSilk)motion.wake();}
 function updateMotion(dt){
  if(state.mode==='follow'&&time-followIdleSince>followIdleTimeout){state.mode='roam';motion.wake();chooseGoal();}
  const desktopManual=!!window.__spiderDesktop?.manualActive;
@@ -213,8 +237,26 @@ function updateMotion(dt){
   const phase=(munchUntil-time)/.5,wave=Math.sin(phase*Math.PI*6);
   gesture=Object.assign({},gesture,{headLift:(gesture.headLift||0)+wave*1.8,headPitch:(gesture.headPitch||0)+wave*.16,height:(gesture.height||0)-1.2});
  }
+ if(spinningSilk){
+  const wag=Math.sin(time*22);
+  gesture=Object.assign({},gesture,{bodyPitch:(gesture.bodyPitch||0)-.09,bodyYaw:(gesture.bodyYaw||0)+wag*.08,bodyRoll:(gesture.bodyRoll||0)+wag*.035});
+ }
  const previousHeading=motion.heading,previousRoot=position.clone();
  motion.tick(dt,{goal,moving,size:s,speed:driveSpeed,mode:sprinting?'sprint':state.mode,sprint:sprinting,skidLimit:skidRoom(goal,velocity,s),preciseArrival:sprinting&&!!window.__spiderDesktop?.preciseArrival});
+ let turningInPlace=false;
+ if(turnInPlace.active&&!moving){
+  const turnErr=Math.atan2(Math.sin(turnInPlace.heading-motion.heading),Math.cos(turnInPlace.heading-motion.heading));
+  if(Math.abs(turnErr)>.06){
+   const turnCap=9.5*Math.sqrt(driveSpeed),turnVel=clamp(turnErr*20,-turnCap,turnCap);
+   motion.angularVelocity=turnVel;motion.turnError=turnErr;
+   const step=turnVel*dt;
+   motion.heading+=Math.abs(step)>Math.abs(turnErr)?turnErr:step;
+   turningInPlace=true;
+  }else{
+   motion.heading=turnInPlace.heading;motion.angularVelocity=0;motion.turnError=0;
+   turnInPlace.done=true;
+  }
+ }
  const requested=motion.heading-previousHeading;
  const allowed=supportTurn(legs,position,previousHeading,requested);
  motion.heading=previousHeading+allowed;motion.appliedAngularVelocity=dt>0?allowed/dt:0;
@@ -227,7 +269,8 @@ function updateMotion(dt){
  body.position.y=s*(27-motion.crouch+motion.pose.height+gesture.height);
  body.scale.setScalar(s);body.rotation.set(motion.pose.pitch+gesture.bodyPitch,heading+gesture.bodyYaw,motion.pose.roll+gesture.bodyRoll,'YXZ');body.updateMatrixWorld(true);
  for(const l of legs)l.hip.position.copy(l.localHip).applyMatrix4(body.matrixWorld);
- gait.tick(dt,position,heading,motion,s,driveSpeed,moving&&!motion.isAtGoal(goal,s)&&goal.distanceTo(position)>25*s/1.5);
+ const gaitMoving=(moving&&!motion.isAtGoal(goal,s)&&goal.distanceTo(position)>25*s/1.5)||turningInPlace;
+ gait.tick(dt,position,heading,motion,s,driveSpeed,gaitMoving);
  for(const l of legs)solveLeg(l,s);
  appearance.update(s,heading+gesture.bodyYaw,gesture);
  skidEffects.update(dt,motion,legs,state);
@@ -301,10 +344,11 @@ window.addEventListener('resize',()=>{
  const p=position.clone().project(camera);if(Math.abs(p.x)>.75||Math.abs(p.y)>.7){init();legs.forEach(l=>{l.initialized=false;l.stepping=false;});updateMotion(0);}
  chooseGoal();capturePreviousPose();accumulator=0;
 });
-window.addEventListener('pointermove',event=>{if(event.target.closest('button,input,aside'))return;pointer.copy(boundedPoint(event.clientX,event.clientY));lastPointer=time+1;if(state.mode==='follow')followIdleSince=time;});
+window.addEventListener('pointermove',event=>{if(event.target.closest('button,input,aside,#spider-reward-hud'))return;pointer.copy(boundedPoint(event.clientX,event.clientY));lastPointer=time+1;if(state.mode==='follow')followIdleSince=time;});
 function activateFollow(){state.mode='follow';followIdleSince=time;lastPointer=time+1;}
 function commandMove(event,fast=false,silent=false){
  if(event.button!==undefined&&event.button!==0)return;
+ clearTurn();setSpinning(false);
  if(state.mode==='observe'&&!window.__spiderDesktop)setMode('roam');
  const destination=boundedPoint(event.clientX,event.clientY);
  if(window.__spiderDesktop?.manualCommand(destination)===false)return;
@@ -314,21 +358,48 @@ function commandMove(event,fast=false,silent=false){
  const ripple=document.createElement('div');Object.assign(ripple.style,{position:'fixed',left:event.clientX+'px',top:event.clientY+'px',width:'28px',height:'28px',border:'1px solid var(--accent)',borderRadius:'50%',pointerEvents:'none',transform:'translate(-50%,-50%)'});document.body.append(ripple);
  ripple.animate([{opacity:.65,scale:.3},{opacity:0,scale:2}],{duration:650}).onfinish=()=>ripple.remove();
 }
-const interactiveSelector='a,button,input,textarea,select,label,[role="button"],.floating-menu,.sidebar,.side-bar,#sidebar';
+const interactiveSelector='a,button,input,textarea,select,label,[role="button"],.floating-menu,.sidebar,.side-bar,#sidebar,#spider-reward-hud';
 document.addEventListener('pointerdown',event=>{if(event.button===0&&!event.target.closest(interactiveSelector)){commandMove(event);activateFollow();}},true);
 document.addEventListener('dblclick',event=>{if(event.target.closest(interactiveSelector))return;event.preventDefault();commandMove(event,true);activateFollow();},true);
 function setMode(mode){state.mode=mode;sprinting=false;clickUntil=0;restUntil=0;motion.wake();if(mode==='roam')chooseGoal();}
 document.addEventListener('visibilitychange',()=>{last=performance.now();});
-function rewardScreenPosition(){const p=position.clone().project(camera);return{x:(p.x+1)*width/2,y:(1-p.y)*height/2-18*state.size};}
+function projectWorld(worldPoint){const p=worldPoint.clone().project(camera);return{x:(p.x+1)*width/2,y:(1-p.y)*height/2};}
+function bodyLocalToScreen(x,y,z){body.updateMatrixWorld(true);return projectWorld(V(x,y,z).applyMatrix4(body.matrixWorld));}
+function rewardScreenPosition(){return bodyLocalToScreen(0,0,0);}
+// Real spiders extrude silk from the paired spinnerets at the posterior tip of the abdomen (body local z ≈ +81).
+function spinneretScreenPoints(){
+ body.updateMatrixWorld(true);
+ return {
+  left:projectWorld(V(-4,-3,81).applyMatrix4(body.matrixWorld)),
+  right:projectWorld(V(4,-3,81).applyMatrix4(body.matrixWorld)),
+  center:projectWorld(V(0,-3,81).applyMatrix4(body.matrixWorld))
+ };
+}
+// Chelicerae / fangs sit at the front of the head (local V(0, -6, -45) relative to body, i.e. V(0, -10, -20) in head group).
+function mouthScreenPosition(){
+ if(appearance&&appearance.head){
+  body.updateMatrixWorld(true);appearance.head.updateMatrixWorld(true);
+  return projectWorld(V(0,-10,-20).applyMatrix4(appearance.head.matrixWorld));
+ }
+ return bodyLocalToScreen(0,-6,-45);
+}
+function isTurnDone(){return !turnInPlace.active||turnInPlace.done;}
 function rewardMunch(){munchUntil=time+.5;motion.wake();}
 window.__spider={state,legs,position,velocity,goal,renderer,camera,scene,motion,gait,appearance,patrol,
  commandMove,
  getScreenPosition:rewardScreenPosition,
+ getSpinneretPoints:spinneretScreenPoints,
+ getMouthPosition:mouthScreenPosition,
+ turnTailToScreenPoint,
+ turnHeadToScreenPoint,
+ isTurnDone,
+ clearTurn,
+ setSpinning,
  faceScreenPoint,
  clearGaze,
  munch:rewardMunch,
  setRewardLook(look){if(appearance&&appearance.setRewardLook)appearance.setRewardLook(look);},
- cancelManual(){sprinting=false;clickUntil=0;motion.skid=null;skidEffects.age=1;
+ cancelManual(){sprinting=false;clickUntil=0;motion.skid=null;skidEffects.age=1;clearTurn();setSpinning(false);
   window.__spiderDesktop?.cancelManual();
   for(const effect of [...skidEffects.marks,...skidEffects.puffs])effect.mesh.visible=false;
   motion.setPhase(velocity.length()>3?'charge':'idle');motion.wake();},

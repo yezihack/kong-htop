@@ -6,7 +6,7 @@ const mix=THREE.MathUtils.lerp;
 function randomSource(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 let sphere,boneGeometry,chitin,jointMaterial,cuffMaterial,eyeMaterial,eyeSocketMaterial,irisMaterial,reflectionMaterial,hairMaterial,hairFrontMaterial,surfaceMaps;
 function makeSurfaceMaps(){
- const n=512,albedo=new Uint8Array(n*n*4),normal=new Uint8Array(n*n*4),roughness=new Uint8Array(n*n*4),heights=new Float32Array(n*n);
+ const n=256,albedo=new Uint8Array(n*n*4),normal=new Uint8Array(n*n*4),roughness=new Uint8Array(n*n*4),heights=new Float32Array(n*n);
  const hash=(x,y)=>{let h=Math.imul(x,374761393)+Math.imul(y,668265263);h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
   const grain=hash(x,y),pores=Math.pow(hash(x>>1,y>>1),8),flow=Math.sin(x*.38+Math.sin(y*.025)*2)*.12;

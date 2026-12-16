@@ -9,13 +9,19 @@ author: "百里"
 comment: false
 toc: true
 reward: true
+featuredImage: "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261211114208.png"
+
 ---
 
 > 没有本地显卡，也能拥有属于自己的大模型推理服务。本文记录如何用 Google Colab 的免费 Tesla T4 GPU 跑起 llama.cpp，再用 Cloudflare Tunnel 把服务安全地暴露到公网，让本地 Agent 直接调用。
 
-- 运行最近最火的模型：`Qwen4-35B-A3B-GGUF` Colab 最大速度能达到近 50 tk/s
+- 运行最近最火的模型：`Qwen4-35B-A3B-GGUF:UD-IQ1_S` Colab 最大速度能达到近 50 tk/s
+
+![star](https://cdn.jsdelivr.net/gh/yezihack/assets/b/star.png)
+![tihu](https://cdn.jsdelivr.net/gh/yezihack/assets/b/tihu.png)
 
 ---
+
 ## 1.1. 整体思路
 
 Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂、没有公网 IP。解决思路分三步：
@@ -24,7 +30,7 @@ Colab 提供免费的 GPU（通常是 Tesla T4），但容器生命周期短暂�
 2. 用 `cloudflared` 把 `127.0.0.1:9931` 映射成一个公网 HTTPS 地址；
 3. 本地 Agent（Claude Code / Cline / 自研程序）把这个地址当成 OpenAI Base URL 调用。
 
-```
+```txt
 本地 Agent  ──HTTPS──▶  Cloudflare 边缘节点  ──隧道──▶  Colab:9931(llama-server)
 ```
 
@@ -148,6 +154,35 @@ llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S -fa on -ctk q8_0 -ctv q8_0 
 
 # 49.70 tk/s
 llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S -fa on -ctk q8_0 -ctv q8_0 --fit on --spec-type draft-mtp --spec-draft-n-max 1 --alias qwen4-35b --port 9931 -lv 4
+```
+
+```sh
+# 推荐
+nohup llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ1_S \
+  -fa on -ctk q8_0 -ctv q8_0 \
+  --fit on \
+  --spec-type draft-mtp --spec-draft-n-max 1 \
+  --alias qwen4-35b \
+  --port 9931 -lv 4 >> llama.log 2>&1 &
+```
+
+选择更高量化版本：
+
+```sh
+# 2-bit 甜点版：UD-IQ2_XXS + 64K q8_0（预计总显存 ~12.9 GiB，稳留 2 GiB 余量）
+# 如果想冲 T4 最高精度天花板，把 UD-IQ2_XXS 换成 UD-IQ2_XS（预计 ~13.9 GiB）
+nohup llama server -hf unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XS \
+  --no-mmproj \
+  -ngl 99 -fa on \
+  -c 65536 -np 1 \
+  -ctk q8_0 -ctv q8_0 -ctkd q8_0 -ctvd q8_0 \
+  -b 2048 -ub 512 -t 1 -tb 2 --threads-http 2 \
+  --cache-ram 1024 \
+  --spec-type draft-mtp --spec-draft-n-max 1 \
+  --no-reasoning-preserve \
+  --min-p 0.01 --presence-penalty 1.5 \
+  --alias qwen4-35b \
+  --port 9931 -lv 4 >> llama.log 2>&1 &
 ```
 
 参数说明：
@@ -340,48 +375,13 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 服务搭好后，用三个问题快速验证模型的逻辑、创作和代码能力。
 
-### 鹈鹕骑自行车
+### 1.10.1. 鹈鹕骑自行车
 
 ```txt
 请制作一个可直接保存为 pelican-bike.html 并离线打开的单文件 HTML，使用内嵌 SVG 绘制鹈鹕骑自行车的 2D 循环动画。画面要能辨认鹈鹕与自行车，并让车轮转动、脚踏和骑行姿态连贯，背景保持简洁。请用原生 HTML、CSS 与 SVG 实现，不引用外部图片、字体或程序库，最后给出完整可运行的 HTML 源码，不省略内容。
 ```
 
-### 1.10.1. 第一人称 FPS 射击游戏
-
-```txt
-你是一名资深 Three.js 游戏开发工程师。
-
-使用 Three.js 开发一个完整的第一人称 FPS 射击游戏。
-
-要求：
-1. 使用 Three.js 创建真实的 3D 场景。
-2. 第一人称视角，WASD 移动，鼠标控制视角。
-3. 鼠标左键射击，带有枪口闪光和射击反馈。
-4. 场景中生成多个敌人，敌人能够主动追踪玩家。
-5. 子弹命中敌人后产生粒子效果，敌人死亡后消失。
-6. 玩家具有生命值，受到攻击会扣血。
-7. 击杀敌人获得分数。
-8. 敌人持续刷新，难度逐渐增加。
-9. 添加开始游戏、暂停、游戏结束和重新开始功能。
-10. 添加准星、生命值、弹药量和分数 HUD。
-
-视觉要求：
-- 科幻风格的 3D 战场。
-- 合理的灯光、阴影和材质。
-- UI 使用现代游戏 HUD 风格。
-
-技术要求：
-- 使用 HTML、CSS、JavaScript 和 Three.js。
-- 所有代码放在一个 index.html 中。
-- 使用 CDN 加载 Three.js。
-- 不允许伪造交互功能。
-- 不允许使用静态图片代替 3D 场景。
-- 确保代码可以直接运行。
-
-直接输出完整 HTML 代码，不要省略任何部分。
-```
-
-### 3D 太阳系模拟器
+### 1.10.3. 3D 太阳系模拟器
 
 ```txt
 使用 Three.js 开发一个交互式 3D 太阳系模拟器。
@@ -409,7 +409,7 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 ---
 
-## 1.12. 小结
+## 1.11. 小结
 
 | 方案 | 优点 | 缺点 |
 | --- | --- | --- |
@@ -420,7 +420,7 @@ curl https://ai.baili.cc/v1/chat/completions \
 
 ---
 
-## 1.13. 参考
+## 1.12. 参考
 
 - Colab：<https://colab.research.google.com/>
 - llama.cpp 安装：<https://llama.app/>

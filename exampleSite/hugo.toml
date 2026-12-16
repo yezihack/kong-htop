@@ -36,6 +36,9 @@ paginate = 10
 # 列表页标题是否自动转为复数（Hugo 行为）；false 保持原样
 pluralizelisttitles = false
 
+# 忽略临时目录，避免 hugo server 监听多余文件
+ignoreFiles = ["(^|/)_temp(/|$)"]
+
 [languages.zh]
     languageName = "简体中文"
     languageCode = "zh-CN"
@@ -63,8 +66,7 @@ pluralizelisttitles = false
     brand = "空树之空"
 
     # 侧边栏品牌图片地址（相对于站点根目录）；留空则只显示文字 brand
-    # brand_image = "/images/logo.png"
-    brand_image = "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261204212330.png"
+    brand_image = "/images/logo.png"
 
     # 社交分享（og:image / twitter:image）默认图片；文章有自己的 image 时优先用文章的
      og_image = "/images/og-image.png"

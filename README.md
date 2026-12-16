@@ -15,8 +15,8 @@
 
 - **Static and self-contained as a site:** content is written in Markdown, Hugo generates `public/`, and no database or backend service is required.
 - **Reading first:** sidebar navigation, card-based home page, year-grouped post lists, table of contents, related posts, and a calm light/dark visual style.
-- **Rich interaction without leaving the page:** local JSON search, tag cloud / 3D tag globe, random posts, post heatmap, browser-local favorites, floating menu, and back-to-top.
-- **Writing enhancements out of the box:** local KaTeX assets, code copy buttons, tabs, Mermaid and PlantUML shortcodes, and YouTube / Bilibili embeds.
+- **Rich interaction without leaving the page:** local JSON search, interactive tag visualizations, random posts, post heatmap, browser-local favorites, floating menu, and back-to-top.
+- **Writing enhancements out of the box:** on-demand local KaTeX assets, lazy-loaded Markdown images, code copy buttons, tabs, Mermaid and PlantUML shortcodes, and YouTube / Bilibili embeds.
 - **A theme that can be tuned down:** the spider pet, rewards, heatmap, related posts, busuanzi statistics, and table of contents can all be configured or disabled.
 
 ## Requirements
@@ -25,7 +25,7 @@
 - Git (only needed if you install the theme as a submodule or clone it)
 - No npm or frontend build toolchain is required
 
-KaTeX, fonts, and the spider's Three.js module are stored in the theme. The search page loads Fuse.js from jsDelivr, and video embeds / optional statistics load from their own providers.
+KaTeX, Fuse.js, fonts, and the spider's Three.js module are all stored locally in the theme. Video embeds and optional statistics load from their own providers.
 
 ## Quick start
 
@@ -92,7 +92,7 @@ Open <http://localhost:1313>.
 - Sidebar with brand image, menu, social links, and optional RSS icon
 - Home page with post cards and pagination
 - Post lists grouped by year with collapsible sections
-- Category, tag, and series taxonomies; 3D tag globe on the tag terms page
+- Category, tag, and series taxonomies; interactive tag visualization views on the tag terms page
 - Random post discovery and build-time related posts
 - Table of contents, floating menu, back-to-top, and post heatmap
 - Favorites stored in the visitor's browser via `localStorage`
@@ -166,7 +166,7 @@ Enabled by default. The spider patrols the page; a click makes it walk to the po
   spider_follow_idle_timeout = 8  # seconds before resuming patrol
 ```
 
-Feeding rewards are enabled by default: during active browsing, a food item drops every 60 seconds; clicking it makes the spider eat it and increments the count. At 3 / 8 / 15 feeds the spider changes appearance only. Progress is stored in `localStorage` under `kong-htop.spider.reward.v1`.
+Feeding rewards are enabled by default: during active browsing, a food item drops every 60 seconds; the spider spins silk or chases to eat it and increments the count. At 3 / 8 / 15 feeds the spider changes appearance only. The HUD panel can be collapsed into a compact floating pill (saved in `localStorage` under `kong-htop.spider.hud.collapsed`), and feeding progress is stored under `kong-htop.spider.reward.v1`.
 
 ```toml
 [params]
@@ -178,7 +178,7 @@ Source and credit: [Araneae](https://jaaasonho.github.io/Araneae/).
 
 ## Search
 
-The example configuration outputs a JSON index from the home page, and `content/search/_index.md` enables the search page. Search is powered by Fuse.js, loaded from jsDelivr only on that page.
+The example configuration outputs a JSON index from the home page, and `content/search/_index.md` enables the search page. Search is powered by locally hosted Fuse.js, loaded only on that page.
 
 ## Deployment
 
