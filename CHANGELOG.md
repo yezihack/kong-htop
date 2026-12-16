@@ -2,6 +2,27 @@
 
 All notable changes to Kong-Htop theme will be documented in this file.
 
+## 1.5.0 - 2026-12-16
+
+### Features
+- Add collapsible floating pill mode for the spider reward HUD with `localStorage` persistence and multilingual labels (zh/en/ja)
+- Upgrade spider silk feeding animation to turn posterior spinnerets toward prey, spin silk, reel prey in, and pivot head to eat
+- Upgrade `/tags/` page with interactive visualization views (constellation graph, editorial lexicon, and weighted treemap)
+- Host Fuse.js locally in the theme for offline-safe search and add a Markdown image render hook with `loading="lazy" decoding="async"`
+
+### Performance
+- Load KaTeX CSS and JS on demand only on pages containing math formulas and fix relative KaTeX font paths
+- Defer Three.js spider module loading until `window.load` + idle time, replace dynamic timestamp query strings with static versions, and lower WebGL pixel ratio, shadow map, and procedural texture sizes
+- Enable Hugo `partialCached` for `spider.html`, `i18n-js.html`, and `head/css.html`
+
+### Fixes
+- Fix back-to-top scrolling across both `.content.container` and `window`
+- Strip embedded images and empty links from rendered Table of Contents HTML
+- Prevent clicks on the spider reward HUD from interrupting long-range chases and remove `featuredImage` output from post header info
+
+### Documentation
+- Sync English and Chinese README documentation and rebuild `exampleSite` configuration, assets, and public output
+
 ## [Unreleased]
 
 ### Added
