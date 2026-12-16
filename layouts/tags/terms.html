@@ -1,85 +1,60 @@
 {{ define "main" -}}
-<div class="taxonomy-cloud" data-i18n-root>
-    <h1 class="taxonomy-title">{{ .Title }}</h1>
+{{/* PROTOTYPE — Three variants of the /tags/ page, switchable via ?variant=A|B|C on the existing /tags/ route. */}}
+{{- $tagsData := slice -}}
+{{- range .Data.Terms.ByCount -}}
+  {{- $posts := slice -}}
+  {{- $cats := slice -}}
+  {{- range first 6 .Pages.ByDate.Reverse -}}
+    {{- $posts = $posts | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02")) -}}
+  {{- end -}}
+  {{- range .Pages -}}
+    {{- range .Params.categories -}}
+      {{- if not (in $cats .) -}}{{- $cats = $cats | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $tagsData = $tagsData | append (dict
+      "name" .Page.Title
+      "count" .Count
+      "url" .Page.RelPermalink
+      "categories" $cats
+      "posts" $posts
+  ) -}}
+{{- end -}}
 
-    <p class="taxonomy-description">
-        <span class="taxonomy-count">{{ len .Data.Terms }}</span> {{ T "tagUnit" }},
-        <span class="taxonomy-count">{{ len .Site.RegularPages }}</span> {{ T "articlesUnit" }}
-    </p>
+{{- $postTags := slice -}}
+{{- range .Site.RegularPages -}}
+  {{- if gt (len .Params.tags) 1 -}}
+    {{- $postTags = $postTags | append (dict "tags" .Params.tags) -}}
+  {{- end -}}
+{{- end -}}
 
-    <div class="tag-cloud-container">
-        {{ $maxCount := 0 }}
-        {{ $minCount := 999999 }}
+{{- $payload := dict
+    "pageTitle" .Title
+    "totalPosts" (len .Site.RegularPages)
+    "tags" $tagsData
+    "postTags" $postTags
+-}}
 
-        <!-- Calculate max and min article counts -->
-        {{ range $name, $taxonomy := .Data.Terms }}
-            {{ $count := len $taxonomy.Pages }}
-            {{ if gt $count $maxCount }}
-                {{ $maxCount = $count }}
-            {{ end }}
-            {{ if lt $count $minCount }}
-                {{ $minCount = $count }}
-            {{ end }}
-        {{ end }}
+{{- $protoCSS := resources.Get "css/tags-prototype.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $protoCSS.RelPermalink }}">
 
-        <!-- Show all tags -->
-        {{ range .Data.Terms.Alphabetical }}
-            {{ $count := .Count }}
-            {{ $name := .Page.Title }}
-
-            <!-- Calculate weight: font size based on article count -->
-            {{ $weight := 1.0 }}
-            {{ if gt $maxCount $minCount }}
-                {{ $weight = div (sub $count $minCount | float) (sub $maxCount $minCount | float) }}
-            {{ end }}
-
-            <!-- Font size range: 0.85em - 2em -->
-            {{ $fontSize := add 0.85 (mul $weight 1.15) }}
-
-            <!-- Calculate color depth -->
-            {{ $colorWeight := mul $weight 100 | int }}
-
-            {{ $covers := slice }}
-            {{ range .Pages }}
-                {{ $cover := "" }}
-                {{ with .Params.cover }}
-                    {{ $cover = . }}
-                {{ else }}
-                    {{ with .Params.thumbnail }}
-                        {{ $cover = . }}
-                    {{ else }}
-                        {{ with .Params.image }}
-                            {{ $cover = . }}
-                        {{ end }}
-                    {{ end }}
-                {{ end }}
-                {{ if not $cover }}
-                    {{ range .Resources.ByType "image" }}
-                        {{ if not $cover }}
-                            {{ $cover = .RelPermalink }}
-                        {{ end }}
-                    {{ end }}
-                {{ end }}
-                {{ if $cover }}
-                    {{ $covers = $covers | append $cover }}
-                {{ end }}
-            {{ end }}
-
-            <a href="{{ .Page.RelPermalink }}"
-               class="tag-cloud-item"
-               style="font-size: {{ $fontSize }}em"
-               data-count="{{ $count }}"
-               data-weight="{{ $colorWeight }}"
-               data-covers="{{ $covers | jsonify }}"
-               title="{{ $name }} ({{ $count }} {{ T "articlesUnit" }})">
-                <span class="tag-name">{{ $name }}</span>
-                <span class="tag-count">{{ $count }}</span>
-            </a>
-        {{ end }}
+<div id="tags-prototype-root" data-show-switcher="{{ if not hugo.IsProduction }}true{{ else }}false{{ end }}" data-i18n-root>
+  <noscript>
+    <div class="taxonomy-cloud">
+      <h1 class="taxonomy-title">{{ .Title }}</h1>
+      <div class="tag-cloud-container">
+        {{- range .Data.Terms.Alphabetical -}}
+        <a href="{{ .Page.RelPermalink }}" class="tag-cloud-item">
+          <span class="tag-name">{{ .Page.Title }}</span>
+          <span class="tag-count">{{ .Count }}</span>
+        </a>
+        {{- end -}}
+      </div>
     </div>
+  </noscript>
 </div>
 
-{{ $globeJS := resources.Get "js/tag-globe.js" | minify | fingerprint }}
-<script src="{{ $globeJS.RelPermalink }}"></script>
+<script type="application/json" id="tags-proto-data">{{ $payload | jsonify | safeJS }}</script>
+{{- $protoJS := resources.Get "js/tags-prototype.js" | minify | fingerprint -}}
+<script src="{{ $protoJS.RelPermalink }}"></script>
 {{- end }}
-
