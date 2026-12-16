@@ -4,7 +4,6 @@
     (resources.Get "css/hyde.css")
     (resources.Get "css/poison.css")
     (resources.Get "css/fonts.css")
-    (resources.Get "css/lib/katex.css")
     (resources.Get "css/tabs.css")
     (resources.Get "css/custom.css")
     (resources.Get "css/favorites.css")
@@ -13,3 +12,8 @@
   | resources.Concat "css/bundle.css" | minify | fingerprint }}
 
 <link type="text/css" rel="stylesheet" href="{{ $css_bundle.RelPermalink }}">
+{{- $hasMath := or .Params.math (and .IsPage (or (in .RawContent "$$") (findRE `\$[^\s$][^$\n]*\$` .RawContent))) -}}
+{{- if $hasMath -}}
+{{ $katex_css := resources.Get "css/lib/katex.css" | minify | fingerprint }}
+<link type="text/css" rel="stylesheet" href="{{ $katex_css.RelPermalink }}">
+{{- end -}}

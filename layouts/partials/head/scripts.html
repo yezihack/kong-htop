@@ -3,14 +3,6 @@
       (resources.Get "js/light_dark.js")
       (resources.Get "js/tabs.js") }}
 
-{{/* Locally hosted code for KaTeX */}}
-{{ $js = $js | append
-      (resources.Get "js/lib/katex.js")
-      (resources.Get "js/lib/auto-render.js") }}
-
-{{/* Personal/custom scripts for KaTeX */}}
-{{ $js = $js | append (resources.Get "js/katex.js") }}
-
 {{/* Personal/custom scripts for table of contents */}}
 {{ if not .Site.Params.hideToc }}
     {{ $js = $js | append (resources.Get "js/toc.js") }}
@@ -44,9 +36,21 @@
 
 <script defer language="javascript" type="text/javascript" src="{{ $js_bundle.RelPermalink }}"></script>
 
-{{/* Fuse.js 与搜索逻辑 - 仅在搜索页面单独加载，避免共享 bundle 缓存导致脚本丢失 */}}
+{{/* KaTeX 按需加载：仅在声明 math 或正文含公式的页面引入 */}}
+{{- $hasMath := or .Params.math (and .IsPage (or (in .RawContent "$$") (findRE `\$[^\s$][^$\n]*\$` .RawContent))) -}}
+{{- if $hasMath -}}
+{{ $katex_js := slice
+      (resources.Get "js/lib/katex.js")
+      (resources.Get "js/lib/auto-render.js")
+      (resources.Get "js/katex.js")
+    | resources.Concat "js/katex-bundle.js" | minify | fingerprint }}
+<script defer language="javascript" type="text/javascript" src="{{ $katex_js.RelPermalink }}"></script>
+{{- end -}}
+
+{{/* Fuse.js 与搜索逻辑 - 仅在搜索页面本地异步加载，避免外链阻塞 */}}
 {{ if eq .Type "search" }}
-<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+{{ $fuseJS := resources.Get "js/lib/fuse.min.js" | fingerprint }}
+<script defer language="javascript" type="text/javascript" src="{{ $fuseJS.RelPermalink }}"></script>
 {{ $searchJS := resources.Get "js/search.js" | minify | fingerprint }}
 <script defer language="javascript" type="text/javascript" src="{{ $searchJS.RelPermalink }}"></script>
 {{ end }}

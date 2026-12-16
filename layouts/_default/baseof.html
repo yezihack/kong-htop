@@ -18,7 +18,7 @@
             {{ block "sidebar" . }}{{ end }}
         </div>
         {{ partial "floating-menu.html" . }}
-        {{ partial "spider.html" . }}
+        {{ partialCached "spider.html" . .Site.Language.Lang }}
     </body>
 </html>
 
