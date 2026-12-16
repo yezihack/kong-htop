@@ -7,7 +7,7 @@
     'use strict';
 
     var i18n = window.KH_I18N || {};
-    var indexUrl = (i18n.langPrefix || '') + '/index.json';
+    var indexUrl = i18n.indexUrl || ((i18n.langPrefix || '') + '/index.json');
 
     // 获取所有文章列表
     async function fetchPosts() {

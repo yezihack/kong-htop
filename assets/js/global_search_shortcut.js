@@ -2,7 +2,7 @@
 (function() {
     'use strict';
 
-    var searchUrl = ((window.KH_I18N && window.KH_I18N.langPrefix) || '') + '/search/';
+    var searchUrl = (window.KH_I18N && window.KH_I18N.searchUrl) || (((window.KH_I18N && window.KH_I18N.langPrefix) || '') + '/search/');
 
     document.addEventListener('keydown', function(e) {
         // Ctrl+K (Windows/Linux) or Cmd+K (Mac)

@@ -1,260 +1,137 @@
-# Kong-Htop 快速入门指南
+# Kong-Htop 快速入门
 
-## 5 分钟快速开始
+> 5 分钟从零搭建并运行一个基于 Kong-Htop 的 Hugo 博客。详细配置见 [docs/CONFIGURATION.md](docs/CONFIGURATION.md)，功能说明见 [docs/FEATURES.md](docs/FEATURES.md)。
 
-### 第 1 步：安装主题
+## 前置要求
 
-#### 选项 A：使用 Git 子模块（推荐）
+- **Hugo 0.101.0+**（无需 Node.js / npm）
+- **Git**（使用子模块或克隆方式安装主题时）
+
+## 0. 最快方式：直接下载完整站点包（可选）
+
+如果不想手动初始化站点和复制配置，可以直接到 [GitHub Releases](https://github.com/yezihack/kong-htop/releases) 下载 `kong-htop-site-<版本号>.zip`（已内置 `themes/kong-htop/`、改好 `theme = "kong-htop"` 的配置、搜索页与示例文章），解压后直接运行：
 
 ```bash
-# 在您的 Hugo 网站目录中
+cd kong-htop-site
+hugo server
+```
+
+然后打开 <http://localhost:1313>，按需修改 `hugo.toml` 并替换 `content/posts/` 下的示例文章即可（跳过下方第 1、2 步）。
+
+## 1. 创建站点并安装主题
+
+```bash
+hugo new site my-blog
+cd my-blog
+git init
+
+# 推荐：以 Git 子模块安装主题
 git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-#### 选项 B：直接克隆
+如果不使用子模块，也可以直接克隆，或到 [GitHub Releases](https://github.com/yezihack/kong-htop/releases) 下载主题包 `kong-htop-theme-<版本号>.zip` 解压到 `themes/kong-htop/`：
 
 ```bash
 git clone https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-### 第 2 步：配置站点
-
-从示例配置开始：
+## 2. 复制配置与搜索页
 
 ```bash
 cp themes/kong-htop/exampleSite/hugo.toml ./hugo.toml
+mkdir -p content/search
+cp themes/kong-htop/content/search/_index.md content/search/_index.md
 ```
 
-复制后请把配置里的 `theme = "../.."` 改成 `theme = "kong-htop"`，否则主题不会被加载。
+> **必须修改 `theme` 字段**：示例配置中的 `theme = "../.."` 仅在 `exampleSite/` 目录内有效，放到自己站点后必须改为 `theme = "kong-htop"`。
 
-编辑 `hugo.toml` 文件，至少修改以下内容：
+打开 `hugo.toml`，至少修改以下基础信息：
 
 ```toml
-baseURL = 'https://your-domain.com/'
-title = "Your Blog Title"
-
-[Author]
-name = "Your Name"
+baseURL = "https://your-domain.com/"
+languageCode = "zh-CN"
+title = "我的博客"
+theme = "kong-htop"
 
 [params]
-    brand = "Your Blog"
-    description = "Your blog description"
+  author = "你的名字"
+  brand = "我的博客"
+  description = "博客简介"
+  dark_mode = true
+  menu = [
+    { Name = "主页", URL = "/" },
+    { Name = "列表", URL = "/posts/" },
+    { Name = "分类", URL = "/categories/" },
+    { Name = "标签", URL = "/tags/" },
+    { Name = "关于", URL = "/about/" },
+  ]
 ```
 
-### 第 3 步：创建第一篇文章
+## 3. 创建第一篇文章与关于页
 
 ```bash
-hugo new posts/my-first-post.md
+hugo new posts/hello-world.md
+hugo new about/_index.md
 ```
 
-编辑 `content/posts/my-first-post.md`：
+编辑 `content/posts/hello-world.md`：
 
 ```markdown
 ---
 title: "我的第一篇文章"
-date: 2024-01-15
-tags: ["标签1", "标签2"]
-categories: ["分类"]
----
-
-# 文章内容
-
-这是你的第一篇文章！
-```
-
-### 第 4 步：本地预览
-
-```bash
-hugo server
-```
-
-访问 `http://localhost:1313` 查看效果。
-
-### 第 5 步：自定义颜色
-
-在 `hugo.toml` 中修改：
-
-```toml
-[params]
-    # 链接颜色
-    link_color = "#268bd2"
-
-    # 深色模式链接颜色
-    link_color_dark = "#268bd2"
-```
-
-## 常见配置
-
-### 启用社交媒体链接
-
-在 `hugo.toml` 中添加（可选）：
-
-```toml
-[params]
-    github_url = "https://github.com/your-username"
-    twitter_url = "https://twitter.com/your-handle"
-    linkedin_url = "https://linkedin.com/in/your-profile"
-    email_url = "mailto:your-email@example.com"
-```
-
-### 启用 RSS
-
-```toml
-[params]
-    rss_icon = true
-    rss_section = "posts"
-```
-
-### 配置菜单项
-
-```toml
-[params]
-    menu = [
-        {Name = "首页", URL = "/", HasChildren = false},
-        {Name = "文章", URL = "/posts/", Pre = "最新", HasChildren = true, Limit = 5},
-        {Name = "分类", URL = "/categories/", HasChildren = false},
-        {Name = "标签", URL = "/tags/", HasChildren = false},
-        {Name = "关于", URL = "/about/", HasChildren = false},
-    ]
-```
-
-## 文章管理
-
-### 创建新文章
-
-```bash
-hugo new posts/article-name.md
-```
-
-### 文章前置元数据（Front Matter）
-
-```markdown
----
-title: "文章标题"
-date: 2024-01-15T10:30:00Z
-description: "文章简述"
-tags: ["标签1", "标签2"]
-categories: ["技术", "生活"]
-series: ["系列名"]
-image: "cover.jpg"
+date: 2026-01-15
+description: "文章简短摘要"
+tags: ["Hugo", "博客"]
+categories: ["随笔"]
+featuredImage: "/images/cover.png"   # 可选：首页卡片封面图
 draft: false
 ---
+
+这部分会在首页卡片摘要中展示。
+
+<!-- more -->
+
+这里是完整正文，支持 KaTeX 公式（`$E = mc^2$`）、代码块一键复制，以及 `youtube` / `bilibili` / `tabs` / `mermaid` / `plantuml` 短代码。
 ```
 
-### 参数说明
-
-| 参数 | 说明 | 示例 |
-|------|------|------|
-| title | 文章标题 | "我的第一篇文章" |
-| date | 发布时间 | 2024-01-15 |
-| description | 文章描述 | "这是一篇关于..." |
-| tags | 标签列表 | ["golang", "web"] |
-| categories | 分类 | ["技术", "编程"] |
-| series | 系列名 | ["Go 教程"] |
-| image | 封面图 | "images/cover.jpg" |
-| draft | 草稿状态 | false（发布）或 true（草稿） |
-
-## 目录结构
-
-创建后的项目结构：
-
-```
-my-blog/
-├── content/              # 内容文件
-│   ├── posts/           # 博客文章
-│   └── about/           # 关于页面
-├── static/              # 静态文件（图片等）
-│   └── images/
-├── themes/
-│   └── kong-htop/       # 主题
-├── hugo.toml            # 配置文件
-└── README.md            # 项目说明
-```
-
-## 使用技巧
-
-### 草稿模式
-
-在文章中设置 `draft: true` 可以隐藏文章：
-
-```markdown
----
-draft: true  # 设置后 hugo server 需要加 -D 参数才能看到
----
-```
-
-查看草稿：
+## 4. 本地预览
 
 ```bash
 hugo server -D
 ```
 
-### 精选内容
+浏览器访问 <http://localhost:1313> 预览效果（`-D` 会同时显示 `draft: true` 的草稿）。
 
-只在首页显示部分内容：
+## 5. 按需开关常用功能
 
-```markdown
----
----
+在 `hugo.toml` 的 `[params]` 中可随时收敛不需要的功能：
 
-这部分会显示在首页和文章列表中。
-
-<!-- more -->
-
-这部分只在文章详情页显示。
+```toml
+[params]
+  spider_enable = false          # 关闭蜘蛛桌宠
+  heatmap_enable = false         # 关闭 /posts/ 页文章热力图
+  related_enable = false         # 关闭文章末尾推荐阅读
+  busuanzi_enable = true         # 开启不蒜子访问统计（默认关闭）
+  hideToc = true                 # 关闭右侧文章目录脚本
 ```
 
-### 创建关于页面
-
-```bash
-hugo new about/_index.md
-```
-
-编辑 `content/about/_index.md`。
-
-## 部署
-
-### 构建静态网站
+## 6. 构建与部署
 
 ```bash
 hugo --minify
 ```
 
-生成的文件在 `public/` 目录。
+将生成的 `public/` 目录部署到 GitHub Pages、Cloudflare Pages、Netlify、Vercel 或任意静态文件服务器即可。
 
-### 常见部署平台
+## 常见问题
 
-- **GitHub Pages**: 推送到 `gh-pages` 分支
-- **Netlify**: 连接 GitHub 仓库自动部署
-- **Vercel**: 类似 Netlify，提供 CI/CD
-- **自有服务器**: 上传 `public/` 目录到服务器
+- **访问 `/search/` 返回 404**：确认站点中已创建 `content/search/_index.md`，且 `hugo.toml` 的 `[outputs]` 中包含 `home = ["HTML", "RSS", "JSON"]`。
+- **主题样式未生效**：检查 `hugo.toml` 是否已把 `theme = "../.."` 改为 `theme = "kong-htop"`，并尝试执行 `hugo server --cleanDestinationDir`。
+- **文章没有出现在列表**：检查文章 front matter 中 `draft` 是否为 `false`，且发布日期 `date` 未晚于当前时间。
 
-## 故障排除
+## 下一步
 
-### Q: 样式不显示
-
-**A:**
-1. 清空 Hugo 缓存：`hugo server --cleanDestinationDir`
-2. 清除浏览器缓存：Ctrl+Shift+R（Windows）或 Cmd+Shift+R（Mac）
-
-### Q: 中文显示乱码
-
-**A:** 在 `hugo.toml` 中设置：
-
-```toml
-languageCode = 'zh-cn'
-```
-
-### Q: 文章不显示
-
-**A:** 检查：
-1. 文章是否设置 `draft: true`（需要 `hugo server -D`）
-2. 文章日期是否在未来（需要 `hugo server --buildFuture`）
-3. 文章分类是否在 `mainSections` 中
-
-## 更多资源
-
-- 📚 [Kong-Htop 完整文档](README.md)
-- 🎨 [Hugo 主题展示](https://themes.gohugo.io/)
-- 📖 [Hugo 官方文档](https://gohugo.io/documentation/)
-- 💬 [Hugo 社区论坛](https://discourse.gohugo.io/)
+- [完整文档（中文）](README.cn.md) / [README (English)](README.md) / [README（日本語）](README.ja.md)
+- [配置参考](docs/CONFIGURATION.md)
+- [功能与写作指南](docs/FEATURES.md)
+- [项目结构与定制](docs/STRUCTURE.md)

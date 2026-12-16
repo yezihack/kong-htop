@@ -18,7 +18,7 @@
     const HISTORY_KEY = 'kong-htop-search-history';
     const HISTORY_LIMIT = 10;
     const i18n = window.KH_I18N || {};
-    const indexUrl = (i18n.langPrefix || '') + '/index.json';
+    const indexUrl = i18n.indexUrl || ((i18n.langPrefix || '') + '/index.json');
 
     let fuse = null;
     let searchData = [];

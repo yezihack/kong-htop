@@ -1,10 +1,10 @@
 ---
 title: {{ replace .Name "-" " " | title }}
 date: {{ .Date }}
-description: "文章的简要描述"
+description: "desc"
 tags: ["tag1", "tag2"]
 categories: ["category"]
-image: ""
+featuredImage: ""
 ---
 
 ## 标题1

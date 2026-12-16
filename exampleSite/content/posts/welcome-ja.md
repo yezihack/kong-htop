@@ -4,7 +4,8 @@ date: 2024-01-15
 description: "Kong-Htop テーマの基本機能を紹介するウェルカム記事"
 tags: ["hugo", "テーマ", "例"]
 categories: ["チュートリアル"]
-image: "https://via.placeholder.com/800x600"
+featuredImage: "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216150948.png"
+
 ---
 
 ## 👋 ようこそ

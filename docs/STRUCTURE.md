@@ -1,344 +1,78 @@
-# Kong-Htop 主题 - 完整项目结构
+# 项目结构与定制
 
-## 📦 项目概览
+## 目录总览
 
-```
-kong-htop/                          # 根目录
-├── 📁 layouts/                     # Hugo 主题模板（核心）
-├── 📁 assets/                      # 样式和脚本文件
-├── 📁 static/                      # 静态资源（字体、图标等）
-├── 📁 archetypes/                  # 文章模板
-├── 📁 exampleSite/                 # 示例网站
-├── 📄 theme.toml                   # 主题配置
-├── 📄 README.md                    # 完整文档
-├── 📄 GETTING_STARTED.md           # 快速入门
-├── 📄 CHANGELOG.md                 # 更新日志
-├── 📄 PROJECT_SETUP.md             # 项目说明
-├── 📄 COMPLETION_SUMMARY.md        # 完成总结
-├── 📄 STRUCTURE.md                 # 本文件
-├── 📄 LICENSE                      # GPL-3.0
-└── 📄 .gitignore                   # Git 配置
-```
-
-## 📂 详细目录结构
-
-### 1. layouts/ - 主题模板 (30+ 文件)
-
-```
-layouts/
-├── _default/
-│   ├── _markup/
-│   │   └── render-link.html        # 链接渲染模板
-│   ├── baseof.html                 # 基础模板
-│   ├── list.html                   # 列表页模板
-│   ├── single.html                 # 单页面模板
-│   └── index.json                  # JSON 输出（搜索用）
-├── about/
-│   └── about.html                  # 关于页面
-├── categories/
-│   ├── list.html                   # 分类列表
-│   └── terms.html                  # 分类标签云
-├── posts/
-│   └── list.html                   # 文章列表（按年份分组）
-├── projects/
-│   └── projects.html               # 项目页面
-├── search/
-│   └── list.html                   # 搜索结果页
-├── tags/
-│   ├── list.html                   # 标签列表
-│   └── terms.html                  # 标签云
-├── 404.html                        # 404 页面
-├── index.html                      # 首页
-└── partials/
-    ├── head/
-    │   ├── css.html                # CSS 链接
-    │   ├── favicon.html            # 网站图标
-    │   ├── head.html               # 头部标签
-    │   ├── meta.html               # 元标签
-    │   ├── scripts.html            # 脚本链接
-    │   └── stylesheets.html        # 样式表
-    ├── floating-menu.html          # 悬浮快捷导航与返回顶部
-    ├── light_dark.html             # 深浅模式切换
-    ├── pagination.html             # 分页
-    ├── table_of_contents.html      # 目录导航
-    ├── post/
-    │   ├── comments.html           # 评论区
-    │   ├── info.html               # 文章信息
-    │   └── navigation.html         # 上/下一篇
-    ├── sidebar/
-    │   ├── copyright.html          # 版权信息
-    │   ├── menu.html               # 菜单
-    │   ├── sidebar.html            # 侧边栏
-    │   ├── socials.html            # 社交媒体
-    │   └── title.html              # 标题
-    └── shortcodes/
-        ├── bilibili.html           # Bilibili 视频嵌入
-        ├── mermaid.html            # Mermaid 图
-        ├── plantuml.html           # PlantUML
-        ├── tab.html                # 单个标签页
-        ├── tabs.html               # 标签页组
-        └── youtube.html            # YouTube 视频嵌入
-```
-
-### 2. assets/ - 样式和脚本 (4000+ 行代码)
-
-```
-assets/
-├── css/
-│   ├── poison.css                  # 基础样式 (1500行)
-│   ├── custom.css                  # 自定义优化 (2800+行)
-│   ├── codeblock.css               # 代码块样式
-│   ├── floating-menu.css           # 悬浮导航菜单
-│   ├── fonts.css                   # 字体定义
-│   ├── hyde.css                    # Hyde 设计
-│   ├── poole.css                   # Poole 库
-│   ├── tabs.css                    # 标签页
-│   └── lib/
-│       └── katex.css               # KaTeX 数学
-└── js/
-    ├── light_dark.js               # 深浅模式
-    ├── search.js                   # 搜索功能
-    ├── back_to_top.js              # 返回顶部
-    ├── random-post.js              # 随机文章
-    ├── toc.js                      # 目录导航
-    ├── global_search_shortcut.js    # 搜索快捷键
-    ├── codeblock.js                # 代码块复制
-    ├── katex.js                    # KaTeX 渲染
-    ├── plantuml-encoder.js         # PlantUML
-    ├── tabs.js                     # 标签页切换
-    └── lib/
-        ├── auto-render.js
-        ├── auto-render.min.js
-        ├── mermaid.js
-        └── ...
-```
-
-### 3. static/ - 静态资源 (140+ 文件)
-
-```
-static/
-├── fonts/                          # Web 字体 (78文件)
-│   ├── *.woff                      # 29 个 WOFF 字体
-│   ├── *.woff2                     # 29 个 WOFF2 字体
-│   └── *.ttf                       # 20 个 TTF 字体
-├── icons/
-│   ├── copy_content.svg            # 复制图标
-│   └── copy_success.svg            # 成功图标
-└── katex/                          # KaTeX 库 (60文件)
-    ├── katex.css                   # 主样式
-    ├── katex.js                    # 主脚本
-    ├── katex.min.css
-    ├── katex.min.js
-    ├── katex.mjs
-    ├── contrib/                    # 扩展库
-    │   ├── auto-render.js
-    │   ├── copy-tex.js
-    │   ├── mhchem.js
-    │   └── ...
-    └── fonts/                      # 数学字体 (20文件)
-```
-
-### 4. archetypes/ - 文章模板
-
-```
-archetypes/
-└── default.md                      # 新文章模板
-    # 包含文章的标准前置元数据
-    # title, date, tags, categories 等
-```
-
-### 5. exampleSite/ - 示例网站
-
-```
-exampleSite/
-├── hugo.toml                       # 配置示例
-│   # 完整的配置参数演示
-│   # 所有可用的自定义选项
+```text
+kong-htop/
+├── archetypes/             # hugo new 默认文章模板
+├── assets/                 # 由 Hugo Pipes 合并、压缩并加指纹的资源
+│   ├── css/
+│   │   ├── poole.css / hyde.css / poison.css / custom.css
+│   │   ├── fonts.css / codeblock.css / tabs.css
+│   │   ├── favorites.css / floating-menu.css / related-posts.css
+│   │   ├── tags-prototype.css       # /tags/ 页专用样式
+│   │   └── lib/katex.css            # KaTeX 样式（按需加载）
+│   └── js/
+│       ├── light_dark.js / tabs.js / toc.js / codeblock.js
+│       ├── back_to_top.js / global_search_shortcut.js / random-post.js
+│       ├── year-collapse.js / category-index.js / heatmap.js / favorites.js
+│       ├── search.js / katex.js / plantuml-encoder.js / tags-prototype.js
+│       └── lib/                     # fuse.min.js、katex.js、auto-render.js、mermaid.js、plantuml-encoder.js
 ├── content/
-│   ├── posts/
-│   │   └── welcome.md             # 欢迎文章示例
-│   └── about/
-│       └── _index.md              # 关于页面示例
-└── static/                         # 静态文件示例
-    └── (可选) 示例图片和资源
+│   └── search/_index.md    # 搜索页内容模板（复制到用户站点使用）
+├── data/i18n/              # 前端动态文案词典（zh / en / ja）
+├── i18n/                   # Hugo 模板构建期翻译（zh / en / ja）
+├── layouts/
+│   ├── _default/           # baseof、single、list、index.json、图片/链接 render hooks
+│   ├── index.html          # 首页卡片流
+│   ├── 404.html            # 404 页面
+│   ├── posts/list.html     # 年份折叠时间线 + 热力图
+│   ├── categories/         # 分类聚合与列表
+│   ├── tags/               # 交互式标签聚合与列表
+│   ├── search/list.html    # 本地搜索页
+│   ├── about/ & projects/  # 可选自定义布局模板
+│   ├── partials/           # head/*、post/*、sidebar/*、spider、heatmap、floating-menu、i18n-js 等
+│   └── shortcodes/         # youtube、bilibili、tabs、tab、mermaid、plantuml
+├── static/
+│   ├── fonts/              # 主题 WOFF2 字体（Fira Sans / PT Sans / Abril Fatface）
+│   ├── icons/              # 代码复制按钮 SVG 图标
+│   ├── katex/fonts/        # KaTeX 数学 WOFF2 字体
+│   └── spider/             # 蜘蛛桌宠脚本与本地 three.module.js
+├── exampleSite/            # 可运行的示例站点（不含构建产物 public/）
+├── docs/                   # 技术文档、ADR 与 Agent 协作说明
+├── images/                 # 主题预览图（仅保留在 Git，不打入 Release 归档）
+├── theme.toml              # Hugo 主题元数据
+└── LICENSE                 # MIT 许可证
 ```
 
-### 6. 文档文件
+## 资源加载策略
 
-```
-📄 README.md                        # 完整功能文档 (2500+ 字)
-📄 GETTING_STARTED.md               # 5分钟快速入门
-📄 CHANGELOG.md                     # 版本更新记录
-📄 PROJECT_SETUP.md                # 项目详细说明
-📄 COMPLETION_SUMMARY.md           # 项目完成总结
-📄 STRUCTURE.md                    # 本结构文档
-```
+| 资源 | 加载方式 | 说明 |
+| --- | --- | --- |
+| 核心 CSS / JS | `resources.Concat \| minify \| fingerprint` | 在 [stylesheets.html](../layouts/partials/head/stylesheets.html) 和 [scripts.html](../layouts/partials/head/scripts.html) 打包为单一 bundle |
+| KaTeX | 按需加载 | 仅当页面设置 `math: true` 或正文含 `$` / `$$` 时加载 |
+| Fuse.js + `search.js` | 仅搜索页加载 | 仅 `Type == "search"` 时引入 |
+| `tags-prototype.{css,js}` | 仅标签聚合页加载 | 在 [layouts/tags/terms.html](../layouts/tags/terms.html) 内联引入 |
+| 蜘蛛桌宠 Three.js | 空闲延迟加载 | 页面 `load` 后空闲加载；用户隐藏桌宠时不请求 |
+| 局部模板缓存 | `partialCached` | `spider.html`、`i18n-js.html`、`head/css.html` 按语言缓存 |
 
-### 7. 配置文件
+## 覆盖与定制主题
 
-```
-📄 theme.toml                       # 主题配置 (Hugo 识别)
-📄 LICENSE                          # GPL-3.0 许可证
-📄 .gitignore                       # Git 忽略配置
-```
+不要直接修改 `themes/kong-htop/` 内部文件，利用 Hugo 的同名路径覆盖机制在你的站点根目录放置对应文件即可：
 
----
-
-## 🎯 核心文件功能
-
-### layouts/ 关键文件说明
-
-| 文件 | 功能 | 行数 |
-|------|------|------|
-| `_default/baseof.html` | 所有页面基础模板 | ~50 |
-| `_default/single.html` | 单页面（文章详情） | ~40 |
-| `_default/list.html` | 列表页（通用） | ~30 |
-| `posts/list.html` | 文章列表（优化） | ~60 |
-| `categories/terms.html` | 分类标签云 | ~80 |
-| `tags/terms.html` | 标签云 | ~80 |
-| `search/list.html` | 搜索结果页 | ~100 |
-| `partials/` | 可复用组件 | ~500 |
-
-### assets/css/ 优化详解
-
-**custom.css** (2800+ 行) 包含：
-
-| 模块 | 行数 | 功能 |
-|------|------|------|
-| 滚动条 | ~150 | Firefox/Webkit 兼容 |
-| 移动端 | ~500 | 响应式优化 |
-| 代码块 | ~150 | 高亮和复制 |
-| 表格 | ~100 | 响应式表格 |
-| 标签云 | ~300 | 毛玻璃效果 |
-| 文章列表 | ~350 | 时间线布局 |
-| 文章页 | ~500 | 卡片设计 |
-| 侧边栏 | ~300 | 菜单和图标 |
-| 搜索 | ~400 | 搜索框和结果 |
-
-### assets/js/ 功能列表
-
-| 文件 | 功能 | 代码行 |
-|------|------|--------|
-| `light_dark.js` | 深浅模式切换 | ~100 |
-| `search.js` | 本地全文搜索 | ~200 |
-| `back_to_top.js` | 返回顶部（保留兼容；页面默认由悬浮菜单提供） | ~80 |
-| `toc.js` | 目录导航 | ~100 |
-| `codeblock.js` | 一键复制 | ~80 |
-| `random-post.js` | 随机文章 | ~50 |
-| 其他脚本 | 支持库 | ~300 |
-
----
-
-## 💾 文件统计
-
-### 总体规模
-
-| 类别 | 数量 | 备注 |
-|------|------|------|
-| **总文件数** | ~200+ | 完整主题 |
-| **HTML 文件** | ~30 | 模板文件 |
-| **CSS 文件** | ~6 | 样式表 |
-| **JS 文件** | ~10+ | 功能脚本 |
-| **静态资源** | ~140 | 字体、图标等 |
-| **Markdown** | ~7 | 文档 |
-
-### 代码量
-
-| 类别 | 行数 | 备注 |
-|------|------|------|
-| **HTML** | ~2000 | 模板代码 |
-| **CSS** | ~4000 | 完整样式 |
-| **JavaScript** | ~1000 | 交互脚本 |
-| **Markdown** | ~10000 | 文档说明 |
-| **总计** | ~17000+ | 完整项目 |
-
----
-
-## 🔍 特殊文件说明
-
-### theme.toml
-
-Hugo 识别的主题配置文件，包含：
-- 主题名称和描述
-- 作者信息
-- 许可证
-- 功能标签
-- 主题链接
-
-### exampleSite/hugo.toml
-
-完整的配置示例，包含：
-- 所有基础配置
-- 全部颜色自定义选项
-- 菜单配置
-- 社交媒体链接
-- 分类配置
-
----
-
-## 🚀 使用这个项目结构
-
-### 安装主题
-
-```bash
-git clone https://github.com/your-username/kong-htop.git themes/kong-htop
+```text
+my-blog/
+├── assets/css/custom.css             # 覆盖主题自定义样式
+├── layouts/partials/post/comments.html  # 替换评论系统模板
+├── layouts/shortcodes/...            # 扩展或覆盖短代码
+└── themes/kong-htop/
 ```
 
-### 配置站点
+## Release 打包说明
 
-```bash
-# 复制示例配置
-cp themes/kong-htop/exampleSite/hugo.toml ./hugo.toml
-
-# 编辑配置文件
-editor hugo.toml
-```
-
-### 本地测试
-
-```bash
-# 进入示例网站
-cd themes/kong-htop/exampleSite
-
-# 启动服务器
-hugo server
-```
-
-### 自定义主题
-
-```
-your-blog/
-├── themes/
-│   └── kong-htop/              # 主题文件
-├── content/                    # 您的文章
-├── assets/
-│   └── css/
-│       └── custom.css          # 自定义样式（覆盖主题）
-└── layouts/
-    └── posts/
-        └── single.html         # 自定义模板（覆盖主题）
-```
-
----
-
-## 📚 文档导航
-
-- **开始使用** → [GETTING_STARTED.md](GETTING_STARTED.md)
-- **完整文档** → [README.md](README.md)
-- **项目说明** → [PROJECT_SETUP.md](PROJECT_SETUP.md)
-- **版本历史** → [CHANGELOG.md](CHANGELOG.md)
-- **完成总结** → [COMPLETION_SUMMARY.md](COMPLETION_SUMMARY.md)
-
----
-
-## ✅ 项目准备
-
-- [x] 所有文件已组织
-- [x] 文档已完成
-- [x] 示例已创建
-- [x] 配置已准备
-- [x] Git 已初始化
-
----
-
-**准备好发布到 GitHub 了！** 🎉
+- [.gitignore](../.gitignore) 全局忽略 `public/`、`resources/`、`.hugo_build.lock` 与 `_temp/`。
+- [.gitattributes](../.gitattributes) 通过 `export-ignore` 将仓库截图（`/images`）、内部文档（`/docs`）、工作流（`/.github`）和 Agent 配置（`/CLAUDE.md`、`/CONTEXT.md`）排除在 GitHub 自动生成的源码归档之外，同时保留 `exampleSite/` 配置示例。
+- [.github/workflows/release-packages.yml](../.github/workflows/release-packages.yml) 在推送 `v*` 标签、发布 GitHub Release 或手动触发（`workflow_dispatch`）时，自动打包并校验以下产物，上传至 Actions Artifacts 与对应 GitHub Release：
+  - `kong-htop-theme-<version>.zip`：干净的独立 `kong-htop/` 主题目录，可直接解压至 `themes/kong-htop/`。
+  - `kong-htop-site-<version>.zip`：完整的开箱即用 Hugo 站点目录 `kong-htop-site/`（内置 `themes/kong-htop/`、已将 `hugo.toml` / `hugo-en.toml` 中的 `theme` 改为 `"kong-htop"`、附带搜索页、示例内容与快速启动说明，并经 `hugo --minify` 实测通过）。
+  - `SHA256SUMS.txt`：两个压缩包的 SHA-256 校验和。

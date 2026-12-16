@@ -1,5 +1,21 @@
+{{- $author := "" -}}
+{{- with .Site.Params.author -}}
+    {{- if reflect.IsMap . -}}
+        {{- $author = .name -}}
+    {{- else -}}
+        {{- $author = . -}}
+    {{- end -}}
+{{- end -}}
+{{- if not $author -}}
+    {{- $hugoParts := split hugo.Version "." -}}
+    {{- if and (eq (int (index $hugoParts 0)) 0) (lt (int (replaceRE "[^0-9].*" "" (index $hugoParts 1))) 124) -}}
+        {{- with .Site.Author -}}
+            {{- $author = .name -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
 <p class="footnote">
 {{ T "poweredBy" }} <a target="_blank" href="https://gohugo.io">Hugo</a> | {{ T "themedWith" }} <a target="_blank" href="https://github.com/yezihack/kong-htop">kong-htop</a>
 <br>
-&copy; {{ now.Format "2006"}} {{ or .Site.Author.name .Site.Title }}. {{ T "allRightsReserved" }}
+&copy; {{ now.Format "2006"}} {{ or $author .Site.Params.brand .Site.Title }}. {{ T "allRightsReserved" }}
 </p>

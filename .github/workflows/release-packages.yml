@@ -1,0 +1,360 @@
+name: Build Release Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version label (e.g. v1.5.0; defaults to current ref)'
+        required: false
+        type: string
+      upload_to_release:
+        description: 'Attach built archives to the matching GitHub Release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-packages-${{ github.event.release.tag_name || inputs.version || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Package Theme & Starter Site
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.145.0'
+          extended: true
+
+      - name: Resolve version metadata
+        id: meta
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "${GITHUB_EVENT_NAME}" == "release" ]]; then
+            RAW_VERSION="${{ github.event.release.tag_name }}"
+            SHOULD_RELEASE="true"
+          elif [[ "${GITHUB_EVENT_NAME}" == "push" && "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            RAW_VERSION="${GITHUB_REF_NAME}"
+            SHOULD_RELEASE="true"
+          else
+            RAW_VERSION="${{ inputs.version }}"
+            if [[ -z "${RAW_VERSION}" ]]; then
+              if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+                RAW_VERSION="${GITHUB_REF_NAME}"
+              else
+                RAW_VERSION="${GITHUB_REF_NAME}-${GITHUB_SHA::7}"
+              fi
+            fi
+            SHOULD_RELEASE="${{ inputs.upload_to_release }}"
+            if [[ "${SHOULD_RELEASE}" == "true" && -z "${{ inputs.version }}" && "${GITHUB_REF_TYPE}" != "tag" ]]; then
+              echo "::error::Provide a release tag in the 'version' input (e.g. v1.5.0) or run the workflow from a tag when upload_to_release is enabled."
+              exit 1
+            fi
+          fi
+
+          # Sanitize version string for safe filenames
+          SAFE_VERSION="$(printf '%s' "${RAW_VERSION}" | tr '/ ' '--' | tr -cd 'A-Za-z0-9._-')"
+          if [[ -z "${SAFE_VERSION}" ]]; then
+            SAFE_VERSION="${GITHUB_SHA::7}"
+          fi
+
+          echo "raw_version=${RAW_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "version=${SAFE_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "should_release=${SHOULD_RELEASE}" >> "${GITHUB_OUTPUT}"
+          echo "theme_zip=kong-htop-theme-${SAFE_VERSION}.zip" >> "${GITHUB_OUTPUT}"
+          echo "site_zip=kong-htop-site-${SAFE_VERSION}.zip" >> "${GITHUB_OUTPUT}"
+
+      - name: Assemble theme and starter site packages
+        shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          THEME_ZIP: ${{ steps.meta.outputs.theme_zip }}
+          SITE_ZIP: ${{ steps.meta.outputs.site_zip }}
+        run: |
+          set -euo pipefail
+
+          STAGE_DIR="${RUNNER_TEMP}/kong-htop-stage"
+          DIST_DIR="${GITHUB_WORKSPACE}/dist"
+          rm -rf "${STAGE_DIR}" "${DIST_DIR}"
+          mkdir -p "${STAGE_DIR}" "${DIST_DIR}"
+
+          # ------------------------------------------------------------------
+          # 1. Standalone theme folder: kong-htop/
+          # ------------------------------------------------------------------
+          THEME_DIR="${STAGE_DIR}/kong-htop"
+          mkdir -p "${THEME_DIR}"
+
+          for dir in archetypes assets content data i18n layouts static; do
+            if [[ -d "${dir}" ]]; then
+              cp -a "${dir}" "${THEME_DIR}/"
+            fi
+          done
+
+          # Include cleaned exampleSite/ inside the standalone theme package
+          mkdir -p "${THEME_DIR}/exampleSite"
+          for item in hugo.toml hugo-en.toml content static; do
+            if [[ -e "exampleSite/${item}" ]]; then
+              cp -a "exampleSite/${item}" "${THEME_DIR}/exampleSite/"
+            fi
+          done
+
+          for file in go.mod theme.toml LICENSE README.md README.cn.md README.ja.md GETTING_STARTED.md CHANGELOG.md; do
+            if [[ -f "${file}" ]]; then
+              cp -a "${file}" "${THEME_DIR}/"
+            fi
+          done
+
+          # Clean any stray build outputs or OS artifacts
+          find "${THEME_DIR}" \( -name '.DS_Store' -o -name 'Thumbs.db' -o -name '.hugo_build.lock' \) -delete
+          rm -rf "${THEME_DIR}/exampleSite/public" "${THEME_DIR}/exampleSite/resources"
+
+          # ------------------------------------------------------------------
+          # 2. Complete ready-to-use Hugo website: kong-htop-site/
+          # ------------------------------------------------------------------
+          SITE_DIR="${STAGE_DIR}/kong-htop-site"
+          mkdir -p "${SITE_DIR}/themes/kong-htop"
+
+          # Copy theme into themes/kong-htop/ (omit nested exampleSite to avoid duplication)
+          cp -a "${THEME_DIR}/." "${SITE_DIR}/themes/kong-htop/"
+          rm -rf "${SITE_DIR}/themes/kong-htop/exampleSite"
+
+          # Copy site skeleton from exampleSite/ and theme archetypes/
+          cp -a exampleSite/hugo.toml "${SITE_DIR}/hugo.toml"
+          if [[ -f exampleSite/hugo-en.toml ]]; then
+            cp -a exampleSite/hugo-en.toml "${SITE_DIR}/hugo-en.toml"
+          fi
+          cp -a exampleSite/content "${SITE_DIR}/content"
+          if [[ -d exampleSite/static ]]; then
+            cp -a exampleSite/static "${SITE_DIR}/static"
+          fi
+          if [[ -d archetypes ]]; then
+            cp -a archetypes "${SITE_DIR}/archetypes"
+          fi
+
+          # Ensure content/search/_index.md exists
+          if [[ ! -f "${SITE_DIR}/content/search/_index.md" && -f content/search/_index.md ]]; then
+            mkdir -p "${SITE_DIR}/content/search"
+            cp -a content/search/_index.md "${SITE_DIR}/content/search/_index.md"
+          fi
+
+          # Patch hugo.toml and hugo-en.toml so theme points to "kong-htop"
+          python3 - "${SITE_DIR}" <<'PY'
+          import pathlib, re, sys
+
+          site_dir = pathlib.Path(sys.argv[1])
+          for name in ("hugo.toml", "hugo-en.toml"):
+              cfg = site_dir / name
+              if not cfg.exists():
+                  continue
+              text = cfg.read_text(encoding="utf-8")
+              updated, count = re.subn(
+                  r'(?m)^theme\s*=\s*["\']\.\./\.\.["\']',
+                  'theme = "kong-htop"',
+                  text,
+              )
+              if count == 0 and not re.search(r'(?m)^theme\s*=\s*["\']kong-htop["\']', updated):
+                  raise SystemExit(f"Failed to patch theme setting in {cfg}")
+              # Remove redundant commented fallback line if present
+              updated = re.sub(r'(?m)^#\s*theme\s*=\s*"kong-htop"\r?\n?', '', updated)
+              # Replace exampleSite-specific "../.." comments so starter site config reads cleanly
+              updated = re.sub(
+                  r'(?m)^# 注意：本文件位于主题的 exampleSite/ 目录内.*\r?\n# 放到自己的站点时必须改成 theme = "kong-htop"。\r?\n?',
+                  '# 本站点已预装 Kong-Htop 主题（themes/kong-htop/），解压后可直接运行 hugo server 预览。\n',
+                  updated,
+              )
+              updated = re.sub(
+                  r'(?m)^# 使用的主题名/路径。此处的 \.\./\.\. 仅在 exampleSite/ 目录内指向主题根目录；\r?\n# 复制到你自己的站点时改成 "kong-htop"（主题放在 themes/kong-htop）\r?\n?',
+                  '# 使用的主题名（已预装在 themes/kong-htop/ 目录中）\n',
+                  updated,
+              )
+              cfg.write_text(updated, encoding="utf-8")
+          PY
+
+          # Add a clean site .gitignore
+          cat <<'EOF' > "${SITE_DIR}/.gitignore"
+          # Hugo build artifacts
+          public/
+          resources/
+          .hugo_build.lock
+
+          # OS & editor files
+          .DS_Store
+          Thumbs.db
+          .idea/
+          .vscode/
+          EOF
+
+          # Add a concise quick-start README inside the starter site
+          cat <<EOF > "${SITE_DIR}/README.md"
+          # Kong-Htop Starter Site (${VERSION})
+
+          A ready-to-use Hugo website with the **Kong-Htop** theme already installed in \`themes/kong-htop/\`.
+
+          ## Quick Start / 快速开始 / クイックスタート
+
+          Requirements: [Hugo](https://gohugo.io) **0.101.0+** (no Node.js / npm required).
+
+          \`\`\`bash
+          # 1. Start local preview server / 本地预览 / ローカルプレビュー
+          hugo server
+          # Open http://localhost:1313
+
+          # 2. Create a new post / 新建文章 / 新規記事の作成
+          hugo new posts/hello-world.md
+
+          # 3. Build static site into public/ / 构建静态站点 / 静的サイトをビルド
+          hugo --minify
+          \`\`\`
+
+          - Edit \`hugo.toml\` to customize your \`baseURL\`, \`title\`, \`author\`, \`brand\`, \`description\`, and menu.
+          - For Japanese default UI, set \`defaultContentLanguage = "ja"\` in \`hugo.toml\`; for English, set \`defaultContentLanguage = "en"\` (or use \`hugo-en.toml\`).
+          - Replace or edit sample posts under \`content/posts/\` and \`content/about/_index.md\`.
+          - Full documentation is included inside \`themes/kong-htop/\` (\`README.md\`, \`README.cn.md\`, \`README.ja.md\`, \`GETTING_STARTED.md\`).
+          EOF
+
+          find "${SITE_DIR}" \( -name '.DS_Store' -o -name 'Thumbs.db' -o -name '.hugo_build.lock' \) -delete
+          rm -rf "${SITE_DIR}/public" "${SITE_DIR}/resources"
+
+          # ------------------------------------------------------------------
+          # 3. Create ZIP archives and SHA256SUMS.txt
+          # ------------------------------------------------------------------
+          (
+            cd "${STAGE_DIR}"
+            zip -rq "${DIST_DIR}/${THEME_ZIP}" kong-htop
+            zip -rq "${DIST_DIR}/${SITE_ZIP}" kong-htop-site
+          )
+
+          (
+            cd "${DIST_DIR}"
+            sha256sum "${THEME_ZIP}" "${SITE_ZIP}" > SHA256SUMS.txt
+            ls -lh
+            cat SHA256SUMS.txt
+          )
+
+      - name: Verify packaged archives with Hugo
+        shell: bash
+        env:
+          THEME_ZIP: ${{ steps.meta.outputs.theme_zip }}
+          SITE_ZIP: ${{ steps.meta.outputs.site_zip }}
+        run: |
+          set -euo pipefail
+
+          VERIFY_DIR="${RUNNER_TEMP}/kong-htop-verify"
+          rm -rf "${VERIFY_DIR}"
+          mkdir -p "${VERIFY_DIR}/theme" "${VERIFY_DIR}/site"
+
+          # Verify standalone theme archive structure
+          unzip -q "dist/${THEME_ZIP}" -d "${VERIFY_DIR}/theme"
+          test -f "${VERIFY_DIR}/theme/kong-htop/theme.toml"
+          test -f "${VERIFY_DIR}/theme/kong-htop/layouts/_default/baseof.html"
+          test -f "${VERIFY_DIR}/theme/kong-htop/exampleSite/hugo.toml"
+          test ! -e "${VERIFY_DIR}/theme/kong-htop/.git"
+          test ! -e "${VERIFY_DIR}/theme/kong-htop/docs"
+          test ! -e "${VERIFY_DIR}/theme/kong-htop/images"
+          test ! -e "${VERIFY_DIR}/theme/kong-htop/exampleSite/public"
+          test ! -e "${VERIFY_DIR}/theme/kong-htop/exampleSite/resources"
+
+          # Verify complete starter site builds cleanly out of the box
+          unzip -q "dist/${SITE_ZIP}" -d "${VERIFY_DIR}/site"
+          SITE_ROOT="${VERIFY_DIR}/site/kong-htop-site"
+          test -f "${SITE_ROOT}/hugo.toml"
+          test -f "${SITE_ROOT}/themes/kong-htop/theme.toml"
+          test ! -e "${SITE_ROOT}/themes/kong-htop/exampleSite"
+
+          grep -q '^theme = "kong-htop"' "${SITE_ROOT}/hugo.toml"
+          ! grep -q '^theme = "\.\./\.\."' "${SITE_ROOT}/hugo.toml"
+
+          hugo --source "${SITE_ROOT}" --destination "${VERIFY_DIR}/public" --minify
+          test -f "${VERIFY_DIR}/public/index.html"
+          test -f "${VERIFY_DIR}/public/index.json"
+          test -f "${VERIFY_DIR}/public/search/index.html"
+          test -f "${VERIFY_DIR}/public/posts/index.html"
+          test -f "${VERIFY_DIR}/public/tags/index.html"
+          test -f "${VERIFY_DIR}/public/en/index.html"
+          test -f "${VERIFY_DIR}/public/ja/index.html"
+
+          if [[ -f "${SITE_ROOT}/hugo-en.toml" ]]; then
+            grep -q '^theme = "kong-htop"' "${SITE_ROOT}/hugo-en.toml"
+            hugo --source "${SITE_ROOT}" --config hugo-en.toml --destination "${VERIFY_DIR}/public-en" --minify
+            test -f "${VERIFY_DIR}/public-en/index.html"
+            test -f "${VERIFY_DIR}/public-en/index.json"
+          fi
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: kong-htop-packages-${{ steps.meta.outputs.version }}
+          path: |
+            dist/${{ steps.meta.outputs.theme_zip }}
+            dist/${{ steps.meta.outputs.site_zip }}
+            dist/SHA256SUMS.txt
+          retention-days: 90
+
+      - name: Publish packages to GitHub Release
+        if: steps.meta.outputs.should_release == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.meta.outputs.raw_version }}
+          THEME_ZIP: ${{ steps.meta.outputs.theme_zip }}
+          SITE_ZIP: ${{ steps.meta.outputs.site_zip }}
+        run: |
+          set -euo pipefail
+
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            gh release upload "${RELEASE_TAG}" \
+              "dist/${THEME_ZIP}" \
+              "dist/${SITE_ZIP}" \
+              "dist/SHA256SUMS.txt" \
+              --clobber
+          else
+            gh release create "${RELEASE_TAG}" \
+              "dist/${THEME_ZIP}" \
+              "dist/${SITE_ZIP}" \
+              "dist/SHA256SUMS.txt" \
+              --title "${RELEASE_TAG}" \
+              --generate-notes
+          fi
+
+      - name: Write job summary
+        shell: bash
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          THEME_ZIP: ${{ steps.meta.outputs.theme_zip }}
+          SITE_ZIP: ${{ steps.meta.outputs.site_zip }}
+          SHOULD_RELEASE: ${{ steps.meta.outputs.should_release }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Kong-Htop Release Packages (${VERSION})"
+            echo ""
+            echo "| Package | File | Purpose |"
+            echo "| --- | --- | --- |"
+            echo "| Theme folder | \`${THEME_ZIP}\` | Extract into \`themes/kong-htop/\` in an existing Hugo site |"
+            echo "| Complete starter site | \`${SITE_ZIP}\` | Ready-to-use Hugo site with theme pre-installed; unzip and run \`hugo server\` |"
+            echo ""
+            echo "### SHA-256 Checksums"
+            echo '```text'
+            cat dist/SHA256SUMS.txt
+            echo '```'
+            if [[ "${SHOULD_RELEASE}" == "true" ]]; then
+              echo ""
+              echo "Uploaded to GitHub Release \`${{ steps.meta.outputs.raw_version }}\`."
+            fi
+          } >> "${GITHUB_STEP_SUMMARY}"

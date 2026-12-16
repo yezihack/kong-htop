@@ -4,7 +4,7 @@ date: 2024-01-15
 description: "Una publicación de bienvenida que muestra las características básicas del tema Kong-Htop"
 tags: ["hugo", "tema", "ejemplo"]
 categories: ["Tutorial"]
-image: "https://via.placeholder.com/800x600"
+featuredImage: "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216151222.png"
 ---
 
 ## 👋 Bienvenido

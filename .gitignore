@@ -1,6 +1,6 @@
-# Hugo
-/public
-/resources
+# Hugo build artifacts (root and subdirectories such as exampleSite/)
+public/
+resources/
 .hugo_build.lock
 
 # Development
@@ -30,6 +30,7 @@ node_modules/
 dist/
 build/
 *.zip
+*.tar.gz
 
 # Logs
 *.log
@@ -37,6 +38,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Temporary design demos
+# Temporary design demos & scratch files
 _temp/
 temp/
+tmp.md

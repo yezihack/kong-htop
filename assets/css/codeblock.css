@@ -19,12 +19,12 @@
 }
 
 .copy-success {
-  background-image: url("/icons/copy_success.svg");
+  background-image: url("../icons/copy_success.svg");
   cursor: default;
 }
 
 .copy-button {
-  background-image: url("/icons/copy_content.svg");
+  background-image: url("../icons/copy_content.svg");
   cursor: pointer;
   transition: opacity 0.3s ease;
 }

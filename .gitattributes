@@ -1,0 +1,11 @@
+# Exclude root repo metadata, CI workflows, screenshots, internal docs, and agent configs from GitHub Release source archives
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/.github/** export-ignore
+/CLAUDE.md export-ignore
+/CONTEXT.md export-ignore
+/docs export-ignore
+/docs/** export-ignore
+/images export-ignore
+/images/** export-ignore

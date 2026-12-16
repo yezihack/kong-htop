@@ -1,11 +1,26 @@
 # Changelog
 
-All notable changes to Kong-Htop theme will be documented in this file.
+All notable changes to the Kong-Htop theme are documented in this file.
 
-## 1.5.0 - 2026-12-16
+## [1.5.1] - 2026-12-16
 
 ### Features
-- Add collapsible floating pill mode for the spider reward HUD with `localStorage` persistence and multilingual labels (zh/en/ja)
+- Add `go.mod` to support installing and updating Kong-Htop as a Hugo Module (`github.com/yezihack/kong-htop`)
+- Add official one-click GitHub Template starter repository (`yezihack/kong-htop-starter`) with automated GitHub Pages deployment
+- Add automated GitHub Actions release workflow (`.github/workflows/release-packages.yml`) producing standalone theme and ready-to-use starter site ZIP packages
+- Add Japanese README (`README.ja.md`) and rebuild `docs/` into concise, accurate reference guides
+
+### Fixes & Compatibility
+- Fix Hugo 0.140+ / 0.152+ compatibility: scope `.Paginate` to `.IsSection` only in `meta.html`, keep `og:type="article"` on `.IsPage`, fix Go timestamp layout, support `.Site.Config.Services.Disqus.Shortname` alongside legacy `.Site.DisqusShortname`, migrate `.Site.Author` to `params.author`, and update `exampleSite` to `[pagination] pagerSize = 10`
+- Fix subpath deployment URLs for fonts, copy icons, favicon, brand image, search index, and search shortcut
+
+### Chores & Packaging
+- Shrink release source archive from ~9.0 MB to ~1.8 MB: untrack generated `exampleSite/public/`, remove duplicate/unused KaTeX files, drop legacy `.ttf`/`.woff` fonts in favor of `.woff2`, clean unused `tag-globe.js` / `back_to_top.html` / `favicon.html` and dead CSS, fix `.gitignore`, and add `.gitattributes` `export-ignore`
+
+## [1.5.0] - 2026-12-16
+
+### Features
+- Add collapsible floating pill mode for the spider reward HUD with `localStorage` persistence and multilingual labels (`zh` / `en` / `ja`)
 - Upgrade spider silk feeding animation to turn posterior spinnerets toward prey, spin silk, reel prey in, and pivot head to eat
 - Upgrade `/tags/` page with interactive visualization views (constellation graph, editorial lexicon, and weighted treemap)
 - Host Fuse.js locally in the theme for offline-safe search and add a Markdown image render hook with `loading="lazy" decoding="async"`
@@ -20,81 +35,34 @@ All notable changes to Kong-Htop theme will be documented in this file.
 - Strip embedded images and empty links from rendered Table of Contents HTML
 - Prevent clicks on the spider reward HUD from interrupting long-range chases and remove `featuredImage` output from post header info
 
-### Documentation
-- Sync English and Chinese README documentation and rebuild `exampleSite` configuration, assets, and public output
-
-## [Unreleased]
-
-### Added
-- 💡 Related posts after the article body, scored by shared tags (x2) and categories (x1), with `related_enable` / `related_count` config
-- 📖 Related posts documentation, ADR and domain glossary terms
-
-### Improved
-- 💡 Related posts now use a compact numbered list with hover affordance, tighter spacing, and a coordinated thin-line prev/next rail
-
-## [1.0.1] - 2025-10-28
-
-### Changed
-- 🔧 Busuanzi visitor statistics now optional via `busuanzi_enable` config (disabled by default)
-- 📝 Simplified documentation structure with technical docs moved to `docs/` directory
-- 🌍 Updated all UI text to English for better international support
-
-### Improved
-- 📚 Main README reduced from 400+ to ~200 lines for faster onboarding
-- 📖 Added comprehensive documentation navigation guide
-- 🎯 Clearer separation of basic and advanced topics
-
-## [1.0.0] - 2025-10-28
-
-### Added
-- ✨ Modern glassmorphism design style
-- 🌓 Full dark mode support with automatic switching
-- 📱 Fully responsive design (mobile, tablet, desktop)
-- 🔍 Local search functionality with JSON-based indexing
-- 🏷️ Dynamic tag cloud with hover effects
-- 📝 Timeline view for posts grouped by year
-- 🎲 Random post feature
-- 📚 Auto-generated table of contents
-- ⚡ GPU-accelerated animations
-- 📖 KaTeX support for math formulas
-- 💬 Enhanced code blocks with one-click copy
-- 🌍 Multilingual example content (7 languages)
+## [1.4.0] - 2026-12-14
 
 ### Features
-- Custom color schemes for light and dark modes
-- Flexible menu configuration
-- Social media integration
-- RSS feed support
-- SEO optimized
-- Performance optimized CSS (2800+ lines)
-- Customizable sidebar
-- Category and tag pages
-- Series support for articles
-- Article statistics
+- Add spider feeding reward system (timed mosquito drops, pending queue, distance-based feeding behaviors, and growth milestones)
+- Enhance tag cloud visuals and post reading experience
 
-### Documentation
-- 📚 Comprehensive README in English and Chinese
-- 🚀 Quick start guide
-- 📝 Example site with full configuration
-- 🌐 Multilingual post examples
-- 🔧 Technical documentation in `docs/` directory
+## [1.3.0] - 2026-12-14
 
-### Based On
-- Poison theme by Luke Orth
-- Hyde design inspiration
+### Features
+- Integrate interactive Araneae 3D spider desktop pet with toggle control and configuration options
+- Add build-time related posts section after the post body (scored by shared tags × 2 and categories × 1, configurable via `related_enable` / `related_count`)
+- Refine article UI, favorites drawer, heatmap, and multilingual UI text (`zh` / `en` / `ja`)
 
----
+## [1.2.0] - 2026-12-04
 
-## Version Notes
+### Features
+- Add `youtube` and `bilibili` responsive video embed shortcodes (paused by default)
+- Refine page layouts and `.gitignore` rules
 
-**Version**: 1.0.0  
-**Release Date**: 2025-10-28  
-**License**: GPL-3.0  
-**Minimum Hugo Version**: 0.101.0+
+## [1.1.0] - 2026-12-04
 
-## Links
+### Features
+- Replace standalone back-to-top button with floating navigation menu
+- Improve local JSON search, TOC synchronization, sidebar layout, light mode styling, and multilingual example content
 
-- [Repository](https://github.com/yezihack/kong-htop)
-- [Documentation](README.md)
-- [Example Site](exampleSite/)
-- [Issues](https://github.com/yezihack/kong-htop/issues)
+## [1.0.0] - 2025-11-25
+
+### Added
+- Initial release of Kong-Htop (built on [Poison](https://github.com/lukeorth/poison) with Hyde inspiration, MIT License)
+- Glassmorphism visual design with light/dark theme toggle
+- Local JSON search, year-grouped post timeline, random post, table of contents, KaTeX math, tabs, Mermaid/PlantUML shortcodes, code copy buttons, and optional Busuanzi statistics (`busuanzi_enable`, disabled by default)

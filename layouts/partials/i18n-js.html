@@ -2,11 +2,15 @@
 {{- $dictionaries := .Site.Data.i18n | default dict -}}
 {{- $currentLang := .Site.Language.Lang | default "zh" -}}
 {{- $langPrefix := .Site.LanguagePrefix | default "" -}}
+{{- $indexUrl := "index.json" | relLangURL -}}
+{{- $searchUrl := "search/" | relLangURL -}}
 <script>
 (function () {
   var dictionaries = {{ $dictionaries | jsonify | safeJS }};
   var currentLang = {{ $currentLang | jsonify | safeJS }};
   var langPrefix = {{ $langPrefix | jsonify | safeJS }};
+  var indexUrl = {{ $indexUrl | jsonify | safeJS }};
+  var searchUrl = {{ $searchUrl | jsonify | safeJS }};
   var supported = ['zh', 'en', 'ja'];
 
   function normalize(tag) {
@@ -52,6 +56,8 @@
   Object.keys(dict).forEach(function (key) { i18n[key] = dict[key]; });
   i18n.lang = lang;
   i18n.langPrefix = langPrefix;
+  i18n.indexUrl = indexUrl;
+  i18n.searchUrl = searchUrl;
   i18n.fmt = function (key, vars) { return fmt(dict, key, vars); };
   i18n.t = i18n.fmt;
 

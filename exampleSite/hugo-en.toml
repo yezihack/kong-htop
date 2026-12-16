@@ -20,20 +20,20 @@ title = "Kong-Htop Example"
 theme = "../.."
 # theme = "kong-htop"
 
-# 列表页每页显示的文章数量
-paginate = 10
-
 # 列表页标题是否自动转为复数（Hugo 行为）；false 保持原样
 pluralizelisttitles = false
 
 # 忽略临时目录，避免 hugo server 监听多余文件
 ignoreFiles = ["(^|/)_temp(/|$)"]
 
-[Author]
-    # 作者名，页脚版权处使用；留空则退回站点 title
-    name = "百里"
+[pagination]
+    # 列表页每页显示的文章数量（Hugo 0.128+ 写法，旧版默认也是 10）
+    pagerSize = 10
 
 [params]
+    # 作者名，页脚版权与 meta 作者标签使用；留空则退回 brand / title
+    author = "百里"
+
     # 首页 meta 标题的备用字段；brand 未设置时也会用到
     title = "Kong-Htop Blog"
 

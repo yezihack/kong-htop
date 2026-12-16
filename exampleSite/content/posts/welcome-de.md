@@ -4,7 +4,7 @@ date: 2024-01-15
 description: "Ein Willkommensbeitrag, der die Grundfunktionen des Kong-Htop Themes zeigt"
 tags: ["hugo", "theme", "beispiel"]
 categories: ["Tutorial"]
-image: "https://via.placeholder.com/800x600"
+featuredImage: "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216151008.png"
 ---
 
 ## 👋 Willkommen

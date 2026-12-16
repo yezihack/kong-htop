@@ -3,11 +3,11 @@
 [![Hugo 0.101.0+](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**English** | [简体中文](./README.cn.md)
+**English** | [简体中文](./README.cn.md) | [日本語](./README.ja.md)
 
 > Kong-Htop is a clean, glassmorphism-inspired Hugo theme for personal blogs. It is built on the [Poison](https://github.com/lukeorth/poison) theme and adds reading-focused layouts, local search, article enhancements, multilingual UI text, and an interactive spider desktop pet.
 
-![Kong-Htop screenshot](images/screenshot.png)
+![20261216154222](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216154222.png)
 
 > **Desktop pet source:** the spider desktop pet integrated in this theme comes from [Araneae](https://jaaasonho.github.io/Araneae/). Thanks to the original author. Kong-Htop adds page-level controls, theme styling, configuration switches, and optional feeding rewards around that source.
 
@@ -29,9 +29,39 @@ KaTeX, Fuse.js, fonts, and the spider's Three.js module are all stored locally i
 
 ## Quick start
 
+### Option A: One-click GitHub Template (recommended — zero local setup)
+
+Use the official starter template repository [**kong-htop-starter**](https://github.com/yezihack/kong-htop-starter) (powered by Hugo Modules + GitHub Actions):
+
+1. Open [yezihack/kong-htop-starter](https://github.com/yezihack/kong-htop-starter) and click **Use this template → Create a new repository**.
+2. In your new repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+3. Edit `hugo.toml` and write posts under `content/posts/` — every push automatically builds and publishes your blog to GitHub Pages.
+
+### Option B: Download the complete starter site ZIP
+
+Every [GitHub Release](https://github.com/yezihack/kong-htop/releases) automatically publishes two ready-to-download ZIP packages (along with `SHA256SUMS.txt`):
+
+| Package | Contents | Best for |
+| --- | --- | --- |
+| `kong-htop-site-<version>.zip` | Complete Hugo website with the theme pre-installed in `themes/kong-htop/`, configured `hugo.toml`, search page, and sample posts | Starting a new blog locally right away (no Git required) |
+| `kong-htop-theme-<version>.zip` | Standalone `kong-htop/` theme folder | Adding or updating the theme in an existing Hugo site without Git |
+
+1. Download `kong-htop-site-<version>.zip` from [GitHub Releases](https://github.com/yezihack/kong-htop/releases) and extract it.
+2. Start the local preview server:
+
+```bash
+cd kong-htop-site
+hugo server
+```
+
+3. Open <http://localhost:1313>.
+4. Edit `hugo.toml` (`baseURL`, `title`, `author`, `brand`, `description`) and replace the sample posts under `content/posts/`.
+
+### Option C: Install the theme into a Hugo site
+
 If you already have a Hugo site, start at step 2.
 
-### 1. Create a site
+#### 1. Create a site
 
 ```bash
 hugo new site myblog
@@ -39,19 +69,37 @@ cd myblog
 git init
 ```
 
-### 2. Install the theme
+#### 2. Install the theme
+
+With Hugo Modules (requires Go, easy one-command upgrades):
+
+```bash
+hugo mod init github.com/<your-name>/<your-repo>
+```
+
+Add to `hugo.toml`:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/yezihack/kong-htop"
+```
+
+Or with Git submodule:
 
 ```bash
 git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-Alternatively, clone it directly:
+Or clone directly:
 
 ```bash
 git clone https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-### 3. Copy the example configuration and search page
+Or download `kong-htop-theme-<version>.zip` from [GitHub Releases](https://github.com/yezihack/kong-htop/releases) and extract the `kong-htop/` folder into `themes/kong-htop/`.
+
+#### 3. Copy the example configuration and search page
 
 ```bash
 cp themes/kong-htop/exampleSite/hugo.toml ./hugo.toml
@@ -66,17 +114,15 @@ baseURL = "https://your-domain.com/"
 title = "Your Blog"
 theme = "kong-htop"
 
-[Author]
-  name = "Your Name"
-
 [params]
+  author = "Your Name"
   brand = "Your Blog"
   description = "A short description of your blog"
 ```
 
 Important: the copied example file contains `theme = "../.."`, which only works inside `exampleSite/`. In your own site it must be `theme = "kong-htop"`.
 
-### 4. Create a post and preview
+#### 4. Create a post and preview
 
 ```bash
 hugo new posts/hello-world.md
@@ -144,11 +190,11 @@ The complete, commented configuration is [`exampleSite/hugo.toml`](exampleSite/h
 | Option | Default in example | Purpose |
 | --- | --- | --- |
 | `dark_mode` | `true` | Start the site in dark mode |
-| `mainSections` | `["posts"]` | Sections used for recent posts and menus with children |
+| `mainSections` | `["posts"]` | Sections counted by the post heatmap |
 | `rss_icon` / `rss_section` | `true` / `"posts"` | RSS link in the sidebar |
 | `related_enable` | `true` | Show related posts after the article |
 | `related_count` | `5` | Maximum related posts; score is shared tags × 2 + shared categories × 1 |
-| `heatmap_enable` | `true` | Show the post heatmap on the home page |
+| `heatmap_enable` | `true` | Show the post heatmap on the `/posts/` list page |
 | `busuanzi_enable` | `false` | Enable Busuanzi visitor statistics |
 | `hideToc` | unset | Set to `true` to disable the table-of-contents script |
 | `menu` | flat `{Name, URL}` list | Sidebar navigation |
@@ -192,9 +238,10 @@ Deploy the generated `public/` directory to GitHub Pages, Netlify, Vercel, or an
 
 - [Getting started](GETTING_STARTED.md)
 - [Documentation index](docs/README.md)
+- [Configuration reference](docs/CONFIGURATION.md)
+- [Features & writing guide](docs/FEATURES.md)
+- [Project structure & customization](docs/STRUCTURE.md)
 - [Example site configuration](exampleSite/hugo.toml)
-- [Multilingual examples](docs/MULTILINGUAL_POSTS.md)
-- [Related posts rules](docs/RELATED_POSTS.md)
 
 ## Credits and license
 

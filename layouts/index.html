@@ -31,7 +31,7 @@
             </div>
         </div>
         {{ if $cover }}
-        <img class="home-post-cover" src="{{ $cover }}" alt="">
+        <img class="home-post-cover" src="{{ $cover | strings.TrimPrefix "/" | relURL }}" alt="">
         {{ end }}
     </a>
     {{- end }}

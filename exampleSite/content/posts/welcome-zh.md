@@ -4,7 +4,7 @@ date: 2024-01-15
 description: "一篇展示 Kong-Htop 主题基本功能的欢迎文章"
 tags: ["hugo", "主题", "示例"]
 categories: ["教程"]
-image: "https://via.placeholder.com/800x600"
+featuredImage: "https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216150932.png"
 ---
 
 ## 👋 欢迎

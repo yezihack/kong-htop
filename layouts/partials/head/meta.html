@@ -101,9 +101,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 
-<!-- Article Specific Tags -->
-<!-- To make sure this renders only in the article page, we check the section -->
-{{ if eq .Section "posts" }}
+{{ if and (eq .Section "posts") .IsSection }}
 <!-- Pagination meta tags for list pages only -->
 {{ $paginator := .Paginate (where .Pages "Type" "posts") }}
 {{ if $paginator }}
@@ -111,16 +109,19 @@
   <link rel="last" href="{{ $paginator.Last.URL }}" />
   {{ if $paginator.HasPrev }}
     <link rel="prev" href="{{ $paginator.Prev.URL }}" />
-  {{end }}
+  {{ end }}
   {{ if $paginator.HasNext }}
     <link rel="next" href="{{ $paginator.Next.URL }}" />
-  {{end }}
-{{end }}
+  {{ end }}
+{{ end }}
+{{ end }}
 
+<!-- Article Specific Tags -->
+{{ if and (eq .Section "posts") .IsPage }}
 <meta property="og:type" content="article" />
 <meta property="article:publisher" content="{{ .Site.Params.facebook_url }}" />
-<meta property="og:article:published_time" content={{ .Date.Format "2001-02-03T14:05:06Z0700" | safeHTML }} />
-<meta property="article:published_time" content={{ .Date.Format "2001-02-03T14:05:06Z0700" | safeHTML }} />
+<meta property="og:article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
 
 {{ with.Params.author }}
   <meta property="og:article:author" content="{{humanize . }}" />

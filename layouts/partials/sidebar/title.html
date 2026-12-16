@@ -2,7 +2,7 @@
     <h1 class="brand">
         {{ if .Site.Params.brand_image }}
             <a href="{{ .Site.BaseURL }}">
-                <img src="{{ .Site.Params.brand_image }}" alt="{{ T "brandImageAlt" }}">
+                <img src="{{ .Site.Params.brand_image | strings.TrimPrefix "/" | relURL }}" alt="{{ T "brandImageAlt" }}">
             </a>
         {{ end }}
         {{ if .Site.Params.brand }}

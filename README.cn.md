@@ -3,11 +3,11 @@
 [![Hugo 0.101.0+](https://img.shields.io/badge/Hugo-0.101.0+-179BD7?style=flat&logo=hugo)](https://gohugo.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[English](./README.md) | **简体中文**
+[English](./README.md) | **简体中文** | [日本語](./README.ja.md)
 
 > Kong-Htop 是一个简洁、带毛玻璃质感的 Hugo 博客主题，基于 [Poison](https://github.com/lukeorth/poison) 主题深度定制，提供以阅读为中心的页面布局、本地搜索、文章增强、多语言界面文案，以及可交互的蜘蛛桌宠。
 
-
+![20261216154222](https://cdn.jsdelivr.net/gh/yezihack/assets/b/20261216154222.png)
 
 > **桌宠来源：**本主题引入的蜘蛛桌宠来自 [Araneae](https://jaaasonho.github.io/Araneae/)，在此感谢原作者。Kong-Htop 在该来源基础上做了页面层集成、主题样式适配、开关配置和可选的投喂奖励。
 
@@ -29,9 +29,39 @@ KaTeX、Fuse.js、字体和桌宠所需的 Three.js 模块均随主题本地提�
 
 ## 快速安装
 
+### 方式一：GitHub 模板仓库一键建站（推荐，免本地环境）
+
+使用官方配套模板仓库 [**kong-htop-starter**](https://github.com/yezihack/kong-htop-starter)（基于 Hugo Module + GitHub Actions 自动部署）：
+
+1. 打开 [yezihack/kong-htop-starter](https://github.com/yezihack/kong-htop-starter)，点击右上角 **Use this template → Create a new repository** 复制到自己的仓库。
+2. 进入新仓库的 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions**。
+3. 直接修改 `hugo.toml` 并在 `content/posts/` 下写文章，每次提交会自动构建并发布到 GitHub Pages。
+
+### 方式二：下载完整网站压缩包（本地开箱即用）
+
+每次发布 [GitHub Releases](https://github.com/yezihack/kong-htop/releases) 时，工作流会自动构建并上传两个开箱即用的压缩包（同时附带 `SHA256SUMS.txt` 校验文件）：
+
+| 压缩包 | 包含内容 | 适用场景 |
+| --- | --- | --- |
+| `kong-htop-site-<版本号>.zip` | 完整 Hugo 网站目录（已预装 `themes/kong-htop/`、已改好 `theme = "kong-htop"` 的配置、搜索页与示例文章） | 新建博客，本地解压直接运行（无需 Git） |
+| `kong-htop-theme-<版本号>.zip` | 独立的 `kong-htop/` 主题文件夹 | 已有 Hugo 站点，直接解压放入 `themes/` 目录使用 |
+
+1. 前往 [GitHub Releases](https://github.com/yezihack/kong-htop/releases) 下载 `kong-htop-site-<版本号>.zip` 并解压。
+2. 进入目录并启动本地预览：
+
+```bash
+cd kong-htop-site
+hugo server
+```
+
+3. 浏览器打开 <http://localhost:1313> 即可看到完整站点效果。
+4. 按需编辑 `hugo.toml`（修改 `baseURL`、`title`、`author`、`brand`、`description` 等），并替换 `content/posts/` 中的示例文章即可开始写作。
+
+### 方式三：在已有 Hugo 站点中单独安装主题
+
 如果你已经有 Hugo 站点，可以从第 2 步开始。
 
-### 1. 创建站点
+#### 1. 创建站点
 
 ```bash
 hugo new site myblog
@@ -39,7 +69,23 @@ cd myblog
 git init
 ```
 
-### 2. 安装主题
+#### 2. 安装主题
+
+使用 Hugo Module（需安装 Go，支持一键升级）：
+
+```bash
+hugo mod init github.com/<你的用户名>/<你的仓库名>
+```
+
+在 `hugo.toml` 中加入：
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/yezihack/kong-htop"
+```
+
+或使用 Git 子模块：
 
 ```bash
 git submodule add https://github.com/yezihack/kong-htop.git themes/kong-htop
@@ -54,7 +100,9 @@ git submodule update --remote
 git clone https://github.com/yezihack/kong-htop.git themes/kong-htop
 ```
 
-### 3. 复制示例配置和搜索页
+或者从 [GitHub Releases](https://github.com/yezihack/kong-htop/releases) 下载主题包 `kong-htop-theme-<版本号>.zip`，解压后将 `kong-htop/` 文件夹放入站点的 `themes/kong-htop/` 目录。
+
+#### 3. 复制示例配置和搜索页
 
 ```bash
 cp themes/kong-htop/exampleSite/hugo.toml ./hugo.toml
@@ -69,17 +117,15 @@ baseURL = "https://your-domain.com/"
 title = "我的博客"
 theme = "kong-htop"
 
-[Author]
-  name = "你的名字"
-
 [params]
+  author = "你的名字"
   brand = "我的博客"
   description = "博客简介"
 ```
 
 注意：复制过来的示例配置里写的是 `theme = "../.."`，它只在主题的 `exampleSite/` 目录内有效；放到自己的站点时必须改成 `theme = "kong-htop"`。
 
-### 4. 创建文章并预览
+#### 4. 创建文章并预览
 
 ```bash
 hugo new posts/hello-world.md
@@ -147,11 +193,11 @@ $$
 | 配置 | 示例默认值 | 说明 |
 | --- | --- | --- |
 | `dark_mode` | `true` | 默认进入深色模式 |
-| `mainSections` | `["posts"]` | 最新文章与带子项菜单使用的分区 |
+| `mainSections` | `["posts"]` | 文章贡献热力图统计的分区 |
 | `rss_icon` / `rss_section` | `true` / `"posts"` | 侧栏 RSS 图标 |
 | `related_enable` | `true` | 文章末尾显示推荐阅读 |
 | `related_count` | `5` | 推荐篇数上限；共享标签 × 2 + 共享分类 × 1 |
-| `heatmap_enable` | `true` | 首页显示文章热力图 |
+| `heatmap_enable` | `true` | 在 `/posts/` 列表页显示文章热力图 |
 | `busuanzi_enable` | `false` | 启用不蒜子访问统计 |
 | `hideToc` | 未设置 | 设为 `true` 可关闭文章目录脚本 |
 | `menu` | 扁平 `{Name, URL}` 数组 | 侧栏菜单 |
@@ -195,9 +241,10 @@ hugo --minify
 
 - [快速入门](GETTING_STARTED.md)
 - [文档索引](docs/README.md)
+- [配置参考](docs/CONFIGURATION.md)
+- [功能与写作指南](docs/FEATURES.md)
+- [项目结构与定制](docs/STRUCTURE.md)
 - [示例站点配置](exampleSite/hugo.toml)
-- [多语言示例](docs/MULTILINGUAL_POSTS.md)
-- [推荐阅读规则](docs/RELATED_POSTS.md)
 
 ## 致谢与许可证
 

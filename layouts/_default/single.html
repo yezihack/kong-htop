@@ -4,7 +4,14 @@
   {{ .Content }}
   {{ partial "post/related.html" . }}
   {{ partial "post/navigation.html" . }}
-  {{ if or (.Site.Params.remark42) (.Site.DisqusShortname) }}
+  {{- $hugoParts := split hugo.Version "." -}}
+  {{- $disqusShortname := "" -}}
+  {{- if or (gt (int (index $hugoParts 0)) 0) (ge (int (replaceRE "[^0-9].*" "" (index $hugoParts 1))) 120) -}}
+    {{- $disqusShortname = .Site.Config.Services.Disqus.Shortname -}}
+  {{- else -}}
+    {{- $disqusShortname = .Site.DisqusShortname -}}
+  {{- end -}}
+  {{ if or (.Site.Params.remark42) $disqusShortname }}
     {{ partial "post/comments.html" . }}
   {{ end }}
 </div>
