@@ -2,6 +2,13 @@
 
 All notable changes to the Kong-Htop theme are documented in this file.
 
+## [1.5.2] - 2026-12-16
+
+### Fixes
+- Guard `resources.Get` in `layouts/partials/head/meta.html` against external `http(s)://` URLs to prevent Hugo build failures on Windows
+- Remove overly broad `ignoreFiles = ["(^|/)_temp(/|$)"]` from `exampleSite/hugo*.toml` that ignored content files under GitHub Actions `${RUNNER_TEMP}`
+- Align `exampleSite/content/posts/welcome.md` front matter to use `featuredImage`
+
 ## [1.5.1] - 2026-12-16
 
 ### Features

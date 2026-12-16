@@ -34,7 +34,7 @@
   {{ else }}
     {{ $og_image_path = .Site.Params.brand_image }}
   {{ end }}
-  {{ if $og_image_path }}
+  {{ if and $og_image_path (not (hasPrefix $og_image_path "http")) }}
     {{ $og_image = resources.Get $og_image_path }}
   {{ end }}
 {{ end }}

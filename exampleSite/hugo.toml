@@ -33,9 +33,6 @@ theme = "../.."
 # 列表页标题是否自动转为复数（Hugo 行为）；false 保持原样
 pluralizelisttitles = false
 
-# 忽略临时目录，避免 hugo server 监听多余文件
-ignoreFiles = ["(^|/)_temp(/|$)"]
-
 [pagination]
     # 列表页每页显示的文章数量（Hugo 0.128+ 写法，旧版默认也是 10）
     pagerSize = 10
