@@ -78,7 +78,13 @@
 
     scrollTopBtn.addEventListener('click', function(e) {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const content = document.querySelector('.content.container');
+        if (content && content.scrollTop > 0) {
+            content.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        if ((window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0) > 0) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         isMenuOpen = false;
         floatingBtn.classList.remove('active');
         menuItems.classList.remove('active');

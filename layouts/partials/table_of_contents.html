@@ -2,7 +2,11 @@
     <div class="toc-panel">
       <div class="toc-wrapper">
         <h4 id="contents">{{ T "contents" }}</h4>
-        {{ .TableOfContents }}
+        {{- $toc := string .TableOfContents -}}
+        {{- $toc = replaceRE `(?is)<img\b[^>]*>` "" $toc -}}
+        {{- $toc = replaceRE `(?is)<a\b[^>]*>\s*</a>` "" $toc -}}
+        {{- $toc = replaceRE `(?is)<li>\s*</li>` "" $toc -}}
+        {{ $toc | safeHTML }}
       </div>
       <div class="toc-actions">
         <button type="button" class="toc-favorite" data-favorite-button

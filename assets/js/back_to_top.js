@@ -57,9 +57,10 @@
     function scrollToTop() {
         const contentContainer = getContentContainer();
 
-        if (contentContainer) {
+        if (contentContainer && contentContainer.scrollTop > 0) {
             contentContainer.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
+        }
+        if ((window.pageYOffset || document.documentElement.scrollTop || 0) > 0) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     }
